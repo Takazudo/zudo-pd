@@ -37,7 +37,7 @@ SPEC_MODULES = {'board-b20-draft': 'board_b20_spec'}
 # records (manufacturing/power-budget.json, boards/board-b/assembly-preview/, PCB in git at 6cb02c8) but is not exported.
 PAIRS = {
     ('board-p15', 'board-b'): {'budget': 'power-budget-p15.json', 'layout': 'power-layout.json', 'notes': 'package-notes-p15.md',
-                               'preview': 'boards/board-b/assembly-preview-p15'},
+                               'preview': 'boards/board-b/assembly-preview-p15-a1'},
     ('board-p', 'board-b20-draft'): {'budget': 'power-budget-b20.json', 'layout': 'power-layout-b20.json',
                                      'notes': 'package-notes-b20.md', 'preview': 'boards/board-b20-draft/assembly-preview'},
 }

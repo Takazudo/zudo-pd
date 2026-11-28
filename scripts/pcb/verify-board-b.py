@@ -148,6 +148,7 @@ def main():
         import board_b_cooler as cooler
         require(not set(fps)&cooler.COOLER_REFS,'Cooler mounts present; use --cooler a1')
         result['pd15_cooler']='NOT APPLICABLE: pre-A1 baseline comparison'
+    result['status']='PASS'
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
