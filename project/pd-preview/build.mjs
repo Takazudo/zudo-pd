@@ -72,7 +72,15 @@ function selectVariant(data, id) {
   for (const board of boards) {
     if (data.inputs[board.path] !== board.sha256) throw new Error(`Board ${board.id} has an inconsistent source receipt.`);
   }
-  return { ...data, variant, variants, boards, models };
+  // Mechanical accessories belong only to their own variant (PD15-Cooler-A1 for PD15).
+  const accessories = data.accessories?.[id] ?? null;
+  if (accessories) {
+    for (const [file, sha] of [[accessories.contract, accessories.contractSha256], [accessories.plate.path, accessories.plate.sha256],
+      [accessories.legs.source, accessories.legs.sha256]]) {
+      if (!/^[a-f\d]{64}$/.test(sha) || data.inputs[file] !== sha) throw new Error(`Accessory input ${file} has an inconsistent source receipt.`);
+    }
+  }
+  return { ...data, variant, variants, boards, models, accessories };
 }
 
 function safeScript(source, label) {

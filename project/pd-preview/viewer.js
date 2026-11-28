@@ -9,17 +9,36 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const rad = THREE.MathUtils.degToRad;
 const nextPaint = () => new Promise((resolve) => setTimeout(resolve, 0));
-const state = { mode: 'assembled', separation: 0, view: 'overview', bodies: true, copper: true, dnp: false, selected: null };
+const COOLER = DATA.accessories || null;
+const INSTALLED = Boolean(COOLER);
+const state = { mode: 'assembled', separation: 0, view: 'overview', bodies: true, copper: true, dnp: false, selected: null,
+  plate: 'opaque', hardware: true, legs: true, labels: true };
 const boards = new Map();
 const parts = [];
 const pickables = [];
+const accessories = [];
+const coolerLabels = [];
 const templates = new Map();
 const textureTasks = [];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer, scene, camera, controls, grid, highlight, animationFrame = 0, settleFrames = 0;
 let viewTween = null, ready = false, renderedFrames = 0;
+// root: presentation only (centring; PD15 adds a pure Rz(180) so +Y stays the PCB
+// drawing's top edge). assembly: the one installed transform for PD15, Rx(180)
+// then +seat Z. Every board and accessory keeps native Board B coordinates inside.
 const root = new THREE.Group();
-root.position.set(-55, 42.5, 0);
+const assembly = new THREE.Group();
+root.add(assembly);
+let coolerGroup = null;
+if (INSTALLED) {
+  root.rotation.z = Math.PI;
+  root.position.set(55, 42.5, -11);
+  assembly.rotation.x = rad(COOLER.installed.rotationXDegrees);
+  assembly.position.z = COOLER.installed.translationZ;
+} else {
+  root.position.set(-55, 42.5, 0);
+}
+const separationSign = INSTALLED ? -1 : 1;
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const assemblyBounds = new THREE.Box3();
@@ -66,12 +85,14 @@ function render(now) {
   moving = controls.update() || moving;
   if (highlight && state.selected) highlight.update();
   renderer.render(scene, camera);
+  updateLabels();
   renderedFrames += 1;
   if (moving) settleFrames = 3;
   if (moving || settleFrames-- > 0) requestRender();
 }
 
 function resize() {
+  // Only the drawing buffer and aspect follow the window; the user's camera stays put.
   const { width, height } = $('#viewport').getBoundingClientRect();
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
@@ -82,7 +103,7 @@ function resize() {
 function viewCenter() {
   // Shift the subject into the clear area next to the desktop control panel.
   const shift = innerWidth > 760 ? -13 : 0;
-  return new THREE.Vector3(shift, -2, 3 + state.separation * .35);
+  return new THREE.Vector3(shift, -2, 3 + separationSign * state.separation * .35);
 }
 
 function moveCamera(position, target, animate = true) {
@@ -113,10 +134,12 @@ function setView(name, animate = true) {
   const narrow = innerWidth <= 760;
   const scale = 1;
   const spread = 1 + state.separation / 240;
+  // Installed PD15: the component (front) face points down and the rear plate up.
+  const facing = INSTALLED ? -1 : 1;
   const presets = {
     overview: new THREE.Vector3(85, -115, 158),
-    front: new THREE.Vector3(0, -.001, 205),
-    back: new THREE.Vector3(0, -.001, -205),
+    front: new THREE.Vector3(0, -.001, 205 * facing),
+    back: new THREE.Vector3(0, -.001, -205 * facing),
     side: new THREE.Vector3(0, -203, 10),
   };
   let position = presets[name].clone().multiplyScalar(scale * spread).add(center);
@@ -134,7 +157,22 @@ function setView(name, animate = true) {
     }
   }
   moveCamera(position, center, animate);
+  updateViewNote();
 }
+
+function viewNote() {
+  if (state.view === 'front') {
+    return INSTALLED ? 'Front view from below · PCB front drawing orientation, not mirrored (X right, Y down)'
+      : 'Component view · PCB front drawing orientation, not mirrored (X right, Y down)';
+  }
+  if (state.view === 'back') {
+    return `${INSTALLED ? 'Rear view from above' : 'Back view'} · mirrored in X relative to the PCB front drawing (shown x = 110 − X)`;
+  }
+  return INSTALLED ? 'Installed orientation · component face down, rear cooling plate up, 18 mm legs'
+    : 'Component face up · PCB front drawing orientation';
+}
+
+function updateViewNote() { htmlText($('#view-note'), viewNote()); }
 
 function holePath(hole) {
   const path = new THREE.Path();
@@ -234,7 +272,7 @@ function styleModel(object) {
       const color = source.color || new THREE.Color('#777f82');
       const brightness = (color.r + color.g + color.b) / 3;
       const neutral = Math.max(color.r, color.g, color.b) - Math.min(color.r, color.g, color.b) < .12;
-      return new THREE.MeshStandardMaterial({
+      const material = new THREE.MeshStandardMaterial({
         color,
         roughness: neutral && brightness > .4 ? .32 : .63,
         metalness: neutral && brightness > .4 ? .62 : .08,
@@ -242,6 +280,9 @@ function styleModel(object) {
         opacity: source.opacity ?? 1,
         transparent: source.transparent || false,
       });
+      // X-ray must return each retained WRL material to its own appearance.
+      material.userData.base = { opacity: material.opacity, transparent: material.transparent, depthWrite: material.depthWrite };
+      return material;
     };
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material);
     mesh.castShadow = false;
@@ -304,7 +345,7 @@ async function makeBoard(board, index) {
   const transformation = board.transform;
   group.quaternion.setFromAxisAngle(new THREE.Vector3(...transformation.rotationAxis).normalize(), rad(transformation.rotationDegrees));
   group.position.set(...transformation.translation);
-  root.add(group);
+  assembly.add(group);
   const color = index === 0 ? '#174a3e' : '#215a68';
   const shape = boardShape(board);
   const substrate = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: board.thickness, bevelEnabled: false, curveSegments: 4 }), new THREE.MeshStandardMaterial({ color, roughness: .58, metalness: .13, side: THREE.DoubleSide }));
@@ -347,6 +388,196 @@ async function makeBoard(board, index) {
   return boardState;
 }
 
+// PD15-Cooler-A1 mechanical accessories. They live in native Board B
+// coordinates beside, not inside, the electrical component population.
+const EXPLODE = { pad: -.12, stop: -.2, plate: -.35, rearWasher: -.45, nut: -.55, screwHead: .3, screwShaft: .3, frontWasher: .18, leg: 0 };
+const accessoryMaterials = {};
+let plateItem = null;
+
+function decodeMesh(mesh) {
+  const bytes = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
+  const positions = new Float32Array(bytes(mesh.positions).buffer);
+  const indexBytes = bytes(mesh.indices).buffer;
+  const indices = mesh.indexType === 'uint16' ? new Uint16Array(indexBytes) : new Uint32Array(indexBytes);
+  if (positions.length !== mesh.vertexCount * 3 || indices.length !== mesh.triangleCount * 3) {
+    throw new Error('Embedded cooling plate mesh is inconsistent.');
+  }
+  const indexed = new THREE.BufferGeometry();
+  indexed.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  indexed.setIndex(new THREE.BufferAttribute(indices, 1));
+  // Flat facet normals keep machined edges crisp.
+  const geometry = indexed.toNonIndexed();
+  geometry.computeVertexNormals();
+  indexed.dispose();
+  return geometry;
+}
+
+function lathe(profile, segments = 40) {
+  // Profile is [radius, nativeZ]; Lathe revolves about Y, rotated onto native Z.
+  return new THREE.LatheGeometry(profile.map(([r, z]) => new THREE.Vector2(r, z)), segments).rotateX(Math.PI / 2);
+}
+
+function ring(inner, outer, [z0, z1]) {
+  return lathe([[inner, z0], [outer, z0], [outer, z1], [inner, z1], [inner, z0]]);
+}
+
+function roundedRect(width, height, radius) {
+  const shape = new THREE.Shape();
+  const x = -width / 2, y = -height / 2;
+  shape.moveTo(x + radius, y);
+  shape.lineTo(x + width - radius, y); shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+  shape.lineTo(x + width, y + height - radius); shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  shape.lineTo(x + radius, y + height); shape.quadraticCurveTo(x, y + height, x, y + height - radius);
+  shape.lineTo(x, y + radius); shape.quadraticCurveTo(x, y, x + radius, y);
+  return shape;
+}
+
+function addAccessory(kind, id, label, geometry, material, position = [0, 0, 0]) {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(...position);
+  const item = { kind, id, label, object: mesh, material, base: mesh.position.clone(), explode: EXPLODE[kind] };
+  mesh.userData.accessory = item;
+  coolerGroup.add(mesh);
+  accessories.push(item);
+  return item;
+}
+
+function makeCooler() {
+  coolerGroup = new THREE.Group();
+  coolerGroup.name = 'pd15-cooler-a1';
+  assembly.add(coolerGroup);
+  const z = COOLER.nativeZ;
+  const hw = COOLER.hardware;
+  const standard = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
+  Object.assign(accessoryMaterials, {
+    plate: standard('#2b2f35', .42, .55), pad: standard('#c4928c', .92), peek: standard('#cdb68c', .55), leg: standard('#5a666e', .8),
+  });
+  plateItem = addAccessory('plate', 'plate', `Aluminium cooling plate · ${COOLER.revision}`, decodeMesh(COOLER.plate.mesh),
+    accessoryMaterials.plate, COOLER.plate.nativeTranslation);
+  for (const pad of COOLER.pads) {
+    const [width, height] = pad.size;
+    addAccessory('pad', pad.id, `${pad.id} thermal pad · ${pad.device} · ${width} × ${height} mm`,
+      new THREE.BoxGeometry(width, height, z.pad[1] - z.pad[0]), accessoryMaterials.pad,
+      [pad.center[0], -pad.center[1], (z.pad[0] + z.pad[1]) / 2]);
+  }
+  const nutShape = new THREE.Shape();
+  const nutRadius = hw.nut.acrossFlats / Math.sqrt(3);
+  for (let i = 0; i < 6; i += 1) {
+    const angle = Math.PI / 6 + i * Math.PI / 3;
+    nutShape[i ? 'lineTo' : 'moveTo'](Math.cos(angle) * nutRadius, Math.sin(angle) * nutRadius);
+  }
+  nutShape.closePath();
+  nutShape.holes.push(new THREE.Path().absarc(0, 0, hw.nut.bore / 2, 0, Math.PI * 2, true));
+  for (const mount of COOLER.mounts) {
+    const at = [mount.x, -mount.y, 0];
+    const peek = accessoryMaterials.peek;
+    addAccessory('screwHead', mount.ref, `${mount.ref} · M2 PEEK screw head · ${hw.screw.part}`,
+      lathe([[0, z.screw_head[0]], [hw.screw.headDiameter / 2, z.screw_head[0]], [hw.screw.headDiameter / 2, z.screw_head[1]], [0, z.screw_head[1]]]), peek, at);
+    addAccessory('screwShaft', mount.ref, `${mount.ref} · M2 PEEK screw shank · ${hw.screw.length} mm`,
+      lathe([[0, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[1]], [0, z.screw_shaft[1]]], 24), peek, at);
+    addAccessory('frontWasher', mount.ref, `${mount.ref} · front washer ${hw.frontWasher.part}`,
+      ring(hw.frontWasher.bore / 2, hw.frontWasher.od / 2, z.front_washer), peek, at);
+    const [flange0, flange1] = z.stop_flange, [, pilot1] = z.stop_pilot;
+    addAccessory('stop', mount.ref, `${mount.ref} · compression stop ${hw.stop.part}`,
+      lathe([[hw.stop.bore / 2, flange0], [hw.stop.flangeOd / 2, flange0], [hw.stop.flangeOd / 2, flange1], [hw.stop.pilotOd / 2, flange1],
+        [hw.stop.pilotOd / 2, pilot1], [hw.stop.bore / 2, pilot1], [hw.stop.bore / 2, flange0]]), peek, at);
+    addAccessory('rearWasher', mount.ref, `${mount.ref} · rear washer ${hw.rearWasher.part}`,
+      ring(hw.rearWasher.bore / 2, hw.rearWasher.od / 2, z.rear_washer), peek, at);
+    const nut = new THREE.ExtrudeGeometry(nutShape, { depth: z.nut[1] - z.nut[0], bevelEnabled: false, curveSegments: 16 });
+    nut.translate(0, 0, z.nut[0]);
+    addAccessory('nut', mount.ref, `${mount.ref} · M2 PEEK nut ${hw.nut.part}`, nut, peek, at);
+  }
+  const legs = COOLER.legs;
+  for (const leg of legs.positions) {
+    const [width, depth, thickness] = legs.base;
+    // Native front side: the base meets the floor at the seat height, the pole meets Board B front.
+    const base = new THREE.ExtrudeGeometry(roundedRect(width, depth, legs.baseCornerRadius), { depth: thickness, bevelEnabled: false, curveSegments: 6 });
+    base.translate(0, 0, z.leg[1] - thickness);
+    const pole = lathe([[0, z.leg[0]], [legs.poleDiameter / 2, z.leg[0]], [legs.poleDiameter / 2, z.leg[1] - thickness], [0, z.leg[1] - thickness]], 32);
+    const geometry = new THREE.BufferGeometry();
+    const merged = [base, pole].map((part) => (part.index ? part.toNonIndexed() : part));
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.position.array]), 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.normal.array]), 3));
+    addAccessory('leg', leg.ref, `${leg.ref} · adhesive leg · ${legs.seatHeight} mm seat`, geometry, accessoryMaterials.leg, [leg.x, -leg.y, 0]);
+  }
+  for (const mount of COOLER.mounts) makeLabel(mount.ref, mount.ref, 'mount', mount);
+  for (const pad of COOLER.pads) makeLabel(`${pad.id} · ${pad.device}`, pad.id, 'pad', { x: pad.center[0], y: pad.center[1] });
+}
+
+function makeLabel(text, id, kind, at) {
+  const element = document.createElement('span');
+  element.className = `cooler-label ${kind}`;
+  element.dataset.label = id;
+  htmlText(element, text);
+  $('#cooler-labels').append(element);
+  coolerLabels.push({ id, text, kind, at, element });
+}
+
+function accessoryOffset(kind) { return EXPLODE[kind] * state.separation; }
+
+function updateAccessories() {
+  if (!coolerGroup) return;
+  for (const item of accessories) {
+    item.object.position.z = item.base.z + item.explode * state.separation;
+    item.object.visible = item.kind === 'plate' ? state.plate !== 'hidden' : item.kind === 'leg' ? state.legs : state.hardware;
+  }
+  // X-ray also looks through the plate (unless hidden); the chosen plate mode is kept for later.
+  const transparent = state.plate === 'transparent' || state.mode === 'xray';
+  setTransparency(plateItem.material, transparent, transparent ? .3 : 1, !transparent);
+  // The plate's contact face is coplanar with the pad tops; cull it while translucent so it cannot z-fight them.
+  const side = transparent ? THREE.FrontSide : THREE.DoubleSide;
+  if (plateItem.material.side !== side) { plateItem.material.side = side; plateItem.material.needsUpdate = true; }
+  $$('[data-plate]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.plate === state.plate)));
+}
+
+const labelPoint = new THREE.Vector3();
+function updateLabels() {
+  if (!coolerLabels.length) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  // Anchor on the face the camera looks at: screw heads/pads from the front, nuts/plate from the rear.
+  const fromFront = labelPoint.copy(camera.position).applyMatrix4(assembly.matrixWorld.clone().invert()).z > -0.8;
+  const z = COOLER.nativeZ;
+  for (const label of coolerLabels) {
+    let height;
+    if (label.kind === 'mount') height = fromFront ? z.screw_head[1] + accessoryOffset('screwHead') : z.nut[0] + accessoryOffset('nut');
+    else height = fromFront || state.plate === 'hidden' ? (z.pad[0] + z.pad[1]) / 2 + accessoryOffset('pad') : z.plate[0] + accessoryOffset('plate');
+    labelPoint.set(label.at.x, -label.at.y, height).applyMatrix4(assembly.matrixWorld).project(camera);
+    const hidden = !state.labels || labelPoint.z < -1 || labelPoint.z > 1;
+    label.element.hidden = hidden;
+    if (!hidden) {
+      label.element.style.left = `${(labelPoint.x + 1) / 2 * rect.width}px`;
+      label.element.style.top = `${(1 - labelPoint.y) / 2 * rect.height}px`;
+    }
+  }
+}
+
+function populateCoolerControls() {
+  if (!COOLER) return;
+  $('#cooler-section').hidden = false;
+  const hw = COOLER.hardware;
+  const count = COOLER.mounts.length;
+  const rows = [
+    ['plate', 'Aluminium plate', 1, `6061-T6, black anodized, floating · ${COOLER.plate.thickness} mm`],
+    ['pad', `Thermal pads ${COOLER.pads.map((pad) => pad.id).join('/')}`, COOLER.pads.length,
+      `${COOLER.pads.map((pad) => `${pad.id}→${pad.device}`).join(', ')} · ${COOLER.padNote} U3 has no pad.`],
+    ['screw', 'M2 PEEK screws', count, `${hw.screw.part} · head Ø${hw.screw.headDiameter} × ${hw.screw.headHeight}, shank Ø${hw.screw.shankDiameter} × ${hw.screw.length}`],
+    ['frontWasher', `Front washers ${hw.frontWasher.part}`, count, `Ø${hw.frontWasher.od} / Ø${hw.frontWasher.bore} × ${hw.frontWasher.thickness}`],
+    ['stop', `Compression stops ${hw.stop.part}`, count, `Flange Ø${hw.stop.flangeOd} × ${hw.stop.height}, pilot Ø${hw.stop.pilotOd} × ${hw.stop.pilotLength} in the PCB hole`],
+    ['rearWasher', 'Rear washers', count, `${hw.rearWasher.part} · Ø${hw.rearWasher.od} / Ø${hw.rearWasher.bore} × ${hw.rearWasher.thickness}`],
+    ['nut', 'M2 PEEK nuts', count, `${hw.nut.part} · AF${hw.nut.acrossFlats} × ${hw.nut.height}`],
+    ['leg', `Adhesive legs ${COOLER.legs.positions.map((leg) => leg.ref).join('/')}`, COOLER.legs.positions.length,
+      `${COOLER.legs.base[0]} × ${COOLER.legs.base[1]} × ${COOLER.legs.base[2]} base, Ø${COOLER.legs.poleDiameter} pole, ${COOLER.legs.seatHeight} mm seat`],
+  ];
+  for (const [kind, title, quantity, detail] of rows) {
+    const item = document.createElement('li'); item.dataset.accessory = kind; item.dataset.count = String(quantity);
+    const name = document.createElement('span'); htmlText(name, `${title} × ${quantity}`);
+    const small = document.createElement('small'); htmlText(small, detail);
+    item.append(name, small); $('#accessory-list').append(item);
+  }
+  htmlText($('#accessory-note'), `Mechanical accessories at H8–H11, not fitted electrical parts. ${COOLER.status} Temporary alignment gauges (PD15-AG-A1) are removed before installation and are not shown.`);
+  htmlText($('#panel-foot-extra'), 'Installed: component face down on 18 mm legs · rear plate up');
+}
+
 function visibleInTree(object) {
   for (let current = object; current; current = current.parent) if (!current.visible) return false;
   return true;
@@ -357,10 +588,7 @@ function updateDisplay() {
   for (const board of boards.values()) {
     board.object.visible = board.visible;
     board.object.position.z = board.baseZ + (board.data.transform.rotationDegrees ? state.separation : 0);
-    board.substrate.material.transparent = xray;
-    board.substrate.material.opacity = xray ? .14 : 1;
-    board.substrate.material.depthWrite = !xray;
-    board.substrate.material.needsUpdate = true;
+    setTransparency(board.substrate.material, xray, xray ? .14 : 1, !xray);
     board.edges.material.opacity = xray ? .13 : .20;
     for (const layer of board.layers) {
       layer.mesh.visible = state.copper && layer.enabled;
@@ -378,12 +606,13 @@ function updateDisplay() {
     for (const mesh of part.meshes) {
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       for (const material of materials) {
-        material.opacity = xray ? .23 : 1;
-        material.transparent = xray;
-        material.depthWrite = !xray;
+        const base = material.userData.base;
+        if (xray) setTransparency(material, true, Math.min(base.opacity, .23), false);
+        else setTransparency(material, base.transparent, base.opacity, base.depthWrite);
       }
     }
   }
+  updateAccessories();
   if (highlight) highlight.visible = Boolean(state.selected && visibleInTree(state.selected.object));
   root.updateMatrixWorld(true);
   assemblyBounds.setFromObject(root);
@@ -391,8 +620,19 @@ function updateDisplay() {
   $('#explode').value = String(state.separation);
   htmlText($('#explode-value'), `${state.separation} mm`);
   $$('[data-mode]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)));
+  if (INSTALLED) {
+    const floor = root.localToWorld(new THREE.Vector3(0, 0, 0)).z;
+    grid.position.z = Math.min(floor, assemblyBounds.min.z);
+  }
   htmlText($('#assembly-caption'), state.mode === 'exploded' ? `${state.separation} mm added separation · original board alignment` : state.mode === 'xray' ? 'Transparent substrates & bodies · inspect copper layers' : 'Current PCB source · retained component models');
   requestRender();
+}
+
+function setTransparency(material, transparent, opacity, depthWrite) {
+  // Three bakes OPAQUE into the compiled program; a changed transparent flag needs a recompile.
+  if (material.transparent !== transparent) { material.transparent = transparent; material.needsUpdate = true; }
+  material.opacity = opacity;
+  material.depthWrite = depthWrite;
 }
 
 function setMode(mode) {
@@ -510,26 +750,34 @@ function focusPart(part) {
   const position = target.clone().addScaledVector(direction, distance);
   // An inward-facing part can be hidden by the mating PCB. Add only the
   // separation needed to put that PCB outside the camera-to-part segment.
+  // The stack test runs in native assembly coordinates (input board above
+  // Board B), independent of PD15's installed display orientation.
   const input = [...boards.values()].find((board) => board.data.transform.rotationDegrees);
   const base = [...boards.values()].find((board) => !board.data.transform.rotationDegrees);
+  root.updateMatrixWorld(true);
+  const toNative = assembly.matrixWorld.clone().invert();
+  const nativeNormal = normal.clone().transformDirection(toNative);
+  const nativePosition = position.clone().applyMatrix4(toNative);
+  const nativeBox = box.clone().applyMatrix4(toNative);
+  const nativeBounds = (object) => new THREE.Box3().setFromObject(object).applyMatrix4(toNative);
   let extra = 0;
   if (input.visible && base.visible) {
-    if (part.board === input && normal.z < 0) {
-      const obstruction = new THREE.Box3().setFromObject(base.object);
-      extra = Math.max(0, obstruction.max.z + 6 - Math.min(position.z, box.min.z));
-    } else if (part.board === base && normal.z > 0) {
-      const obstruction = new THREE.Box3().setFromObject(input.object);
-      extra = Math.max(0, Math.max(position.z, box.max.z) + 6 - obstruction.min.z);
+    if (part.board === input && nativeNormal.z < 0) {
+      extra = Math.max(0, nativeBounds(base.object).max.z + 6 - Math.min(nativePosition.z, nativeBox.min.z));
+    } else if (part.board === base && nativeNormal.z > 0) {
+      extra = Math.max(0, Math.max(nativePosition.z, nativeBox.max.z) + 6 - nativeBounds(input.object).min.z);
     }
   }
   if (extra > .01) {
     const previous = state.separation;
     state.separation = Math.ceil(previous + extra);
-    state.mode = 'exploded';
+    if (state.mode !== 'xray') state.mode = 'exploded';
     updateDisplay();
     if (part.board === input) {
-      position.z += state.separation - previous;
-      target.z += state.separation - previous;
+      const shift = new THREE.Vector3(0, 0, 1).transformDirection(assembly.matrixWorld)
+        .multiplyScalar(state.separation - previous);
+      position.add(shift);
+      target.add(shift);
     }
   }
   moveCamera(position, target);
@@ -568,15 +816,19 @@ function searchParts() {
   }
 }
 
-function pick(event) {
+function pickHit(event) {
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  const objects = pickables.filter(visibleInTree);
-  const hits = raycaster.intersectObjects(objects, false);
+  // Opaque accessories block like the boards; a transparent plate lets picks through.
+  const blockers = accessories.map((item) => item.object).filter((mesh) => visibleInTree(mesh) && !mesh.material.transparent);
+  const hits = raycaster.intersectObjects([...pickables.filter(visibleInTree), ...blockers], false);
   // An opaque board blocks picking components on the far side.
-  const hit = state.mode === 'xray' ? hits.find((item) => item.object.userData.part) : hits[0];
-  return hit?.object.userData.part || null;
+  return state.mode === 'xray' ? hits.find((item) => item.object.userData.part) : hits[0];
+}
+
+function pick(event) {
+  return pickHit(event)?.object.userData.part || null;
 }
 
 function closeMobileControls() {
@@ -589,13 +841,17 @@ function wireEvents() {
   $$('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('#explode').addEventListener('input', (event) => {
     state.separation = Number(event.target.value);
-    state.mode = state.separation ? 'exploded' : 'assembled';
+    if (state.mode !== 'xray') state.mode = state.separation ? 'exploded' : 'assembled';
     updateDisplay();
   });
   for (const [id, key] of [['components-toggle', 'bodies'], ['copper-toggle', 'copper'], ['dnp-toggle', 'dnp']]) {
     $(`#${id}`).addEventListener('change', (event) => { state[key] = event.target.checked; updateDisplay(); });
   }
   $('#grid-toggle').addEventListener('change', (event) => { grid.visible = event.target.checked; requestRender(); });
+  $$('[data-plate]').forEach((button) => button.addEventListener('click', () => { state.plate = button.dataset.plate; updateDisplay(); }));
+  for (const [id, key] of [['hardware-toggle', 'hardware'], ['legs-toggle', 'legs'], ['labels-toggle', 'labels']]) {
+    $(`#${id}`)?.addEventListener('change', (event) => { state[key] = event.target.checked; updateDisplay(); });
+  }
   $('#part-search').addEventListener('input', searchParts);
   $('#part-search').addEventListener('keydown', (event) => { if (event.key === 'Escape') { $('#part-search').value = ''; searchParts(); } });
   $('#close-details').addEventListener('click', clearSelection);
@@ -619,16 +875,18 @@ function wireEvents() {
   });
   renderer.domElement.addEventListener('pointermove', (event) => {
     if (event.buttons || event.pointerType === 'touch' || !ready) { $('#hover-label').hidden = true; return; }
-    const part = pick(event);
-    $('#hover-label').hidden = !part;
+    const hit = pickHit(event);
+    const part = hit?.object.userData.part;
+    const accessory = hit?.object.userData.accessory;
+    $('#hover-label').hidden = !part && !accessory;
     renderer.domElement.style.cursor = part ? 'pointer' : 'grab';
-    if (part) { htmlText($('#hover-label'), `${part.data.ref} · ${part.data.value}`); $('#hover-label').style.left = `${Math.min(innerWidth - 220, event.clientX + 14)}px`; $('#hover-label').style.top = `${event.clientY + 15}px`; }
+    if (part || accessory) { htmlText($('#hover-label'), part ? `${part.data.ref} · ${part.data.value}` : `${accessory.label} · mechanical accessory`); $('#hover-label').style.left = `${Math.min(innerWidth - 220, event.clientX + 14)}px`; $('#hover-label').style.top = `${event.clientY + 15}px`; }
   });
   renderer.domElement.addEventListener('pointerleave', () => { $('#hover-label').hidden = true; });
   renderer.domElement.addEventListener('webglcontextlost', (event) => {
     event.preventDefault(); htmlText($('#status-text'), '3D context lost · reload this page');
   });
-  addEventListener('resize', () => { resize(); setView(state.view, false); });
+  addEventListener('resize', resize);
   addEventListener('pagehide', (event) => {
     // A back/forward-cache entry resumes this same document and its controls.
     if (event.persisted) return;
@@ -641,7 +899,11 @@ function wireEvents() {
 function populateInformation() {
   htmlText($('#product-title'), variant.title);
   htmlText($('#product-subtitle'), variant.id === 'pd15' ? '15 V USB-C input / P15 r1 + Board B' : '20 V USB-C input / Board P r3 + B20');
-  htmlText($('#assembly-title'), variant.id === 'pd15' ? 'P15 r1 + Board B' : 'Board P r3 + B20');
+  htmlText($('#assembly-title'), variant.id === 'pd15' ? 'P15 r1 + Board B · PD15-Cooler-A1' : 'Board P r3 + B20');
+  if (INSTALLED) {
+    htmlText($('[data-view="front"]'), 'Front');
+    htmlText($('[data-view="back"]'), 'Rear');
+  }
   $$('a[data-variant]').forEach((link) => { if (link.dataset.variant === variant.id) link.setAttribute('aria-current', 'page'); });
   const fitted = parts.filter((part) => !part.dnp && part.modeled);
   htmlText($('#stat-parts'), fitted.length);
@@ -652,6 +914,15 @@ function populateInformation() {
     const link = document.createElement('a'); link.href = `https://github.com/Takazudo/zudo-pd/blob/main/${board.path}`; link.target = '_blank'; link.rel = 'noopener noreferrer'; htmlText(link, `${board.path} (current main)`);
     const hash = document.createElement('code'); htmlText(hash, `SHA-256 ${board.sha256}`);
     row.append(link, hash); $('#source-list').append(row);
+  }
+  if (COOLER) {
+    $('#accessory-source-block').hidden = false;
+    for (const [path, sha] of [[COOLER.contract, COOLER.contractSha256], [COOLER.plate.path, COOLER.plate.sha256], [COOLER.legs.source, COOLER.legs.sha256]]) {
+      const row = document.createElement('div'); row.className = 'source-row';
+      const link = document.createElement('a'); link.href = `https://github.com/Takazudo/zudo-pd/blob/main/${path}`; link.target = '_blank'; link.rel = 'noopener noreferrer'; htmlText(link, path);
+      const hash = document.createElement('code'); htmlText(hash, `SHA-256 ${sha}`);
+      row.append(link, hash); $('#accessory-sources').append(row);
+    }
   }
 }
 
@@ -694,15 +965,39 @@ async function init() {
     htmlText($('#loading-message'), `Building ${DATA.boards[i].label}…`);
     await nextPaint(); await makeBoard(DATA.boards[i], i);
   }
+  if (COOLER) { htmlText($('#loading-message'), 'Building the cooling plate assembly…'); await nextPaint(); makeCooler(); }
   await Promise.all(textureTasks);
-  populateControls(); populateInformation(); wireEvents(); updateDisplay();
+  populateControls(); populateCoolerControls(); populateInformation(); wireEvents(); updateDisplay();
   ready = true;
   setView('overview', false);
   htmlText($('#status-text'), 'Source-derived assembly · offline ready');
   $('#loading').hidden = true;
   window.__preview = {
     ready: true,
-    snapshot: () => ({ bodies: state.bodies, copper: state.copper, dnp: state.dnp, visibleBodies: parts.filter((p) => !p.dnp && p.modeled && visibleInTree(p.object)).length, visibleDnp: parts.filter((p) => p.dnp && visibleInTree(p.object)).length, camera: { position: camera.position.toArray(), target: controls.target.toArray() }, variant: variant.id, mode: state.mode, separation: state.separation, view: state.view, renderedFrames, selected: state.selected ? `${state.selected.board.data.id}:${state.selected.data.ref}` : null, parts: parts.filter((part) => !part.dnp && part.modeled).length, bottomParts: parts.filter((part) => !part.dnp && part.modeled && part.data.side === 'B.Cu').length, boards: [...boards.values()].map((b) => ({ id: b.data.id, visible: b.object.visible, z: b.object.position.z, layers: b.layers.map((l) => ({ name: l.name, visible: l.mesh.visible })) })) }),
+    snapshot: () => ({ bodies: state.bodies, copper: state.copper, dnp: state.dnp, visibleBodies: parts.filter((p) => !p.dnp && p.modeled && visibleInTree(p.object)).length, visibleDnp: parts.filter((p) => p.dnp && visibleInTree(p.object)).length, camera: { position: camera.position.toArray(), target: controls.target.toArray() }, variant: variant.id, mode: state.mode, separation: state.separation, view: state.view, renderedFrames, selected: state.selected ? `${state.selected.board.data.id}:${state.selected.data.ref}` : null, parts: parts.filter((part) => !part.dnp && part.modeled).length, bottomParts: parts.filter((part) => !part.dnp && part.modeled && part.data.side === 'B.Cu').length, boards: [...boards.values()].map((b) => ({ id: b.data.id, visible: b.object.visible, z: b.object.position.z, layers: b.layers.map((l) => ({ name: l.name, visible: l.mesh.visible })) })), viewNote: $('#view-note').textContent, installed: INSTALLED, cooler: COOLER ? { plate: state.plate, plateVisible: visibleInTree(plateItem.object), plateTransparent: plateItem.material.transparent, plateOpacity: plateItem.material.opacity, hardware: state.hardware, legs: state.legs, labels: coolerLabels.filter((label) => !label.element.hidden).map((label) => label.id), accessories: accessories.length, visibleAccessories: accessories.filter((item) => visibleInTree(item.object)).length } : null }),
+    accessoryBounds: () => {
+      root.updateMatrixWorld(true);
+      const toInstalled = root.matrixWorld.clone().invert();
+      const toNative = assembly.matrixWorld.clone().invert();
+      const frame = (object, matrix) => { const box = new THREE.Box3().setFromObject(object).applyMatrix4(matrix); return [...box.min.toArray(), ...box.max.toArray()]; };
+      return {
+        accessories: accessories.map((item) => ({ kind: item.kind, id: item.id, installed: frame(item.object, toInstalled), native: frame(item.object, toNative) })),
+        boards: [...boards.values()].map((board) => ({ id: board.data.id, installed: frame(board.substrate, toInstalled), native: frame(board.substrate, toNative) })),
+        installedMatrix: assembly.matrix.toArray(),
+        names: (() => { const names = []; root.traverse((object) => { if (object.name) names.push(object.name); }); return names; })(),
+      };
+    },
+    projectNative: (x, y, z) => {
+      root.updateMatrixWorld(true); camera.updateMatrixWorld();
+      const point = new THREE.Vector3(x, y, z).applyMatrix4(assembly.matrixWorld).project(camera);
+      return { x: (point.x + 1) * innerWidth / 2, y: (1 - point.y) * innerHeight / 2, depth: point.z };
+    },
+    hitAt: (x, y) => {
+      const hit = pickHit({ clientX: x, clientY: y });
+      if (!hit) return null;
+      const data = hit.object.userData;
+      return { part: data.part ? `${data.part.board.data.id}:${data.part.data.ref}` : null, accessory: data.accessory ? `${data.accessory.kind}:${data.accessory.id}` : null, board: data.boardId ?? data.part?.board.data.id ?? null };
+    },
     screenBounds: () => {
       let box = state.selected ? new THREE.Box3().setFromObject(state.selected.object) : new THREE.Box3().setFromObject(root);
       if (box.isEmpty() && state.selected) {
