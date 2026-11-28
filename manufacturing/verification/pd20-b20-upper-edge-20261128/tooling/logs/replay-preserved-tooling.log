@@ -1,0 +1,15 @@
+edit {"delta": 10.0, "edge_endpoints_moved": 4, "probe_stubs": 5, "removed_copper": 114}
+prune pass 1 dangling 14
+prune pass 2 dangling 8
+prune pass 3 dangling 6
+prune pass 4 dangling 5
+prune pass 5 dangling 3
+prune pass 6 dangling 3
+items 193 fails []
+orphans removed 0 items added 193
+deleted 1
+prune pass 1 dangling 3
+prune pass 2 dangling 0
+violations 4 unconnected 0 parity 0
+Counter({('warning', 'lib_footprint_mismatch'): 4})
+4520df7442631266073bf803daccce78c04a36175e58ac187c2c36404cdb8899  tmp/b20x/work.kicad_pcb

@@ -49,6 +49,7 @@
     "pd20-nvm-power-only-gui",
     "pd20-stack-support-prototype",
     "b20-d2-back-side-layout",
+    "b20-upper-edge-front-only",
     "b20-d2-firing-threshold-band"
   ],
   "notes": "Machine-consumable wave-6 decision lock for epic #86 / plan #101. Issue bodies #124/#125/#126 mirror these decisions; this file is the source of truth. Validate with scripts/schgen/check_decisions.py. Statuses: LOCKED = spec-able pick the downstream spec must implement; NO-SPEC-CHANGE-NEEDS-BENCH = recorded math, explicitly no spec change; DISPOSITION = accepted residual / recorded options, no part change.",
@@ -1075,13 +1076,28 @@
       "applies_to": [
         "doc"
       ],
-      "decision": "Claude's call on 2026-11-14 JST under Takazudo's delegation (\"continue by your decision\"; ordering and placement choices go to a separate decision-maker session, which chose option A). Front courtyards cover about 61 % of the board and no WSL2512 site is free on F.Cu, so the six swapped parts (Q51 / Q52 / Q55 to the CSD18543Q3A SON3.3 land, RX12 / RX5 / R76 to R2512_Vishay-WSL) and the 20 new parts (RXN2, RXN3, RDG12, CDG12, RDG5, CDG5, C44, C45, D4, D5, Q7, Q8, Q9, Q13, RSQ1-RSQ4, R81, R82) are placed on B.Cu in two clusters: +12 / +5 V beside J6 / J7 and -12 V plus the sequencer in the upper middle. Pulse paths are 1.2 mm B.Cu with multiple In1 GND vias at each switch source. This supersedes the 2026-11-02 phase 28 owner choice of four layers over bottom-side placement for this network only; B20 becomes a two-sided assembly (JLC Standard PCBA, double side), like Board P r3. No other footprint moved and no rule was relaxed.",
+      "decision": "Claude's call on 2026-11-14 JST under Takazudo's delegation (\"continue by your decision\"; ordering and placement choices go to a separate decision-maker session, which chose option A). Front courtyards cover about 61 % of the board and no WSL2512 site is free on F.Cu, so the six swapped parts (Q51 / Q52 / Q55 to the CSD18543Q3A SON3.3 land, RX12 / RX5 / R76 to R2512_Vishay-WSL) and the 20 new parts (RXN2, RXN3, RDG12, CDG12, RDG5, CDG5, C44, C45, D4, D5, Q7, Q8, Q9, Q13, RSQ1-RSQ4, R81, R82) are placed on B.Cu in two clusters: +12 / +5 V beside J6 / J7 and -12 V plus the sequencer in the upper middle. Pulse paths are 1.2 mm B.Cu with multiple In1 GND vias at each switch source. This supersedes the 2026-11-02 phase 28 owner choice of four layers over bottom-side placement for this network only; B20 becomes a two-sided assembly (JLC Standard PCBA, double side), like Board P r3. No other footprint moved and no rule was relaxed. Superseded on 2026-11-28 by dec-b20-upper-edge-front-only (#337): the board grew 10 mm at its upper edge and these 26 parts moved to F.Cu.",
       "rationale": "manufacturing/verification/pd20-native-d2-layout-20261114/README.md: pinned KiCad 10.0.6 DRC with schematic parity gives 0 errors, 0 unconnected and only the four reviewed J6/J7/J10/J11 library-mismatch warnings; two fresh refills are byte-identical; verify-insert-parts.py (extended for --replace / --field-sync) bounds the edit. CALCULATED: adiabatic I2t from the simulated per-resistor energies (8.96 / 12.95 / 1.04 mJ) gives under 0.3 K on the narrowest (0.6 mm) segment between a rail connector and its switch. Routed copper from J7 / J6 adds 3.4 / 0.6 / 34 mohm to the +12 / +5 / -12 V loads (under 3 %), and from the far J11 header 44 / 61 / 83 mohm (about 9 / 12 / 6 %); this slows each discharge by that fraction and is not re-simulated. Open: the bottom-side CPL rotation and JLC placement preview, the WSL pulse residual (D7), and bench T5. electrical_acceptance stays NOT ESTABLISHED.",
       "evidence": [
         "fact-c511023-land-pattern",
         "fact-c511023-power",
         "fact-c840100-footprint-review",
         "fact-c840100-visualization-envelope"
+      ]
+    },
+    {
+      "key": "b20-upper-edge-front-only",
+      "id": "dec-b20-upper-edge-front-only",
+      "title": "B20 upper edge extended 10 mm (110 x 95 mm) and the 26 D2 parts moved to F.Cu, so B20 is a front-only assembly; supersedes dec-b20-d2-back-side-layout and the 110 x 85 mm B20 outline",
+      "status": "DISPOSITION",
+      "applies_to": [
+        "doc"
+      ],
+      "decision": "Takazudo's direction on 2026-11-28 (#337). The B20 outline keeps its origin, 110 mm width and bottom edge y = 85 and grows 10 mm upward to y = -10. H7 and H4 move from (4, 4) / (106, 4) to (4, -6) / (106, -6); H5, H6, H1-H3, J5, J6, J7, J10 and J11 do not move. The 26 D2 discharge and sequencer parts (C44, C45, CDG12, CDG5, D4, D5, Q13, Q51, Q52, Q55, Q7, Q8, Q9, R76, R81, R82, RDG12, RDG5, RSQ1-RSQ4, RX12, RX5, RXN2, RXN3) move from B.Cu to F.Cu: the +12 / +5 V cluster stays beside J6 / J7, and the -12 V switch and sequencer go to the new strip. CSO3, C19 and C23 move within F.Cu to make room. The P1 / TP3-TP5 probe row and its legend shift -10 mm in y with the same x, pitch, edge gap and order. All 294 BOM placements are on the top side, so B20 needs single-side assembly; Board P r3 is unchanged. Schematic, values, sourcing identities and the four-layer stackup are unchanged. The board-specific contract is boards/board-b20-draft/mechanical.json; PD15 Board B keeps boards/board-b/mechanical.json. Rear copper and pours stay; the rear clearance envelope for PD20 cooling (#336) is recorded, and no cooling plate, pad or fastener is designed here.",
+      "rationale": "manufacturing/verification/pd20-b20-upper-edge-20261128/README.md: two independent rebuilds of the bounded native edit are byte-identical; two fresh pinned KiCad 10.0.6 refills are byte-identical with non-fill geometry and item identities unchanged; DRC with schematic parity gives 0 errors, 0 unconnected, 0 parity and only the four reviewed J6/J7/J10/J11 library-mismatch warnings. CALCULATED from the saved copper: D2 pulse paths are 1.5 mm F.Cu; routed resistance corners raise the worst-case increase by at most 1.1 percentage points (-12 V worst total 1.664 to 1.681 ohm); the eight worst set-G decks re-run with the new corners all PASS (SIM); adiabatic heating of the narrowest discharge copper stays under 2 K. No D12 net copper changed. electrical_acceptance, physical fit and thermal acceptance stay NOT ESTABLISHED; the earlier order package describes the superseded two-sided revision.",
+      "evidence": [
+        "fact-c511023-land-pattern",
+        "fact-c840100-footprint-review"
       ]
     },
     {

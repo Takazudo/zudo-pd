@@ -1,5 +1,12 @@
 # B20 native generation and refill finalization
 
+**Current source (2026-11-28, #337).** The saved native PCB `boards/board-b20-draft/board-b20-draft.kicad_pcb` is the
+B20 layout source. It is the front-only 110 × 95 mm revision, made by a bounded native edit of the earlier saved PCB
+(`manufacturing/verification/pd20-b20-upper-edge-20261128/`). `run.sh`, `build-draft.py`, `route.py` and
+`placement-lock.json` reconstruct the earlier 110 × 85 mm generations and are not a way to rebuild the current board;
+do not replay them over it. Geometry checks (`verify-mechanics.py`, `assembly-preview.py`, `thermal-check.py`) read the
+B20 contract `boards/board-b20-draft/mechanical.json`.
+
 Run `run.sh` under the machine-wide heavy guard. Do **not** wrap the whole script
 in another native lock: each pcbnew process acquires `/tmp/kicad-native.lock`,
 and `finalize_refill.py` holds that same host fcntl lock across its two fresh

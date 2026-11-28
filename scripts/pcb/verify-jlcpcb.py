@@ -140,6 +140,14 @@ def main():
         stray=[n for n in gerber_names if re.search(r'In\d+_Cu',n) and not any(l.replace('.','_') in n for l in inner)]
         require(not stray,f'{name}: inner-layer Gerbers outside the variant stack: {stray}')
         expected_size=variant['size']
+        staged_contract=dest/'source'/'mechanical.json'
+        if name=='board-b20-draft' and staged_contract.is_file():
+            # B20 has its own outline contract since #337 (110 x 95 mm); packages without one keep the Board B size.
+            contract=json.loads(staged_contract.read_text())
+            require(contract.get('board')==name,'Staged B20 contract names another board')
+            x0,y0,x1,y1=contract['outline_bounds_mm']
+            require(list(contract['size_mm'])==[x1-x0,y1-y0],'Staged B20 contract size and bounds disagree')
+            expected_size=tuple(contract['size_mm'])
         width,height=stack.outline.size('mm')
         require(abs(width-expected_size[0])<.06 and abs(height-expected_size[1])<.06,'Wrong board outline')
         for side in ('top','bottom'):

@@ -1,0 +1,197 @@
+{
+ "record": "B20 rear clearance envelope (CAD input for #336; not a cooling design, not a physical fit)",
+ "outline_bounds_mm": [
+  0,
+  -10,
+  110,
+  85
+ ],
+ "size_mm": [
+  110,
+  95
+ ],
+ "coordinate_note": "KiCad board coordinates, y down; viewed from the front. The rear faces up when installed.",
+ "rear_side_footprints": [],
+ "drilled_features_reaching_rear": {
+  "J5": {
+   "footprint": "HDR-TH_6P-P2.54-V-F",
+   "drilled_pads": 6,
+   "pad_copper_extent_mm": [
+    36.3,
+    17.65,
+    38.1,
+    32.05
+   ],
+   "max_drill_mm": 1.020014
+  },
+  "J7": {
+   "footprint": "WJ500V-5.08-2P_C8465",
+   "drilled_pads": 2,
+   "pad_copper_extent_mm": [
+    6.0,
+    57.46,
+    8.0,
+    64.54
+   ],
+   "max_drill_mm": 1.3
+  },
+  "U1": {
+   "footprint": "HSOP-8_TI-DDA0008B",
+   "drilled_pads": 8,
+   "pad_copper_extent_mm": [
+    49.05,
+    8.75,
+    50.95,
+    13.25
+   ],
+   "max_drill_mm": 0.3
+  },
+  "H4": {
+   "footprint": "MountingHole_HC11_3mm",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    104.5,
+    -7.5,
+    107.5,
+    -4.5
+   ],
+   "max_drill_mm": 3.0
+  },
+  "J6": {
+   "footprint": "WJ500V-5.08-2P_C8465",
+   "drilled_pads": 2,
+   "pad_copper_extent_mm": [
+    6.0,
+    44.46,
+    8.0,
+    51.54
+   ],
+   "max_drill_mm": 1.3
+  },
+  "U3": {
+   "footprint": "HSOP-8_TI-DDA0008B",
+   "drilled_pads": 8,
+   "pad_copper_extent_mm": [
+    29.05,
+    45.75,
+    30.95,
+    50.25
+   ],
+   "max_drill_mm": 0.3
+  },
+  "H5": {
+   "footprint": "MountingHole_HC11_3mm",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    2.5,
+    79.5,
+    5.5,
+    82.5
+   ],
+   "max_drill_mm": 3.0
+  },
+  "U2": {
+   "footprint": "HSOP-8_TI-DDA0008B",
+   "drilled_pads": 8,
+   "pad_copper_extent_mm": [
+    77.05,
+    8.75,
+    78.95,
+    13.25
+   ],
+   "max_drill_mm": 0.3
+  },
+  "H7": {
+   "footprint": "MountingHole_HC11_3mm",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    2.5,
+    -7.5,
+    5.5,
+    -4.5
+   ],
+   "max_drill_mm": 3.0
+  },
+  "H3": {
+   "footprint": "MountingHole_M3",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    30.5,
+    23.2,
+    33.7,
+    26.4
+   ],
+   "max_drill_mm": 3.2
+  },
+  "H6": {
+   "footprint": "MountingHole_HC11_3mm",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    104.5,
+    79.5,
+    107.5,
+    82.5
+   ],
+   "max_drill_mm": 3.0
+  },
+  "J11": {
+   "footprint": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+   "drilled_pads": 16,
+   "pad_copper_extent_mm": [
+    71.71,
+    70.6,
+    91.29,
+    74.94
+   ],
+   "max_drill_mm": 1.02
+  },
+  "H2": {
+   "footprint": "MountingHole_M3",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    1.9,
+    33.4,
+    5.1,
+    36.6
+   ],
+   "max_drill_mm": 3.2
+  },
+  "J10": {
+   "footprint": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+   "drilled_pads": 16,
+   "pad_copper_extent_mm": [
+    31.61,
+    70.6,
+    51.19,
+    74.94
+   ],
+   "max_drill_mm": 1.02
+  },
+  "H1": {
+   "footprint": "MountingHole_M3",
+   "drilled_pads": 1,
+   "pad_copper_extent_mm": [
+    1.9,
+    14.4,
+    5.1,
+    17.6
+   ],
+   "max_drill_mm": 3.2
+  }
+ },
+ "vias": {
+  "count": 845,
+  "bounding_box_mm": [
+   1.5,
+   -8.65,
+   107.8,
+   82.7
+  ]
+ },
+ "rear_copper": "B.Cu routing and GND pours remain on the rear; solder mask covers them (no exposed rear pads except drilled lands).",
+ "not_established": [
+  "through-hole lead protrusion height and fillet shape below the rear",
+  "any cooling plate, pad, hole pattern or fastener stack (out of scope for #337)",
+  "installed thermal margin and physical stack fit"
+ ]
+}

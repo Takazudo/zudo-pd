@@ -6,7 +6,11 @@ bench row below is a test sheet that has **not been executed**; each one needs o
 
 ## Current state: 2026-11-20, no pre-order design hold
 
-B20 is now a two-sided assembly with **294 fitted parts** (88 BOM lines, 268 top, 26 bottom). The 26 bottom parts are
+**Superseded 2026-11-28 ([#337](https://github.com/Takazudo/zudo-pd/issues/337)):** B20 is now 110 × 95 mm and all 294
+fitted parts are on the top side ([record](verification/pd20-b20-upper-edge-20261128/README.md)); the 2026-11-22
+package describes the earlier two-sided revision. The rest of this section is the 2026-11-20 state.
+
+B20 was then a two-sided assembly with **294 fitted parts** (88 BOM lines, 268 top, 26 bottom). The 26 bottom parts are
 the D2 sequenced fast-discharge network ([D2 layout](verification/pd20-native-d2-layout-20261114/README.md) and its
 [independent review](verification/pd20-native-d2-layout-20261114/review-20261120/README.md)); the D2 firing RC was
 retimed on 2026-11-20 (`dec-b20-d2-firing-threshold-band`). The revision-bound package is

@@ -337,7 +337,7 @@ async function mobileChecks(page, id) {
 }
 
 try {
-  for (const [id, count, underside] of [['pd15', 98, 0], ['pd20', 338, 48]]) {
+  for (const [id, count, underside] of [['pd15', 98, 0], ['pd20', 338, 22]]) {  // B20 front-only since #337: only Board P r3's 22 rear parts
     if (depthOnly) {
       await runDepthChecks({ browser, id, publicDir, outDir, check });
       continue;

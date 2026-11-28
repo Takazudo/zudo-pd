@@ -1,0 +1,59 @@
+{
+ "record": "Adiabatic pulse heating of the narrowest routed D2 discharge copper on the upper-edge PCB (CALCULATED).",
+ "i2t_a2s": {
+  "+12": 0.021539849971303898,
+  "-12": 0.02601435563307972,
+  "+5": 0.0024925577661011875
+ },
+ "peak_current_a": {
+  "+12": 17.1940679590688,
+  "-12": 7.597915839732044,
+  "+5": 7.247517037808919
+ },
+ "source": "manufacturing/sim/board-b20-phase33/d2-threshold-band-results/G.json.gz",
+ "rails": {
+  "+12": {
+   "pulse_net_track_widths_mm": [
+    0.25,
+    1.5
+   ],
+   "rail_path_narrowest_width_mm_by_connector": {
+    "J7": 1.5,
+    "J10": 0.8,
+    "J11": 0.8
+   },
+   "narrowest_discharge_track_mm": 0.25,
+   "narrowest_discharge_track_dT_k": 1.760902624953446,
+   "smallest_via_drill_mm": 0.3,
+   "single_via_barrel_dT_k": 0.46845101239497355
+  },
+  "+5": {
+   "pulse_net_track_widths_mm": [
+    1.5
+   ],
+   "rail_path_narrowest_width_mm_by_connector": {
+    "J7": 1.5,
+    "J10": 0.6,
+    "J11": 0.6
+   },
+   "narrowest_discharge_track_mm": 0.6,
+   "narrowest_discharge_track_dT_k": 0.03537654496445488,
+   "smallest_via_drill_mm": 0.3,
+   "single_via_barrel_dT_k": 0.05420841883943599
+  },
+  "-12": {
+   "pulse_net_track_widths_mm": [
+    1.5
+   ],
+   "rail_path_narrowest_width_mm_by_connector": {
+    "J6": 0.6,
+    "J10": 0.6,
+    "J11": 0.6
+   },
+   "narrowest_discharge_track_mm": 0.6,
+   "narrowest_discharge_track_dT_k": 0.36921833238572355,
+   "smallest_via_drill_mm": 0.3,
+   "single_via_barrel_dT_k": 0.5657630507804963
+  }
+ }
+}

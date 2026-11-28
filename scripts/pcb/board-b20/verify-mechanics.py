@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check board-b20-draft against its schematic and the shared Board B mechanical contract.
+"""Check board-b20-draft against its schematic and the B20 mechanical contract (boards/board-b20-draft/mechanical.json).
 
 usage: kicad-python verify-mechanics.py [pcb] [--output report.json]
 
-B20 keeps the Board B outline, PD stack, corner supports, terminal blocks and bus sockets (boards/board-b/mechanical.json)
-but carries its own nets. This mirrors scripts/pcb/verify-board-b.py and the shared parts of
+B20 keeps the Board B PD stack, terminal blocks and bus sockets, but since the 2026-11-28 upper-edge extension it has
+its own outline (110 x 95 mm, y -10..85), relocated upper corner supports H4/H7 and a probe row moved with the top edge.
+Those values come from the B20 contract; the PD15 Board B contract and scripts/pcb/board_b_layout.py are unchanged. This mirrors scripts/pcb/verify-board-b.py and the shared parts of
 scripts/pcb/verify-compact-mechanics.py with the B20 net names, without changing either Board B verifier (their hashes
 bind the 15 V package's stack proof). Rail label placement, orientation, mirroring and pin mapping follow the reviewed Board B contract.
 B20 overrides only front typography to 1.0 mm height and 0.15 mm stroke; the shared Board B/P15
@@ -24,7 +25,7 @@ import pcbnew as p
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/pcb'))
 sys.path.insert(0, str(ROOT / 'scripts/schgen'))
-from board_b_layout import WIDTH, HEIGHT, pd_to_board_b  # noqa: E402
+from board_b_layout import pd_to_board_b  # noqa: E402
 from pcb_common import pcb_net_name  # noqa: E402
 import board_b20_spec as spec  # noqa: E402
 
@@ -32,7 +33,11 @@ _compact = importlib.util.spec_from_file_location('compact_mechanics', ROOT / 's
 compact = importlib.util.module_from_spec(_compact)
 _compact.loader.exec_module(compact)
 
-CONTRACT = ROOT / 'boards/board-b/mechanical.json'
+CONTRACT = ROOT / 'boards/board-b20-draft/mechanical.json'
+_C = json.loads(CONTRACT.read_text())
+WIDTH, HEIGHT = _C['size_mm']
+X0, Y0, X1, Y1 = _C['outline_bounds_mm']
+BOTTOM = _C['bottom_edge_y_mm']
 # Board P r3 contact roles on B20: VBUS_OUT feeds VIN directly; ATT is not used by the B20 draft (J5.3 no-connect).
 PD_NETS = {'VBUS_OUT': 'VIN', 'ATT': None, 'PDOK': 'PDOK', 'GND': 'GND'}
 TERMINAL_NETS = {'J6': {'1': 'GND', '2': 'M12_OUT'}, 'J7': {'1': 'P5_OUT', '2': 'P12_OUT'}}
@@ -50,6 +55,10 @@ def require(ok, message):
 def xy(item):
     pos = item.GetPosition()
     return [p.ToMM(pos.x), p.ToMM(pos.y)]
+
+
+def xy_v(v):
+    return [p.ToMM(v.x), p.ToMM(v.y)]
 
 
 def near(a, b, tol=.001):
@@ -102,10 +111,15 @@ def main():
         return 'PASS'
 
     def outline():
-        x0, y0, x1, y1 = compact.outline_bounds(board)
-        require(abs(x1 - x0 - WIDTH) < .01 and abs(y1 - y0 - HEIGHT) < .01, f'outline {x1-x0} x {y1-y0}')
-        require(contract['size_mm'] == [WIDTH, HEIGHT], 'contract size differs')
-        return [x0, y0, x1, y1]
+        edges = [d for d in board.GetDrawings() if d.GetLayer() == p.Edge_Cuts]
+        want = [(tuple(e['start']), tuple(e['end'])) for e in contract['edge_primitives']]
+        require(len(edges) == len(want) and all(e.GetShape() == p.SHAPE_T_SEGMENT for e in edges),
+                'Edge.Cuts must contain exactly the contract rectangle edges')
+        got = [(tuple(xy_v(e.GetStart())), tuple(xy_v(e.GetEnd()))) for e in edges]
+        for a, b in want:
+            require(any((near(a, g0) and near(b, g1)) or (near(a, g1) and near(b, g0)) for g0, g1 in got), f'missing edge {a}-{b}')
+        require([X1 - X0, Y1 - Y0] == [WIDTH, HEIGHT] and Y1 == BOTTOM, 'contract size/bounds differ')
+        return [X0, Y0, X1, Y1]
 
     def pd_mating():
         board_p = json.loads((ROOT / 'boards/board-p/mechanical.json').read_text())
@@ -138,7 +152,8 @@ def main():
 
     def corners():
         support = contract['corner_supports']
-        expected = {'H4': [WIDTH - 4, 4], 'H5': [4, HEIGHT - 4], 'H6': [WIDTH - 4, HEIGHT - 4], 'H7': [4, 4]}
+        e = support['edge_offset_mm']
+        expected = {'H4': [X1 - e, Y0 + e], 'H5': [X0 + e, Y1 - e], 'H6': [X1 - e, Y1 - e], 'H7': [X0 + e, Y0 + e]}
         require(support['placements'] == expected and support['hole_diameter_mm'] == 3.0, 'corner contract')
         for ref, center in expected.items():
             fp = fps[ref]
@@ -147,7 +162,7 @@ def main():
             q = pads[0]
             require(near(xy(q), center, .01) and q.GetAttribute() == p.PAD_ATTRIB_NPTH and q.GetNetCode() == 0
                     and abs(p.ToMM(q.GetDrillSize().x) - 3.0) < .001, ref + ': netless 3 mm NPTH at the corner')
-        return 'PASS'
+        return expected
 
     def terminals():
         terminal = contract['terminal_blocks']
@@ -171,7 +186,7 @@ def main():
         for ref in ('J10', 'J11'):
             fp = fps[ref]
             require(fp.GetLayer() == p.F_Cu and abs(fp.GetOrientationDegrees()) < .001, ref + ': mating direction')
-            require(abs(xy(fp)[1] + 12.23 - HEIGHT) < .001, ref + ': mating face not at the board edge')
+            require(abs(xy(fp)[1] + contract['sockets']['origin_to_mating_face_mm'] - BOTTOM) < .001, ref + ': mating face not at the bottom edge')
             pads = {int(q.GetNumber()): q for q in fp.Pads()}
             require(set(pads) == set(SOCKET_NETS), ref + ': contacts')
             for number, net in SOCKET_NETS.items():
@@ -181,6 +196,8 @@ def main():
 
     def rail_labels():
         contract = json.loads(CONTRACT.read_text())['terminal_blocks']['rail_labels']
+        require(contract == json.loads((ROOT / 'boards/board-b/mechanical.json').read_text())['terminal_blocks']['rail_labels'],
+                'B20 rail-label contract must equal the reviewed Board B contract')
         require(contract == {'back_labels': compact.BACK_RAIL_LABELS, 'back_rotation_deg': 0, 'back_mirrored': True,
                              'front_x_mm': .8, 'front_size_mm': .8, 'front_rotation_deg': 90, 'front_mirrored': False},
                 'unreviewed front/back rail-label contract')
@@ -230,7 +247,7 @@ def main():
             cx, cy = xy(q)
             require(abs(cx - x0 - i * row['pitch_mm']) < .01 and abs(cy - row['center_y_mm']) < .01,
                     f'contact {i + 1}: off the {row["pitch_mm"]} mm row')
-            require(abs(cy - p.ToMM(q.GetSize().y) / 2 - row['copper_to_top_edge_mm']) < .01, f'contact {i + 1}: edge gap')
+            require(abs(cy - p.ToMM(q.GetSize().y) / 2 - Y0 - row['copper_to_top_edge_mm']) < .01, f'contact {i + 1}: edge gap')
             layers = q.GetLayerSet()
             require(layers.Contains(p.F_Cu) and layers.Contains(p.F_Mask) and not layers.Contains(p.F_Paste)
                     and layers.CuStack().size() == 1, f'contact {i + 1}: must be F.Cu/F.Mask only')
@@ -252,14 +269,23 @@ def main():
                    and text.GetText() == 'P1 LEFT>RIGHT: NC PDOK GND NC' and text.GetLayer()==p.F_SilkS]
         require(len(legends)==1, 'P1 must have one explicit left-to-right role legend')
         legend=legends[0]
-        require(near(xy(legend), [92.2,1.2], .01)
+        require(near(xy(legend), row['role_legend']['center_mm'], .01)
                 and all(abs(p.ToMM(v)-1)<.001 for v in (legend.GetTextSize().x,legend.GetTextSize().y))
                 and abs(p.ToMM(legend.GetTextThickness())-.15)<.001
                 and not legend.IsMirrored() and abs(legend.GetTextAngle().AsDegrees())<.001,
                 'P1 role legend location, size or orientation changed')
         return rows
 
-    result = {'board': 'board-b20-draft', 'size_mm': [WIDTH, HEIGHT], 'component_count': len(spec.COMPONENTS),
+    def front_only():
+        fitted = [fp for fp in fps.values() if fp.GetReference() in spec.COMPONENTS and not spec.COMPONENTS[fp.GetReference()][4]]
+        rear = sorted(fp.GetReference() for fp in fitted if fp.GetLayer() != p.F_Cu)
+        require(not rear, 'fitted rear components: ' + ', '.join(rear))
+        placed = [fp for fp in fitted if not fp.IsExcludedFromBOM()]
+        bare = sorted(fp.GetReference() for fp in fitted if fp.IsExcludedFromBOM())
+        return {'fitted': len(fitted), 'front': len(fitted), 'rear': 0, 'bom_placements': len(placed),
+                'bom_excluded_bare_pads': bare}
+
+    result = {'board': 'board-b20-draft', 'contract': str(CONTRACT.relative_to(ROOT)), 'size_mm': [WIDTH, HEIGHT], 'component_count': len(spec.COMPONENTS),
               'schematic_pad_identity': check('identity', identity),
               'outline_mm': check('outline', outline),
               'pd_mating': check('pd_mating', pd_mating),
@@ -268,6 +294,7 @@ def main():
               'eurorack_pin_contract': check('sockets', sockets),
               'pogo_row': check('pogo_row', pogo_row),
               'rail_labels': check('rail_labels', rail_labels),
+              'front_only_population': check('front_only', front_only),
               'physical_stack_and_cable_fit': 'NOT MEASURED',
               'errors': errors}
     result['status'] = 'FAIL' if errors else 'PASS'
