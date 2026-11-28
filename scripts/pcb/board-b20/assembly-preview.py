@@ -13,7 +13,7 @@ generator and the Board B mechanical verifiers stay unchanged because their hash
 B20 differences:
 - the mechanical check is scripts/pcb/board-b20/verify-mechanics.py (B20 net names, rail labels and the implemented pogo row);
 - the stack, corner-support and terminal screens read boards/board-b20-draft/mechanical.json, the B20 contract for the
-  2026-11-29 upper-edge extension (110 x 95 mm, H4/H7 at y = -6); the PD15 Board B contract is not used for B20 geometry;
+  2026-11-28 upper-edge extension (110 x 95 mm, H4/H7 at y = -6); the PD15 Board B contract is not used for B20 geometry;
 - the B20 stackup (JLC7628 layer values from the draft page) sums to 1.59 mm against the declared 1.6 mm board, so the
   B20 core uses a local copy of native_parts that takes the thickness from the PCB instead of the fixed 1.6 mm;
 - B20 has no bulk C5. The reviewed C5 envelope (11.2 x 11.2 x 11.0 mm at the contract center) is still screened as a

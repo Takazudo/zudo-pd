@@ -3,7 +3,7 @@
 
 usage: kicad-python verify-mechanics.py [pcb] [--output report.json]
 
-B20 keeps the Board B PD stack, terminal blocks and bus sockets, but since the 2026-11-29 upper-edge extension it has
+B20 keeps the Board B PD stack, terminal blocks and bus sockets, but since the 2026-11-28 upper-edge extension it has
 its own outline (110 x 95 mm, y -10..85), relocated upper corner supports H4/H7 and a probe row moved with the top edge.
 Those values come from the B20 contract; the PD15 Board B contract and scripts/pcb/board_b_layout.py are unchanged. This mirrors scripts/pcb/verify-board-b.py and the shared parts of
 scripts/pcb/verify-compact-mechanics.py with the B20 net names, without changing either Board B verifier (their hashes

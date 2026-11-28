@@ -54,7 +54,8 @@ transform P(x, y) → B(y − 0.5, x + 12) at 11.1 mm board-plane spacing. The f
 - **Copper:** 120 tracks and 29 vias removed, 136 tracks and 62 vias added, only on the D2 nets, their rails
   (P12_OUT, P5_OUT, M12_OUT, P5_SUP, DIS_P), GND stitching and the four probe nets. No D12 net copper changed.
   Pulse paths are 1.5 mm F.Cu (P12_DX 2, P5_DX 2, each M12_DX* 1 segment, no vias). P12_DX also keeps a 0.25 mm,
-  0.22 mm fragment that lies wholly inside RX12 pad 1 copper; it carries no separate current.
+  0.22 mm stub that lies almost entirely on RX12 pad 1 copper (its round end passes the pad edge by about 0.09 mm);
+  it is not in the current path and DRC accepts it.
 - Rear copper and pours stay. The GND pours extend into the new strip.
 
 ## Native results
@@ -71,8 +72,9 @@ transform P(x, y) → B(y − 0.5, x + 12) at 11.1 mm board-plane spacing. The f
 | STEP datums (`footprints/kicad/step-datum-verification.json`) | 48 model pairs PASS |
 | Pair assembly preview (`boards/board-b20-draft/assembly-preview/`) | PASS; populated cross-board, C5 envelope and support-collar screens PASS |
 
-Desk thermal figures move only because the board area grew (0.0187 → 0.0209 m² both faces); e.g. continuous D3 TJ at
-maximum RDS is 97.2–117.4 °C (was 99.0–120.1 °C). The screen assumes uniform spreading; this is not a cooling credit.
+The desk thermal screen keeps crediting only the populated 110 × 85 mm area (0.0187 m², both faces), so the empty
+10 mm strip is not counted as cooling and the thermal figures are unchanged (continuous D3 TJ 99.0–120.1 °C at maximum
+RDS).
 
 ## D2 recalculation from the saved copper (`d2/`)
 
@@ -95,7 +97,8 @@ board, copper TCR, hot RDS(on) ×2, In1 spreading ×3, 18 µm via plating):
 | +5 V | 0.540 Ω | 0.083 Ω | 0.623 Ω | 24.6 % (24.2 %) |
 | −12 V | 1.554 Ω | 0.127 Ω | 1.681 Ω | 12.0 % (11.0 %) |
 
-**Timing.** The firing RC values are unchanged. The eight worst set-G decks of the adopted threshold band, re-run
+**Timing.** The firing RC values are unchanged. The eight worst set-G decks of the adopted threshold band (selected on
+the review-20261120 corners and not re-selected; the corners moved by at most 1.1 percentage points), re-run
 with these corners (`d2/d2-posthoc.json`, unchanged `d2_threshold_posthoc.py` decks, base deck hashes equal to the
 recorded run), all **PASS (SIM)**: smallest |−12 V| while +12 V is present 0.706 V (previous 0.707 V, limit 0.6 V),
 largest once +12 V is absent 5.574 V (previous 5.575 V, limit 6 V), earliest onset 0.0289 ms, slowest level 1.05 ms.
@@ -137,7 +140,9 @@ under `tmp/` and is not an order package. The frozen
 
 ## Tooling audit
 
-- `verify-mechanics.py`, `assembly-preview.py`, `thermal-check.py` and `export-jlcpcb.py` read the B20 contract.
+- `verify-mechanics.py`, `assembly-preview.py` and `export-jlcpcb.py` read the B20 contract; `verify-jlcpcb.py` reads
+  the contract staged in the package and checks it against the Gerber outline. `thermal-check.py` deliberately keeps
+  the populated 110 × 85 mm area (independent review, 2026-11-28).
 - `build-draft.py` reads only the rail labels from the Board B contract; the B20 contract keeps them byte-equal, and
   `verify-mechanics.py` checks that. `route.py`, `build-draft.py`, `run.sh` and `placement-lock.json` reconstruct the
   earlier 110 × 85 mm generations and are not used for the current board (see `scripts/pcb/board-b20/README.md`).

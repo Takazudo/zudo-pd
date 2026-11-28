@@ -25,8 +25,7 @@ from load_cases import (CASES, CONTRACT_CASES, CONTROL_W, FSW, RDS, T_AMB, THETA
                         case_record, stage)
 
 H_RANGE = (10.0, 15.0)             # PA still-air convection + radiation, W/m2K, as in the Board B screen
-_SIZE = json.loads((Path(__file__).resolve().parents[3] / 'boards/board-b20-draft/mechanical.json').read_text())['size_mm']
-AREA_M2 = 2 * _SIZE[0] * _SIZE[1] * 1e-6   # both faces of the B20 contract outline (110 x 95 mm since the upper-edge extension)
+AREA_M2 = 2 * 0.110 * 0.085        # both faces of the populated 110 x 85 mm region; the 10 mm upper strip (#337) is not credited
 
 
 # inverter island node (PD20 layout review). All coefficients are project assumptions (PA), not measurements:

@@ -4,7 +4,7 @@
  "exporter": "scripts/pcb/export-jlcpcb.py",
  "verifier": "scripts/pcb/verify-jlcpcb.py --write",
  "exporter_sha256": "a545a70a5fc823c4e8ad9d3db7408009da147fe4f4d77921f0517ae321cf71e6",
- "verifier_sha256": "de532728771575a1db7202ed93d4c55ab858bed7365e9b67364568fad15ed422",
+ "verifier_sha256": "1b325e04de353e09659bc693072cddd96aa27ba0bb5982b018b92848c94ebb00",
  "pcb_sha256": {
   "board-p": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f",
   "board-b20-draft": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
@@ -18,7 +18,7 @@
    },
    "bom_lines": 27,
    "upload_sha256": {
-    "board-p-gerbers.zip": "2d114c11b7040d5f08ce2c91819d36f7041b120da54de151ec996bf0dc5c940a",
+    "board-p-gerbers.zip": "90f2696b98073cbba299aeb27e67d5e72391f485f39354d9205cfae6865aea83",
     "bom.csv": "5a2b0fc01f7e26fc06d1f9fcbb7aa7cf8f27b3a8f6f11e90574d7dde7b53dcb8",
     "cpl.csv": "65ea17213125c8f6060ce3a869a86d9e2eb4ba20c02efb09c5f77647640362bf"
    }
@@ -30,14 +30,14 @@
    },
    "bom_lines": 88,
    "upload_sha256": {
-    "board-b20-draft-gerbers.zip": "302243868154e1871f6fcfa25cc4e153eca80ee3b7a223d4fdc7510179ed62f0",
+    "board-b20-draft-gerbers.zip": "90156a96ae789147f3620c5353cc7685a1df1dc265e5e671511aa3f033758a80",
     "bom.csv": "52b553966e5566bdb39f999329fc45c19b5a8d41af04ca5a8c7307676d41481e",
     "cpl.csv": "4ed3a8bd9cbf10e8627fe5f9d98bb0bd1fa67e440a52ae0cc61d896c591c8860"
    }
   }
  },
- "SHA256SUMS_sha256": "2d59b683914ca4e6ca5bf9e21525de0d9b42b924d8312196668adaf6acb5875e",
- "manifest.json_sha256": "82c81b3d45b2ab4faef27954260a450f8a5e5baead7b38db8cc0c744f57669a5",
+ "SHA256SUMS_sha256": "b1c6bd06adec456513ae66c3c9e0dcff3f19ca71a489fdfaea7091ec4567f07c",
+ "manifest.json_sha256": "49a4d68433ccde2629a22a9063c8525d94f512739c55e1490ca29371a1aacf05",
  "verify_result": "PASS (exit 0); identity/coordinates/hashes PASS and Gerber/drill parse PASS on both boards; B20 outline 110.05 x 95.05 mm (edge-cut line width included)",
  "board_p_vs_frozen_20261122_package": "bom.csv and cpl.csv byte-identical; Gerber ZIP members differ only in creation-date stamps"
 }

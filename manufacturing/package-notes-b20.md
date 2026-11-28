@@ -42,9 +42,8 @@ Links below resolve inside an export of this pair. Repository documents are name
   93–120 °C range spans both rows, while 99–120 °C is maximum-RDS only. Maximum delivered current held indefinitely
   gives 109.0–133.4 / 118.3–146.8 °C (typ/max RDS), close to the 150 °C limit. These are conditioned steady-state
   calculations, not a measured temperature or a 20 ms transient model; require the final report's source binding.
-  Re-derived on the 110 × 95 mm board (2026-11-28) the same screen gives 91.3–109.0 / 97.2–117.4 °C continuous and
-  106.8–130.1 / 115.8–143.1 °C at the held maximum (typ/max RDS). The drop comes only from the larger board area in
-  the uniform-spreading screen; it is not a cooling credit.
+  Re-derived on the 110 × 95 mm board (2026-11-28), the screen still credits only the populated 110 × 85 mm area, so
+  these figures are unchanged; the empty 10 mm upper strip is not counted as cooling.
 - **Electrical behavior is unmeasured.**
   - Full-load, low-line, thermal and transient behavior: OPEN.
   - The inverter hot loop is 44.4 mm² between pad centres and 47.9–51.4 mm² along the copper. Its inductance is OPEN.
@@ -75,9 +74,8 @@ Links below resolve inside an export of this pair. Repository documents are name
   - The VSSOP-8 amplifiers.
   - The SON-8 Q1–Q6.
   - Every SOT-23 FET.
-  - The polarized bottom-side D2 parts: D4 / D5 (SOD-123 zeners; D4 is now JSCJ BZT52C11 C14941, pad 1 cathode), Q51 / Q52 / Q55 (VSON-8), Q8
-    (PowerDI3333-8) and Q7 / Q9 / Q13 (SOT-23). Check them in
-    the bottom-side preview, which mirrors the view.
+  - The polarized D2 parts, top side since 2026-11-28: D4 / D5 (SOD-123 zeners; D4 is now BZT52C11 C14941, pad 1
+    cathode), Q51 / Q52 / Q55 (VSON-8), Q8 (PowerDI3333-8) and Q7 / Q9 / Q13 (SOT-23).
   - Body models alone do not establish pin-1/cathode orientation or supplier placement.
 
 ## Contents of an export of this pair

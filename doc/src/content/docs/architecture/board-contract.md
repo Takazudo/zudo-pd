@@ -156,6 +156,6 @@ Review jig alignment and signal-voltage limits before applying a probe fixture.
 
 ## PD20 interface boundary
 
-B20 shares mechanical probe positions but P1 is **NC, PDOK, GND, NC**, without ATT.
+B20 keeps the probe x positions, pitch and edge gap but, since its 2026-11-28 upper-edge extension, sits 10 mm higher (y = −8.2); P1 is **NC, PDOK, GND, NC**, without ATT.
 TP3/TP4/TP5 are P12_PRE/P5_PRE/M12_PRE; do not transfer the PD15 nominal pre-rail values or ATT function.
 [PD20](./pd20.md) owns that variant; [current state](../project/current-state.md) owns dated status.
