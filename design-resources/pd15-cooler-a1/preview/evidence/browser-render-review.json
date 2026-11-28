@@ -1,0 +1,55 @@
+{
+  "revision": "PD15-Cooler-A1-3D-Preview",
+  "recorded_at": "2026-11-28T20:30:11.349Z",
+  "scope": "Isolated offline visual preview only; not native KiCad verification or the repository browser acceptance gate.",
+  "browser": "143.0.7499.0",
+  "renderer": "Headless Chromium / SwiftShader",
+  "checks": [
+    {
+      "check": "Viewer API and canvas available",
+      "status": "PASS",
+      "api": [
+        "ready",
+        "getState",
+        "setView",
+        "setPlate",
+        "setLabels",
+        "setExplode",
+        "setGroup",
+        "fit",
+        "render",
+        "canvas"
+      ]
+    },
+    {
+      "check": "Rendered assembled preset",
+      "status": "PASS"
+    },
+    {
+      "check": "Rendered exploded preset",
+      "status": "PASS"
+    },
+    {
+      "check": "Rendered rear preset",
+      "status": "PASS"
+    },
+    {
+      "check": "Rendered front preset",
+      "status": "PASS"
+    },
+    {
+      "check": "Transparent plate view rendered",
+      "status": "PASS"
+    },
+    {
+      "check": "390 px layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "check": "No page errors or network requests",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "remote_requests": []
+}

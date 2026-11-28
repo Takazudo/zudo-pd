@@ -1,0 +1,33 @@
+{
+  "status": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
+  "top_area_mm2": 6990.537881647719,
+  "ambient_C": 40,
+  "natural_convection_h_W_m2K": 5,
+  "emissivity_assumption": 0.8,
+  "underside_edge_convection_credit": false,
+  "equation": "Q=A*[h*(Tp-Ta)+epsilon*sigma*(Tp^4-Ta^4)]",
+  "rows": [
+    {
+      "heat_into_plate_W": 2,
+      "plate_temperature_C": 65.35015928924565
+    },
+    {
+      "heat_into_plate_W": 4,
+      "plate_temperature_C": 87.7578261467711
+    },
+    {
+      "heat_into_plate_W": 6,
+      "plate_temperature_C": 107.81027244876839
+    },
+    {
+      "heat_into_plate_W": 11.444,
+      "plate_temperature_C": 153.64099724061134
+    }
+  ],
+  "pad_total_area_mm2": 896,
+  "calculated_modulus_force_N_at_20_percent": 4.928,
+  "calculated_modulus_force_N_at_30_percent": 7.392,
+  "strain_min_percent": 11.724137931034473,
+  "strain_max_percent": 29.999999999999993,
+  "pad_modulus_extrapolation_not_guaranteed": true
+}

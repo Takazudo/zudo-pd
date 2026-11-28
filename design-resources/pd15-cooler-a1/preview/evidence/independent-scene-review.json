@@ -1,0 +1,580 @@
+{
+  "review": "Independent PD15 Cooler A1 scene review",
+  "date_jst": "2026-11-29",
+  "status": "PASS — visual source/stack consistency only",
+  "reviewer": "thermal_materials independent reviewer",
+  "source_paths": {
+    "scene": "PD15-Cooler-A1-3D-Preview/scene.json",
+    "generation_report": "PD15-Cooler-A1-3D-Preview/generation-report.json",
+    "design": "PD15-Cooler-A1/source/design.json",
+    "scene_plan": "geometry_analysis/preview-scene-plan.json",
+    "mechanical": "zudo-pd/boards/board-b/mechanical.json",
+    "candidate": "PD15-Cooler-A1/candidate/board-b-cooler-A1-UNFILLED.kicad_pcb"
+  },
+  "sha256": {
+    "scene": "58bec6cff429127912de6e1059c03bff9b527f7211d863f1000817ed53db52af",
+    "generation_report": "906ebf29c15ac3dba703fa69497adef3bf0b44980365a09f7d144f68e805cf10",
+    "design": "0f0beae2df12ed8f1b3b82b192899e27d22e209241e310149830214cde97cfff",
+    "scene_plan": "0d0ca691e405362c56fdb6d9963b538dba56dd576fb69a94f8c3c6d3cdbd4aaf",
+    "mechanical": "2dceea6453bb22d301218e4aed1b616512e55fdc4bc0afb0b140a703c7e446ee",
+    "candidate": "9185acb7fd64b32ddb2f44013cde51159e1575439771ed051ec91ab10bb8f290"
+  },
+  "checks": [
+    {
+      "check": "Source identity",
+      "status": "PASS",
+      "details": {
+        "source_commit": "914cea18c6c792f3506d6a41e77a4960e44e7303",
+        "candidate_sha256": "9185acb7fd64b32ddb2f44013cde51159e1575439771ed051ec91ab10bb8f290",
+        "scene_sha256": "58bec6cff429127912de6e1059c03bff9b527f7211d863f1000817ed53db52af"
+      }
+    },
+    {
+      "check": "Board B and P15 installed substrate frames",
+      "status": "PASS",
+      "details": {
+        "B_bounds_mm": [
+          0.0,
+          0.0,
+          18.0,
+          110.0,
+          85.0,
+          19.6
+        ],
+        "P15_bounds_mm": [
+          -0.5,
+          12.0,
+          5.3,
+          39.5,
+          39.0,
+          6.9
+        ],
+        "orientation": "Board B component face DOWN; P15 component face UP toward Board B; adhesive plane Z=0."
+      }
+    },
+    {
+      "check": "Plate handedness and contact face",
+      "status": "PASS",
+      "details": {
+        "proper_rotation_determinant": 1.0,
+        "map": "(u,v,w) -> (u+8,84-v,23.8-w)",
+        "local_contact_face_z_3_maps_to_installed_z_mm": 20.8,
+        "outer_face_installed_z_mm": 23.8,
+        "plan_reflection_alternative": "NOT USED; contact-face reversal corrected before generation."
+      }
+    },
+    {
+      "check": "All fitted component placements and P15 selection",
+      "status": "PASS",
+      "details": {
+        "fitted_components": 98,
+        "board_B_components": 75,
+        "P15_components": 23,
+        "max_transformed_mesh_vs_plan_STEP_bounds_mm": 0.002000100000003613,
+        "excluded_DNP": [
+          "P15/D7",
+          "P15/R18",
+          "P15/D6",
+          "P15/R17"
+        ],
+        "comparison_scope": "Independent transformed mesh bounds against the exact-source STEP bounds recorded in the plan, not a new native KiCad export.",
+        "classification": "Only B/ and P15/ fitted-device identifiers counted; substrate/pad/via visual groups are not additional fitted devices."
+      }
+    },
+    {
+      "check": "Four final dedicated mounts and full mounting stack",
+      "status": "PASS",
+      "details": {
+        "mounts": [
+          {
+            "reference": "H8",
+            "xy_mm": [
+              15,
+              21.5
+            ],
+            "parts": {
+              "PEEK compression stop": {
+                "z_mm": [
+                  18.3,
+                  20.8
+                ],
+                "matches": true
+              },
+              "PEEK front washer": {
+                "z_mm": [
+                  17.5,
+                  18.0
+                ],
+                "matches": true
+              },
+              "NBK rear washer": {
+                "z_mm": [
+                  23.8,
+                  24.3
+                ],
+                "matches": true
+              },
+              "NBK M2 nut": {
+                "z_mm": [
+                  24.3,
+                  25.9
+                ],
+                "matches": true
+              },
+              "NBK M2×10 screw": {
+                "z_mm": [
+                  16.2,
+                  27.5
+                ],
+                "matches": true
+              }
+            }
+          },
+          {
+            "reference": "H9",
+            "xy_mm": [
+              77,
+              4
+            ],
+            "parts": {
+              "PEEK compression stop": {
+                "z_mm": [
+                  18.3,
+                  20.8
+                ],
+                "matches": true
+              },
+              "PEEK front washer": {
+                "z_mm": [
+                  17.5,
+                  18.0
+                ],
+                "matches": true
+              },
+              "NBK rear washer": {
+                "z_mm": [
+                  23.8,
+                  24.3
+                ],
+                "matches": true
+              },
+              "NBK M2 nut": {
+                "z_mm": [
+                  24.3,
+                  25.9
+                ],
+                "matches": true
+              },
+              "NBK M2×10 screw": {
+                "z_mm": [
+                  16.2,
+                  27.5
+                ],
+                "matches": true
+              }
+            }
+          },
+          {
+            "reference": "H10",
+            "xy_mm": [
+              11.5,
+              80.5
+            ],
+            "parts": {
+              "PEEK compression stop": {
+                "z_mm": [
+                  18.3,
+                  20.8
+                ],
+                "matches": true
+              },
+              "PEEK front washer": {
+                "z_mm": [
+                  17.5,
+                  18.0
+                ],
+                "matches": true
+              },
+              "NBK rear washer": {
+                "z_mm": [
+                  23.8,
+                  24.3
+                ],
+                "matches": true
+              },
+              "NBK M2 nut": {
+                "z_mm": [
+                  24.3,
+                  25.9
+                ],
+                "matches": true
+              },
+              "NBK M2×10 screw": {
+                "z_mm": [
+                  16.2,
+                  27.5
+                ],
+                "matches": true
+              }
+            }
+          },
+          {
+            "reference": "H11",
+            "xy_mm": [
+              98.9,
+              80.5
+            ],
+            "parts": {
+              "PEEK compression stop": {
+                "z_mm": [
+                  18.3,
+                  20.8
+                ],
+                "matches": true
+              },
+              "PEEK front washer": {
+                "z_mm": [
+                  17.5,
+                  18.0
+                ],
+                "matches": true
+              },
+              "NBK rear washer": {
+                "z_mm": [
+                  23.8,
+                  24.3
+                ],
+                "matches": true
+              },
+              "NBK M2 nut": {
+                "z_mm": [
+                  24.3,
+                  25.9
+                ],
+                "matches": true
+              },
+              "NBK M2×10 screw": {
+                "z_mm": [
+                  16.2,
+                  27.5
+                ],
+                "matches": true
+              }
+            }
+          }
+        ],
+        "screw_under_head_length_mm": 10,
+        "screw_head_z_mm": [
+          16.2,
+          17.5
+        ],
+        "screw_tip_z_mm": 27.5,
+        "nut_z_mm": [
+          24.3,
+          25.9
+        ],
+        "nominal_tip_beyond_nut_mm": 1.6,
+        "washer_selection": "Custom Ø5 front; NBK Ø4 rear."
+      }
+    },
+    {
+      "check": "PCB and plate holes present in actual meshes",
+      "status": "PASS",
+      "details": [
+        {
+          "reference": "H8",
+          "xy_mm": [
+            15,
+            21.5
+          ],
+          "mesh_surface_checks": [
+            {
+              "object": "board-b substrate (actual drill pattern)",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.5,
+              "outer_check_radius_mm": 1.7
+            },
+            {
+              "object": "A1 single aluminium plate",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.2,
+              "outer_check_radius_mm": 1.4
+            }
+          ]
+        },
+        {
+          "reference": "H9",
+          "xy_mm": [
+            77,
+            4
+          ],
+          "mesh_surface_checks": [
+            {
+              "object": "board-b substrate (actual drill pattern)",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.5,
+              "outer_check_radius_mm": 1.7
+            },
+            {
+              "object": "A1 single aluminium plate",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.2,
+              "outer_check_radius_mm": 1.4
+            }
+          ]
+        },
+        {
+          "reference": "H10",
+          "xy_mm": [
+            11.5,
+            80.5
+          ],
+          "mesh_surface_checks": [
+            {
+              "object": "board-b substrate (actual drill pattern)",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.5,
+              "outer_check_radius_mm": 1.7
+            },
+            {
+              "object": "A1 single aluminium plate",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.2,
+              "outer_check_radius_mm": 1.4
+            }
+          ]
+        },
+        {
+          "reference": "H11",
+          "xy_mm": [
+            98.9,
+            80.5
+          ],
+          "mesh_surface_checks": [
+            {
+              "object": "board-b substrate (actual drill pattern)",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.5,
+              "outer_check_radius_mm": 1.7
+            },
+            {
+              "object": "A1 single aluminium plate",
+              "nominal_hole_clear_at_centre_and_8_inner_rays": true,
+              "inner_check_radius_mm": 1.2,
+              "outer_check_radius_mm": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Four pad patches and no U3 patch",
+      "status": "PASS",
+      "details": {
+        "patches": [
+          {
+            "patch": "P6",
+            "device": "U6",
+            "center_mm": [
+              70.444,
+              16
+            ],
+            "bounds_mm": [
+              63.444,
+              8.0,
+              19.6,
+              77.444,
+              24.0,
+              20.8
+            ],
+            "matches": true
+          },
+          {
+            "patch": "P7",
+            "device": "U7",
+            "center_mm": [
+              73.444,
+              34
+            ],
+            "bounds_mm": [
+              66.444,
+              26.0,
+              19.6,
+              80.444,
+              42.0,
+              20.8
+            ],
+            "matches": true
+          },
+          {
+            "patch": "P8",
+            "device": "U8",
+            "center_mm": [
+              73.444,
+              59.5
+            ],
+            "bounds_mm": [
+              66.444,
+              51.5,
+              19.6,
+              80.444,
+              67.5,
+              20.8
+            ],
+            "matches": true
+          },
+          {
+            "patch": "P4",
+            "device": "U4",
+            "center_mm": [
+              18.34,
+              60
+            ],
+            "bounds_mm": [
+              11.34,
+              52.0,
+              19.6,
+              25.34,
+              68.0,
+              20.8
+            ],
+            "matches": true
+          }
+        ],
+        "assembled_thickness_mm": 1.2,
+        "free_pad_spec_mm": 1.524,
+        "exploded_display": "Keeps compressed 1.2 mm geometry; explicitly labelled in scene notes/report, rather than pretending to show free thickness."
+      }
+    },
+    {
+      "check": "Existing 18 mm legs and M3×5 screws",
+      "status": "PASS",
+      "details": {
+        "legs": [
+          {
+            "reference": "H4",
+            "xy_mm": [
+              106,
+              4
+            ],
+            "leg_z_mm": [
+              0.0,
+              18.0
+            ],
+            "shaft_z_mm": [
+              14.6,
+              19.6
+            ],
+            "head_z_mm": [
+              19.6,
+              22.6
+            ],
+            "matches": true
+          },
+          {
+            "reference": "H5",
+            "xy_mm": [
+              4,
+              81
+            ],
+            "leg_z_mm": [
+              0.0,
+              18.0
+            ],
+            "shaft_z_mm": [
+              14.6,
+              19.6
+            ],
+            "head_z_mm": [
+              19.6,
+              22.6
+            ],
+            "matches": true
+          },
+          {
+            "reference": "H6",
+            "xy_mm": [
+              106,
+              81
+            ],
+            "leg_z_mm": [
+              0.0,
+              18.0
+            ],
+            "shaft_z_mm": [
+              14.6,
+              19.6
+            ],
+            "head_z_mm": [
+              19.6,
+              22.6
+            ],
+            "matches": true
+          },
+          {
+            "reference": "H7",
+            "xy_mm": [
+              4,
+              4
+            ],
+            "leg_z_mm": [
+              0.0,
+              18.0
+            ],
+            "shaft_z_mm": [
+              14.6,
+              19.6
+            ],
+            "head_z_mm": [
+              19.6,
+              22.6
+            ],
+            "matches": true
+          }
+        ],
+        "shaft_under_head_length_mm": 5,
+        "nominal_leg_engagement_mm": 3.4,
+        "head_shape": "Ø6×3 mm assumed envelope, not a qualified selected head; Ø3.0 PCB leg clearance remains unqualified."
+      }
+    },
+    {
+      "check": "Temporary alignment gauges excluded",
+      "status": "PASS",
+      "details": {
+        "retained_gauge_parts": [],
+        "permanent_cooler_hardware_parts": 20
+      }
+    },
+    {
+      "check": "P15 support envelopes remain identified as assumptions",
+      "status": "PASS",
+      "details": {
+        "count": 3,
+        "z_mm": [
+          6.9,
+          18
+        ],
+        "nominal_plane_separation_mm": 11.1,
+        "OD_mm": 6.4,
+        "status": "Assumed visual rings; final spacer hardware not selected."
+      }
+    },
+    {
+      "check": "Exploded separation preserves boards and legs",
+      "status": "PASS",
+      "details": {
+        "Board_B_P15_legs": "Remain in installed relationship.",
+        "offsets": "Visual separation only, not service clearances or physical gaps."
+      }
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "No native KiCad refill/DRC or solid interference acceptance was performed by this review.",
+    "No fit, insulation, compression, torque retention or temperature measurements were performed.",
+    "Catalog component meshes may omit actual solder fillets and maximum tails: J6/J7 manufacturer maximum4.7 mm differs from shorter catalog mesh.",
+    "Existing M3 heads and P15 spacers are explicitly assumed envelopes. Thread/drive detail, tape thickness, cables and tools are omitted.",
+    "Exploded pad meshes retain compressed1.2 mm thickness; purchase/free thickness remains1.524 mm.",
+    "The scene is a visual-only UNFILLED A1 candidate and is not evidence of fabrication readiness."
+  ]
+}

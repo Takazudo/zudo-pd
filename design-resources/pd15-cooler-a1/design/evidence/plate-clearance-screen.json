@@ -1,0 +1,115 @@
+{
+  "scope": "2D geometry against current source pads and stated \u00d86 existing-head envelope; exact CAD solid validity checked separately",
+  "patches": [
+    {
+      "patch": "P6",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_margin_mm": 1.0
+    },
+    {
+      "patch": "P7",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_margin_mm": 1.5
+    },
+    {
+      "patch": "P8",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_margin_mm": 1.0
+    },
+    {
+      "patch": "P4",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_margin_mm": 1.0
+    }
+  ],
+  "through_hole_reliefs": [
+    {
+      "reference": "J5",
+      "plate_to_actual_PTH_pad_edge_mm": 2.1000000000000014,
+      "through_relief": true
+    },
+    {
+      "reference": "J6",
+      "plate_to_actual_PTH_pad_edge_mm": 2.3000000000000007,
+      "through_relief": true
+    },
+    {
+      "reference": "J7",
+      "plate_to_actual_PTH_pad_edge_mm": 2.3000000000000007,
+      "through_relief": true
+    },
+    {
+      "reference": "J10",
+      "plate_to_actual_PTH_pad_edge_mm": 2.0999999999999943,
+      "through_relief": true
+    },
+    {
+      "reference": "J11",
+      "plate_to_actual_PTH_pad_edge_mm": 2.0999999999999943,
+      "through_relief": true
+    }
+  ],
+  "existing_heads": [
+    {
+      "reference": "H4",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.0
+    },
+    {
+      "reference": "H7",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.0
+    },
+    {
+      "reference": "H6",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.0
+    },
+    {
+      "reference": "H5",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.0
+    },
+    {
+      "reference": "H2",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.5
+    },
+    {
+      "reference": "H3",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.9998494036782857
+    },
+    {
+      "reference": "H1",
+      "assumed_head_diameter_mm": 6,
+      "plate_edge_gap_mm": 1.5
+    }
+  ],
+  "mount_seats": [
+    {
+      "hole": "H8",
+      "stop_seat_missing_area_mm2": 0.0
+    },
+    {
+      "hole": "H9",
+      "stop_seat_missing_area_mm2": 0.0
+    },
+    {
+      "hole": "H10",
+      "stop_seat_missing_area_mm2": 0.0
+    },
+    {
+      "hole": "H11",
+      "stop_seat_missing_area_mm2": 0.0
+    }
+  ],
+  "plate_net_area_mm2": 6990.537881647719,
+  "status": "PASS - geometric screening only",
+  "not_proven": [
+    "Native KiCad refill/DRC",
+    "Actual solder fillet/tail envelopes",
+    "Physical insulation/contact/gap/bow/retention",
+    "Thermal performance"
+  ]
+}

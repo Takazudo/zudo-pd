@@ -1,0 +1,25 @@
+{
+  "source_revision": "914cea18c6c792f3506d6a41e77a4960e44e7303",
+  "local_native_version": "9.0.2",
+  "required_native_image": "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
+  "required_native_version": "10.0.6",
+  "native_status": "NOT RUN: KiCad 9.0.2 rejects current 20260206 board format; Docker unavailable. No file-format conversion was used.",
+  "source_sha256": {
+    "boards/board-b/board-b.kicad_pcb": "359aeab7dd1f05d4edeb0c1563b39fe2aaa449233f9cfa136cf69f12ab5d9462",
+    "boards/board-b/board-b.kicad_pro": "26d2c4c929d4dd46a0d3ff8fb350295f0dc9c3cef01acfc7aefc5eb7a3957129",
+    "boards/board-b/board-b.kicad_sch": "7c29bb37399e43b1bb1453a317c652dd21d9533d41b3250db65b80f617835a47",
+    "boards/board-p15/board-p15-draft.kicad_pcb": "97acc5f4c712f0be01dbc5d6809a5bd17ecdceb97f3e6a831bef94500117d065",
+    "boards/board-p15/board-p15-draft.kicad_pro": "deee6221a99b7b231f69a935f0cc544b4a399110f0ecd24a57fcb1fdee31149f",
+    "boards/board-p15/board-p15.kicad_sch": "bdb1c38b351471748e4b04c179afa3b2dc902fe3bea6f75ca5a13a318b5273cd",
+    "scripts/pcb/verify-board-b.py": "54de74d58f3de2037e1a230d38384808cb69cc6eaf66c5e89ec92de24646c827",
+    "scripts/pcb/verify-power-layout.py": "b1c8e4c0fba082383a9e64a86a6c35887654f05e956328a314ae8b9696ff903b",
+    "scripts/pcb/verify-compact-mechanics.py": "5b75c1ee825a2538c0356a98b14ef50f57d1e4b69fadebfd67287a90b31e4d83",
+    "scripts/pcb/export-assembly-preview.py": "5c9e925fc5f1f100e44f39e3fc8634d2c85b8c240726d62be2aba5f8bc12aee2",
+    "scripts/pcb/verify-step-datums.py": "72ad2e7c540e3d051fc23262d6132e0208a75ce0dc36b8dc0b5a3c246d857dc8",
+    "scripts/pcb/board_b_layout.py": "0ef9eb9393892c107cf3c276277d71b1a59b8193b57db218d2fc3e8a0cfec821",
+    "boards/board-b/mechanical.json": "2dceea6453bb22d301218e4aed1b616512e55fdc4bc0afb0b140a703c7e446ee",
+    "boards/board-p/mechanical.json": "fc629fef7fd540e0d8d2aa53486538d140b95269bf8a801ba9a3f3e31d5926e7",
+    "manufacturing/power-layout.json": "b867779c26fde095ebb420b01db76e2698e971d3202dc3e2c6d1583878db8484",
+    "manufacturing/power-budget.json": "99c47abf1754e264511cba5cdbbead7108a6153dccd85987d6da2447e326abab"
+  }
+}

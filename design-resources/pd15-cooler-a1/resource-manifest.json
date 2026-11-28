@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "revision": "PD15-Cooler-A1",
+  "scope": "Unadopted design and preview inputs; resource integrity is not native or physical acceptance",
+  "repository": "https://github.com/Takazudo/zudo-pd",
+  "design_base_commit": "914cea18c6c792f3506d6a41e77a4960e44e7303",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 119,
+      "sha256": "cc4d63c509c8708a0f9a96fce50ca8a3ca7765ca49a94f9a2d2689cf41d8e720"
+    },
+    {
+      "path": "INTEGRATION-NOTES.md",
+      "bytes": 11982,
+      "sha256": "38ec86c054e7dfa529023f2be01b335b01e66fed62cc0ec3002dfc9a7fe1415a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8213,
+      "sha256": "a4fa9f2f25065386f3d30935e457db9cd96b969d4758727fdbb51ced7d45e01d"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "design/DESIGN-REVIEW.md",
+      "bytes": 34808,
+      "sha256": "c62ea4fe3477fc09ad8b9c535e6f54841eed6213572dc59f349fdca728a1268a"
+    },
+    {
+      "path": "design/NATIVE-VERIFICATION-HANDOFF.md",
+      "bytes": 9495,
+      "sha256": "098a8ed80843e99eb34d01bc9343c45f7f85395038dc77611e85c5eb58dded75"
+    },
+    {
+      "path": "design/PD15-Cooler-A1-Drawings.pdf",
+      "bytes": 2067287,
+      "sha256": "60956626780316ac246b29d665b98f6085d3d1248341d5b9f13a70c24617ea53"
+    },
+    {
+      "path": "design/README.md",
+      "bytes": 4175,
+      "sha256": "5aa9800f5aba0293c47a3ac235d8e080a094f56ef62457eaa3b59f4a252d0bf0"
+    },
+    {
+      "path": "design/SHA256SUMS.txt",
+      "bytes": 7332,
+      "sha256": "9da6f7711c4f69d2c810a7f96717a444825633b6d12c194bc42c93ad30475d2d"
+    },
+    {
+      "path": "design/SOURCE-OWNER-HANDOFF.md",
+      "bytes": 4239,
+      "sha256": "b0dc9b370fc51cc84c94d414cf4b70b6b61fca8337e1ecb260c2e0b549dc4c4c"
+    },
+    {
+      "path": "design/cad/PCB-and-plate-hole-table.csv",
+      "bytes": 305,
+      "sha256": "eb6258d7a31a1dc4ef16cc46738d266a4d2c1a6f05b5abc930e6afe23fb40277"
+    },
+    {
+      "path": "design/cad/PD15-AG-A1.step",
+      "bytes": 13633,
+      "sha256": "de407fb320d49e58f58d168552bdcbf3c14248c1fd1f69b6454311df2ce90d21"
+    },
+    {
+      "path": "design/cad/PD15-CS-A1.step",
+      "bytes": 13549,
+      "sha256": "5117bfd9e1c53d662355be8a2f86be88629a9c340bb8732358223d86612e394e"
+    },
+    {
+      "path": "design/cad/PD15-CS-A1.stl",
+      "bytes": 151284,
+      "sha256": "536a22361f2ae924486b10d0106e085cbfb6811e1b552713b6ec887f01016cd9"
+    },
+    {
+      "path": "design/cad/PD15-FW-A1.step",
+      "bytes": 9570,
+      "sha256": "bb4dc7837590e0dac208e12be27852e95c39ae76509cff4a4e46434239f41ea4"
+    },
+    {
+      "path": "design/cad/PD15-pad-contact-map-A1.dxf",
+      "bytes": 16787,
+      "sha256": "3831f79e527709205e9522e7d9a2e960646f01f8b782e103c4f796fcfb3e9ef5"
+    },
+    {
+      "path": "design/cad/PD15-plate-A1.dxf",
+      "bytes": 22143,
+      "sha256": "c044b0cec6d8434436e528f15736d3765437832d506a6f83fb5701f0a00468ed"
+    },
+    {
+      "path": "design/cad/PD15-plate-A1.step",
+      "bytes": 203139,
+      "sha256": "b8cd355ca293f896285bc458d3321da0acddf3b1063cb59d0573f3cdac29bb03"
+    },
+    {
+      "path": "design/cad/PD15-plate-A1.stl",
+      "bytes": 1151084,
+      "sha256": "06b6b9a94704f30c3da0313d127a98bea90346f1f6bcbdbb9a9be8012b693eb4"
+    },
+    {
+      "path": "design/cad/Pad-contact-table.csv",
+      "bytes": 378,
+      "sha256": "328e1b693a161636b38fb4c8209e3226b66a477c396b4373de3765840a5b9e6f"
+    },
+    {
+      "path": "design/candidate/Cooler_M2_PEEK_NPTH3.2_A1.kicad_mod",
+      "bytes": 1008,
+      "sha256": "8c9789ac9ba68c42403eee96e135043a7b24a9b2d6608acab3118a5a9deae0f0"
+    },
+    {
+      "path": "design/candidate/board-b-cooler-A1-UNFILLED.kicad_pcb",
+      "bytes": 1064060,
+      "sha256": "9185acb7fd64b32ddb2f44013cde51159e1575439771ed051ec91ab10bb8f290"
+    },
+    {
+      "path": "design/candidate/board-b-cooler-A1-UNFILLED.kicad_pro",
+      "bytes": 17703,
+      "sha256": "26d2c4c929d4dd46a0d3ff8fb350295f0dc9c3cef01acfc7aefc5eb7a3957129"
+    },
+    {
+      "path": "design/drawings/01-front-overlay.png",
+      "bytes": 447902,
+      "sha256": "26295047c3c3eb0b0fe9220ffc49d41f96ff65f03209e21ef949943febb5102f"
+    },
+    {
+      "path": "design/drawings/01-front-overlay.svg",
+      "bytes": 809429,
+      "sha256": "0e7f27ad754f663b36cf85bfc301cb452cf3e0719f002db024db2a38edb2c4a0"
+    },
+    {
+      "path": "design/drawings/02-rear-overlay.png",
+      "bytes": 386580,
+      "sha256": "e62be5b173ff5a6d6729948e87cd813f6981a7bde12e157fc0be35830c30b21f"
+    },
+    {
+      "path": "design/drawings/02-rear-overlay.svg",
+      "bytes": 585544,
+      "sha256": "97b73df0bd57712424f16f3ae4b1643c53d3ce45af7ad5b9f8e4757091abf738"
+    },
+    {
+      "path": "design/drawings/03-dimensioned-plate.png",
+      "bytes": 248264,
+      "sha256": "8c0096b7fcd2c5e894335c6cf205f497800dcd6d27278320b9093381e4d63693"
+    },
+    {
+      "path": "design/drawings/03-dimensioned-plate.svg",
+      "bytes": 184221,
+      "sha256": "e77a3f05bbdace4f3824e5e2d179a80cbaebb2cccfe94771db367c40aa6ea0b3"
+    },
+    {
+      "path": "design/drawings/04-pad-contact-map.png",
+      "bytes": 390622,
+      "sha256": "91f3b0650a8a98fe416e0f1d056939ce567dff12415e9274c4361ff01fe9eb25"
+    },
+    {
+      "path": "design/drawings/04-pad-contact-map.svg",
+      "bytes": 553422,
+      "sha256": "9f6c1b125bc5bbac67cc5c0a6b12c6e8dd372f7bc5b18708fe1cf6bdab0dd27b"
+    },
+    {
+      "path": "design/drawings/05-clamp-section.png",
+      "bytes": 219990,
+      "sha256": "deafc38d9889950624f1317b64d6008daccab2f271e85a0740f8eb1c92a76e7d"
+    },
+    {
+      "path": "design/drawings/05-clamp-section.svg",
+      "bytes": 106616,
+      "sha256": "ec7287304b4455aeba4841fa6c34f8d72141c27fa677a0164d698e04c1b43ac3"
+    },
+    {
+      "path": "design/drawings/06-custom-parts.png",
+      "bytes": 305620,
+      "sha256": "07d40e229cf1b50298f549801ea2f24305f73631d2a23005e9f88140af78815f"
+    },
+    {
+      "path": "design/drawings/06-custom-parts.svg",
+      "bytes": 168314,
+      "sha256": "56be079cc7c52746e6a3670b16a98b1c997f294a2f6120c99a476b3ca706a7df"
+    },
+    {
+      "path": "design/evidence/BASELINE-VERIFICATION.md",
+      "bytes": 7577,
+      "sha256": "d8eb4af0d2c5cc83e546e2b67062aaba98c8b08a307effd6f308dafb6ecdad94"
+    },
+    {
+      "path": "design/evidence/FINAL_PART_REVIEW.md",
+      "bytes": 8764,
+      "sha256": "64adceca8d4140aa3dd47ccef0073e77bcc0b91bc25f90c38e5cf490744c38e7"
+    },
+    {
+      "path": "design/evidence/MOUNT_MODEL_REVIEW.md",
+      "bytes": 5145,
+      "sha256": "df743014c225794d4da19d22f7e9e5da82f3cb96d1586c5c13f5be1823ea6abe"
+    },
+    {
+      "path": "design/evidence/README.md",
+      "bytes": 4369,
+      "sha256": "8184e08721d0b1aa0c7f2861f95131545c02e0c5aca49c919b3f67fd1408de65"
+    },
+    {
+      "path": "design/evidence/audit-scripts/board-b-geometry.json",
+      "bytes": 2074727,
+      "sha256": "6b5efe1d2c33b76d38f66ad7684b35a8f74e1642e4911bd7bff3a81dbb005e2d"
+    },
+    {
+      "path": "design/evidence/audit-scripts/extract_geometry.py",
+      "bytes": 4414,
+      "sha256": "369849a66cfbe7ee3257387025d5eeeb4e7f6f45f3597ee1cb009123d3cd88c1"
+    },
+    {
+      "path": "design/evidence/audit-scripts/final_part_review.py",
+      "bytes": 9304,
+      "sha256": "d49f147fd1f457837a95f985f2ab6d08d4b27b174c1f3868f3112810b2883661"
+    },
+    {
+      "path": "design/evidence/audit-scripts/final_tolerance_review.py",
+      "bytes": 7743,
+      "sha256": "81813196fae8d68f9da1ea8d64492d26dc03c74a9238c1bfbee63a0ab5de8c6e"
+    },
+    {
+      "path": "design/evidence/audit-scripts/independent_review.py",
+      "bytes": 7096,
+      "sha256": "dcf001682923bac7f1e6a80ce7f2e35e23baccf53992d931848ac14a4c7bea40"
+    },
+    {
+      "path": "design/evidence/audit-scripts/mount_model_screen.py",
+      "bytes": 10613,
+      "sha256": "f9000ceb45a468e2ffe2a912b17c660ebb20a764d675c06c34f3bd11f6e7baeb"
+    },
+    {
+      "path": "design/evidence/audit-scripts/pattern-a1.json",
+      "bytes": 51922,
+      "sha256": "e67e5d4ce32611b1ef248ebe3a2bd8f2a5f344a6d701339e268a05f94f89723d"
+    },
+    {
+      "path": "design/evidence/audit-scripts/pattern_report.py",
+      "bytes": 8252,
+      "sha256": "2637f4f510e5ad34f8af33ab73e66f1077c20a5009214e546483a51bf946ec84"
+    },
+    {
+      "path": "design/evidence/baseline-identity.json",
+      "bytes": 2175,
+      "sha256": "3024dacd992b0ec48468defb3a7db89c3fb20de1e8c03adc4c48a2af21e0f54d"
+    },
+    {
+      "path": "design/evidence/before-after-receipt.json",
+      "bytes": 485,
+      "sha256": "55031a08051db35c461fbf6b311127fad236395b7c9ba9c8078546f68c6394a8"
+    },
+    {
+      "path": "design/evidence/board-b-geometry.json",
+      "bytes": 2074727,
+      "sha256": "6b5efe1d2c33b76d38f66ad7684b35a8f74e1642e4911bd7bff3a81dbb005e2d"
+    },
+    {
+      "path": "design/evidence/board-p15-geometry.json",
+      "bytes": 415595,
+      "sha256": "175143e9674998f8fd0f224b4288b32e12b47946f652f7ae16fb038727f51f7c"
+    },
+    {
+      "path": "design/evidence/cad-validation.json",
+      "bytes": 1446,
+      "sha256": "1302d7ded9dfeb98873edc91cb99fc8d07b078b0e5f6f3c37bd46389bb36c6a2"
+    },
+    {
+      "path": "design/evidence/candidate-edit-boundary.json",
+      "bytes": 837,
+      "sha256": "9497cc62f89d49df253e58b789c5d629b5348ae308a9cd84ed97051d75492daa"
+    },
+    {
+      "path": "design/evidence/final-independent-review.json",
+      "bytes": 11370,
+      "sha256": "229393822339cc1ec507c704d5ab7f7d9d08f999051072f866348af732a411b2"
+    },
+    {
+      "path": "design/evidence/final-part-review.json",
+      "bytes": 9482,
+      "sha256": "13e6dab589e17a5fdcd0ddb8adf9959cfe62ccde384cda76992b52a99aa884a5"
+    },
+    {
+      "path": "design/evidence/final-tolerance-review.json",
+      "bytes": 3843,
+      "sha256": "a1fc5c65c39ee4129a779edc44542265ffc56e6d9baa14848c5330f2e4dfa324"
+    },
+    {
+      "path": "design/evidence/h9-reroute-final.json",
+      "bytes": 398,
+      "sha256": "eaaa32d7afc95d851622c82fde06626f8e6eae9cb22b5762e22b735e0f17e130"
+    },
+    {
+      "path": "design/evidence/logs/board-b-drc-unavailable.log",
+      "bytes": 21,
+      "sha256": "75f033f74f9cf6e9d07952b6bb63b7a3781edc4a31b07815929dbded0f1e40f0"
+    },
+    {
+      "path": "design/evidence/logs/board-b-schematic-geometry-before.log",
+      "bytes": 147,
+      "sha256": "c90b58dc0bbbde45dada251964c9330fa4d87867a827253e09a872acf43d2a10"
+    },
+    {
+      "path": "design/evidence/logs/circuit-check-before.log",
+      "bytes": 1846,
+      "sha256": "01d8df17bc30ab0b44736c14caad377fbbf13a0519d7cea006d34d6ddad0457f"
+    },
+    {
+      "path": "design/evidence/logs/circuit-check-candidate-after.log",
+      "bytes": 1068,
+      "sha256": "36abc384cc8b133fcdafe2e5bd346e1efb95f39b7dde861470ec863229c2ef13"
+    },
+    {
+      "path": "design/evidence/logs/component-tests-before.log",
+      "bytes": 153,
+      "sha256": "259efb005519cbc7cc745e3c6d92db4a6a67a0b01e285e4544f66ec7aa22bf17"
+    },
+    {
+      "path": "design/evidence/logs/mount-model-screen-final-v3.log",
+      "bytes": 789,
+      "sha256": "728254a0a8c942966a74be3339c2fa44bd3fec11f654a50d60b58062e86a2348"
+    },
+    {
+      "path": "design/evidence/logs/p15-preview-unavailable.log",
+      "bytes": 961,
+      "sha256": "b72b68784a545719890c8deff82ccf9ae72c298981d1ee89512cf4bb65611b79"
+    },
+    {
+      "path": "design/evidence/logs/p15-schematic-geometry-before.log",
+      "bytes": 150,
+      "sha256": "e777a41e680f53d48a623473da053a394cecf449cbfe8f161db5be58fb0cf1d5"
+    },
+    {
+      "path": "design/evidence/logs/schematic-smoke-before.log",
+      "bytes": 239,
+      "sha256": "4b902bba11c1cb44de550643c338ecde1e4775fda4aaf2fb68645d4d6a3a6541"
+    },
+    {
+      "path": "design/evidence/logs/step-datum-check.log",
+      "bytes": 2196,
+      "sha256": "e58c9e01723eebda6d673d0605704cbf73aa1a86e98f1d2e23004dc2f9e95bde"
+    },
+    {
+      "path": "design/evidence/mount-model-screen.json",
+      "bytes": 117715,
+      "sha256": "bbbdd1586bb362919279c50b9b1a431b9bb3e5ce2dc2a7284128c73b380cc2f0"
+    },
+    {
+      "path": "design/evidence/pattern-a1.json",
+      "bytes": 51922,
+      "sha256": "e67e5d4ce32611b1ef248ebe3a2bd8f2a5f344a6d701339e268a05f94f89723d"
+    },
+    {
+      "path": "design/evidence/plate-clearance-screen.json",
+      "bytes": 2635,
+      "sha256": "7f888d3b62704689c1baa1dde4abe90ca04908d0143d2b80f32b0c6e7e8d9d9e"
+    },
+    {
+      "path": "design/evidence/runtime-versions.json",
+      "bytes": 334,
+      "sha256": "616c73283fffbb2f00413b900197073e3f2a494b1b400354e5bd139109e70d74"
+    },
+    {
+      "path": "design/evidence/source-identity.json",
+      "bytes": 1855,
+      "sha256": "55a12bf63625478cebba59afc0269f1a7da9d5aeb0e10efad4da4fe7577360b4"
+    },
+    {
+      "path": "design/evidence/step-datum-check.json",
+      "bytes": 79379,
+      "sha256": "018b73e6e7ed5e2d2df91f674aeb2e4232e125124b55da281296e4897482068b"
+    },
+    {
+      "path": "design/evidence/thermal-insulation-review.md",
+      "bytes": 13470,
+      "sha256": "d551110c30d2b1796798655ebf85456866294bce79eca48df9e83b5a0b7cb9a4"
+    },
+    {
+      "path": "design/evidence/thermal-sensitivity.json",
+      "bytes": 956,
+      "sha256": "d2e49e099398f1197eaddbe6d50b111de9fc05c42956114294080ac733497499"
+    },
+    {
+      "path": "design/evidence/visual-qa.json",
+      "bytes": 618,
+      "sha256": "2605bc4b366c4f85db0714cfab661d605a4afe8b6d36aec2514e8cd7647c2648"
+    },
+    {
+      "path": "design/source/build_drawing_pack.py",
+      "bytes": 12950,
+      "sha256": "f4a09363a7429e6a27f849fced18c3aa30e8b7d0cc46137b577b428c5c174f9b"
+    },
+    {
+      "path": "design/source/design.json",
+      "bytes": 8969,
+      "sha256": "0f0beae2df12ed8f1b3b82b192899e27d22e209241e310149830214cde97cfff"
+    },
+    {
+      "path": "design/source/generate_design.py",
+      "bytes": 35570,
+      "sha256": "b469a116a341a32e63139c3c4fcbc7d9e1dd232a77b4840322aae517a16cc1d0"
+    },
+    {
+      "path": "preview/PD15-Cooler-A1-3D-Preview.html",
+      "bytes": 2269089,
+      "sha256": "543ad507372f6b73e31323f7cd98a59a5cf6f0dc2f8df96e1dda30dbed8c6c90"
+    },
+    {
+      "path": "preview/README.md",
+      "bytes": 3921,
+      "sha256": "0a28d81b9dee7c4ab3e3e33f50a59198279b8cffe31d86d84eba3b46f7ddd84e"
+    },
+    {
+      "path": "preview/SHA256SUMS.txt",
+      "bytes": 1959,
+      "sha256": "b799d154c3a644ef6b59edcc9c2d755abb7c63bd26f75e878f7b622fc7c9d8d6"
+    },
+    {
+      "path": "preview/build-receipt.json",
+      "bytes": 1097,
+      "sha256": "3e46ae5212601190ef203ae27759ff1b1cda45191354568cc4cebb4d31b83861"
+    },
+    {
+      "path": "preview/evidence/browser-render-review.json",
+      "bytes": 1231,
+      "sha256": "ef350b72596f74a19707c5ae62de4978f5cc9b7190646a9308fecd28a873115a"
+    },
+    {
+      "path": "preview/evidence/independent-scene-review.json",
+      "bytes": 15900,
+      "sha256": "5a8c4b86e83abbb2952e35e12d032671700c98c5d99f219bb1366ea79252eb3b"
+    },
+    {
+      "path": "preview/evidence/visual-inspection.md",
+      "bytes": 1379,
+      "sha256": "7598e2f67e9fe3edb766b9b6e2c21ca17ad5f972106700f69115651d5f49d025"
+    },
+    {
+      "path": "preview/generation-report.json",
+      "bytes": 54800,
+      "sha256": "906ebf29c15ac3dba703fa69497adef3bf0b44980365a09f7d144f68e805cf10"
+    },
+    {
+      "path": "preview/images/assembled.png",
+      "bytes": 229844,
+      "sha256": "78fe3c1d3e4685350c69d9e2c24d8d967758d957615e1c4601337ddecf053cfd"
+    },
+    {
+      "path": "preview/images/exploded-labeled.png",
+      "bytes": 235016,
+      "sha256": "8daa4c847684285dc6edba6f0bdc5f102b297c317526c123491ab8d783f48cd7"
+    },
+    {
+      "path": "preview/images/exploded.png",
+      "bytes": 211178,
+      "sha256": "6dcb93c8a7337524059195585709805ea409c0d6008590908ed29872f1c5ea3e"
+    },
+    {
+      "path": "preview/images/front.png",
+      "bytes": 195910,
+      "sha256": "805082ae3acf362c6ae6b5d490711da28a380b8a3881dc4539a1789fd78eea07"
+    },
+    {
+      "path": "preview/images/rear.png",
+      "bytes": 144303,
+      "sha256": "55bd35f7a92ca1a98a35d3d11df14757209e1f5d6f63fdc5e2f249fbde2700b1"
+    },
+    {
+      "path": "preview/images/transparent-plate.png",
+      "bytes": 223287,
+      "sha256": "b3a7e06c56b5a54ed22a5cd937c6bd8982c433900c7129dcf2e26dbc09b3d18a"
+    },
+    {
+      "path": "preview/images/viewer-desktop.png",
+      "bytes": 352004,
+      "sha256": "1b55f641cfac4599a4454ad2458f692658944143426b2ea39cd6b3d61b125c9b"
+    },
+    {
+      "path": "preview/images/viewer-mobile.png",
+      "bytes": 198046,
+      "sha256": "f9bf2c40cd5fe8095ec29db5dbaba22e5f79167ff6958ca391dff3ffbf0f9807"
+    },
+    {
+      "path": "preview/scene.json",
+      "bytes": 6521660,
+      "sha256": "58bec6cff429127912de6e1059c03bff9b527f7211d863f1000817ed53db52af"
+    },
+    {
+      "path": "preview/source/build_scene.py",
+      "bytes": 20958,
+      "sha256": "42877ff0de6130be7e1c9475ea6b17f3d0b3383fcb5f2cd6535c4109c66c12ba"
+    },
+    {
+      "path": "preview/source/build_viewer.mjs",
+      "bytes": 3334,
+      "sha256": "622044b5dd1065bc72d81ae8b0987bd5ffe2ac16b49aab9d6fa1e3b359da2a6c"
+    },
+    {
+      "path": "preview/source/capture_preview.mjs",
+      "bytes": 4496,
+      "sha256": "58073f8231e5769366dc497c117143f4175311d435e9784f79d14514526ebc0c"
+    },
+    {
+      "path": "preview/source/index.html",
+      "bytes": 3512,
+      "sha256": "88b354fffae6106b7c55e6f68b0fffae4bb23a8bd23fbd87f83cd92b1a491727"
+    },
+    {
+      "path": "preview/source/viewer.css",
+      "bytes": 6120,
+      "sha256": "5fb5ebca8079bb1c557d211a70bd6e5580c82f2888cfd1db2014788952f14deb"
+    },
+    {
+      "path": "preview/source/viewer.js",
+      "bytes": 14605,
+      "sha256": "c54e6fca581491a4e7390c23f7b0120c01c975a9f4818081e6700f6dfa9f8d01"
+    },
+    {
+      "path": "verify_resources.py",
+      "bytes": 3587,
+      "sha256": "0c781d5d24c854a086100a43bd8112a38484001e0771bf894aa0bdfac67bff35"
+    }
+  ]
+}

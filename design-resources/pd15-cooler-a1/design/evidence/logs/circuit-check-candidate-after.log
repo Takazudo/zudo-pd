@@ -1,0 +1,16 @@
+Scope: all 4 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+. prepare$ lefthook install --reset-hooks-path
+. prepare: sync hooks: ✔️(pre-commit, pre-push)
+. prepare: Done
+Done in 5.1s using pnpm v11.25.0
+$ pnpm circuit:project-check && zudo-circuit-doc validate
+$ python3 .claude/skills/component-spec-audit/scripts/validate.py --strict && python3 .claude/skills/circuit-spec-integration/scripts/check_forward_tests.py --strict
+PASS: component-spec contract; mode=strict; 133 lines; 24 candidates; 43 bundles; offline=True; refreshed=none
+PASS: mode=strict; 6 integration cases; 9 negative routes
+SCOPE: inventory provider=led-generator-v1; placements bound to 5 generator specs (133 lines, 467 placements, 17 exclusions); pin-asset check performed; fit=placement
+SCOPE: candidates: 24 audited candidate records in 12 owners (excluded from placements, CAD binding, routing and publication)
+PASS: component-spec contract; 133 lines; offline=True; refreshed=none

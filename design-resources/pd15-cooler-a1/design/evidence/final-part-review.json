@@ -1,0 +1,277 @@
+{
+  "review_status": "SUPPLEMENTAL PART/ASSEMBLY GEOMETRY REVIEW COMPLETE; NATIVE AND PHYSICAL QUALIFICATION PENDING",
+  "input_sha256": {
+    "PD15-Cooler-A1/source/design.json": "0f0beae2df12ed8f1b3b82b192899e27d22e209241e310149830214cde97cfff",
+    "PD15-Cooler-A1/cad/PD15-plate-A1.step": "b8cd355ca293f896285bc458d3321da0acddf3b1063cb59d0573f3cdac29bb03",
+    "PD15-Cooler-A1/cad/PD15-CS-A1.step": "5117bfd9e1c53d662355be8a2f86be88629a9c340bb8732358223d86612e394e",
+    "PD15-Cooler-A1/cad/PD15-plate-A1.dxf": "c044b0cec6d8434436e528f15736d3765437832d506a6f83fb5701f0a00468ed",
+    "PD15-Cooler-A1/cad/PD15-pad-contact-map-A1.dxf": "3831f79e527709205e9522e7d9a2e960646f01f8b782e103c4f796fcfb3e9ef5",
+    "PD15-Cooler-A1/cad/PCB-and-plate-hole-table.csv": "eb6258d7a31a1dc4ef16cc46738d266a4d2c1a6f05b5abc930e6afe23fb40277",
+    "PD15-Cooler-A1/cad/Pad-contact-table.csv": "328e1b693a161636b38fb4c8209e3226b66a477c396b4373de3765840a5b9e6f"
+  },
+  "plate_step_valid": true,
+  "plate_step_bounds": [
+    -2.22044604925e-16,
+    -2.22044604925e-16,
+    0.0,
+    94.0,
+    83.0,
+    3.0
+  ],
+  "plate_volume_mm3": 20971.577005104642,
+  "plate_analytic_area_mm2": 6990.526431514004,
+  "stop_step_valid": true,
+  "stop_step_bounds": [
+    -2.25,
+    -2.25,
+    -1.3,
+    2.25,
+    2.25,
+    1.2
+  ],
+  "stop_volume_mm3": 17.58663567479614,
+  "DXF_units": "mm",
+  "DXF_bounds": [
+    0.0,
+    0.0,
+    94.0,
+    83.0
+  ],
+  "DXF_mount_and_witness_circles_match_design": true,
+  "CSV_coordinate_mapping_matches": true,
+  "plate_contact_face": "STEP +Z / z=thickness, assembled translation (8,-84,-PCBthickness-stopheight-platethickness)",
+  "plate_installed_bounds_mm": [
+    8.0,
+    -84.0,
+    -5.8,
+    102.0,
+    -1.0,
+    -2.8
+  ],
+  "all_fitted_models_considered": 98,
+  "models_requiring_exact_tail_solid_intersection": [
+    {
+      "reference": "J6",
+      "intersection_volume_mm3": 0.0,
+      "basis": "Actual current STEP model with full saved transform; native receipt bounds cross-check was independent earlier"
+    },
+    {
+      "reference": "J5",
+      "intersection_volume_mm3": 0.0,
+      "basis": "Actual current STEP model with full saved transform; native receipt bounds cross-check was independent earlier"
+    },
+    {
+      "reference": "J10",
+      "intersection_volume_mm3": 0.0,
+      "basis": "Actual current STEP model with full saved transform; native receipt bounds cross-check was independent earlier"
+    },
+    {
+      "reference": "J11",
+      "intersection_volume_mm3": 0.0,
+      "basis": "Actual current STEP model with full saved transform; native receipt bounds cross-check was independent earlier"
+    },
+    {
+      "reference": "J7",
+      "intersection_volume_mm3": 0.0,
+      "basis": "Actual current STEP model with full saved transform; native receipt bounds cross-check was independent earlier"
+    }
+  ],
+  "through_hole_projected_reliefs": [
+    {
+      "reference": "J5",
+      "pad_count": 6,
+      "copper_pad_edge_clearance_mm": 2.1000000000000014,
+      "pad_plus_1mm_project_fillets_clearance_mm": 1.1000000000000014,
+      "tail_axial_length_for_through_relief": "Unbounded in this projected clearance screen; assumed extra1mm fillet spread is not a measured joint tolerance"
+    },
+    {
+      "reference": "J6",
+      "pad_count": 2,
+      "copper_pad_edge_clearance_mm": 2.3000000000000007,
+      "pad_plus_1mm_project_fillets_clearance_mm": 1.3000000000000007,
+      "tail_axial_length_for_through_relief": "Unbounded in this projected clearance screen; assumed extra1mm fillet spread is not a measured joint tolerance"
+    },
+    {
+      "reference": "J7",
+      "pad_count": 2,
+      "copper_pad_edge_clearance_mm": 2.3000000000000007,
+      "pad_plus_1mm_project_fillets_clearance_mm": 1.3000000000000007,
+      "tail_axial_length_for_through_relief": "Unbounded in this projected clearance screen; assumed extra1mm fillet spread is not a measured joint tolerance"
+    },
+    {
+      "reference": "J10",
+      "pad_count": 16,
+      "copper_pad_edge_clearance_mm": 2.0999999999999943,
+      "pad_plus_1mm_project_fillets_clearance_mm": 1.0999999999999943,
+      "tail_axial_length_for_through_relief": "Unbounded in this projected clearance screen; assumed extra1mm fillet spread is not a measured joint tolerance"
+    },
+    {
+      "reference": "J11",
+      "pad_count": 16,
+      "copper_pad_edge_clearance_mm": 2.0999999999999943,
+      "pad_plus_1mm_project_fillets_clearance_mm": 1.0999999999999943,
+      "tail_axial_length_for_through_relief": "Unbounded in this projected clearance screen; assumed extra1mm fillet spread is not a measured joint tolerance"
+    }
+  ],
+  "existing_head_envelopes": [
+    {
+      "ref": "H4",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.0
+    },
+    {
+      "ref": "H7",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.0
+    },
+    {
+      "ref": "H6",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.0
+    },
+    {
+      "ref": "H5",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.0
+    },
+    {
+      "ref": "H2",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.5
+    },
+    {
+      "ref": "H3",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.999990587619149
+    },
+    {
+      "ref": "H1",
+      "assumed_diameter_mm": 6,
+      "assumed_height_mm": 3,
+      "intersection_volume_mm3": 0.0,
+      "projected_edge_clearance_mm": 1.5
+    }
+  ],
+  "stop_seats_nominal": [
+    {
+      "ref": "H8",
+      "installed_stop_bounds_mm": [
+        12.75,
+        -23.75,
+        -2.8000000000000003,
+        17.25,
+        -19.25,
+        -0.2999999999999998
+      ],
+      "stop_plate_intersection_volume_mm3": 0.0,
+      "sharp_nominal_flange_outside_plate_mm2": 0.0,
+      "nominal_external_edge_clearance_mm": 4.75,
+      "note": "Finish/relative-registration tolerance screen recorded separately; no assumption that sharp nominal fit proves full bearing."
+    },
+    {
+      "ref": "H9",
+      "installed_stop_bounds_mm": [
+        74.75,
+        -6.25,
+        -2.8000000000000003,
+        79.25,
+        -1.75,
+        -0.2999999999999998
+      ],
+      "stop_plate_intersection_volume_mm3": 0.0,
+      "sharp_nominal_flange_outside_plate_mm2": 0.0,
+      "nominal_external_edge_clearance_mm": 0.75,
+      "note": "Finish/relative-registration tolerance screen recorded separately; no assumption that sharp nominal fit proves full bearing."
+    },
+    {
+      "ref": "H10",
+      "installed_stop_bounds_mm": [
+        9.25,
+        -82.75,
+        -2.8000000000000003,
+        13.75,
+        -78.25,
+        -0.2999999999999998
+      ],
+      "stop_plate_intersection_volume_mm3": 0.0,
+      "sharp_nominal_flange_outside_plate_mm2": 0.0,
+      "nominal_external_edge_clearance_mm": 1.25,
+      "note": "Finish/relative-registration tolerance screen recorded separately; no assumption that sharp nominal fit proves full bearing."
+    },
+    {
+      "ref": "H11",
+      "installed_stop_bounds_mm": [
+        96.65,
+        -82.75,
+        -2.8000000000000003,
+        101.15,
+        -78.25,
+        -0.2999999999999998
+      ],
+      "stop_plate_intersection_volume_mm3": 0.0,
+      "sharp_nominal_flange_outside_plate_mm2": 0.0,
+      "nominal_external_edge_clearance_mm": 0.8499999999999943,
+      "note": "Finish/relative-registration tolerance screen recorded separately; no assumption that sharp nominal fit proves full bearing."
+    }
+  ],
+  "pad_lands": [
+    {
+      "id": "P6",
+      "center_mm": [
+        70.444,
+        16
+      ],
+      "nominal_plate_edge_margin_mm": 1.0,
+      "remaining_after_0_75mm_total_design_margin_mm": 0.25,
+      "area_outside_plate_mm2": 0.0
+    },
+    {
+      "id": "P7",
+      "center_mm": [
+        73.444,
+        34
+      ],
+      "nominal_plate_edge_margin_mm": 1.5,
+      "remaining_after_0_75mm_total_design_margin_mm": 0.75,
+      "area_outside_plate_mm2": 0.0
+    },
+    {
+      "id": "P8",
+      "center_mm": [
+        73.444,
+        59.5
+      ],
+      "nominal_plate_edge_margin_mm": 1.0,
+      "remaining_after_0_75mm_total_design_margin_mm": 0.25,
+      "area_outside_plate_mm2": 0.0
+    },
+    {
+      "id": "P4",
+      "center_mm": [
+        18.34,
+        60
+      ],
+      "nominal_plate_edge_margin_mm": 1.0,
+      "remaining_after_0_75mm_total_design_margin_mm": 0.25,
+      "area_outside_plate_mm2": 0.0
+    }
+  ],
+  "limits": [
+    "Fresh KiCad10 refill/DRC/full native assembly unavailable; these checks use current exported custom-part STEP, current component STEP, and exact geometry extraction.",
+    "1mm fillet inflation and existinghead\u00d86x3 are explicit screen assumptions; physical joint/head inspection remains.",
+    "Part STEP/DXF are sharp nominal outlines. Edge breaks, surface roughness, flatness, material and PEEK properties are specifications, not demonstrated manufacturing results.",
+    "Relative plate/stop registration and toleranced seat land require the final explicit design constraint; nominal no-overlap alone is insufficient."
+  ]
+}

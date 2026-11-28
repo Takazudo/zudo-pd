@@ -1,0 +1,56 @@
+/* Layout and control patterns adapted from the repository enclosure viewer. */
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #25332e; background: #f7f8f2; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.05rem 1.4rem; border-bottom: 1px solid #d6dbd1; background: #fafbf6; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .64rem; font-weight: 700; color: #5c7567; margin: 0 0 .26rem; }
+h1 { font-size: 1.38rem; font-weight: 650; letter-spacing: -.03em; margin: 0; }
+h1 span { font-weight: 400; color: #7c887d; }
+.subtitle { margin: .28rem 0 0; color: #667568; font-size: .77rem; }
+.badge { padding: .38rem .65rem; border: 1px solid #c4cfbf; border-radius: 999px; font-size: .65rem; font-weight: 650; letter-spacing: .05em; white-space: nowrap; }
+main { display: grid; grid-template-columns: minmax(0,1fr) 17.5rem; min-height: calc(100vh - 96px); }
+.stage { position: relative; min-width: 0; min-height: 640px; background: #e8e9e3; overflow: hidden; }
+#viewport { position: absolute; inset: 0; touch-action: none; outline-offset: -4px; }
+canvas { width: 100%; height: 100%; display: block; }
+.viewbar { position: absolute; z-index: 3; top: 1.15rem; left: 1.2rem; right: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; pointer-events: none; }
+.viewbar > * { pointer-events: auto; }
+.buttons { display: flex; flex-wrap: wrap; gap: .3rem; }
+button, select { font: inherit; font-size: .74rem; color: #46564a; border: 1px solid #bec9b9; background: rgba(251,252,247,.94); border-radius: .4rem; padding: .55rem .75rem; min-height: 2.3rem; cursor: pointer; }
+button:hover { background: #e0e9db; border-color: #99ac94; }
+button[aria-pressed="true"] { background: #315d4a; color: #fff; border-color: #315d4a; }
+button:focus-visible, input:focus-visible, #viewport:focus-visible { outline: 2px solid #367d59; outline-offset: 3px; }
+#fit { padding-inline: .65rem; }
+.stage-footer { position: absolute; z-index: 2; bottom: 1.1rem; left: 1.25rem; right: 1.25rem; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+.stage-footer p { font-size: .69rem; color: #58685a; line-height: 1.6; margin: 0; }
+#view-caption { font-weight: 600; color: #354d3e; }
+.gesture { text-align: right; }
+aside { border-left: 1px solid #cfd7c9; background: #f8f9f3; padding: 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+aside section { display: flex; flex-direction: column; gap: .65rem; }
+aside section + section { border-top: 1px solid #dce2d6; padding-top: 1.05rem; }
+h2 { margin: 0; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #58705d; }
+label { font-size: .78rem; }
+label output { float: right; color: #315d4a; font-variant-numeric: tabular-nums; font-weight: 650; }
+input[type="range"] { width: 100%; accent-color: #315d4a; cursor: pointer; margin: .1rem 0; }
+.segmented { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; }
+.segmented button { padding: .5rem .2rem; font-size: .7rem; }
+.check { display: flex; align-items: center; gap: .55rem; min-height: 1.65rem; cursor: pointer; }
+.check input { accent-color: #315d4a; width: .95rem; height: .95rem; margin: 0; }
+#group-controls { display: grid; gap: .25rem; }
+.note { font-size: .7rem; line-height: 1.65; color: #687566; margin: 0; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .35rem; font-size: .68rem; color: #596b5a; }
+.legend span { display: flex; align-items: center; gap: .4rem; }
+.swatch { width: .65rem; height: .65rem; border-radius: .2rem; border: 1px solid rgba(0,0,0,.13); display: inline-block; }
+.notice { font-size: .69rem; line-height: 1.65; color: #61715f; padding: .8rem; background: #edf1e6; border: 1px solid #dce5d4; border-radius: .4rem; margin-top: auto; }
+.notice strong { display: block; color: #40553e; font-weight: 650; margin-bottom: .22rem; }
+#loading { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%,-50%); padding: .9rem 1.25rem; border-radius: .5rem; background: #fafbf6; box-shadow: 0 8px 40px #30402f18; font-size: .8rem; }
+#loading[hidden] { display: none; }
+#labels { position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
+.model-label { position: absolute; left: 0; top: 0; padding: .28rem .4rem; border-radius: .24rem; background: #faf9e8; color: #465c37; border: 1px solid #9cad7d; font-size: .67rem; font-weight: 700; box-shadow: 0 2px 7px #25332e16; white-space: nowrap; }
+.model-label::after { content: ''; position: absolute; bottom: -.28rem; left: calc(50% - .2rem); width: .4rem; height: .4rem; transform: rotate(45deg); border-right: 1px solid #9cad7d; border-bottom: 1px solid #9cad7d; background: inherit; }
+.model-label-pad { color: #1d6383; background: #eaf6ff; border-color: #83afc4; }
+.model-label-pad::after { border-color: #83afc4; }
+.model-label[hidden] { display: none; }
+noscript { display: block; padding: 2rem; }
+@media (min-width: 1600px) { aside { padding: 1.6rem; } main { grid-template-columns: minmax(0,1fr) 19rem; } }
+@media (max-width: 720px) { header { padding: .9rem 1rem; } h1 { font-size: 1.18rem; } main { grid-template-columns: minmax(0,1fr); min-height: 0; } .stage { min-height: 68vh; } aside { border-left: 0; border-top: 1px solid #cfd7c9; padding: 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; } aside section + section { padding-top: 0; border-top: 0; } .notice { grid-column: 1/-1; } .viewbar { top: .7rem; left: .7rem; right: .7rem; } button { padding: .5rem .55rem; } .stage-footer { bottom: .65rem; left: .8rem; right: .8rem; } .gesture { display: none; } .badge { font-size: .57rem; } }
+@media (max-width: 390px) { aside { grid-template-columns: 1fr; } .notice { grid-column: auto; } .subtitle { font-size: .7rem; } .badge { display: none; } }

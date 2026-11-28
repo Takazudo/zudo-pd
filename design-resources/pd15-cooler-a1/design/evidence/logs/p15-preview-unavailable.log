@@ -1,0 +1,14 @@
+Installed 39 packages in 18ms
+Traceback (most recent call last):
+  File "/workspace/scratch/f9d19db4e08b/zudo-pd/scripts/pcb/export-assembly-preview.py", line 405, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/f9d19db4e08b/zudo-pd/scripts/pcb/export-assembly-preview.py", line 297, in main
+    command([args.kicad_python,ROOT/'scripts/pcb/verify-board-b.py',b_pcb,'--project-dir',project,'--output',output/'mechanical-check.json'])
+  File "/workspace/scratch/f9d19db4e08b/zudo-pd/scripts/pcb/export-assembly-preview.py", line 74, in command
+    require(result.returncode==0,'Command failed: '+result.stdout+result.stderr)
+  File "/workspace/scratch/f9d19db4e08b/zudo-pd/scripts/pcb/export-assembly-preview.py", line 37, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Command failed: Unable to access the X Display, is $DISPLAY set properly?
+
