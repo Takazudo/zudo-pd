@@ -1,0 +1,345 @@
+{
+ "record": "D2 routed-parasitic resistance corners on the upper-edge PCB (CALCULATED from saved copper with the review-20261120 method; not simulated here, not measured)",
+ "inputs_sha256": {
+  "boards/board-b20-draft/board-b20-draft.kicad_pcb": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
+  "manufacturing/verification/pd20-b20-upper-edge-20261128/d2/loop-resistance.txt": "3e44a69c9c1d37fb15a67c73cfc7bb5d708039985cfef8afd78bf1b235e93638",
+  "manufacturing/verification/pd20-native-d2-layout-20261114/review-20261120/sensitivity.py": "48f2384c8aeb26f7b1fa264b4bd29bc3900d21a6b493cd7365e2545479932100",
+  "manufacturing/verification/pd20-native-d2-layout-20261114/loop-resistance.py": "ccb52d2b01cd1bcc7e3c587aebb8973fba30cdee33e407bdd2f584f669da3e25"
+ },
+ "assumptions": {
+  "board_hot_c": 85.0,
+  "board_cold_c": 0.0,
+  "cu_tcr_per_k": 0.00393,
+  "via_plating_m": 1.8e-05,
+  "in1_spreading_factor_PA": 3.0,
+  "rds_on_hot_factor_PA": 2.0
+ },
+ "geometry": {
+  "in1_thickness_mm": 0.0175,
+  "pulse_nets": {
+   "P12_DX": {
+    "segments": 2,
+    "vias": 0,
+    "r_20c_ohm": 0.0009964994576723352
+   },
+   "P5_DX": {
+    "segments": 2,
+    "vias": 0,
+    "r_20c_ohm": 0.0014665370845227484
+   },
+   "M12_DX": {
+    "segments": 1,
+    "vias": 0,
+    "r_20c_ohm": 0.00019657142857142906
+   },
+   "M12_DXA": {
+    "segments": 1,
+    "vias": 0,
+    "r_20c_ohm": 0.00022933333333333426
+   },
+   "M12_DXB": {
+    "segments": 1,
+    "vias": 0,
+    "r_20c_ohm": 0.00022933333333333426
+   }
+  },
+  "gnd": {
+   "+12": {
+    "source": "Q51",
+    "vias": 5,
+    "via_xy": [
+     [
+      15.6,
+      74.95
+     ],
+     [
+      15.9,
+      77.0
+     ],
+     [
+      12.7,
+      77.25
+     ],
+     [
+      16.55,
+      77.05
+     ],
+     [
+      16.8,
+      77.65
+     ]
+    ],
+    "r_vias_20c_ohm": 0.00032444029880658966,
+    "in1_spreading": {
+     "near": {
+      "r_20c_ohm": 0.004205910401842387,
+      "distance_mm": 27.585461750712096,
+      "pin": "J6.1"
+     },
+     "J10": {
+      "r_20c_ohm": 0.004309903040834066,
+      "distance_mm": 27.297860722041943,
+      "pin": "J10.8"
+     },
+     "J11": {
+      "r_20c_ohm": 0.005157034070741532,
+      "distance_mm": 67.31578715279201,
+      "pin": "J11.8"
+     }
+    }
+   },
+   "+5": {
+    "source": "Q52",
+    "vias": 8,
+    "via_xy": [
+     [
+      8.05,
+      82.15
+     ],
+     [
+      7.5,
+      82.5
+     ],
+     [
+      9.1,
+      82.7
+     ],
+     [
+      7.5,
+      79.5
+     ],
+     [
+      8.6,
+      81.7
+     ],
+     [
+      8.1,
+      80.7
+     ],
+     [
+      10.5,
+      82.5
+     ],
+     [
+      9.7,
+      81.75
+     ]
+    ],
+    "r_vias_20c_ohm": 0.00020277518675411853,
+    "in1_spreading": {
+     "near": {
+      "r_20c_ohm": 0.004321179225812913,
+      "distance_mm": 31.19018648248997,
+      "pin": "J6.1"
+     },
+     "J10": {
+      "r_20c_ohm": 0.004540144171725015,
+      "distance_mm": 34.887257814458565,
+      "pin": "J10.8"
+     },
+     "J11": {
+      "r_20c_ohm": 0.005252612767518829,
+      "distance_mm": 74.53213070758477,
+      "pin": "J11.8"
+     }
+    }
+   },
+   "-12": {
+    "source": "R76",
+    "vias": 4,
+    "via_xy": [
+     [
+      22.55,
+      -4.3
+     ],
+     [
+      22.45,
+      -8.6
+     ],
+     [
+      24.8,
+      -4.35
+     ],
+     [
+      24.8,
+      -8.65
+     ]
+    ],
+    "r_vias_20c_ohm": 0.00040555037350823705,
+    "in1_spreading": {
+     "near": {
+      "r_20c_ohm": 0.004925733669621117,
+      "distance_mm": 59.39640330019992,
+      "pin": "J6.1"
+     },
+     "J10": {
+      "r_20c_ohm": 0.005322118782463705,
+      "distance_mm": 80.26120498098692,
+      "pin": "J10.7"
+     },
+     "J11": {
+      "r_20c_ohm": 0.005508125673401093,
+      "distance_mm": 97.85333425591587,
+      "pin": "J11.7"
+     }
+    }
+   }
+  }
+ },
+ "loop_copper_20c_ohm": {
+  "+12": {
+   "near": 0.0038,
+   "J10": 0.022600000000000002,
+   "J11": 0.0432
+  },
+  "+5": {
+   "near": 0.0011,
+   "J10": 0.0261,
+   "J11": 0.0603
+  },
+  "-12": {
+   "near": 0.0471,
+   "J10": 0.0743,
+   "J11": 0.09509999999999999
+  }
+ },
+ "resistance_corners": {
+  "+12": {
+   "switch_min_ohm": 0.4940625,
+   "switch_nom_ohm": 0.5,
+   "switch_max_ohm": 0.5397010552441347,
+   "parts": {
+    "wsl_max": 0.50725,
+    "wsl_min": 0.4940625,
+    "rds_hot": 0.0312,
+    "pulse_cu_hot": 0.0012510552441347333
+   },
+   "bank_side_hot_ohm": {
+    "near": 0.010458338787129757,
+    "J10": 0.034191356345751864,
+    "J11": 0.06111715699724919
+   },
+   "worst_total_ohm": 0.6008182122413839,
+   "worst_increase_pct": 20.163642448276775,
+   "best_decrease_pct": 1.187499999999997
+  },
+  "+5": {
+   "switch_min_ohm": 0.4940625,
+   "switch_nom_ohm": 0.5,
+   "switch_max_ohm": 0.5402911639827641,
+   "parts": {
+    "wsl_max": 0.50725,
+    "wsl_min": 0.4940625,
+    "rds_hot": 0.0312,
+    "pulse_cu_hot": 0.0018411639827640843
+   },
+   "bank_side_hot_ohm": {
+    "near": 0.007060593567257281,
+    "J10": 0.03872174310860263,
+    "J11": 0.08255260180719196
+   },
+   "worst_total_ohm": 0.622843765789956,
+   "worst_increase_pct": 24.568753157991207,
+   "best_decrease_pct": 1.187499999999997
+  },
+  "-12": {
+   "switch_min_ohm": 1.4821875,
+   "switch_nom_ohm": 1.5,
+   "switch_max_ohm": 1.5537726186666665,
+   "parts": {
+    "wsl_max": 1.52175,
+    "wsl_min": 1.4821875,
+    "rds_hot": 0.0312,
+    "pulse_cu_hot": 0.0008226186666666696
+   },
+   "bank_side_hot_ohm": {
+    "near": 0.06582485555194675,
+    "J10": 0.10047073724186499,
+    "J11": 0.1268176195930923
+   },
+   "worst_total_ohm": 1.6805902382597588,
+   "worst_increase_pct": 12.039349217317262,
+   "best_decrease_pct": 1.187499999999997
+  }
+ },
+ "comparison_with_review_20261120": {
+  "+12": {
+   "switch_max_ohm": {
+    "previous": 0.5390155503333334,
+    "upper_edge": 0.5397010552441347
+   },
+   "worst_total_ohm": {
+    "previous": 0.6004211023897688,
+    "upper_edge": 0.6008182122413839
+   },
+   "worst_increase_pct": {
+    "previous": 20.08422047795375,
+    "upper_edge": 20.163642448276775
+   },
+   "bank_side_hot_ohm": {
+    "previous": {
+     "near": 0.01042502608617363,
+     "J10": 0.03469929013242719,
+     "J11": 0.06140555205643538
+    },
+    "upper_edge": {
+     "near": 0.010458338787129757,
+     "J10": 0.034191356345751864,
+     "J11": 0.06111715699724919
+    }
+   }
+  },
+  "+5": {
+   "switch_max_ohm": {
+    "previous": 0.5390155503333334,
+    "upper_edge": 0.5402911639827641
+   },
+   "worst_total_ohm": {
+    "previous": 0.6211727730046992,
+    "upper_edge": 0.622843765789956
+   },
+   "worst_increase_pct": {
+    "previous": 24.234554600939838,
+    "upper_edge": 24.568753157991207
+   },
+   "bank_side_hot_ohm": {
+    "previous": {
+     "near": 0.006409631481319552,
+     "J10": 0.03828475821732643,
+     "J11": 0.08215722267136587
+    },
+    "upper_edge": {
+     "near": 0.007060593567257281,
+     "J10": 0.03872174310860263,
+     "J11": 0.08255260180719196
+    }
+   }
+  },
+  "-12": {
+   "switch_max_ohm": {
+    "previous": 1.5546209441666665,
+    "upper_edge": 1.5537726186666665
+   },
+   "worst_total_ohm": {
+    "previous": 1.6643789512973992,
+    "upper_edge": 1.6805902382597588
+   },
+   "worst_increase_pct": {
+    "previous": 10.958596753159956,
+    "upper_edge": 12.039349217317262
+   },
+   "bank_side_hot_ohm": {
+    "previous": {
+     "near": 0.049436543888214536,
+     "J10": 0.08357924992366512,
+     "J11": 0.1097580071307326
+    },
+    "upper_edge": {
+     "near": 0.06582485555194675,
+     "J10": 0.10047073724186499,
+     "J11": 0.1268176195930923
+    }
+   }
+  }
+ }
+}

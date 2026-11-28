@@ -1,16 +1,17 @@
 {
   "board": "board-b20-draft",
+  "contract": "boards/board-b20-draft/mechanical.json",
   "size_mm": [
     110,
-    85
+    95
   ],
-  "component_count": 274,
+  "component_count": 298,
   "schematic_pad_identity": "PASS",
   "outline_mm": [
-    0.0,
-    0.0,
-    110.0,
-    85.0
+    0,
+    -10,
+    110,
+    85
   ],
   "pd_mating": [
     {
@@ -68,7 +69,24 @@
       "board_b20_net": "GND"
     }
   ],
-  "corner_supports": "PASS",
+  "corner_supports": {
+    "H4": [
+      106,
+      -6
+    ],
+    "H5": [
+      4,
+      81
+    ],
+    "H6": [
+      106,
+      81
+    ],
+    "H7": [
+      4,
+      -6
+    ]
+  },
   "terminal_blocks": [
     {
       "reference": "J6",
@@ -99,7 +117,7 @@
       "pad": "P1.1",
       "center_mm": [
         56.19,
-        1.8
+        -8.199999
       ],
       "net": null
     },
@@ -107,7 +125,7 @@
       "pad": "P1.2",
       "center_mm": [
         58.73,
-        1.8
+        -8.199999
       ],
       "net": "PDOK"
     },
@@ -115,7 +133,7 @@
       "pad": "P1.3",
       "center_mm": [
         61.27,
-        1.8
+        -8.199999
       ],
       "net": "GND"
     },
@@ -123,7 +141,7 @@
       "pad": "P1.4",
       "center_mm": [
         63.81,
-        1.8
+        -8.199999
       ],
       "net": null
     },
@@ -131,7 +149,7 @@
       "pad": "TP3.1",
       "center_mm": [
         66.349999,
-        1.8
+        -8.199999
       ],
       "net": "P12_PRE"
     },
@@ -139,7 +157,7 @@
       "pad": "TP4.1",
       "center_mm": [
         68.89,
-        1.8
+        -8.199999
       ],
       "net": "P5_PRE"
     },
@@ -147,7 +165,7 @@
       "pad": "TP5.1",
       "center_mm": [
         71.43,
-        1.8
+        -8.199999
       ],
       "net": "M12_PRE"
     }
@@ -242,6 +260,18 @@
       "mirrored": true
     }
   ],
+  "front_only_population": {
+    "fitted": 298,
+    "front": 298,
+    "rear": 0,
+    "bom_placements": 294,
+    "bom_excluded_bare_pads": [
+      "P1",
+      "TP3",
+      "TP4",
+      "TP5"
+    ]
+  },
   "physical_stack_and_cable_fit": "NOT MEASURED",
   "errors": [],
   "status": "PASS"

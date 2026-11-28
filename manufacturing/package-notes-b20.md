@@ -14,16 +14,19 @@ Links below resolve inside an export of this pair. Repository documents are name
   `boards/board-p/r3-draft/independent-review.md`, with corrective work and source-bound native receipts beside it.
   Use the actual export revision's DRC/parity and layout dispositions; a historical clean DRC is not current
   acceptance. It is a two-sided board (Standard PCBA, double side).
-- **B20 is now two-sided too (D2, 2026-11-14).** The D2 discharge network and the swapped Q51/Q52/Q55 and
-  RX12/RX5/R76 lands are on B.Cu. Order it as Standard PCBA, double side, and check every bottom-side rotation in
-  JLC's placement preview. See repository `manufacturing/verification/pd20-native-d2-layout-20261114/README.md`.
+- **B20 is front-only again (2026-11-28, #337).** B20 is 110 × 95 mm: its upper edge grew 10 mm (y = −10 to 85)
+  and the 26 D2 discharge and sequencer parts moved from B.Cu to F.Cu. Every fitted B20 part is on the top side, so
+  B20 is ordered as top-side assembly. H4 / H7 moved to (106, −6) / (4, −6). See repository
+  `manufacturing/verification/pd20-b20-upper-edge-20261128/README.md`; the 2026-11-14 two-sided layout
+  (`manufacturing/verification/pd20-native-d2-layout-20261114/README.md`) is superseded.
 - **No pre-order design hold remains (2026-11-20).** D1–D12 in repository `manufacturing/prototype-order-readiness.md`
   each have a disposition: D1 and D3 meet OSC E21 / E23 in simulation, D2 is the sequenced fast discharge with its
   firing RC retimed on 2026-11-20, and D4–D12 are adopted corrections or prototype dispositions. Their residuals need an
   assembled board (bench T1–T8) or the supplier preview. Electrical acceptance is NOT ESTABLISHED and nothing is
-  measured. Quantity, two-sided assembly settings, bottom-side rotations and via/stencil handling are owner steps in
-  the supplier preview; see `ORDER-SHEET.md` in the release folder.
-- **B20 top-edge probe row.** P1/TP3–TP5 sit at Board B's positions with B20 nets (owner decision 2026-11-04): P1 =
+  measured. Quantity, Board P's two-sided assembly settings, its bottom-side rotations and via/stencil handling on both
+  boards are owner steps in the supplier preview; see `ORDER-SHEET.md` in the release folder.
+- **B20 top-edge probe row.** P1/TP3–TP5 keep Board B's x positions, pitch and edge gap, 10 mm higher at y = −8.2 since
+  the 2026-11-28 upper-edge extension, with B20 nets (owner decision 2026-11-04): P1 =
   NC, PDOK, GND, NC (no ATT) and TP3/TP4/TP5 = P12_PRE, P5_PRE, M12_PRE. They are bare copper, outside the BOM and CPL.
   The front and back rail labels are on the board and checked against the J6/J7 pin nets. P1 ordinals and its
   ordered NC/PDOK/GND/NC legend use 1.0 mm text with 0.15 mm strokes. Current Board P J3.4/J3.5 are explicitly
@@ -39,6 +42,9 @@ Links below resolve inside an export of this pair. Repository documents are name
   93–120 °C range spans both rows, while 99–120 °C is maximum-RDS only. Maximum delivered current held indefinitely
   gives 109.0–133.4 / 118.3–146.8 °C (typ/max RDS), close to the 150 °C limit. These are conditioned steady-state
   calculations, not a measured temperature or a 20 ms transient model; require the final report's source binding.
+  Re-derived on the 110 × 95 mm board (2026-11-28) the same screen gives 91.3–109.0 / 97.2–117.4 °C continuous and
+  106.8–130.1 / 115.8–143.1 °C at the held maximum (typ/max RDS). The drop comes only from the larger board area in
+  the uniform-spreading screen; it is not a cooling credit.
 - **Electrical behavior is unmeasured.**
   - Full-load, low-line, thermal and transient behavior: OPEN.
   - The inverter hot loop is 44.4 mm² between pad centres and 47.9–51.4 mm² along the copper. Its inductance is OPEN.
@@ -49,8 +55,9 @@ Links below resolve inside an export of this pair. Repository documents are name
   P back plane and terminal height. The diameter-6 mm support-column screen is a PROJECT assumption; a taller
   support or deliberate floor clearance was needed; `dec-pd20-stack-support-prototype` installs PD20 front face down
   on the 18 mm printed adhesive legs at H4–H7, like PD15. Leg printing and fit are unmeasured.
-- **Current population.** B20 has 294 fitted components in 88 BOM lines, 268 top and 26 bottom; Board P r3 has 44,
-  22 top and 22 bottom. Earlier 269 / 270 / 274 counts are historical.
+- **Current population.** B20 has 294 fitted components in 88 BOM lines, all on the top side; Board P r3 has 44,
+  22 top and 22 bottom. The 2026-11-14 to 2026-11-22 split of 268 top / 26 bottom and the earlier 269 / 270 / 274
+  counts are historical.
 - **Quantity is the owner's decision.** Preparing this package does not place an order. `ORDER-SHEET.md` in the
   release folder prices a labelled two-pair estimate. The settled P15 purchase is separate: exactly two assembled P15
   modules from the frozen P15 package.

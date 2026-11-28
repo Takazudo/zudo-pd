@@ -61,7 +61,7 @@
       10.0,
       15.0
     ],
-    "area_both_faces_m2": 0.0187,
+    "area_both_faces_m2": 0.0209,
     "control_allowance_w": 0.3
   },
   "desk_loss_cases": {
@@ -71,8 +71,8 @@
       "efficiency": 0.9064,
       "input_a_at_19v": 2.415,
       "mean_board_rise_k": [
-        23.0,
-        15.3
+        20.5,
+        13.7
       ],
       "stage_loss_w": {
         "+12": 1.173,
@@ -91,8 +91,8 @@
       "efficiency": 0.8968,
       "input_a_at_19v": 2.441,
       "mean_board_rise_k": [
-        25.6,
-        17.1
+        22.9,
+        15.3
       ],
       "stage_loss_w": {
         "+12": 1.367,
@@ -111,8 +111,8 @@
       "efficiency": 0.9012,
       "input_a_at_19v": 2.884,
       "mean_board_rise_k": [
-        29.0,
-        19.3
+        25.9,
+        17.3
       ],
       "stage_loss_w": {
         "+12": 1.518,
@@ -131,8 +131,8 @@
       "efficiency": 0.89,
       "input_a_at_19v": 2.92,
       "mean_board_rise_k": [
-        32.6,
-        21.8
+        29.2,
+        19.5
       ],
       "stage_loss_w": {
         "+12": 1.784,
@@ -151,8 +151,8 @@
       "efficiency": 0.8993,
       "input_a_at_19v": 3.062,
       "mean_board_rise_k": [
-        31.3,
-        20.9
+        28.0,
+        18.7
       ],
       "stage_loss_w": {
         "+12": 1.642,
@@ -171,8 +171,8 @@
       "efficiency": 0.8877,
       "input_a_at_19v": 3.102,
       "mean_board_rise_k": [
-        35.4,
-        23.6
+        31.7,
+        21.1
       ],
       "stage_loss_w": {
         "+12": 1.935,
@@ -191,8 +191,8 @@
       "efficiency": 0.9181,
       "input_a_at_19v": 1.538,
       "mean_board_rise_k": [
-        12.8,
-        8.5
+        11.4,
+        7.6
       ],
       "stage_loss_w": {
         "+12": 0.697,
@@ -211,8 +211,8 @@
       "efficiency": 0.9122,
       "input_a_at_19v": 1.548,
       "mean_board_rise_k": [
-        13.8,
-        9.2
+        12.3,
+        8.2
       ],
       "stage_loss_w": {
         "+12": 0.798,
@@ -232,21 +232,21 @@
   "source_generator": "scripts/pcb/board-b20/power-report.py",
   "source_generator_sha256": "66b53ed60ce23794219c51996af71deddf69fb1eadac5eeca680b7b8800c4001",
   "thermal_source": "boards/board-b20-draft/thermal-check.json",
-  "thermal_source_sha256": "e44e3583524d2b5fd3ea9faaeb1ce13ebd429927074c87221ee9e65fa516f747",
+  "thermal_source_sha256": "7f2bfe42da9f1af2aebdee269ad73c7c5fb840d8ee1950990be495fce102e028",
   "native_input_binding": {
     "path": "boards/board-b20-draft/report-input-receipt.json",
-    "sha256": "a25112d41c2135e343d7f743fcbe5c8ae93c0ec2b3a932b7c4453fcb23de57fc",
-    "pcb_sha256": "b4de1f6bae5221cd898990edcac0e2899062aa2fcbdc9eed8d0faa80687b53be",
+    "sha256": "c2468ac76c2ceb2a0b8b25c2215100ae4d42088365254eb3d32990afb1fcc132",
+    "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
     "scope": "Native input and calculation freshness only; not current, thermal or electrical qualification"
   },
   "board_p_spec_sha256": "9c6b7772a28de35c5a2af6e3f20a2a1bad4d8a6f837df97403b634ab744dca4a",
   "board_b20_draft_spec_sha256": "4c36a095238d285ce5e1789223a9b8dd16cd648a3eecd485b7be8be70ddb4c31",
   "protection_pcb_source_sha256": {
     "board-p": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f",
-    "board-b20-draft": "b4de1f6bae5221cd898990edcac0e2899062aa2fcbdc9eed8d0faa80687b53be"
+    "board-b20-draft": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
   },
   "actual_filled_copper": {
-    "pcb_sha256": "b4de1f6bae5221cd898990edcac0e2899062aa2fcbdc9eed8d0faa80687b53be",
+    "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
     "negative_zones": [
       {
         "regulator": "U3",
@@ -264,9 +264,9 @@
       }
     ],
     "ground_zone_areas_mm2": {
-      "B.Cu": 5763.288,
-      "F.Cu": 4681.49,
-      "In1.Cu": 8301.027
+      "B.Cu": 7003.738,
+      "F.Cu": 5475.527,
+      "In1.Cu": 9364.71
     }
   },
   "open_qualification": [
