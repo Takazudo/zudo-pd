@@ -137,16 +137,18 @@ def main():
     if args.cooler=='a1':
         import board_b_cooler as cooler
         filled=all(zone.IsFilled() for zone in b.Zones() if not zone.GetIsRuleArea())
+        require(filled,'Fill all copper zones before checking the PD15 cooler copper exclusion')
         result['pd15_cooler']={'revision':cooler.CONTRACT['revision'],'status':'PASS',
             'contract':str(cooler.CONTRACT_PATH.relative_to(ROOT)),
             'mounts':cooler.verify_holes(b,p),'copper_rule_areas':cooler.verify_rule_areas(b,p),
-            'copper_exclusion':cooler.verify_copper_exclusion(b,p) if filled else 'NOT RUN: copper zones are unfilled',
+            'copper_exclusion':cooler.verify_copper_exclusion(b,p),
             'gnd_detour':cooler.verify_gnd_detour(b,p),
             'h1_h7_roles_unchanged':True,
             'scope':'PCB geometry only; hardware envelopes, plate fit, insulation and compression are separate assembly/physical checks'}
     else:
         import board_b_cooler as cooler
         require(not set(fps)&cooler.COOLER_REFS,'Cooler mounts present; use --cooler a1')
+        require(not cooler.split_zones(b)[1],'Rule areas present on a pre-A1 baseline; use --cooler a1')
         result['pd15_cooler']='NOT APPLICABLE: pre-A1 baseline comparison'
     result['status']='PASS'
     if args.output:

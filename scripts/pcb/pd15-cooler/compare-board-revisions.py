@@ -123,6 +123,17 @@ def main():
         'six_copper_zone_definitions_retained_and_four_rule_areas_added': report['zone_definitions'] == {'baseline_retained': True, 'added': 4, 'removed': 0},
         'outline_text_setup_stackup_unchanged': ga == gb and texts_a == texts_b and setup_a == setup_b and layers_a == layers_b,
     }
+    def poly_bounds(node):
+        pts = [tuple(float(atom(v)) for v in xy[1:3]) for pts_node in find_all(node, 'pts') for xy in find_all(pts_node, 'xy')]
+        return min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts)
+    half = cooler.DRILL_MM / 2 + .3 + 1e-6
+    def touches_clip(node):
+        x0, y0, x1, y1 = poly_bounds(node)
+        return any(x0 <= x + half and x1 >= x - half and y0 <= y + half and y1 >= y - half for _, (x, y) in cooler.COOLER_HOLES)
+    changed_polys = [n for n in find_all(a, 'gr_poly') if strip(n) in (polys_a - polys_b)] + \
+                    [n for n in find_all(b, 'gr_poly') if strip(n) in (polys_b - polys_a)]
+    checks['artwork_changes_only_at_cooler_openings'] = (sum((polys_a - polys_b).values()) == sum((polys_b - polys_a).values())
+                                                         and all(touches_clip(n) for n in changed_polys))
     report['checks'] = checks
     report['status'] = 'PASS' if all(checks.values()) else 'FAIL'
     report['note'] = ('Back-artwork polygons belong to footprints/groups or gr_poly nodes; any gr_poly difference is listed above '

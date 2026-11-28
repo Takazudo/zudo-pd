@@ -230,7 +230,7 @@ service problem that a split specifically solves.
 ## Thermal pads and contact map
 
 Use **Henkel BERGQUIST GAP PAD TGP 3500ULM**, fiberglass-reinforced, 60 mil / 1.524 mm, manufacturer IDH **2193745**
-(legacy construction `GP3500ULM-G-0.060-12-0816`). Require the reinforced construction with natural tack on both faces,
+(legacy construction `GP3500ULM-G-0.060-12-0816`, not printed on the retained Henkel sources; confirm with the supplier certificate). Require the reinforced construction with natural tack on both faces,
 plus a manufacturer or distributor certificate naming the exact material. Do not use an unidentified listing that claims
 the same conductivity.
 
@@ -315,7 +315,7 @@ later powered tests.
 | Added PCB bow | ≤ 0.10 mm |
 | Plate-to-PCB registration | ≤ 0.20 mm radial |
 | Final stop-to-plate-hole eccentricity | ≤ 0.15 mm |
-| Torque, development settings only | Start 0.015 N·m, ceiling 0.020 N·m (NBK reference ceiling 0.0355 N·m) |
+| Torque, development settings only | Start 0.015 N·m, ceiling 0.020 N·m (NBK reference ceiling 0.0355 N·m, unsourced until the NBK documents are retained) |
 
 The strain limits come from 1 − 1.28/1.45, 1 − 1.20/1.524 and 1 − 1.12/1.60. The thickness and gap limits are project
 acceptance limits to verify, not supplier guarantees.
@@ -469,7 +469,10 @@ Confirm each item on the exact final hashes before a fabrication review:
    installation clearance; and the no-substitution insulation assumptions.
 6. The H11 front envelope against the H6 leg pole (0.32 mm nominal, 0.82 mm at the washer), confirmed with actual
    printed legs, and H10 against the H5 leg pole.
-7. The exact manufacturing revision and a **new** review package and receipt. Historical releases and dated evidence stay
+7. Vendor evidence: retain the NBK SPE-M2-10-P / SPE-M2-N / SPE-2-W drawings and torque reference (currently
+   SOURCE UNAVAILABLE), merge the pending circuit-dev-resources source locks, and confirm the pad's legacy construction
+   number and the plate alloy/temper on supplier certificates.
+8. The exact manufacturing revision and a **new** review package and receipt. Historical releases and dated evidence stay
    untouched.
 
 The fabrication review must also confirm that the suppliers can meet the drill, profile and flatness tolerances. A
@@ -521,4 +524,20 @@ Vendor references used by the design (public URLs):
 Retained source copies and their SHA-256 locks live in the private circuit-dev-resources repository, not in this public
 repository.
 
-{/* VENDOR-LOCKS */}
+### Retained primary-source locks
+
+Vendor bytes live in the private `Takazudo/circuit-dev-resources` repository and are cited here by path and SHA-256 only. They were acquired on 2026-11-29 and committed there at `3980e09` in [circuit-dev-resources PR #10](https://github.com/Takazudo/circuit-dev-resources/pull/10). That PR is **not yet merged**, so these locks are pending until it is.
+
+| Source | Revision | Stored path | SHA-256 | Availability |
+| --- | --- | --- | --- | --- |
+| Henkel BERGQUIST GAP PAD TGP 3500ULM TDS | October 2018 (PDF modified 2025-11-27) | `henkel/gap-pad-tgp-3500ulm/bergquist-gap-pad-tgp-3500ulm-tds-2018-10.pdf` | `64a3cc91546f47ca86f79578327406af931de4370b45584eeb7a8a8d8c0cef8e` | AVAILABLE |
+| Henkel variant page, IDH 2193745 (0.060 in, fiberglass reinforced) | capture 2026-11-29 | `henkel/gap-pad-tgp-3500ulm/bergquist-gap-pad-tgp-3500ulm-idh-2193745-variant-page-capture-2026-11-29.html` | `9c48fba1d3731072cc4f37e705f7ae8341fa14ee9cd17493fe81b3a474bdb13e` | AVAILABLE |
+| Hydro Alloy 6061 (extrusion data sheet) | Revision 2019/01 | `hydro/6061/hydro-alloy-6061-extrusion-data-sheet-rev-2019-01.pdf` | `cc3cc79ef34d7ccd2a69fe5216f726be23d23d0b07e12c2ea1091adbba7fd009` | AVAILABLE |
+| NBK SPE-P / SPE-N / SPE-W pages and drawings | — | none | `0000000000000000000000000000000000000000000000000000000000000000` | SOURCE UNAVAILABLE: HTTP 403 Cloudflare challenge on 2026-11-29, also on one retry |
+
+What these sources do and do not support:
+
+- **Henkel TDS (typical values; the TDS states they are not product specifications).** It gives 3.5 W/m·K (ASTM D5470), a fiberglass-reinforced option with natural tack on both sides, 27.5 kPa Young's modulus at 10 % strain, dielectric breakdown >5,000 VAC (ASTM D149, thickness and conditions not stated), volume resistivity 1×10¹⁰ Ω·m, −60 to 200 °C and UL 94 V-0. Thermal impedance is published only for **40 mil** material (0.5/0.44/0.39 °C·in²/W at 10/20/30 % deflection). No 60 mil impedance and no pressure table are published, so the per-patch 60 mil impedance used here is a project estimate, not a vendor value.
+- **Henkel IDH 2193745 page.** It confirms the 0.060 in fiberglass-reinforced, electrically insulating variant. It does **not** print the legacy construction `GP3500ULM-G-0.060-12-0816`, which therefore stays an unconfirmed cross-reference to check with the supplier's certificate.
+- **Hydro 6061.** It is an extrusion data sheet: 167 W/m·K is typical for T6 extrusions, consistent with using it as a typical alloy value only. It does not cover purchased plate stock, which needs its own alloy/temper certificate.
+- **NBK hardware.** Head Ø3.5 × 1.3 mm, nut AF4 × 1.6 mm, washer Ø4/Ø2.1 × 0.5 mm, the 0.0355 N·m reference ceiling, the PEEK grade and service temperature are **UNSOURCED** in this repository until the NBK pages or drawings are retained. Confirming them is on the pre-order freeze list.

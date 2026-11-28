@@ -233,14 +233,15 @@ def pad_contact_map(board, fps, filled, via_items):
         area = inside.Area() / 1e12
         require(area > 150, f'{patch["id"]}: only {area:.1f} mm2 of connected rear {tab.GetNetname()} fill under the patch')
         vias = [v for v in via_items if v.GetNetname() == tab.GetNetname()
-                and abs(p.ToMM(v.GetPosition().x) - cx) < width and abs(p.ToMM(v.GetPosition().y) - cy) < height]
+                and abs(p.ToMM(v.GetPosition().x) - cx) < width / 2 and abs(p.ToMM(v.GetPosition().y) - cy) < height / 2]
         margins = []
         for via in vias:
             vx, vy = p.ToMM(via.GetPosition().x), p.ToMM(via.GetPosition().y)
             r = p.ToMM(via.GetWidth(p.B_Cu)) / 2
             margins.append(min(vx - r - (cx - width/2), (cx + width/2) - vx - r, vy - r - (cy - height/2), (cy + height/2) - vy - r))
-        thermal = sorted(margins, reverse=True)[:12]
-        require(len(thermal) >= 12 and min(thermal) >= allowance,
+        require(len(margins) == 12, f'{patch["id"]}: expected the 12 tab vias inside the patch, found {len(margins)}')
+        thermal = margins
+        require(min(thermal) >= allowance,
                 f'{patch["id"]}: thermal via annuli lack {allowance:g} mm cut/placement/registration coverage')
         others = []
         for item in board.GetTracks():
