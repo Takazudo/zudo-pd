@@ -1,0 +1,199 @@
+PASS pd15: standalone file initialized
+PASS pd15: correct product and two-board pair
+PASS pd15: 98 fitted models / 0 underside models
+PASS pd15: fitted bodies visible and DNP hidden by default
+PASS pd15: displayed fitted count agrees
+PASS pd15: loading overlay cleared
+PASS pd15: current product link identified
+PASS pd15: all 98 actual Three.js model bounds match native receipts within 0.012 mm
+  screenshot /tmp/zudo-pd-preview-browser/pd15-assembled.png
+PASS pd15: front camera button
+PASS pd15: back camera button
+PASS pd15: side camera button
+PASS pd15: overview camera button
+PASS pd15: exploded button separates only the input board
+  screenshot /tmp/zudo-pd-preview-browser/pd15-exploded.png
+PASS pd15: separation range responds to keyboard
+PASS pd15: zero separation restores assembled mode
+PASS pd15: X-ray button
+  screenshot /tmp/zudo-pd-preview-browser/pd15-xray.png
+PASS pd15: input-board checkbox hides its population
+PASS pd15: component toggle hides actual models
+PASS pd15: copper toggle hides all layer meshes
+PASS pd15: DNP toggle shows four unpopulated outlines
+PASS pd15: individual copper checkbox controls its mesh
+PASS pd15: case-insensitive search disambiguates duplicate references by board
+PASS pd15: result opens the correct board's component card
+PASS pd15: Focus part moves to the selected component
+PASS pd15: focus separation remains represented by the mode and slider range
+PASS pd15: close button clears selection
+PASS pd15: focused input component projects inside the viewport
+PASS pd15: focused input C38 is visibly pickable without the partner board blocking it
+PASS pd15: empty search feedback
+PASS pd15: Escape clears search
+PASS pd15: component picking projection is finite
+PASS pd15: clicking visible geometry opens its exact component card
+PASS pd15: source dialog opens with both board identities
+PASS pd15: source dialog closes
+PASS pd15: standalone desktop opens with no external requests
+PASS pd15: no desktop console/page errors
+PASS pd15: 375 px viewport has no horizontal overflow
+PASS pd15: mobile controls start collapsed
+PASS pd15: full mobile assembly fits between header, controls and footer
+  screenshot /tmp/zudo-pd-preview-browser/pd15-mobile.png
+PASS pd15: mobile control button expands panel
+  screenshot /tmp/zudo-pd-preview-browser/pd15-mobile-controls.png
+PASS pd15: mobile assembly control works
+PASS pd15: mobile selection shows detail card and collapses controls
+PASS pd15: mobile detail card fits the viewport
+PASS pd15: focused mobile L1 fits above the detail card
+  screenshot /tmp/zudo-pd-preview-browser/pd15-mobile-details.png
+PASS pd15: model-less H1 focus keeps a finite, useful camera distance
+PASS pd15: model-less H1 card describes the missing body honestly
+  screenshot /tmp/zudo-pd-preview-browser/pd15-mobile-mounting-hole.png
+PASS pd15: mobile source dialog fits and opens
+  screenshot /tmp/zudo-pd-preview-browser/pd15-mobile-sources.png
+PASS pd15: Escape closes the mobile dialog without overflow
+PASS pd15: no console/page errors across desktop and mobile
+PASS pd15: no external requests across desktop and mobile
+PASS pd15: board-b F.Cu normal 160 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu normal 160 mm opposite copper stays behind opaque substrate
+PASS pd15: board-b F.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd15: board-b F.Cu close-grazing 45 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b F.Cu normal 160 mm opaque components occlude copper
+PASS pd15: board-b F.Cu grazing 220 mm opaque components occlude copper
+PASS pd15: board-b F.Cu distant 580 mm opaque components occlude copper
+PASS pd15: board-b B.Cu normal 160 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b B.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b B.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b B.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b B.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-b B.Cu normal 160 mm opposite copper stays behind opaque substrate
+PASS pd15: board-b B.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd15: board-b B.Cu close-grazing 45 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu normal 80 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 F.Cu normal 80 mm opposite copper stays behind opaque substrate
+PASS pd15: board-p15 F.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd15: board-p15 F.Cu normal 80 mm opaque components occlude copper
+PASS pd15: board-p15 F.Cu grazing 220 mm opaque components occlude copper
+PASS pd15: board-p15 F.Cu distant 580 mm opaque components occlude copper
+PASS pd15: board-p15 B.Cu normal 80 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 B.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 B.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 B.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 B.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd15: board-p15 B.Cu normal 80 mm opposite copper stays behind opaque substrate
+PASS pd15: board-p15 B.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd15: rendered-depth probes have no console/page errors
+PASS pd15: rendered-depth probes remain self-contained
+PASS pd20: standalone file initialized
+PASS pd20: correct product and two-board pair
+PASS pd20: 338 fitted models / 22 underside models
+PASS pd20: fitted bodies visible and DNP hidden by default
+PASS pd20: displayed fitted count agrees
+PASS pd20: loading overlay cleared
+PASS pd20: current product link identified
+PASS pd20: all 338 actual Three.js model bounds match native receipts within 0.012 mm
+  screenshot /tmp/zudo-pd-preview-browser/pd20-assembled.png
+PASS pd20: front camera button
+PASS pd20: back camera button
+PASS pd20: side camera button
+PASS pd20: overview camera button
+PASS pd20: exploded button separates only the input board
+  screenshot /tmp/zudo-pd-preview-browser/pd20-exploded.png
+PASS pd20: separation range responds to keyboard
+PASS pd20: zero separation restores assembled mode
+PASS pd20: X-ray button
+  screenshot /tmp/zudo-pd-preview-browser/pd20-xray.png
+PASS pd20: input-board checkbox hides its population
+PASS pd20: component toggle hides actual models
+PASS pd20: copper toggle hides all layer meshes
+PASS pd20: DNP toggle shows four unpopulated outlines
+PASS pd20: individual copper checkbox controls its mesh
+PASS pd20: internal copper enables X-ray and its actual layer
+PASS pd20: exact C1 references on both boards rank ahead of substring matches
+PASS pd20: case-insensitive search disambiguates duplicate references by board
+PASS pd20: result opens the correct board's component card
+PASS pd20: Focus part moves to the selected component
+PASS pd20: focus separation remains represented by the mode and slider range
+PASS pd20: close button clears selection
+PASS pd20: focused input component projects inside the viewport
+PASS pd20: focused input C38 is visibly pickable without the partner board blocking it
+PASS pd20: empty search feedback
+PASS pd20: Escape clears search
+PASS pd20: component picking projection is finite
+PASS pd20: clicking visible geometry opens its exact component card
+PASS pd20: source dialog opens with both board identities
+PASS pd20: source dialog closes
+PASS pd20: standalone desktop opens with no external requests
+PASS pd20: no desktop console/page errors
+PASS pd20: 375 px viewport has no horizontal overflow
+PASS pd20: mobile controls start collapsed
+PASS pd20: full mobile assembly fits between header, controls and footer
+  screenshot /tmp/zudo-pd-preview-browser/pd20-mobile.png
+PASS pd20: mobile control button expands panel
+  screenshot /tmp/zudo-pd-preview-browser/pd20-mobile-controls.png
+PASS pd20: mobile assembly control works
+PASS pd20: mobile selection shows detail card and collapses controls
+PASS pd20: mobile detail card fits the viewport
+PASS pd20: focused mobile L1 fits above the detail card
+  screenshot /tmp/zudo-pd-preview-browser/pd20-mobile-details.png
+PASS pd20: model-less H1 focus keeps a finite, useful camera distance
+PASS pd20: model-less H1 card describes the missing body honestly
+  screenshot /tmp/zudo-pd-preview-browser/pd20-mobile-mounting-hole.png
+PASS pd20: mobile source dialog fits and opens
+  screenshot /tmp/zudo-pd-preview-browser/pd20-mobile-sources.png
+PASS pd20: Escape closes the mobile dialog without overflow
+PASS pd20: no console/page errors across desktop and mobile
+PASS pd20: no external requests across desktop and mobile
+PASS pd20: board-b20-draft F.Cu normal 160 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu normal 160 mm opposite copper stays behind opaque substrate
+PASS pd20: board-b20-draft F.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd20: board-b20-draft F.Cu close-grazing 45 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft F.Cu normal 160 mm opaque components occlude copper
+PASS pd20: board-b20-draft F.Cu grazing 220 mm opaque components occlude copper
+PASS pd20: board-b20-draft F.Cu distant 580 mm opaque components occlude copper
+PASS pd20: board-b20-draft B.Cu normal 160 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft B.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft B.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft B.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft B.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-b20-draft B.Cu normal 160 mm opposite copper stays behind opaque substrate
+PASS pd20: board-b20-draft B.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd20: board-b20-draft B.Cu close-grazing 45 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu normal 80 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p F.Cu normal 80 mm opposite copper stays behind opaque substrate
+PASS pd20: board-p F.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd20: board-p F.Cu normal 80 mm opaque components occlude copper
+PASS pd20: board-p F.Cu grazing 220 mm opaque components occlude copper
+PASS pd20: board-p F.Cu distant 580 mm opaque components occlude copper
+PASS pd20: board-p B.Cu normal 80 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p B.Cu oblique 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p B.Cu grazing 350 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p B.Cu distant 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p B.Cu distant-grazing 580 mm flat-colour surface fragment coverage matches depth-free reference
+PASS pd20: board-p B.Cu normal 80 mm opposite copper stays behind opaque substrate
+PASS pd20: board-p B.Cu distant 580 mm opposite copper stays behind opaque substrate
+PASS pd20: board-p B.Cu normal 80 mm opaque components occlude copper
+PASS pd20: board-p B.Cu grazing 220 mm opaque components occlude copper
+PASS pd20: board-p B.Cu distant 580 mm opaque components occlude copper
+PASS pd20: rendered-depth probes have no console/page errors
+PASS pd20: rendered-depth probes remain self-contained
+PASS both standalone PD previews, desktop, mobile and rendered depth
+heavy-guard: verdict=PASS exit=0 secs=583 min_mem_mb=14257 reason=-

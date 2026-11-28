@@ -127,6 +127,12 @@ cooling plate, pad, hole pattern or fastener stack are not established here.
 (`239e7912…`), rendered by pinned `kicad-cli pcb render`. The pair stack views are
 `boards/board-b20-draft/assembly-preview/top.png` and `bottom.png`.
 
+## Interactive PD20 3D preview (PR #335, merged to main meanwhile)
+
+`project/pd-preview/view-data.json` and `doc/public/assets/pd-preview/pd{15,20}-3d.html` were regenerated from this PCB
+(`pnpm previews:3d:check` PASS). Its tests now expect 0 rear B20 parts (pd20: 338 models, 22 underside from Board P
+r3); the headless browser run (`pd-preview-browser.log`, 182 checks) passes.
+
 ## Development export
 
 `export.json`, `export.log` and `export-verify.log`: the development export of `board-p` + `board-b20-draft` from
