@@ -49,10 +49,11 @@ The [documentation map](../circuit/DOCUMENTATION_MAP.md) inventories every retai
 
 Large `populated-stack.step` and `installed-assembly.step` files are local-only
 generated previews. Git LFS is prohibited. The
-[omission inventory](local-only-assembly-previews.json) records the four current paths
-and three distinct assembled objects, with sizes and expected hashes. The fourth is the
-board-p15 draft stack in `boards/board-b/assembly-preview-p15/`. Local copies
-are retained and ignored. Component
+[omission inventory](local-only-assembly-previews.json) records every omitted path with
+its size and expected hash; several paths are byte-identical copies of one assembled object.
+The PD15-Cooler-A1 entries are the native B + P15 stack and stacked P15 STEP in
+`boards/board-b/assembly-preview-p15-a1/` and the complete cooler review assembly in
+`boards/board-b/cooling/local-only/`. Local copies are retained and ignored. Component
 models, native KiCad previews, printable STLs, Gerbers, drills, BOMs and CPLs
 remain tracked.
 

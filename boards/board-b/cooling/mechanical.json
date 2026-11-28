@@ -93,7 +93,7 @@
         98.9,
         80.5
       ],
-      "native_correction": "Moved +0.30 mm in X after KiCad 10.0.6 native DRC. With the repository's rectangular courtyard policy (pads and Fab envelope plus 0.25 mm), H11 at x=98.9 overlapped J11's courtyard (95.65 < 95.855). The \u00d86 reservation cleared J11's nominal body by only 0.295 mm. x=99.2 is the smallest 0.1 mm step that clears it; Y cannot help because J11's courtyard spans y=70.3..85.3."
+      "native_correction": "Moved +0.30 mm in X after KiCad 10.0.6 native DRC. With the repository's rectangular courtyard policy (pads and Fab envelope plus 0.25 mm), H11 at x=98.9 overlapped J11's courtyard (95.65 < 95.855). The Ø6 reservation cleared J11's nominal body by only 0.295 mm. x=99.2 is the smallest 0.1 mm step that clears it; Y cannot help because J11's courtyard spans y=70.3..85.3."
     }
   ],
   "copper_keepout": {
@@ -381,7 +381,8 @@
       }
     ],
     "U3": "No pad and no quantified direct plate cooling credit; baseline has no dedicated thermal-via array",
-    "placement_datum": "Plate contact-face datum; separately verify plate-to-PCB registration <=0.20 mm radial across all mounts and patch fields."
+    "placement_datum": "Plate contact-face datum; separately verify plate-to-PCB registration <=0.20 mm radial across all mounts and patch fields.",
+    "legacy_construction_status": "Not printed on the retained Henkel TDS or IDH 2193745 page; confirm with the supplier certificate."
   },
   "mount": {
     "screw": "NBK SPE-M2-10-P",
@@ -443,7 +444,8 @@
       "maximum_radial_axis_offset": 0.015,
       "edge_break_max": 0.05
     },
-    "force_limit_scope": "Total force to close all pad patches before stops seat; not screw preload."
+    "force_limit_scope": "Total force to close all pad patches before stops seat; not screw preload.",
+    "manufacturer_reference_ceiling_status": "UNSOURCED: NBK SPE-P/SPE-N/SPE-W documents were SOURCE UNAVAILABLE on 2026-11-29 (HTTP 403 Cloudflare challenge); the 0.0355 N·m ceiling and the NBK head/nut/washer dimensions are design-review inputs awaiting retained primary evidence."
   },
   "installed_stack_mm": {
     "frame": "Installed display frame: native Board B (front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb) rotated 180 deg about X, then +18 mm Z (leg seating height).",

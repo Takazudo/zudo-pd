@@ -273,7 +273,7 @@ def main():
     report = {
         'schema_version': 1, 'status': status, 'revision': contract['revision'],
         'pcb_sha256': hashes, 'contract_sha256': sha(CONTRACT_PATH), 'plate_step_sha256': sha(args.plate_step),
-        'leg_spec_sha256': sha(LEG_SPEC), 'native_receipt': str(args.receipt.relative_to(ROOT)) if args.receipt.resolve().is_relative_to(ROOT) else str(args.receipt),
+        'leg_spec_sha256': sha(LEG_SPEC), 'helper_sha256': sha(ROOT / 'scripts/pcb/board_b_cooler.py'), 'native_receipt': str(args.receipt.relative_to(ROOT)) if args.receipt.resolve().is_relative_to(ROOT) else str(args.receipt),
         'native_receipt_sha256': sha(args.receipt), 'exporter_sha256': sha(EXPORTER), 'checker_sha256': sha(Path(__file__)),
         'native_frame': 'Board B front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb; P15 placed by the reviewed face-to-face transform',
         'stack_z_mm': {k: round(v, 4) for k, v in z.items()},

@@ -30,6 +30,26 @@ for L in baseline current; do stage "$L-pass2" "$WORK-$L/board-b.kicad_pcb"; drc
     || echo "$L: second refill CHANGED" >> "$OUT/refill-stability.txt"; done
 cmp -s boards/board-b/board-b.kicad_pcb "$WORK-current/board-b.kicad_pcb" && echo "current: committed bytes equal a fresh refill" >> "$OUT/refill-stability.txt" \
   || echo "current: committed bytes differ from a fresh refill" >> "$OUT/refill-stability.txt"
+# Replay the retained one-time A1 patch from the baseline and require it to reproduce the committed PCB after refill.
+mkdir -p "$WORK-apply"
+"$N" python3 scripts/pcb/pd15-cooler/apply-a1-board-b.py "$BASE" "$WORK-apply/board-b.kicad_pcb" --receipt "$OUT/apply-receipt.json" > "$OUT/apply.log" 2>&1
+cp boards/board-b/board-b.kicad_pro boards/board-b/board-b.kicad_sch boards/board-b/fp-lib-table boards/board-b/sym-lib-table "$WORK-apply/"
+drc apply drc-apply-replay.json
+python3 - "$WORK-apply/board-b.kicad_pcb" boards/board-b/board-b.kicad_pcb >> "$OUT/refill-stability.txt" <<'PYEOF'
+import sys
+sys.path.insert(0, 'scripts/schgen')
+from sexp import atom, load
+def strip(node):
+    if not isinstance(node, list):
+        return atom(node) if isinstance(node, tuple) else node
+    if node and isinstance(node[0], tuple) and atom(node[0]) in ('uuid', 'tstamp'):
+        return None
+    return tuple(v for v in (strip(c) for c in node) if v is not None)
+import collections
+items = lambda path: collections.Counter(repr(strip(child)) for child in load(path))
+same = items(sys.argv[1]) == items(sys.argv[2])
+print('apply replay: refilled patch output ' + ('equals the committed PCB apart from item UUIDs (filled copper included)' if same else 'DIFFERS from the committed PCB'))
+PYEOF
 "$N" python3 scripts/pcb/verify-board-b.py "$WORK-current-pass2/board-b.kicad_pcb" --project-dir boards/board-b --board-p board-p15 --cooler a1 --output "$OUT/board-b-mechanics.json" > "$OUT/board-b-mechanics.log" 2>&1
 "$N" python3 scripts/pcb/verify-board-b.py "$WORK-baseline-pass2/board-b.kicad_pcb" --project-dir boards/board-b --board-p board-p15 --cooler none --output "$OUT/baseline-board-b-mechanics.json" > "$OUT/baseline-board-b-mechanics.log" 2>&1
 "$N" python3 scripts/pcb/verify-power-layout.py "$WORK-current-pass2/board-b.kicad_pcb" --self-test --cooler a1 --output "$OUT/power-layout-self-test.json" > "$OUT/power-layout-self-test.log" 2>&1
@@ -54,8 +74,10 @@ def drc(name):
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 summary = {'schema_version': 1, 'board_b_sha256': sha('boards/board-b/board-b.kicad_pcb'), 'baseline_sha256': sha(base),
            'board_p15_sha256': sha('boards/board-p15/board-p15-draft.kicad_pcb'),
-           'drc': {n: drc(n) for n in ('drc-baseline-pass1.json', 'drc-current-pass1.json', 'drc-baseline-pass2.json', 'drc-current-pass2.json', 'p15-drc.json')},
+           'drc': {n: drc(n) for n in ('drc-baseline-pass1.json', 'drc-current-pass1.json', 'drc-baseline-pass2.json', 'drc-current-pass2.json', 'drc-apply-replay.json', 'p15-drc.json')},
            'refill_stability': (out / 'refill-stability.txt').read_text().splitlines(),
+           'helper_and_contract_sha256': {p: sha(p) for p in ('scripts/pcb/board_b_cooler.py', 'boards/board-b/cooling/mechanical.json',
+                                                            'scripts/pcb/verify-board-b.py', 'scripts/pcb/verify-power-layout.py')},
            'statuses': {n: json.loads((out / n).read_text()).get('status') for n in
                         ('board-b-mechanics.json', 'power-layout-self-test.json', 'power-layout.json', 'change-boundary.json', 'native-owners.json')},
            'p15_net_parity': json.loads((out / 'p15-net-parity.json').read_text())}

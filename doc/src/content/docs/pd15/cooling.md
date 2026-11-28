@@ -434,7 +434,7 @@ which sets the [assembly order](#assembly-and-service-sequence).
 | P15 native DRC | 0 errors, 0 unconnected. 3 parity items are the existing MH1–MH3 mechanical extra footprints, identical on main. Net parity clean | Native receipt |
 | Semantic PCB comparison and refill stability | PASS; fresh-process second refill byte-identical | Native receipt |
 | `verify-board-b` with explicit P15 mating (`--board-p board-p15`) | PASS | Native receipt |
-| `verify-power-layout` | PASS, 16 negative controls including 8 cooler controls | Native receipt |
+| `verify-power-layout` | PASS, 18 negative controls including 10 cooler controls (missing, moved, undersized, wrong-layer and permissive rule areas; via, refilled-pour and pad intrusions; broken detour; pre-correction H11) | Native receipt |
 | STEP datum check | PASS, 48 pairs | Native receipt |
 | B + P15 + cooler nominal-solid screen (legs, P15, all 98 fitted components) | Clearances [above](#complete-assembly-cad-screen); H8 and H10/H11 driver access constrains assembly order | `scripts/pcb/pd15-cooler/check-cooler-assembly.py` |
 | B + P15 assembly with the A1 board | PASS | [`assembly-preview-p15-a1/verification.json`](https://github.com/Takazudo/zudo-pd/blob/main/boards/board-b/assembly-preview-p15-a1/verification.json) |
@@ -468,7 +468,10 @@ Confirm each item on the exact final hashes before a fabrication review:
 5. Plate outline, holes and contact-face datum; pad part and offsets; stop, washer and gauge dimensions; actual
    installation clearance; and the no-substitution insulation assumptions.
 6. The H11 front envelope against the H6 leg pole (0.32 mm nominal, 0.82 mm at the washer), confirmed with actual
-   printed legs, and H10 against the H5 leg pole.
+   printed legs, and H10 against the H5 leg pole. The same +0.30 mm H11 correction leaves the H11 stop flange 0.55 mm
+   from the plate profile, only 0.10 mm after the listed profile, position and edge-break allowances (about 0.40 mm at
+   the original x = 98.9). Confirm the supplier can hold the profile and hole position, and that the local
+   ≤0.10 mm edge break preserves a complete flat stop seat there.
 7. Vendor evidence: retain the NBK SPE-M2-10-P / SPE-M2-N / SPE-2-W drawings and torque reference (currently
    SOURCE UNAVAILABLE), merge the pending circuit-dev-resources source locks, and confirm the pad's legacy construction
    number and the plate alloy/temper on supplier certificates.

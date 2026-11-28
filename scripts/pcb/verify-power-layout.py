@@ -9,6 +9,7 @@ import collections
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -215,7 +216,9 @@ def pad_contact_map(board, fps, filled, via_items):
     for patch in cooler.CONTRACT['pad']['patches']:
         ref = patch['device']
         tab = next(pad for pad in fps[ref].Pads() if pad.GetNumber() == '6')
-        require((patch['net'] == 'GND') == (tab.GetNetname() == 'GND'), f'{ref}: tab net {tab.GetNetname()} disagrees with patch net {patch["net"]}')
+        def norm(net):
+            return re.sub(r'[^0-9A-Za-z.+-]', '', net.replace('{slash}', '/').split('/')[-1]).upper()
+        require(norm(patch['net']) == norm(tab.GetNetname()), f'{ref}: tab net {tab.GetNetname()} disagrees with patch net {patch["net"]}')
         cx, cy = patch['center']
         rect = p.SHAPE_POLY_SET()
         rect.NewOutline()
@@ -232,14 +235,17 @@ def pad_contact_map(board, fps, filled, via_items):
         inside.BooleanIntersection(rect)
         area = inside.Area() / 1e12
         require(area > 150, f'{patch["id"]}: only {area:.1f} mm2 of connected rear {tab.GetNetname()} fill under the patch')
-        vias = [v for v in via_items if v.GetNetname() == tab.GetNetname()
-                and abs(p.ToMM(v.GetPosition().x) - cx) < width / 2 and abs(p.ToMM(v.GetPosition().y) - cy) < height / 2]
+        tx, ty = mm(xy(tab.GetPosition()))
+        sx, sy = mm(xy(tab.GetSize()))
+        rx, ry = sx / 2 + 1.0, sy / 2 + 1.0
+        array = [(tx + sign * rx, ty + delta) for sign in (-1, 1) for delta in (-3, 0, 3)]
+        array += [(tx + delta, ty + sign * ry) for sign in (-1, 1) for delta in (-2.5, 0, 2.5)]
         margins = []
-        for via in vias:
-            vx, vy = p.ToMM(via.GetPosition().x), p.ToMM(via.GetPosition().y)
-            r = p.ToMM(via.GetWidth(p.B_Cu)) / 2
-            margins.append(min(vx - r - (cx - width/2), (cx + width/2) - vx - r, vy - r - (cy - height/2), (cy + height/2) - vy - r))
-        require(len(margins) == 12, f'{patch["id"]}: expected the 12 tab vias inside the patch, found {len(margins)}')
+        for ax, ay in array:
+            found = [v for v in via_items if abs(p.ToMM(v.GetPosition().x) - ax) <= EPS_MM and abs(p.ToMM(v.GetPosition().y) - ay) <= EPS_MM]
+            require(len(found) == 1 and found[0].GetNetname() == tab.GetNetname(), f'{patch["id"]}: {ref} array via at {ax:g},{ay:g} missing')
+            r = p.ToMM(found[0].GetWidth(p.B_Cu)) / 2
+            margins.append(min(ax - r - (cx - width/2), (cx + width/2) - ax - r, ay - r - (cy - height/2), (cy + height/2) - ay - r))
         thermal = margins
         require(min(thermal) >= allowance,
                 f'{patch["id"]}: thermal via annuli lack {allowance:g} mm cut/placement/registration coverage')
@@ -438,7 +444,12 @@ def cooler_controls(path, rejects):
     board.Remove(track)
     rejects('broken GND detour', lambda: cooler.verify_gnd_detour(board, p), 'GND detour segment')
     board, areas = load(); fp = board.FindFootprintByReference('H11'); fp.SetPosition(point(98.9, 80.5))
-    rejects('cooler mount at the pre-correction H11 position', lambda: cooler.verify_holes(board, p), 'not')
+    rejects('cooler mount at the pre-correction H11 position', lambda: cooler.verify_holes(board, p), 'not at the contract position 99.2,80.5')
+    board, areas = load(); areas['PD15_COOLER_H9'].SetDoNotAllowZoneFills(False)
+    p.ZONE_FILLER(board).Fill(board.Zones())
+    rejects('refilled GND pour inside H9 after losing the pour restriction', lambda: cooler.verify_copper_exclusion(board, p), 'filled zone GND')
+    board, areas = load(); board.FindFootprintByReference('R22').SetPosition(point(77, 6.5))
+    rejects('component pad moved into the H9 exclusion', lambda: cooler.verify_copper_exclusion(board, p), 'pad R22')
 
 
 def self_test(path, cooler_revision='a1'):

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "path": "tmp/a1n-baseline-pass2/board-b.kicad_pcb",
+    "sha256": "0230622155c9ef0fbbf233de4176c27b3ab63cbd8650b9ad57c58a4bba9816e0"
+  },
+  "candidate": {
+    "path": "tmp/a1n-current-pass2/board-b.kicad_pcb",
+    "sha256": "7ac8b31084ac220e408a03cdcc2fbbcee6a427ba7adf8fe99b6d6ab37ef69e0b"
+  },
+  "footprints": {
+    "baseline": 89,
+    "candidate": 93,
+    "added": [
+      "H10",
+      "H11",
+      "H8",
+      "H9"
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "nets": {
+    "added": [],
+    "removed": []
+  },
+  "segments": {
+    "removed": [
+      [
+        [
+          72.944,
+          9.666
+        ],
+        [
+          79.245,
+          3.365
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ],
+      [
+        [
+          79.245,
+          3.365
+        ],
+        [
+          102.24,
+          3.365
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ]
+    ],
+    "added": [
+      [
+        [
+          72.944,
+          9.666
+        ],
+        [
+          78.4,
+          7.9
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ],
+      [
+        [
+          78.4,
+          7.9
+        ],
+        [
+          79.4,
+          7.33
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ],
+      [
+        [
+          79.4,
+          7.33
+        ],
+        [
+          83.365,
+          3.365
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ],
+      [
+        [
+          83.365,
+          3.365
+        ],
+        [
+          102.24,
+          3.365
+        ],
+        "1",
+        "F.Cu",
+        "GND"
+      ]
+    ]
+  },
+  "vias_identical": true,
+  "via_count": 106,
+  "zone_definitions": {
+    "baseline_retained": true,
+    "added": 4,
+    "removed": 0
+  },
+  "edge_cuts_and_board_graphics_identical": true,
+  "board_text_identical": true,
+  "setup_and_stackup_identical": true,
+  "layer_table_identical": true,
+  "board_graphic_polygons": {
+    "removed": 3,
+    "added": 3
+  },
+  "checks": {
+    "only_cooler_footprints_added": true,
+    "nets_unchanged": true,
+    "only_reviewed_segments_replaced": true,
+    "vias_unchanged": true,
+    "six_copper_zone_definitions_retained_and_four_rule_areas_added": true,
+    "outline_text_setup_stackup_unchanged": true,
+    "artwork_changes_only_at_cooler_openings": true
+  },
+  "status": "PASS",
+  "note": "Back-artwork polygons belong to footprints/groups or gr_poly nodes; any gr_poly difference is listed above and must equal the A1 clipping recorded in the apply receipt."
+}

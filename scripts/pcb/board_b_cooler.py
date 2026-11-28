@@ -89,6 +89,22 @@ def add_to_board(board, p, library):
         board.Add(zone)
 
 
+def verify_support_roles(board, p, mounting_holes, support_refs):
+    """H1-H7 keep their footprints and positions; the cooler never takes their indices."""
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    rows = []
+    for i, (x, y) in enumerate(mounting_holes, 1):
+        ref = 'H' + str(i)
+        expected = 'zudo-pd:MountingHole_HC11_3mm' if ref in support_refs else 'zudo-pd:MountingHole_M3'
+        if ref not in fps or fps[ref].GetFPIDAsString() != expected:
+            raise ValueError(f'{ref}: role changed')
+        pos = fps[ref].GetPosition()
+        if abs(p.ToMM(pos.x) - x) > EPS_MM or abs(p.ToMM(pos.y) - y) > EPS_MM:
+            raise ValueError(f'{ref}: moved')
+        rows.append({'reference': ref, 'footprint': expected, 'center_mm': [x, y]})
+    return rows
+
+
 def split_zones(board):
     """Return (copper zones, rule areas); a rule area is never filled copper."""
     copper, rules = [], []
@@ -174,7 +190,7 @@ def verify_holes(board, p):
         pad = pads[0]
         pos = pad.GetPosition()
         if abs(p.ToMM(pos.x) - x) > EPS_MM or abs(p.ToMM(pos.y) - y) > EPS_MM:
-            raise ValueError(f'{ref}: hole at {p.ToMM(pos.x)},{p.ToMM(pos.y)} not {x},{y}')
+            raise ValueError(f'{ref}: hole at {p.ToMM(pos.x):g},{p.ToMM(pos.y):g} is not at the contract position {x:g},{y:g}')
         drill = pad.GetDrillSize()
         if abs(p.ToMM(drill.x) - DRILL_MM) > EPS_MM or abs(p.ToMM(drill.y) - DRILL_MM) > EPS_MM:
             raise ValueError(f'{ref}: drill is not Ø{DRILL_MM} mm')
@@ -186,39 +202,40 @@ def verify_holes(board, p):
 
 
 def verify_copper_exclusion(board, p):
-    """No copper item or filled polygon may enter any Ø7 exclusion on any copper layer."""
+    """No copper item, graphic or filled polygon may enter any Ø7 exclusion on any copper layer."""
+    layers = list(board.GetEnabledLayers().CuStack())
+    name = p.BOARD.GetStandardLayerName
     rows = []
     for ref, (x, y) in COOLER_HOLES:
         center = p.VECTOR2I(p.FromMM(x), p.FromMM(y))
         radius = p.FromMM(KEEPOUT_MIN_RADIUS_MM)
         intruders = []
+
+        def hit(item, label):
+            for layer in layers:
+                if item.IsOnLayer(layer) and item.GetEffectiveShape(layer).Collide(center, radius):
+                    intruders.append(f'{label} on {name(layer)}')
         for item in board.GetTracks():
-            for layer in (p.F_Cu, p.B_Cu):
-                if not item.IsOnLayer(layer):
-                    continue
-                shape = item.GetEffectiveShape(layer)
-                if shape.Collide(center, radius):
-                    intruders.append(f'{item.GetClass()} {item.GetNetname()} on {p.BOARD.GetStandardLayerName(layer)}')
+            hit(item, f'{item.GetClass()} {item.GetNetname()}')
+        for item in board.Drawings():
+            hit(item, f'board {item.GetClass()}')
         for fp in board.GetFootprints():
             if fp.GetReference() == ref:
                 continue
             for pad in fp.Pads():
-                for layer in (p.F_Cu, p.B_Cu):
-                    if pad.IsOnLayer(layer) and pad.GetEffectiveShape(layer).Collide(center, radius):
-                        intruders.append(f'pad {fp.GetReference()}.{pad.GetNumber()} on {p.BOARD.GetStandardLayerName(layer)}')
+                hit(pad, f'pad {fp.GetReference()}.{pad.GetNumber()}')
+            for item in fp.GraphicalItems():
+                hit(item, f'{fp.GetReference()} {item.GetClass()}')
         for zone in board.Zones():
             if zone.GetIsRuleArea():
                 continue
-            for layer in (p.F_Cu, p.B_Cu):
-                if not zone.IsOnLayer(layer):
-                    continue
-                polygon = zone.GetFilledPolysList(layer)
-                if polygon.Collide(center, radius):
-                    intruders.append(f'filled zone {zone.GetNetname()} on {p.BOARD.GetStandardLayerName(layer)}')
+            for layer in layers:
+                if zone.IsOnLayer(layer) and zone.GetFilledPolysList(layer).Collide(center, radius):
+                    intruders.append(f'filled zone {zone.GetNetname()} on {name(layer)}')
         if intruders:
             raise ValueError(f'{ref}: copper inside the Ø{2 * KEEPOUT_MIN_RADIUS_MM:g} mm exclusion: {sorted(set(intruders))}')
         rows.append({'reference': ref, 'exclusion_diameter_mm': 2 * KEEPOUT_MIN_RADIUS_MM,
-                     'copper_items_inside': 0, 'filled_copper_inside': 0})
+                     'copper_layers': [name(l) for l in layers], 'copper_items_inside': 0, 'filled_copper_inside': 0})
     return rows
 
 

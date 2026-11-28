@@ -10,7 +10,7 @@ _KICAD_APP = wx.App(False)
 import pcbnew as p
 
 from pcb_common import pcb_net_name
-from board_b_layout import WIDTH, HEIGHT, pd_to_board_b
+from board_b_layout import WIDTH, HEIGHT, MOUNTING_HOLES, SUPPORT_REFS, pd_to_board_b
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/schgen'))
@@ -143,7 +143,7 @@ def main():
             'mounts':cooler.verify_holes(b,p),'copper_rule_areas':cooler.verify_rule_areas(b,p),
             'copper_exclusion':cooler.verify_copper_exclusion(b,p),
             'gnd_detour':cooler.verify_gnd_detour(b,p),
-            'h1_h7_roles_unchanged':True,
+            'h1_h7_roles':cooler.verify_support_roles(b,p,MOUNTING_HOLES,SUPPORT_REFS),
             'scope':'PCB geometry only; hardware envelopes, plate fit, insulation and compression are separate assembly/physical checks'}
     else:
         import board_b_cooler as cooler
