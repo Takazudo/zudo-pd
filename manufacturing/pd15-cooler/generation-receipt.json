@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "revision": "PD15-Cooler-A1",
+  "date_jst": "2026-11-29",
+  "status": "Design files for fabrication review. Not physically qualified.",
+  "native_kicad_statement": "This generator parses saved KiCad files only and never runs KiCad. Native KiCad load, refill, DRC, parity and connectivity verification of Board B is a separate record and is not established by these outputs.",
+  "contract_sha256": "e83764d06818fa9fac7844799a9452d3104f4c6674681702345a87ef4898ab99",
+  "inputs": {
+    "contract": {
+      "path": "boards/board-b/cooling/mechanical.json",
+      "sha256": "e83764d06818fa9fac7844799a9452d3104f4c6674681702345a87ef4898ab99"
+    },
+    "board_b_pcb": {
+      "path": "boards/board-b/board-b.kicad_pcb",
+      "sha256": "7ac8b31084ac220e408a03cdcc2fbbcee6a427ba7adf8fe99b6d6ab37ef69e0b"
+    },
+    "board_p15_pcb": {
+      "path": "boards/board-p15/board-p15-draft.kicad_pcb",
+      "sha256": "97acc5f4c712f0be01dbc5d6809a5bd17ecdceb97f3e6a831bef94500117d065"
+    },
+    "adhesive_leg_spec": {
+      "path": "3dp-files/adhesive-leg/spec.json",
+      "sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119"
+    }
+  },
+  "generator": {
+    "entry": "scripts/pcb/pd15-cooler/cad/generate-cooler-cad.py",
+    "files": {
+      "scripts/pcb/pd15-cooler/cad/generate-cooler-cad.py": "b16982bc05fb51752ddd828a6d17989bee385f7e63613894c6e09da0533e7c41",
+      "scripts/pcb/pd15-cooler/cad/cooler_common.py": "b833e8daa1cba7e28f2ff0171d3948f153ae03d562911cbe60284187b94e52f0",
+      "scripts/pcb/pd15-cooler/cad/pcb_geometry.py": "24a52b82e0527bc3ea6dd8e964161773dfcfb04e2dd41949d9489dad12cc3755",
+      "scripts/pcb/pd15-cooler/cad/parts.py": "52da7a1fdc34030ef5ec21cd9a80d6462f7b619e61fbc358be3424b3d38300b3",
+      "scripts/pcb/pd15-cooler/cad/screens.py": "032154981e55c6d9e12a65ac7c4ea07cf0892e7fa3c09fb7f0ef733b7fcfb26b",
+      "scripts/pcb/pd15-cooler/cad/drawings.py": "c1dd6233db1a041931f1ac2f8be47db0a86348e4653b52759eeca00515e0dd58",
+      "scripts/pcb/pd15-cooler/cad/pack.py": "43bcce2dbadaee9fa64e2535b92bf132a7a94aabcccf46f89202e1171a6c7b49",
+      "scripts/schgen/sexp.py": "ba08b45d7c9bab16242687f0826bd252207ce5973a326202cbfd7063e940c920",
+      "scripts/pcb/board_b_layout.py": "0ef9eb9393892c107cf3c276277d71b1a59b8193b57db218d2fc3e8a0cfec821"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "dependencies": {
+      "cadquery": "2.6.1",
+      "cadquery-ocp": "7.8.1.1.post1",
+      "shapely": "2.1.2",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "ezdxf": "1.4.5",
+      "reportlab": "5.1.2"
+    }
+  },
+  "determinism": "STEP FILE_NAME timestamp/name fixed; DXF fixed metadata; SVG hash salt and no date; PNG without software tag; PDF in ReportLab invariant mode. Byte reproducibility assumes the pinned runtime.",
+  "outputs": [
+    {
+      "path": "manufacturing/pd15-cooler/PD15-Cooler-A1-Drawings.pdf",
+      "sha256": "59c84a1cbb07d9f1e1b580bafd5b850678cb8bdf3097826fe0d5c82b00cfcb26",
+      "bytes": 2228292
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PCB-and-plate-hole-table.csv",
+      "sha256": "e415ae64559b7626bcf08a3673a855ec90fd0f4ebd2b8217c04bbe68220d9663",
+      "bytes": 286
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-AG-A1.step",
+      "sha256": "f68c6bd6b5dc87bad569cc275ff8179cf47c93c8cfe39e4367094d58b02a5434",
+      "bytes": 13624
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-CS-A1.step",
+      "sha256": "dc356bad025b2c4f843ab2ad3da4c1ae748293332176e861b369fae7e30685ab",
+      "bytes": 13540
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-CS-A1.stl",
+      "sha256": "536a22361f2ae924486b10d0106e085cbfb6811e1b552713b6ec887f01016cd9",
+      "bytes": 151284
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-FW-A1.step",
+      "sha256": "6cf81231f1ebbd6652f8e8b20556f8f1e228c18a27e4c6f3b1b1a15e9fe79bc9",
+      "bytes": 9561
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-pad-contact-map-A1.dxf",
+      "sha256": "f63f79f5f831724ce64ec91ca2cfb13e0a4c2cdcaa943fda88d1a2644ed3fda8",
+      "bytes": 16834
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-plate-A1.dxf",
+      "sha256": "a8924204f0806d1319d0834110aafde8f6c84f5282ae02ca46be90b2dd785d64",
+      "bytes": 22109
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-plate-A1.step",
+      "sha256": "28b248776ba9e9c59c1db256d8c126b25873e29f6338e6b839cb703cc314f100",
+      "bytes": 203133
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/PD15-plate-A1.stl",
+      "sha256": "4353e220e3167df4e49ab0d344ef6fca947da94864906d23d241ac7663a0e468",
+      "bytes": 1151084
+    },
+    {
+      "path": "manufacturing/pd15-cooler/cad/Pad-contact-table.csv",
+      "sha256": "cca61f36fbd3a3839af68b65cbe9aa46fd20952b81edfa1ffa8e68b977d19285",
+      "bytes": 344
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/01-front-overlay.png",
+      "sha256": "b7c8c1ac04b034dbc43edf3a2d223eb111afe4ff7aca9e1d7d129e6a66ca8b0e",
+      "bytes": 448397
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/01-front-overlay.svg",
+      "sha256": "5b495604cf73e90e0cc0d9a6f1e8dcb45179b29699a783d44ddc6e5a045a9ac4",
+      "bytes": 2032848
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/02-rear-overlay.png",
+      "sha256": "cb3a8545be2d7340f3fc63c1ea849ee4c558c4441e064d9e798ece82cdadf305",
+      "bytes": 572761
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/02-rear-overlay.svg",
+      "sha256": "09f6fe8f6b50b026d0708240fc87d2a8c85dcb99a2969aab059acac29f927f06",
+      "bytes": 1856922
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/03-dimensioned-plate.png",
+      "sha256": "aaf029c2cb6d7c641a7784e7c5f00dc0b30676de5c8af5a61df7e45bb3db1059",
+      "bytes": 259776
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/03-dimensioned-plate.svg",
+      "sha256": "715ac8f43d9c71c791122f7cb4990fd0b39729890766697bd07b0df4ed92f4e9",
+      "bytes": 320648
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/04-pad-contact-map.png",
+      "sha256": "e0a0290caf67a0251b43ede93c7d7ad265d6ef4e3a986be93a70c2fa97a8c871",
+      "bytes": 473326
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/04-pad-contact-map.svg",
+      "sha256": "aa0a26e4d238edf214b51106afaa9fee49e3e79aaa8d7cbe56210f2faf4cff1d",
+      "bytes": 537907
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/05-clamp-section.png",
+      "sha256": "bdb2e6a494808308984cc0db3c61e3fa347efe556c8e21338e8fa49f8deda823",
+      "bytes": 169634
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/05-clamp-section.svg",
+      "sha256": "67805a09e787617791f542b317158d9918f5486f1273d4fa8cfba21215088027",
+      "bytes": 171383
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/06-custom-parts.png",
+      "sha256": "1adbfb6b047a7e46c5dbacd0329d21745f4365dcec79518e395825c9016c280f",
+      "bytes": 174636
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/06-custom-parts.svg",
+      "sha256": "7e206415d4d8f48dcdb3fc49efdf72b55b0aa1fc97c421c71fa508a530502697",
+      "bytes": 180021
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/07-stack-exploded.png",
+      "sha256": "19b1e98560a5a6f2b3351f8265fab4c8bc454a3ee71d9e2ea2fe6050960e0c93",
+      "bytes": 170238
+    },
+    {
+      "path": "manufacturing/pd15-cooler/drawings/07-stack-exploded.svg",
+      "sha256": "d84dcc799c3455283e2e12c50c2f5e8931dd592c0b74117dbe6bbdb4d2fe9249",
+      "bytes": 180827
+    },
+    {
+      "path": "manufacturing/pd15-cooler/geometric-screen.json",
+      "sha256": "54ec76dfe08204c41b07c84b9842e0e7b1c03b5731e68b49dedfca3ca5062e5d",
+      "bytes": 17740
+    },
+    {
+      "path": "manufacturing/pd15-cooler/thermal-sensitivity.json",
+      "sha256": "cd7b707fb15e49570b668eaa13d059d4991d9269bf9d0c7f028fc313c3eb8c09",
+      "bytes": 1784
+    }
+  ]
+}
