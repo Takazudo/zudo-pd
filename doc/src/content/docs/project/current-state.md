@@ -13,7 +13,7 @@ export receipt, order plan, received unit and bench measurement establish differ
 | Stream | Current source | Order files | Ordered / received | Programmed / measured |
 | --- | --- | --- | --- | --- |
 | Shared P15 r1 | `boards/board-p15/`, `board_p15_spec.py` | Fixed package `manufacturing/releases/corner-support-review/board-p15/` ([handoff](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/p15-order-handoff.md)); 2 assembled sets | Not ordered | NOT RUN |
-| PD15 | P15 + `boards/board-b/` | P15 only; 0 new Board B | Renewal Board B (S3) received 2026-09; identity, usable count and D1 inspection incomplete | NOT RUN |
+| PD15 | P15 + `boards/board-b/`; next Board B revision adds the [A1 cooling plate](../pd15/cooling.md) | P15 only; 0 new Board B (A1 not ordered) | Renewal Board B (S3) received 2026-09; identity, usable count and D1 inspection incomplete | NOT RUN |
 | PD20 | Board P r3 + `boards/board-b20-draft/` | Revision-bound package `manufacturing/releases/pd20-sourcing-review-20261122/` ([order sheet](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/releases/pd20-sourcing-review-20261122/ORDER-SHEET.md)), with the 12 substitutions adopted 2026-11-22 under the [sourcing policy](../decisions/sourcing.mdx); `pd20-prototype-review/` is kept as history; quantity undecided | Not ordered | No 20 V binary; T1–T8 NOT RUN |
 | LED Lamp | P15 r1 + received Board L (LED Lamp section) | P15 from the shared order; 0 new Board L | Two Board L units received 2026-09-19 | Unflashed firmware candidate only; NOT RUN |
 
@@ -66,11 +66,11 @@ accessible packet and programming contract support the summary above, not a reco
 | --- | --- |
 | Adopted design/source | Valid pair **`board-p15 + board-b`**. Board B source: `boards/board-b/board-b.kicad_pcb` and `scripts/schgen/board_b_spec.py` at the reviewed revision. AP63201/LM2596 intermediate rails with LT1963A/adjustable LT3015 outputs |
 | Targets | +12 V / 1.2 A, −12 V / 0.8 A, +5 V / 0.5 A; design targets, not measured ratings |
-| Implementation/artifacts | Current development B includes later C11/R21/R27 substitutions. It is not identical to received S3 hardware |
-| Recorded checks | Fixed P15+B package and conditioned power/layout screens are revision-specific; [order packet](https://github.com/Takazudo/zudo-pd/blob/dda9ccc/manufacturing/p15-order-decision-packet.md), [identity record](https://github.com/Takazudo/zudo-pd/blob/dda9ccc/manufacturing/as-built-and-controller.md) and `manufacturing/power-budget-p15.json` retain their conditions |
+| Implementation/artifacts | Current development B includes later C11/R21/R27 substitutions. It is not identical to received S3 hardware. On 2026-11-29 it adopted the [PD15-Cooler-A1](../pd15/cooling.md) PCB change for the next Board B revision: H8–H11 NPTH mounts, four `PD15_COOLER_*` all-copper rule areas and one H9 GND detour (Board B SHA-256 `7ac8b310…`; P15 unchanged `97acc5f4…`). Plate, pad and PEEK CAD and drawings are in `manufacturing/pd15-cooler/` |
+| Recorded checks | A1 native KiCad 10.0.6 acceptance (2026-11-29): Board B DRC with parity 0 errors / 0 unconnected / 0 parity, warnings identical to the pre-A1 baseline; P15 DRC 0 errors (3 existing MH1–MH3 parity items); stable refill; `verify-board-b --board-p board-p15`, `verify-power-layout` (16 negative controls) and STEP datums PASS; new B + P15 assembly receipt PASS ([receipts](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/verification/pd15-cooler-a1-native-20261129)). Fixed P15+B package and conditioned power/layout screens are revision-specific; [order packet](https://github.com/Takazudo/zudo-pd/blob/dda9ccc/manufacturing/p15-order-decision-packet.md), [identity record](https://github.com/Takazudo/zudo-pd/blob/dda9ccc/manufacturing/as-built-and-controller.md) and `manufacturing/power-budget-p15.json` retain their conditions |
 | Replay limits | Historical r2+B assembly/leg reports still bind r2. P15 stack requalification needs the original local-only STEP; no new replay is claimed |
-| Order/received state | Renewal Board B ordered 2026-09-20 and received. Factory BOM matches S3 `f25194f`; full copper/mask/paste/silk identity, LED2 rotation, usable quantity and D1 inspection are not fully established. PD-specific retired input P was never ordered |
-| Programming/measurements | P15 acceptance NOT RUN. LED Board P measurements belong only to those earlier LED units. No PD15 whole-stack measured rating is established |
+| Order/received state | Renewal Board B ordered 2026-09-20 and received; received S3 boards have no H8–H11 and no drilling retrofit is reviewed. No A1 Board B, plate, pad or PEEK hardware is ordered or fabricated. Factory BOM matches S3 `f25194f`; full copper/mask/paste/silk identity, LED2 rotation, usable quantity and D1 inspection are not fully established. PD-specific retired input P was never ordered |
+| Programming/measurements | P15 acceptance NOT RUN. A1 cooler fit, insulation, compression, retention and temperature NOT RUN; its plate-temperature table is a calculated sensitivity screen. LED Board P measurements belong only to those earlier LED units. No PD15 whole-stack measured rating is established |
 | Remaining gate | [D1 unpowered inspection](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/board-b-unpowered-check.md), then [PD15 staged bring-up](../verification/renewal-bring-up.md): startup, low-line, load, ripple, thermal, surge and installed mechanical qualification |
 
 ## PD20 Board P r3 plus B20
@@ -107,6 +107,18 @@ Existing Board B units are not yet inspected or cleared to mate.
 
 These dated entries are kept as written; each describes the state at its date. Where one says a hold remains, the
 status table above and the readiness ledger supersede it.
+
+**PD15-Cooler-A1 adoption 2026-11-29 JST**, tracker [#340](https://github.com/Takazudo/zudo-pd/issues/340),
+implementation PR [#339](https://github.com/Takazudo/zudo-pd/pull/339). The owner adopted four dedicated Board B
+holes, insulating thermal pads against the PCB rear and one aluminium plate clamped only by those mounts, for PD15
+(`board-b` + `board-p15`) only. The adopted Board B adds H8–H11 (H11 at X = 99.20 after native DRC, from the 98.90
+design input), four all-copper rule areas and one 1.0 mm F.Cu GND detour; nets and the 106 vias are unchanged. Native
+KiCad 10.0.6 acceptance passed as recorded in
+[`manufacturing/verification/pd15-cooler-a1-native-20261129/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/verification/pd15-cooler-a1-native-20261129)
+and [`boards/board-b/assembly-preview-p15-a1/verification.json`](https://github.com/Takazudo/zudo-pd/blob/main/boards/board-b/assembly-preview-p15-a1/verification.json).
+This is ready for fabrication review once the freeze-list items are confirmed; it is not physical or thermal
+qualification. The first-order plan (two P15, 0 new Board B, reuse received S3) is unchanged and does not include
+the cooler. No order, fabrication, energization, programming or `VERSION` change was made.
 
 **Readiness closeout 2026-11-27 UTC (2026-11-28 JST)**, [#331](https://github.com/Takazudo/zudo-pd/issues/331) under
 #228, from main `3a55b4c`. The component workflow now runs on PD20 order-package-only changes on PR and main push.

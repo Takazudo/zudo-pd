@@ -12,8 +12,8 @@ PD15 combines the shared [P15 r1](/docs/shared-p15/) input with Board B. The +12
 ## 3D preview
 
 [Open the interactive zudo-pd 15 preview](/assets/pd-preview/pd15-3d.html) to inspect
-shared P15 r1 and current Board B. Rotate the assembly, use the front/back and
-exploded views, toggle the boards and copper, or find a component by its reference.
+shared P15 r1 and current Board B with the A1 cooling plate. Rotate the assembly, use the front/back and
+exploded views, toggle the boards, copper and plate, or find a component by its reference.
 The preview opens as a standalone page and also works offline when downloaded.
 It shows development source geometry, not the received S3 assembly; it does not
 establish physical fit or electrical qualification.
@@ -26,11 +26,19 @@ establish physical fit or electrical qualification.
 - Board B: `boards/board-b/`; [PD15 architecture](/docs/architecture/pd15/) owns the circuit and interfaces.
 - Current development Board B includes later substitutions and is not identical to the received S3 hardware.
 
+## Cooling plate (A1)
+
+[PD15-Cooler-A1](/docs/pd15/cooling/) adds four dedicated holes H8–H11 to the **next** Board B revision, four
+insulating thermal-pad patches on the rear over U6/U7/U8/U4, and one floating 6061-T6 plate clamped by all-PEEK
+hardware. Native KiCad acceptance of that PCB revision is complete; physical fit, insulation, compression and
+temperature are not qualified. Received S3 boards have no H8–H11 and are not to be drilled.
+
 ## Order files
 
 PD15 = P15 + the existing Board B. Order two P15 from the
 [P15 order handoff](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/p15-order-handoff.md); there is
 **0 new Board B** — reuse the S3 Board B ordered 2026-09-20 and received, whose usable count and condition are not yet recorded.
+That first-order path does not include the cooler. A1 is a later Board B revision; no A1 board is ordered or fabricated.
 
 ## Procedures
 

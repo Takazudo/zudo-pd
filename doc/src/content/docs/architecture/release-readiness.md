@@ -28,6 +28,8 @@ The absence of a hardware voltage window/eFuse is a recorded prototype residual,
 | Power behavior | [Staged bring-up](../verification/renewal-bring-up.md): startup, low-line, load, ripple, thermal, surge and coupled operation at the target rail budgets |
 | Mechanics | Front-down stack, unkeyed J5 alignment, wire/terminal/shroud clearance; printed-leg fit, M3 passage through Ø3.0 mm holes, retention and 116 × 91 mm footprint |
 | Model evidence | Source-specific datum/clearance reports; sampled geometry does not establish physical fit |
+| A1 cooler fabrication review (next Board B revision only) | Confirmed [freeze list](../pd15/cooling.md#pre-pcb-order-freeze-list) on the exact final hashes: H8–H11 and keepouts, GND detour, native fills/DRC/parity/corridor, source-owner integration, plate/pad/stop/washer/gauge dimensions, supplier drill/profile/flatness capability, and a new review package and receipt. Not applicable to received S3 boards |
+| A1 cooler physical qualification | Measured registration ≤ 0.20 mm radial and stop eccentricity ≤ 0.15 mm; 1.12–1.28 mm local pad gaps, ≤ 8 N pad-closing force before stop seating, ≤ 0.10 mm added bow; ≥ 0.75 mm unpadded conductor clearance including real tails/solder and existing heads; H11/H6 and H10/H5 front clearance with actual printed legs, and H8/H10/H11 driver access in the documented assembly order; floating-plate insulation test; PEEK retention/creep after cycling; bare versus plate-equipped temperatures at the target loads and 40 °C. Calculated plate-temperature sensitivity and native CAD do not satisfy this gate |
 
 ## The selected power stage requires qualification
 
