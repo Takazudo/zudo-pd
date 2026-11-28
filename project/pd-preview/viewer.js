@@ -22,11 +22,34 @@ const root = new THREE.Group();
 root.position.set(-55, 42.5, 0);
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
+const assemblyBounds = new THREE.Box3();
+const depthCorner = new THREE.Vector3();
 
 function htmlText(node, value) { node.textContent = String(value ?? '—'); }
 
 function requestRender() {
   if (!animationFrame) animationFrame = requestAnimationFrame(render);
+}
+
+function updateCameraClipping(_renderer, _scene, viewCamera) {
+  if (assemblyBounds.isEmpty()) return;
+  let nearest = Infinity, farthest = -Infinity;
+  for (const x of [assemblyBounds.min.x, assemblyBounds.max.x]) {
+    for (const y of [assemblyBounds.min.y, assemblyBounds.max.y]) {
+      for (const z of [assemblyBounds.min.z, assemblyBounds.max.z]) {
+        const depth = -depthCorner.set(x, y, z).applyMatrix4(viewCamera.matrixWorldInverse).z;
+        nearest = Math.min(nearest, depth); farthest = Math.max(farthest, depth);
+      }
+    }
+  }
+  // Keep the entire assembly ahead of the near plane, including during orbit,
+  // pan, focus and separation. Close/inside views retain the 0.1 mm fallback.
+  // Fit depth precision to the assembly instead of spending it on empty space.
+  const near = Math.max(.1, nearest * .25);
+  const far = Math.max(1800, farthest * 1.25, near + 1);
+  if (viewCamera.near !== near || viewCamera.far !== far) {
+    viewCamera.near = near; viewCamera.far = far; viewCamera.updateProjectionMatrix();
+  }
 }
 
 function render(now) {
@@ -148,8 +171,7 @@ function boardShape(board) {
   return shape;
 }
 
-function surfaceGeometry(shape, board) {
-  const geometry = new THREE.ShapeGeometry(shape, 4);
+function mapSurfaceUVs(geometry, board) {
   const positions = geometry.attributes.position;
   const uv = geometry.attributes.uv;
   const [xmin, ymin, xmax, ymax] = board.bounds;
@@ -157,6 +179,37 @@ function surfaceGeometry(shape, board) {
     uv.setXY(i, (positions.getX(i) - xmin) / (xmax - xmin), (positions.getY(i) + ymax) / (ymax - ymin));
   }
   return geometry;
+}
+
+function surfaceGeometry(shape, board) {
+  return mapSurfaceUVs(new THREE.ShapeGeometry(shape, 4), board);
+}
+
+function capGeometry(substrate, board, front) {
+  // Reuse the substrate's exact Float32 vertices and cap triangle order. A
+  // separately triangulated/lifted sheet cannot reliably share its depth.
+  const positions = substrate.attributes.position;
+  const normals = substrate.attributes.normal;
+  const sourceIndex = substrate.index;
+  const count = sourceIndex ? sourceIndex.count : positions.count;
+  const indices = [];
+  const direction = front ? 1 : -1;
+  for (let i = 0; i < count; i += 3) {
+    const triangle = [0, 1, 2].map((offset) => sourceIndex ? sourceIndex.getX(i + offset) : i + offset);
+    if (triangle.every((index) => normals.getZ(index) * direction > .999)) indices.push(...triangle);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', positions);
+  geometry.setAttribute('normal', normals);
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(positions.count * 2, 2));
+  geometry.setIndex(indices);
+  return mapSurfaceUVs(geometry, board);
+}
+
+function invariantPosition(shader) {
+  // EqualDepth spans two shader programs. GLSL invariance keeps their identical
+  // project_vertex calculations identical even after independent compilation.
+  shader.vertexShader = `invariant gl_Position;\n${shader.vertexShader}`;
 }
 
 async function copperTexture(svg) {
@@ -255,6 +308,7 @@ async function makeBoard(board, index) {
   const color = index === 0 ? '#174a3e' : '#215a68';
   const shape = boardShape(board);
   const substrate = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: board.thickness, bevelEnabled: false, curveSegments: 4 }), new THREE.MeshStandardMaterial({ color, roughness: .58, metalness: .13, side: THREE.DoubleSide }));
+  substrate.material.onBeforeCompile = invariantPosition;
   substrate.position.z = -board.thickness;
   substrate.userData.boardId = board.id;
   group.add(substrate);
@@ -271,14 +325,22 @@ async function makeBoard(board, index) {
   for (let i = 0; i < board.copper.length; i += 1) {
     const layer = board.copper[i];
     const outer = layer.layer === 'F.Cu' || layer.layer === 'B.Cu';
-    const z = layer.layer === 'F.Cu' ? .012 : layer.layer === 'B.Cu' ? -board.thickness - .012 : -board.thickness * i / (board.copper.length - 1);
-    const material = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, opacity: .4, depthWrite: false });
-    const mesh = new THREE.Mesh(surface, material);
-    mesh.position.z = z;
+    // Outer copper shares the substrate cap's depth exactly; nearer components
+    // still occlude it. Both cap windings point outward, including the back cap.
+    const opaqueSide = outer ? THREE.FrontSide : THREE.DoubleSide;
+    const material = new THREE.MeshBasicMaterial({ transparent: true, side: opaqueSide, opacity: .4, depthWrite: false,
+      depthFunc: outer ? THREE.EqualDepth : THREE.LessEqualDepth });
+    material.onBeforeCompile = invariantPosition;
+    const mesh = new THREE.Mesh(outer ? capGeometry(substrate.geometry, board, layer.layer === 'F.Cu') : surface, material);
+    if (outer) {
+      mesh.position.copy(substrate.position);
+      mesh.quaternion.copy(substrate.quaternion);
+      mesh.scale.copy(substrate.scale);
+    } else mesh.position.z = -board.thickness * i / (board.copper.length - 1);
     mesh.visible = outer;
     mesh.renderOrder = 1;
     group.add(mesh);
-    const entry = { name: layer.layer, mesh, enabled: outer };
+    const entry = { name: layer.layer, mesh, enabled: outer, opaqueSide, outer };
     boardState.layers.push(entry);
     textureTasks.push(copperTexture(layer.svg).then((texture) => { material.map = texture; material.needsUpdate = true; requestRender(); }));
   }
@@ -303,6 +365,12 @@ function updateDisplay() {
     for (const layer of board.layers) {
       layer.mesh.visible = state.copper && layer.enabled;
       layer.mesh.material.opacity = xray ? .62 : .4;
+      layer.mesh.material.depthFunc = !xray && layer.outer ? THREE.EqualDepth : THREE.LessEqualDepth;
+      const side = xray ? THREE.DoubleSide : layer.opaqueSide;
+      if (layer.mesh.material.side !== side) {
+        layer.mesh.material.side = side;
+        layer.mesh.material.needsUpdate = true;
+      }
     }
   }
   for (const part of parts) {
@@ -318,6 +386,7 @@ function updateDisplay() {
   }
   if (highlight) highlight.visible = Boolean(state.selected && visibleInTree(state.selected.object));
   root.updateMatrixWorld(true);
+  assemblyBounds.setFromObject(root);
   $('#explode').max = String(Math.max(65, Math.ceil(state.separation / 5) * 5));
   $('#explode').value = String(state.separation);
   htmlText($('#explode-value'), `${state.separation} mm`);
@@ -589,6 +658,8 @@ function populateInformation() {
 async function init() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color('#0b1219');
+  // Three calls this after updating camera matrices and before culling/rendering.
+  scene.onBeforeRender = updateCameraClipping;
   camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, .1, 1800);
   camera.up.set(0, 1, 0);
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });

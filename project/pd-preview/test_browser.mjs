@@ -1,5 +1,5 @@
 // Browser acceptance for the two self-contained PD assembly previews.
-//   node project/pd-preview/test_browser.mjs [--out DIR] [--publish]
+//   node project/pd-preview/test_browser.mjs [--out DIR] [--publish] [--depth-only]
 // CHROME_BIN optionally selects an existing Chromium executable; CHROME_ARGS may
 // supply a JSON array of launch arguments for a constrained browser runtime. Run through the
 // repository's machine/browser guards where available; this script never starts
@@ -10,6 +10,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { runDepthChecks } from './depth_probe.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -18,9 +19,11 @@ const publicDir = path.join(repo, 'doc/public/assets/pd-preview');
 const args = process.argv.slice(2);
 let outDir = path.join(os.tmpdir(), 'zudo-pd-preview-browser');
 let publish = false;
+let depthOnly = false;
 for (let i = 0; i < args.length; i += 1) {
   if (args[i] === '--out' && args[i + 1] && !args[i + 1].startsWith('--')) outDir = path.resolve(args[++i]);
   else if (args[i] === '--publish') publish = true;
+  else if (args[i] === '--depth-only') depthOnly = true;
   else throw new Error(`Unknown/incomplete argument: ${args[i]}`);
 }
 
@@ -76,9 +79,9 @@ try {
 }
 
 const deadline = setTimeout(() => {
-  check(false, 'Browser suite exceeded its six-minute execution limit');
+  check(false, 'Browser suite exceeded its ten-minute execution limit');
   void browser.close();
-}, 360000);
+}, 600000);
 deadline.unref();
 
 async function settle(page) {
@@ -335,6 +338,10 @@ async function mobileChecks(page, id) {
 
 try {
   for (const [id, count, underside] of [['pd15', 98, 0], ['pd20', 338, 48]]) {
+    if (depthOnly) {
+      await runDepthChecks({ browser, id, publicDir, outDir, check });
+      continue;
+    }
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     context.setDefaultTimeout(20000);
     const page = await context.newPage();
@@ -355,11 +362,14 @@ try {
     } finally {
       await context.close();
     }
+    await runDepthChecks({ browser, id, publicDir, outDir, check });
   }
 } finally {
   clearTimeout(deadline);
   await browser.close();
   fs.writeFileSync(path.join(outDir, 'browser-results.json'), JSON.stringify({ passed: failures.length === 0, results, failures }, null, 2) + '\n');
 }
-console.log(failures.length ? `FAIL ${failures.length} browser check(s)` : 'PASS both standalone PD previews, desktop and mobile');
+console.log(failures.length ? `FAIL ${failures.length} browser check(s)`
+  : depthOnly ? 'PASS rendered-depth checks for both standalone PD previews'
+    : 'PASS both standalone PD previews, desktop, mobile and rendered depth');
 process.exitCode = failures.length ? 1 : 0;

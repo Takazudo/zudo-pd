@@ -61,6 +61,21 @@ browser suite exercises both offline pages and requires an available Chromium
 runtime; report an unavailable browser as NOT RUN, not a pass. The suite accepts
 `CHROME_BIN` and optional JSON-array `CHROME_ARGS` for an existing Chromium runtime.
 Use `--out <directory> --publish` to refresh the assembled and exploded screenshots.
+Use `--depth-only` to run the rendered-depth regression on its own. A flat-colour
+pass on the actual copper geometry compares fragment coverage with a depth-free
+reference on both faces of every board, including oblique, grazing and distant
+views. An independent substrate ID pass excludes hole walls and mixed antialias
+edges; the pixel thresholds and minimum sample counts stay fixed. Separate probes
+retain the production materials to check that the PCB and fitted component bodies
+hide copper behind them. Review images also retain the normal copper artwork.
+These test-only probes run in the full browser suite and never ship in the viewer.
+
+Outer copper reuses the substrate's exact cap triangles and transform. In opaque
+modes it passes an equal-depth test, so it stays continuous on the PCB while
+nearer component bodies still hide it. Both shaders declare invariant clip-space
+positions; no lifted sheet or polygon offset competes with the board surface.
+X-ray switches to normal depth testing and shows both sides. Camera clipping is
+fitted conservatively to the assembly, retaining a close-view fallback.
 
 For documentation integration, the two public HTML files are deliberately listed
 in `circuit/publication/assets.json` and linked from the PD15/PD20 landing pages.
