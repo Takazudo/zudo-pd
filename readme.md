@@ -35,6 +35,15 @@ pnpm dev
 
 `pnpm b4push` runs the complete guarded repository gate. Software/CAD checks do not qualify hardware.
 
+## Interactive 3D previews
+
+The [PD15 preview](doc/public/assets/pd-preview/pd15-3d.html) shows P15 r1 with current Board B;
+the [PD20 preview](doc/public/assets/pd-preview/pd20-3d.html) shows 20 V Board P r3 with B20.
+Download either self-contained HTML file and open it in a browser to rotate the boards,
+inspect components and copper, or use the exploded view. These source-derived previews
+do not establish physical fit or hardware acceptance.
+See [generation and source details](project/pd-preview/README.md).
+
 ## Development workflow
 
 Use the [repository-local Moya + Codex Cloud procedure](circuit/orchestration/moya-codex-cloud.md)

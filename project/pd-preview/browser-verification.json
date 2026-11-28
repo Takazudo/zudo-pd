@@ -1,0 +1,567 @@
+{
+  "checked_date": "2026-11-29 JST",
+  "source_base": "914cea18c6c792f3506d6a41e77a4960e44e7303",
+  "browser": "@sparticuz/chromium package 143.0.4; headless WebGL2 with SwiftShader",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "ok": true,
+      "message": "pd15: standalone file initialized",
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: correct product and two-board pair"
+    },
+    {
+      "ok": true,
+      "message": "pd15: 98 fitted models / 0 underside models",
+      "detail": {
+        "parts": 98,
+        "bottom": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: fitted bodies visible and DNP hidden by default"
+    },
+    {
+      "ok": true,
+      "message": "pd15: displayed fitted count agrees"
+    },
+    {
+      "ok": true,
+      "message": "pd15: loading overlay cleared"
+    },
+    {
+      "ok": true,
+      "message": "pd15: current product link identified"
+    },
+    {
+      "ok": true,
+      "message": "pd15: all 98 actual Three.js model bounds match native receipts within 0.012 mm",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd15: front camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd15: back camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd15: side camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd15: overview camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd15: exploded button separates only the input board"
+    },
+    {
+      "ok": true,
+      "message": "pd15: separation range responds to keyboard"
+    },
+    {
+      "ok": true,
+      "message": "pd15: zero separation restores assembled mode"
+    },
+    {
+      "ok": true,
+      "message": "pd15: X-ray button"
+    },
+    {
+      "ok": true,
+      "message": "pd15: input-board checkbox hides its population"
+    },
+    {
+      "ok": true,
+      "message": "pd15: component toggle hides actual models"
+    },
+    {
+      "ok": true,
+      "message": "pd15: copper toggle hides all layer meshes"
+    },
+    {
+      "ok": true,
+      "message": "pd15: DNP toggle shows four unpopulated outlines"
+    },
+    {
+      "ok": true,
+      "message": "pd15: individual copper checkbox controls its mesh"
+    },
+    {
+      "ok": true,
+      "message": "pd15: case-insensitive search disambiguates duplicate references by board",
+      "detail": [
+        "board-b:C38",
+        "board-p15:C38"
+      ]
+    },
+    {
+      "ok": true,
+      "message": "pd15: result opens the correct board's component card"
+    },
+    {
+      "ok": true,
+      "message": "pd15: Focus part moves to the selected component"
+    },
+    {
+      "ok": true,
+      "message": "pd15: focus separation remains represented by the mode and slider range"
+    },
+    {
+      "ok": true,
+      "message": "pd15: close button clears selection"
+    },
+    {
+      "ok": true,
+      "message": "pd15: focused input component projects inside the viewport",
+      "detail": {
+        "x": 719.9999999999999,
+        "y": 450.0000000000002
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: focused input C38 is visibly pickable without the partner board blocking it",
+      "detail": {
+        "picked": "board-p15:C38"
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: empty search feedback"
+    },
+    {
+      "ok": true,
+      "message": "pd15: Escape clears search"
+    },
+    {
+      "ok": true,
+      "message": "pd15: component picking projection is finite"
+    },
+    {
+      "ok": true,
+      "message": "pd15: clicking visible geometry opens its exact component card"
+    },
+    {
+      "ok": true,
+      "message": "pd15: source dialog opens with both board identities"
+    },
+    {
+      "ok": true,
+      "message": "pd15: source dialog closes"
+    },
+    {
+      "ok": true,
+      "message": "pd15: standalone desktop opens with no external requests",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd15: no desktop console/page errors",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd15: 375 px viewport has no horizontal overflow"
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile controls start collapsed"
+    },
+    {
+      "ok": true,
+      "message": "pd15: full mobile assembly fits between header, controls and footer",
+      "detail": {
+        "left": -0.7603934990779678,
+        "right": 0.8168952599028687,
+        "bottom": -0.3494648519066124,
+        "top": 0.3581352388070753
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile control button expands panel"
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile assembly control works"
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile selection shows detail card and collapses controls"
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile detail card fits the viewport",
+      "detail": {
+        "x": 12,
+        "y": 384.609375,
+        "width": 351,
+        "height": 365.390625
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: focused mobile L1 fits above the detail card",
+      "detail": {
+        "left": -0.4711593806873872,
+        "right": 0.4641969780157889,
+        "bottom": 0.1823625195563527,
+        "top": 0.6261721898222442
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: model-less H1 focus keeps a finite, useful camera distance",
+      "detail": {
+        "bounds": {
+          "left": -0.48012650533620327,
+          "right": 0.4974789242178318,
+          "bottom": 0.16577906795044609,
+          "top": 0.6314798427052082
+        },
+        "distance": 26.400000000000006
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: model-less H1 card describes the missing body honestly"
+    },
+    {
+      "ok": true,
+      "message": "pd15: mobile source dialog fits and opens",
+      "detail": {
+        "x": 16,
+        "y": 81.203125,
+        "width": 343,
+        "height": 649.59375
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: Escape closes the mobile dialog without overflow"
+    },
+    {
+      "ok": true,
+      "message": "pd15: no console/page errors across desktop and mobile",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd15: no external requests across desktop and mobile",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd20: standalone file initialized",
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: correct product and two-board pair"
+    },
+    {
+      "ok": true,
+      "message": "pd20: 338 fitted models / 48 underside models",
+      "detail": {
+        "parts": 338,
+        "bottom": 48
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: fitted bodies visible and DNP hidden by default"
+    },
+    {
+      "ok": true,
+      "message": "pd20: displayed fitted count agrees"
+    },
+    {
+      "ok": true,
+      "message": "pd20: loading overlay cleared"
+    },
+    {
+      "ok": true,
+      "message": "pd20: current product link identified"
+    },
+    {
+      "ok": true,
+      "message": "pd20: all 338 actual Three.js model bounds match native receipts within 0.012 mm",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd20: front camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd20: back camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd20: side camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd20: overview camera button"
+    },
+    {
+      "ok": true,
+      "message": "pd20: exploded button separates only the input board"
+    },
+    {
+      "ok": true,
+      "message": "pd20: separation range responds to keyboard"
+    },
+    {
+      "ok": true,
+      "message": "pd20: zero separation restores assembled mode"
+    },
+    {
+      "ok": true,
+      "message": "pd20: X-ray button"
+    },
+    {
+      "ok": true,
+      "message": "pd20: input-board checkbox hides its population"
+    },
+    {
+      "ok": true,
+      "message": "pd20: component toggle hides actual models"
+    },
+    {
+      "ok": true,
+      "message": "pd20: copper toggle hides all layer meshes"
+    },
+    {
+      "ok": true,
+      "message": "pd20: DNP toggle shows four unpopulated outlines"
+    },
+    {
+      "ok": true,
+      "message": "pd20: individual copper checkbox controls its mesh"
+    },
+    {
+      "ok": true,
+      "message": "pd20: internal copper enables X-ray and its actual layer"
+    },
+    {
+      "ok": true,
+      "message": "pd20: exact C1 references on both boards rank ahead of substring matches",
+      "detail": [
+        "board-b20-draft:C1",
+        "board-p:C1",
+        "board-b20-draft:C10",
+        "board-b20-draft:C11",
+        "board-b20-draft:C12"
+      ]
+    },
+    {
+      "ok": true,
+      "message": "pd20: case-insensitive search disambiguates duplicate references by board",
+      "detail": [
+        "board-b20-draft:C38",
+        "board-p:C38",
+        "board-b20-draft:C9",
+        "board-b20-draft:CDG12",
+        "board-b20-draft:CDG5"
+      ]
+    },
+    {
+      "ok": true,
+      "message": "pd20: result opens the correct board's component card"
+    },
+    {
+      "ok": true,
+      "message": "pd20: Focus part moves to the selected component"
+    },
+    {
+      "ok": true,
+      "message": "pd20: focus separation remains represented by the mode and slider range"
+    },
+    {
+      "ok": true,
+      "message": "pd20: close button clears selection"
+    },
+    {
+      "ok": true,
+      "message": "pd20: focused input component projects inside the viewport",
+      "detail": {
+        "x": 720.0000000000003,
+        "y": 449.9999999999997
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: focused input C38 is visibly pickable without the partner board blocking it",
+      "detail": {
+        "picked": "board-p:C38"
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: empty search feedback"
+    },
+    {
+      "ok": true,
+      "message": "pd20: Escape clears search"
+    },
+    {
+      "ok": true,
+      "message": "pd20: component picking projection is finite"
+    },
+    {
+      "ok": true,
+      "message": "pd20: clicking visible geometry opens its exact component card"
+    },
+    {
+      "ok": true,
+      "message": "pd20: source dialog opens with both board identities"
+    },
+    {
+      "ok": true,
+      "message": "pd20: source dialog closes"
+    },
+    {
+      "ok": true,
+      "message": "pd20: standalone desktop opens with no external requests",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd20: no desktop console/page errors",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd20: 375 px viewport has no horizontal overflow"
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile controls start collapsed"
+    },
+    {
+      "ok": true,
+      "message": "pd20: full mobile assembly fits between header, controls and footer",
+      "detail": {
+        "left": -0.7603934990779675,
+        "right": 0.8168952599028688,
+        "bottom": -0.34946485190661264,
+        "top": 0.358135238807075
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile control button expands panel"
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile assembly control works"
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile selection shows detail card and collapses controls"
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile detail card fits the viewport",
+      "detail": {
+        "x": 12,
+        "y": 384.609375,
+        "width": 351,
+        "height": 365.390625
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: focused mobile L1 fits above the detail card",
+      "detail": {
+        "left": -0.4711593806873873,
+        "right": 0.464196978015789,
+        "bottom": 0.1823625195563525,
+        "top": 0.6261721898222435
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: model-less H1 focus keeps a finite, useful camera distance",
+      "detail": {
+        "bounds": {
+          "left": -0.48012650533620327,
+          "right": 0.4974789242178318,
+          "bottom": 0.16577906795044609,
+          "top": 0.6314798427052082
+        },
+        "distance": 26.400000000000006
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: model-less H1 card describes the missing body honestly"
+    },
+    {
+      "ok": true,
+      "message": "pd20: mobile source dialog fits and opens",
+      "detail": {
+        "x": 16,
+        "y": 81.203125,
+        "width": 343,
+        "height": 649.59375
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: Escape closes the mobile dialog without overflow"
+    },
+    {
+      "ok": true,
+      "message": "pd20: no console/page errors across desktop and mobile",
+      "detail": []
+    },
+    {
+      "ok": true,
+      "message": "pd20: no external requests across desktop and mobile",
+      "detail": []
+    }
+  ],
+  "lifecycle": {
+    "passed": true,
+    "variants": [
+      "pd15",
+      "pd20"
+    ],
+    "errors": []
+  },
+  "artifacts": {
+    "pd15-3d.html": "2ff9ea5816398b5dde26d5e282521494c453dbc69f0526f89fe8a92f39c64e7b",
+    "pd15-assembled.png": "3aceb9ff00534575d8c5586659083526479e03f3fa79356f01aae0366d966a53",
+    "pd15-exploded.png": "1a479034599c16e240e0653302a1c78290dc2deab67a974785f92fa68247b0c8",
+    "pd20-3d.html": "bb9a2ff86e93cd1160050f7eceaa0b15dd043be45ede56605694f63a0f86220a",
+    "pd20-assembled.png": "7a6dd62f26ee4fc240db041499a55bfb9b51e9b122975f0adb8f3eb83ae9542f",
+    "pd20-exploded.png": "391ed236a4d705f2d9ba7d305814847c9f63fdda7e2105edbb1c29b2f3f541ba"
+  },
+  "scope": "Browser appearance and interaction checks, including current model bounds against retained native CAD reports; not a new native CAD run or physical qualification.",
+  "validation_delta": "The 102-check geometry/UI suite ran before the pagehide/pageshow back-forward-cache guard was added. That guard was the only subsequent viewer change. Both final HTML pages were then separately checked with persisted pagehide/pageshow events and actual pointer orbit; lifecycle records below refer to these final artifact hashes.",
+  "chromium_executable_version": "143.0.7499.0 (verified using chromium --version)"
+}
