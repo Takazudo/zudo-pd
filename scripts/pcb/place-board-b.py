@@ -19,6 +19,7 @@ import board_b_spec as spec
 from schgen_core import new_uuid
 
 from board_b_layout import WIDTH, HEIGHT, PLACEMENTS, MOUNTING_HOLES, FIDUCIALS, route_offset, edge_primitives, GROUND_STITCHES, SUPPORT_REFS, POGO_LEGEND_CENTER
+import board_b_cooler as cooler
 
 
 def mm(x,y):
@@ -177,6 +178,9 @@ def main():
         fp.SetAttributes(p.FP_BOARD_ONLY | p.FP_EXCLUDE_FROM_BOM | p.FP_EXCLUDE_FROM_POS_FILES)
         fp.SetPosition(mm(x,y));fp.Value().SetVisible(False);fp.Reference().SetVisible(False)
         board.Add(fp)
+    # PD15-Cooler-A1: four dedicated plate mounts and their all-copper rule areas,
+    # emitted separately so the index-based H1-H7 roles above stay unchanged.
+    cooler.add_to_board(board,p,ROOT/'footprints/kicad/zudo-power.pretty')
     for i,(x,y) in enumerate(FIDUCIALS,1):
         fp=p.FootprintLoad(str(ROOT/'footprints/kicad/zudo-power.pretty'),'Fiducial_1mm_Mask2mm')
         fp.SetFPID(p.LIB_ID('zudo-pd','Fiducial_1mm_Mask2mm'));fp.SetReference('FID'+str(i))

@@ -30,9 +30,29 @@ def near(a,b):
     return len(a)==len(b) and all(abs(x-y)<.001 for x,y in zip(a,b))
 
 
-def verify_pd_mating(fps):
-    """Check the unchanged Board P interface through the declared face-to-face mirror mapping."""
-    mechanical=json.loads((ROOT/'boards/board-p/mechanical.json').read_text())
+# Board B (15 V) pairs only with P15 for PD15. The historical Board P contract stays
+# selectable for comparison with the shared interface; it is not a PD15 assembly result.
+BOARD_P_INPUTS={'board-p15':ROOT/'boards/board-p15/board-p15-draft.kicad_pcb','board-p':ROOT/'boards/board-p/mechanical.json'}
+
+
+def board_p_interface(name):
+    """Return the selected input module's JOUT1 pads and three mounting holes in its own coordinates."""
+    if name=='board-p':
+        return json.loads(BOARD_P_INPUTS[name].read_text()),BOARD_P_INPUTS[name]
+    board=p.LoadBoard(str(BOARD_P_INPUTS[name]))
+    fps={fp.GetReference():fp for fp in board.GetFootprints()}
+    require('JOUT1' in fps and {'MH1','MH2','MH3'}<=set(fps),'P15 must provide JOUT1 and MH1-MH3')
+    pads=[{'pin':int(pad.GetNumber()),'center':xy(pad),'net':pad.GetNetname()} for pad in fps['JOUT1'].Pads()]
+    holes=[]
+    for ref in ('MH1','MH2','MH3'):
+        hole=list(fps[ref].Pads());require(len(hole)==1 and hole[0].GetAttribute()==p.PAD_ATTRIB_NPTH,ref+': expected one NPTH')
+        holes.append({'ref':ref,'center':xy(hole[0]),'drill':p.ToMM(hole[0].GetDrillSize().x)})
+    return {'interface':{'pads':sorted(pads,key=lambda v:v['pin'])},'mounting_holes':holes},BOARD_P_INPUTS[name]
+
+
+def verify_pd_mating(fps,board_p='board-p15'):
+    """Check the selected input module's interface through the declared face-to-face mirror mapping."""
+    mechanical,source=board_p_interface(board_p)
     header=fps['J5']; j5={pad.GetNumber():pad for pad in header.Pads()}
     require(len(list(header.Pads()))==6 and set(j5)=={str(i) for i in range(1,7)},'J5 must have exactly six contacts')
     require(header.GetLayer()==p.F_Cu and abs(header.GetOrientationDegrees()%360-270)<.001,
@@ -50,18 +70,18 @@ def verify_pd_mating(fps):
         expected_net=pcb_net_name(netmap[pin['net']])
         require(pad.GetNetname()==expected_net,f'J5.{pin["pin"]}: end-to-end PD net mismatch')
         locked=next(v for v in contract['pads'] if v['pin']==pin['pin'])
-        require(near(target,locked['center_mm']), 'Mechanical interface pin contract disagrees with source Board P')
+        require(near(target,locked['center_mm']), f'Mechanical interface pin contract disagrees with source {board_p}')
         mating.append({'pin':pin['pin'],'board_p_center_mm':pin['center'],
                        'center_mm':xy(pad),'board_b_net':pad.GetNetname()})
     for i,hole in enumerate(mechanical['mounting_holes'],1):
         locked=next(v for v in contract['mounting_holes'] if v['ref']=='H'+str(i))
-        require(near(pd_to_board_b(hole['center']),locked['center_mm']), 'Mechanical mount contract disagrees with source Board P')
+        require(near(pd_to_board_b(hole['center']),locked['center_mm']), f'Mechanical mount contract disagrees with source {board_p}')
         fp=fps['H'+str(i)];pads=list(fp.Pads());require(len(pads)==1,'Mount must have one hole')
         pad=pads[0]
         require(near(xy(pad),pd_to_board_b(hole['center'])) and pad.GetAttribute()==p.PAD_ATTRIB_NPTH
                 and near([p.ToMM(pad.GetDrillSize().x),p.ToMM(pad.GetDrillSize().y)],[hole['drill']]*2),
                 'Rotated PD mounting-hole mismatch')
-    return mating
+    return {'board_p':board_p,'source':str(source.relative_to(ROOT)),'pads':mating}
 
 
 def main():
@@ -69,6 +89,10 @@ def main():
     parser.add_argument('pcb',nargs='?',type=Path,default=ROOT/'boards/board-b/board-b.kicad_pcb')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--project-dir',type=Path,help='Explicit model project directory for a temporary PCB')
+    parser.add_argument('--board-p',choices=sorted(BOARD_P_INPUTS),default='board-p15',
+                        help='Input module whose mating interface is checked; PD15 Board B pairs with board-p15')
+    parser.add_argument('--cooler',choices=('a1','none'),default='a1',
+                        help='PD15-Cooler-A1 mounts are required on current Board B; "none" only for pre-A1 baseline comparison')
     args=parser.parse_args()
     b=p.LoadBoard(str(args.pcb));fps={}
     for fp in b.GetFootprints():
@@ -93,7 +117,7 @@ def main():
     require(near(xy(fps['C5']),stack['c5_envelope']['center_mm']) and fps['C5'].GetLayer()==p.F_Cu
             and abs(fps['C5'].GetOrientationDegrees()%360-stack['c5_envelope']['orientation_deg'])<.001,
             'C5 must remain outside the front-facing PD stack at its reviewed placement')
-    mating=verify_pd_mating(fps)
+    mating=verify_pd_mating(fps,args.board_p)
     socket_contract={1:'-12V rail',2:'-12V rail',**{n:'GND' for n in range(3,9)},9:'+12V rail',10:'+12V rail',11:'+5V rail',12:'+5V rail',13:'CV rail',14:'CV rail',15:'GATE rail',16:'GATE rail'}
     for ref in ('J10','J11'):
         fp=fps[ref];require(fp.GetLayer()==p.F_Cu and abs(fp.GetOrientationDegrees())<.001,f'{ref}: changed mating direction')
@@ -102,7 +126,7 @@ def main():
         require(set(pads)==set(socket_contract),f'{ref}: missing/extra contacts')
         for num,net in socket_contract.items():require(pads[num].GetNetname()==net,f'{ref}.{num}: wrong Eurorack rail')
         require(pads[1].GetShape()==p.PAD_SHAPE_RECT,f'{ref}: no rectangular pin1 marker')
-    result={'board':'board-b','size_mm':[WIDTH,HEIGHT],'component_count':len(spec.COMPONENTS),'schematic_pad_identity':'PASS','eurorack_pin_contract':'PASS','pd_mating_xy':'PASS','shared_mounting_holes':'PASS','mating_pads':mating,'physical_stack_and_cable_fit':'NOT MEASURED'}
+    result={'board':'board-b','size_mm':[WIDTH,HEIGHT],'component_count':len(spec.COMPONENTS),'schematic_pad_identity':'PASS','eurorack_pin_contract':'PASS','pd_mating_xy':'PASS','shared_mounting_holes':'PASS','mating_board_p':mating['board_p'],'mating_source':mating['source'],'mating_pads':mating['pads'],'physical_stack_and_cable_fit':'NOT MEASURED'}
     mechanics_spec=importlib.util.spec_from_file_location('compact_mechanics',ROOT/'scripts/pcb/verify-compact-mechanics.py')
     mechanics_module=importlib.util.module_from_spec(mechanics_spec)
     mechanics_spec.loader.exec_module(mechanics_module)
@@ -110,6 +134,20 @@ def main():
     require(mechanics['status']=='PASS','Compact mechanics failed: '+ '; '.join(mechanics['errors']))
     result['plain_rectangular_outline']='PASS'
     result['compact_mechanics']=mechanics
+    if args.cooler=='a1':
+        import board_b_cooler as cooler
+        filled=all(zone.IsFilled() for zone in b.Zones() if not zone.GetIsRuleArea())
+        result['pd15_cooler']={'revision':cooler.CONTRACT['revision'],'status':'PASS',
+            'contract':str(cooler.CONTRACT_PATH.relative_to(ROOT)),
+            'mounts':cooler.verify_holes(b,p),'copper_rule_areas':cooler.verify_rule_areas(b,p),
+            'copper_exclusion':cooler.verify_copper_exclusion(b,p) if filled else 'NOT RUN: copper zones are unfilled',
+            'gnd_detour':cooler.verify_gnd_detour(b,p),
+            'h1_h7_roles_unchanged':True,
+            'scope':'PCB geometry only; hardware envelopes, plate fit, insulation and compression are separate assembly/physical checks'}
+    else:
+        import board_b_cooler as cooler
+        require(not set(fps)&cooler.COOLER_REFS,'Cooler mounts present; use --cooler a1')
+        result['pd15_cooler']='NOT APPLICABLE: pre-A1 baseline comparison'
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

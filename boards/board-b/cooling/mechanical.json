@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "revision": "PD15-Cooler-A1",
+  "status": "ADOPTED PCB DESIGN DIRECTION for the next PD15 Board B revision. Native KiCad acceptance is recorded separately in the selected receipts; fabrication review, physical fit, insulation, compression, retention and thermal qualification remain open.",
+  "scope": {
+    "product": "PD15",
+    "board_b": "boards/board-b/board-b.kicad_pcb",
+    "input_module": "boards/board-p15/board-p15-draft.kicad_pcb",
+    "not_applicable_to": [
+      "boards/board-p/board-p.kicad_pcb (PD20 20 V Board P r3)",
+      "boards/board-b20-draft (PD20 B20)"
+    ],
+    "opt_in": "Consumers import scripts/pcb/board_b_cooler.py explicitly. Shared MOUNTING_HOLES/SUPPORT_REFS in board_b_layout.py stay H1-H7; B20 does not inherit the cooler.",
+    "received_hardware": "Received S3 Board B stock does not have H8-H11. No drilling retrofit is reviewed or recommended."
+  },
+  "provenance": {
+    "design_resource_commit": "63670253933fb348f68d9b97633626be19a4dca4",
+    "design_resource_tree": "23a9bf696f92720feeb2fc9cbad97c18127de4a8",
+    "design_resource_path": "design-resources/pd15-cooler-a1/",
+    "design_json_sha256": "0f0beae2df12ed8f1b3b82b192899e27d22e209241e310149830214cde97cfff",
+    "unfilled_candidate_pcb_sha256": "9185acb7fd64b32ddb2f44013cde51159e1575439771ed051ec91ab10bb8f290",
+    "design_base_commit": "914cea18c6c792f3506d6a41e77a4960e44e7303",
+    "baseline_board_b_sha256": "359aeab7dd1f05d4edeb0c1563b39fe2aaa449233f9cfa136cf69f12ab5d9462",
+    "baseline_board_p15_sha256": "97acc5f4c712f0be01dbc5d6809a5bd17ecdceb97f3e6a831bef94500117d065",
+    "note": "The design resource tree was removed after adoption; Git history at the resource commit retains the original inputs, receipts and generators byte-for-byte."
+  },
+  "coordinate_system": "PCB front-view: top-left (0,0), X right, Y down. Installed rear drawing uses x_display=110-X. CAD/DXF machining coordinates: Xcad=X-8, Ycad=84-Y. Plate STEP +Z face at z=3.0 is the PCB-facing pad/stop contact face; outer exposed face is z=0. Stop/washer/tool have separate local datums.",
+  "pcb": {
+    "width": 110,
+    "height": 85,
+    "thickness": 1.6,
+    "drill": 3.2,
+    "drill_tolerance_plus": 0.1,
+    "drill_tolerance_minus": 0.05,
+    "keepout_diameter": 7.0,
+    "hardware_envelope_diameter": 6.0,
+    "plating": "NPTH",
+    "hole_true_position_diameter": 0.2
+  },
+  "holes": [
+    {
+      "ref": "H8",
+      "xy": [
+        15,
+        21.5
+      ],
+      "footprint": "zudo-pd:Cooler_M2_PEEK_NPTH3.2_A1",
+      "attributes": [
+        "board_only",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H9",
+      "xy": [
+        77,
+        4
+      ],
+      "footprint": "zudo-pd:Cooler_M2_PEEK_NPTH3.2_A1",
+      "attributes": [
+        "board_only",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H10",
+      "xy": [
+        11.5,
+        80.5
+      ],
+      "footprint": "zudo-pd:Cooler_M2_PEEK_NPTH3.2_A1",
+      "attributes": [
+        "board_only",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H11",
+      "xy": [
+        99.2,
+        80.5
+      ],
+      "footprint": "zudo-pd:Cooler_M2_PEEK_NPTH3.2_A1",
+      "attributes": [
+        "board_only",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ],
+      "design_input_xy": [
+        98.9,
+        80.5
+      ],
+      "native_correction": "Moved +0.30 mm in X after KiCad 10.0.6 native DRC. With the repository's rectangular courtyard policy (pads and Fab envelope plus 0.25 mm), H11 at x=98.9 overlapped J11's courtyard (95.65 < 95.855). The \u00d86 reservation cleared J11's nominal body by only 0.295 mm. x=99.2 is the smallest 0.1 mm step that clears it; Y cannot help because J11's courtyard spans y=70.3..85.3."
+    }
+  ],
+  "copper_keepout": {
+    "rule_area_name_prefix": "PD15_COOLER_",
+    "layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "layer_policy": "Every copper layer of the board. A1 Board B has F.Cu/B.Cu only; a future layer-count change must extend each rule area to the new copper layers.",
+    "polygon_vertices": 128,
+    "polygon_circumradius_mm": 3.502,
+    "minimum_inscribed_radius_mm": 3.5,
+    "restrictions": {
+      "tracks": "not_allowed",
+      "vias": "not_allowed",
+      "pads": "not_allowed",
+      "copperpour": "not_allowed",
+      "footprints": "allowed"
+    },
+    "reason": "A circumscribed 128-gon keeps its minimum radius >=3.5 mm, giving the specified >=7.0 mm copper exclusion. Footprints are allowed so the hole's own NPTH is not a violation; the pads restriction still excludes every copper pad."
+  },
+  "gnd_detour": {
+    "net": "GND",
+    "layer": "F.Cu",
+    "width_mm": 1.0,
+    "reason": "The original 1.0 mm F.Cu GND branch crossed H9's copper exclusion. The detour keeps both semantic endpoints, net, layer and width.",
+    "replaces": [
+      {
+        "start": [
+          102.24,
+          3.365
+        ],
+        "end": [
+          79.245,
+          3.365
+        ],
+        "width_mm": 1.0,
+        "layer": "F.Cu",
+        "net": "GND",
+        "baseline_uuid": "a4a28696-1f3b-4633-be61-2c937ce64765"
+      },
+      {
+        "start": [
+          79.245,
+          3.365
+        ],
+        "end": [
+          72.944,
+          9.666
+        ],
+        "width_mm": 1.0,
+        "layer": "F.Cu",
+        "net": "GND",
+        "baseline_uuid": "d2dd1693-d5f7-41b6-b5cd-9989dbf2097c"
+      }
+    ],
+    "path": [
+      [
+        102.24,
+        3.365
+      ],
+      [
+        83.365,
+        3.365
+      ],
+      [
+        79.4,
+        7.33
+      ],
+      [
+        78.4,
+        7.9
+      ],
+      [
+        72.944,
+        9.666
+      ]
+    ],
+    "design_screen": {
+      "hole_center_to_copper_mm": 3.551721856198919,
+      "minimum_unlike_copper_clearance_mm": 0.29,
+      "note": "Design-time geometric screen; native DRC/power verification of the adopted PCB is authoritative."
+    }
+  },
+  "preserved_layout": {
+    "thermal_via_arrays": {
+      "U4": 12,
+      "U6": 12,
+      "U7": 12,
+      "U8": 12
+    },
+    "ground_stitches": "boards/board-b/mechanical.json ground_stitches_mm (seven)",
+    "ground_corridor": "scripts/pcb/board_b_layout.py GROUND_CORRIDOR",
+    "copper_zone_definitions": 6
+  },
+  "plate": {
+    "material": "6061-T6 aluminium sheet, purchased alloy/temper certificate required",
+    "bounds": [
+      8,
+      1,
+      102,
+      84
+    ],
+    "corner_radius": 1.5,
+    "thickness": 3.0,
+    "thickness_tolerance": 0.1,
+    "mount_hole_diameter": 2.6,
+    "mount_hole_tolerance_plus": 0.1,
+    "mount_hole_tolerance_minus": 0.0,
+    "profile_tolerance": 0.15,
+    "contact_and_stop_flatness": 0.05,
+    "contact_surface_Ra_um_max": 1.6,
+    "edge_break": 0.3,
+    "finish": "Black anodize after machining; mask four pad contact areas (pad footprint plus 0.5 mm per edge, clipped to profile) and underside stop seats on +Z/z=3 contact face. No anodize, oxide, soldermask or silkscreen is credited as insulation. All dimensions after finish.",
+    "electrical_state": "FLOATING; no intentional rail, GND or chassis bond",
+    "through_reliefs": [
+      {
+        "id": "R1",
+        "name": "Pogo/probe edge notch",
+        "kind": "roundrect",
+        "bounds": [
+          53,
+          -5,
+          73.7,
+          7
+        ],
+        "radius": 1.0
+      },
+      {
+        "id": "R2",
+        "name": "J6/J7 tails and solder",
+        "kind": "roundrect",
+        "bounds": [
+          -5,
+          42,
+          10.3,
+          67.5
+        ],
+        "radius": 1.0
+      },
+      {
+        "id": "R3",
+        "name": "J5 tails",
+        "kind": "roundrect",
+        "bounds": [
+          34.2,
+          15.5,
+          40.2,
+          34.5
+        ],
+        "radius": 1.0
+      },
+      {
+        "id": "R4",
+        "name": "H3 input-module screw/tool access; merges R3",
+        "kind": "circle",
+        "center": [
+          32.1,
+          24.8
+        ],
+        "radius": 5.0
+      },
+      {
+        "id": "R5",
+        "name": "J10 tails and probe access",
+        "kind": "roundrect",
+        "bounds": [
+          29.5,
+          68.5,
+          53.3,
+          77.05
+        ],
+        "radius": 1.0
+      },
+      {
+        "id": "R6",
+        "name": "J11 tails and probe access",
+        "kind": "roundrect",
+        "bounds": [
+          69.6,
+          68.5,
+          93.4,
+          77.05
+        ],
+        "radius": 1.0
+      }
+    ],
+    "gap_witness_holes": [
+      {
+        "id": "W6",
+        "xy": [
+          80.444,
+          16
+        ],
+        "diameter": 3
+      },
+      {
+        "id": "W7",
+        "xy": [
+          83.444,
+          34
+        ],
+        "diameter": 3
+      },
+      {
+        "id": "W8",
+        "xy": [
+          83.444,
+          60
+        ],
+        "diameter": 3
+      },
+      {
+        "id": "W4",
+        "xy": [
+          27.84,
+          60
+        ],
+        "diameter": 3
+      }
+    ],
+    "hole_true_position_diameter": 0.1,
+    "local_stop_contact_face_edge_break_max": 0.1,
+    "local_edge_break_scope": "At mounting hole rims and any profile edge within 5 mm of each mount centre, on PCB-facing +Z contact face. General 0.30 mm edge break elsewhere.",
+    "maximum_assembly_registration_radial": 0.2,
+    "minimum_measured_unpadded_conductor_clearance": 0.75
+  },
+  "pad": {
+    "manufacturer": "Henkel / Bergquist",
+    "product": "BERGQUIST GAP PAD TGP 3500ULM",
+    "manufacturer_idh": "2193745",
+    "legacy_construction": "GP3500ULM-G-0.060-12-0816",
+    "reinforcement": "FIBERGLASS REQUIRED; natural tack both sides",
+    "nominal_thickness": 1.524,
+    "incoming_local_thickness_min": 1.45,
+    "incoming_local_thickness_max": 1.6,
+    "cut_size": [
+      14,
+      16
+    ],
+    "cut_tolerance": 0.1,
+    "placement_tolerance": 0.2,
+    "installed_gap_min": 1.12,
+    "installed_gap_max": 1.28,
+    "patches": [
+      {
+        "id": "P6",
+        "device": "U6",
+        "center": [
+          70.444,
+          16
+        ],
+        "net": "GND",
+        "connected_rear_fill_in_patch_mm2": 201.34303399031307
+      },
+      {
+        "id": "P7",
+        "device": "U7",
+        "center": [
+          73.444,
+          34
+        ],
+        "net": "GND",
+        "connected_rear_fill_in_patch_mm2": 209.318
+      },
+      {
+        "id": "P8",
+        "device": "U8",
+        "center": [
+          73.444,
+          59.5
+        ],
+        "net": "-14.145 V PRE",
+        "connected_rear_fill_in_patch_mm2": 208.967371371304
+      },
+      {
+        "id": "P4",
+        "device": "U4",
+        "center": [
+          18.34,
+          60
+        ],
+        "net": "-14.145 V PRE",
+        "connected_rear_fill_in_patch_mm2": 221.872885996958
+      }
+    ],
+    "U3": "No pad and no quantified direct plate cooling credit; baseline has no dedicated thermal-via array",
+    "placement_datum": "Plate contact-face datum; separately verify plate-to-PCB registration <=0.20 mm radial across all mounts and patch fields."
+  },
+  "mount": {
+    "screw": "NBK SPE-M2-10-P",
+    "screw_length": 10,
+    "screw_head_diameter": 3.5,
+    "screw_head_height": 1.3,
+    "thread_pitch": 0.4,
+    "nut": "NBK SPE-M2-N",
+    "nut_across_flats": 4,
+    "nut_height": 1.6,
+    "washer": "NBK SPE-2-W, rear only",
+    "washer_od": 4,
+    "washer_id": 2.1,
+    "washer_thickness": 0.5,
+    "washers_per_mount": 1,
+    "all_materials": "Insulating natural/unfilled PEEK; carbon-filled, antistatic and metal substitutions prohibited without review",
+    "custom_stop": {
+      "part": "PD15-CS-A1",
+      "flange_od": 4.5,
+      "bore": 2.2,
+      "height": 1.2,
+      "height_tolerance": 0.02,
+      "matched_set_height_spread_max": 0.02,
+      "pilot_od": 2.8,
+      "pilot_length": 1.3,
+      "pilot_length_tolerance": 0.03,
+      "general_diameter_tolerance": 0.03,
+      "minimum_pcb_thickness": 1.44
+    },
+    "initial_seating_torque_Nm": 0.015,
+    "torque_process_ceiling_Nm": 0.02,
+    "manufacturer_reference_ceiling_Nm": 0.0355,
+    "maximum_total_closing_force_N": 8,
+    "maximum_added_board_bow_mm": 0.1,
+    "torque_status": "Project starting process, not measured retention or clamp load. Stops and measured gaps control compression; torque does not.",
+    "front_washer": {
+      "part": "PD15-FW-A1",
+      "material": "Natural/unfilled PEEK",
+      "od": 5.0,
+      "bore": 2.2,
+      "thickness": 0.5,
+      "general_diameter_tolerance": 0.03,
+      "thickness_tolerance": 0.03
+    },
+    "maximum_stop_to_plate_hole_eccentricity": 0.15,
+    "alignment_tool": {
+      "part": "PD15-AG-A1",
+      "quantity": 4,
+      "material": "Natural/unfilled PEEK",
+      "plate_pilot_od": 2.55,
+      "stop_tip_od": 2.15,
+      "pilot_diameter_tolerance": 0.01,
+      "plate_pilot_length": 2.8,
+      "stop_tip_length": 2.4,
+      "handle_od": 6.0,
+      "handle_length": 4.0,
+      "length_tolerance": 0.05,
+      "use": "Temporary stepped centring gauge. Insert all four from exposed plate side, seat PCB on the lower stop pilots without force, then replace gauges one at a time with permanent screws; do not leave tools installed.",
+      "maximum_radial_axis_offset": 0.015,
+      "edge_break_max": 0.05
+    },
+    "force_limit_scope": "Total force to close all pad patches before stops seat; not screw preload."
+  },
+  "installed_stack_mm": {
+    "frame": "Installed display frame: native Board B (front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb) rotated 180 deg about X, then +18 mm Z (leg seating height).",
+    "board_b_front": 18.0,
+    "board_b_rear": 19.6,
+    "pad_and_stop": [
+      19.6,
+      20.8
+    ],
+    "plate": [
+      20.8,
+      23.8
+    ],
+    "rear_washer": [
+      23.8,
+      24.3
+    ],
+    "nut": [
+      24.3,
+      25.9
+    ],
+    "screw_head": [
+      16.2,
+      17.5
+    ],
+    "front_washer": [
+      17.5,
+      18.0
+    ],
+    "screw_shaft": [
+      17.5,
+      27.5
+    ],
+    "p15_substrate": [
+      5.3,
+      6.9
+    ],
+    "native_plate_translation": [
+      8,
+      -84,
+      -5.8
+    ],
+    "native_plate_contact_face_z": -2.8,
+    "installed_plate_transform": "Rx(180 deg) then translate (8,84,23.8); never mirror the plate solid, which would flip its +Z contact face",
+    "p15_to_board_b_xy": "(yP-0.5, xP+12)"
+  },
+  "installation_assumptions": {
+    "component_face": "DOWN",
+    "rear_face": "UP",
+    "leg_seating_height": 18,
+    "upper_free_air_clearance": 20,
+    "ambient_C": 40,
+    "external_rail_load_A": {
+      "+12V": 1.2,
+      "-12V": 0.8,
+      "+5V": 0.5
+    },
+    "board_input_screen_V": 14.0
+  },
+  "thermal_screen": {
+    "status": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
+    "ambient_C": 40,
+    "natural_convection_h_W_m2K": 5,
+    "emissivity": 0.8,
+    "upper_free_air_clearance_mm": 20,
+    "underside_edge_convection_credit": false,
+    "plate_upper_area_mm2": 6990.537881647719,
+    "equation": "Q=A*[h*(Tp-Ta)+epsilon*sigma*(Tp^4-Ta^4)]",
+    "rows": [
+      {
+        "heat_into_plate_W": 2,
+        "plate_temperature_C": 65.4
+      },
+      {
+        "heat_into_plate_W": 4,
+        "plate_temperature_C": 87.8
+      },
+      {
+        "heat_into_plate_W": 6,
+        "plate_temperature_C": 107.8
+      },
+      {
+        "heat_into_plate_W": 11.444,
+        "plate_temperature_C": 153.6
+      }
+    ],
+    "conditional_device_subtotal_W": 11.444,
+    "limits": [
+      "Calculated heat-rejection sensitivity cases, not junction-temperature predictions or measurements.",
+      "The 11.444 W conditional subtotal is not the complete board heat budget.",
+      "Shared GND copper is counted once; U3 has no dedicated pad or quantified direct cooling credit."
+    ]
+  },
+  "maintained_outputs": {
+    "cad_and_drawings": "manufacturing/pd15-cooler/",
+    "generators": "scripts/pcb/pd15-cooler/",
+    "footprint": [
+      "footprints/kicad/Cooler_M2_PEEK_NPTH3.2_A1.kicad_mod",
+      "footprints/kicad/zudo-power.pretty/Cooler_M2_PEEK_NPTH3.2_A1.kicad_mod"
+    ]
+  },
+  "footprint_semantics": "The mount NPTH pad is declared on F.Mask/B.Mask only. It has no copper annulus on any layer, so KiCad 10.0.6 does not flag the hole's own pad as an item inside its copper rule area, while every copper pad, track, via and pour remains excluded (native positive/negative control)."
+}
