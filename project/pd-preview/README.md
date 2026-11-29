@@ -5,7 +5,7 @@ The two self-contained pages show the current development board pairs:
 | Preview | Included source boards |
 | --- | --- |
 | `doc/public/assets/pd-preview/pd15-3d.html` | Shared P15 r1 and current Board B with the PD15-Cooler-A1 rear plate assembly |
-| `doc/public/assets/pd-preview/pd20-3d.html` | 20 V Board P r3 and four-layer Board B20 |
+| `doc/public/assets/pd-preview/pd20-3d.html` | 20 V Board P r3 and four-layer Board B20 with the PD20-Cooler-A1 rear plate assembly |
 
 Open either HTML file directly in a browser with WebGL2. Each page bundles its own
 geometry, retained WRL model text, copper artwork, Three.js, OrbitControls and
@@ -26,7 +26,8 @@ renderer and aspect ratio; it never resets an orbited camera.
 
 The PD15 page opens in the installed orientation: Board B's component face points
 down and the rear cooling plate points up, seated on four 18 mm adhesive legs. The
-PD20 page has no cooler content and keeps its component-face-up presentation.
+PD20 page has its own PD20-Cooler-A1 group (next section); neither page reads the
+other product's cooler contract or plate.
 
 The canonical definition is `boards/board-b/cooling/mechanical.json`; every dimension
 is read from it. The accessories are a separate mechanical group with their own panel
@@ -68,6 +69,25 @@ Current Board B includes development substitutions and is not an as-built model 
 the received S3 boards. Unmodelled harnesses and accessory details do not establish
 free space or physical fit. The variant documentation remains the authority for
 hardware status and acceptance.
+
+## PD20-Cooler-A1 accessories (PD20 page only)
+
+The PD20 page opens in the same installed orientation: B20's component face points down
+and the rear plate points up, on four 18 mm printed corner supports at H4–H7. Every
+dimension is read from `boards/board-b20-draft/cooling/mechanical.json`; the plate is the
+maintained `manufacturing/pd20-cooler/cad/PD20-plate-A1.stl`, hash-bound and embedded.
+
+| Group | Source and nominal geometry |
+| --- | --- |
+| Aluminium plate | `PD20-plate-A1.stl` (CAD frame Xcad = X − 0.25, Ycad = 84.75 − Y, +Z face z = 3 contacts the pads and stops), translated by (0.25, −84.75, −5.66); contact face at native z = −2.66 |
+| Thermal pads P1/P3 | 16 × 16 mm on U1 and U3, drawn at the 1.06 mm corner stop gap; the calculated interior gap and PCB bow are not simulated |
+| Corner hardware at H4–H7 | Procedural solids: PD20-CS-A1 PEEK stop (Ø6/Ø3.3 × 1.06) on the rear, ISO 7089 M3 washer (Ø7/Ø3.2 × 0.5) on the plate, ISO 7380 M3 × 10 button head (Ø5.7 × 1.65) with a Ø3 shank threading into the support |
+| Corner supports at H4–H7 | `3dp-files/adhesive-leg/spec.json` geometry placed at the B20 corner datums (14 × 14 × 2 base, Ø7 pole, 18 mm seat) |
+
+Installed heights: B20 front/rear 18/19.6, stop and pad 19.6..20.66, plate 20.66..23.66,
+washer 23.66..24.16, screw head 24.16..25.81, shank 14.16..24.16, Board P r3 substrate
+5.3..6.9. The products share only the viewer code; their accessory data, contracts and
+plates stay separate, and each page embeds only its own inputs.
 
 ## Source and generation
 

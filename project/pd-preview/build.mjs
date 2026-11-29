@@ -73,7 +73,7 @@ function selectVariant(data, id) {
   for (const board of boards) {
     if (data.inputs[board.path] !== board.sha256) throw new Error(`Board ${board.id} has an inconsistent source receipt.`);
   }
-  // Mechanical accessories belong only to their own variant (PD15-Cooler-A1 for PD15).
+  // Mechanical accessories belong only to their own variant (PD15-Cooler-A1 for PD15, PD20-Cooler-A1 for PD20).
   const accessories = data.accessories?.[id] ?? null;
   if (accessories) {
     for (const [file, sha] of [[accessories.contract, accessories.contractSha256], [accessories.plate.path, accessories.plate.sha256],
@@ -82,7 +82,7 @@ function selectVariant(data, id) {
     }
   }
   // Each page embeds only its own variant's input manifest (shared runtime plus its own
-  // boards, receipt, models and accessories), so PD15-only cooler inputs never touch PD20.
+  // boards, receipt, models and accessories), so each product's cooler inputs never touch the other page.
   const listed = data.variantInputs?.[id];
   if (!Array.isArray(listed) || !listed.length) throw new Error(`Missing per-variant input list for ${id}. Run pnpm previews:3d:generate.`);
   const inputs = {};

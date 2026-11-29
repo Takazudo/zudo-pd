@@ -89,6 +89,7 @@ async function settle(page) {
 }
 const snapshot = (page) => page.evaluate(() => window.__preview.snapshot());
 const cooler = JSON.parse(fs.readFileSync(path.join(repo, 'boards/board-b/cooling/mechanical.json'), 'utf8'));
+const cooler20 = JSON.parse(fs.readFileSync(path.join(repo, 'boards/board-b20-draft/cooling/mechanical.json'), 'utf8'));
 const legSpec = JSON.parse(fs.readFileSync(path.join(repo, '3dp-files/adhesive-leg/spec.json'), 'utf8'));
 const near = (a, b, tolerance = 1e-4) => Math.abs(a - b) <= tolerance;
 const colourDistance = (a, b) => Math.max(...[0, 1, 2].map((i) => Math.abs(a[i] - b[i])));
@@ -363,6 +364,112 @@ async function coolerChecks(page) {
   await page.locator('[data-view="overview"]').click();
 }
 
+async function pd20CoolerChecks(page) {
+  let state = await snapshot(page);
+  check(state.installed && state.cooler && state.cooler.plate === 'opaque' && state.cooler.plateVisible,
+    'pd20: default scene is installed with an opaque PD20-Cooler-A1 plate', state.cooler);
+  check(/Installed orientation/.test(state.viewNote) && /component face down/.test(state.viewNote), 'pd20: default view states the installed orientation', state.viewNote);
+  const bounds = await page.evaluate(() => window.__preview.accessoryBounds());
+  const byKind = {};
+  for (const item of bounds.accessories) (byKind[item.kind] ??= []).push(item);
+  const counts = Object.fromEntries(Object.entries(byKind).map(([kind, items]) => [kind, items.length]));
+  check(JSON.stringify(counts) === JSON.stringify({ plate: 1, pad: 2, stop: 4, washer: 4, cornerScrewHead: 4, cornerScrewShaft: 4, leg: 4 }),
+    'pd20: one plate, two pads, four corner stops, washers and M3 screws, four corner supports; no PD15 front washers or nuts', counts);
+  const stack = cooler20.installed_stack_mm;
+  const installedZ = { plate: stack.plate, pad: stack.stop_and_pad_gap, stop: stack.stop_and_pad_gap, washer: stack.washer,
+    cornerScrewHead: stack.screw_head, cornerScrewShaft: stack.screw_shaft, leg: [0, legSpec.seat_height_mm] };
+  const zErrors = bounds.accessories.filter((item) => !near(item.installed[2], installedZ[item.kind][0]) || !near(item.installed[5], installedZ[item.kind][1]))
+    .map((item) => ({ kind: item.kind, id: item.id, z: [item.installed[2], item.installed[5]], expected: installedZ[item.kind] }));
+  check(zErrors.length === 0, 'pd20: every accessory mesh spans its PD20 contract installed Z range', zErrors.slice(0, 6));
+  const boardZ = Object.fromEntries(bounds.boards.map((board) => [board.id, [board.installed[2], board.installed[5]]]));
+  check(near(boardZ['board-b20-draft'][0], stack.b20_front, 0.02) && near(boardZ['board-b20-draft'][1], stack.b20_rear, 0.02)
+    && near(boardZ['board-p'][0], stack.board_p_substrate[0], 0.02) && near(boardZ['board-p'][1], stack.board_p_substrate[1], 0.02),
+  'pd20: installed B20 front/rear 18/19.6 and Board P r3 substrate 5.3..6.9', boardZ);
+  const plate = byKind.plate[0];
+  check(near(plate.native[5], stack.native_plate_contact_face_z) && near(plate.native[0], cooler20.plate.bounds[0]) && near(plate.native[3], cooler20.plate.bounds[2])
+    && near(plate.native[1], -cooler20.plate.bounds[3]) && near(plate.native[4], -cooler20.plate.bounds[1]),
+  'pd20: plate contact face sits at the PD20 stop height inside the contract profile', plate.native);
+  const mountErrors = [];
+  for (const mount of cooler20.mounts) {
+    for (const kind of ['stop', 'washer', 'cornerScrewHead', 'cornerScrewShaft', 'leg']) {
+      const item = byKind[kind].find((entry) => entry.id === mount.ref);
+      const cx = item ? (item.native[0] + item.native[3]) / 2 : NaN, cy = item ? (item.native[1] + item.native[4]) / 2 : NaN;
+      if (!near(cx, mount.xy[0], 1e-3) || !near(cy, -mount.xy[1], 1e-3)) mountErrors.push({ ref: mount.ref, kind, center: [cx, -cy] });
+    }
+  }
+  check(mountErrors.length === 0 && byKind.cornerScrewHead.map((item) => item.id).sort().join() === 'H4,H5,H6,H7',
+    'pd20: corner hardware and supports are centred on the shared B20 supports H4-H7 (including H4/H7 at y=-6)', mountErrors);
+  const padErrors = cooler20.pad.patches.filter((patch) => {
+    const item = byKind.pad.find((entry) => entry.id === patch.id);
+    return !item || !near(item.native[3] - item.native[0], cooler20.pad.cut_size[0]) || !near(item.native[4] - item.native[1], cooler20.pad.cut_size[1])
+      || !near((item.native[0] + item.native[3]) / 2, patch.center[0], 1e-3) || !near((item.native[1] + item.native[4]) / 2, -patch.center[1], 1e-3);
+  });
+  check(padErrors.length === 0, 'pd20: P1/P3 pads are 16 x 16 mm at their contract centres', padErrors);
+  const listed = await page.locator('#accessory-list li').evaluateAll((items) => items.map((item) => [item.dataset.accessory, Number(item.dataset.count), item.textContent]));
+  check(await page.locator('#cooler-section').isVisible() && listed.length === 6
+    && listed.some(([kind, , text]) => kind === 'pad' && /1\.06 mm/.test(text) && /not simulated/.test(text) && /U2 has no pad/.test(text))
+    && (await page.locator('#cooler-revision').innerText()) === 'PD20-Cooler-A1' && /H4\/H5\/H6\/H7|H7\/H4\/H5\/H6/.test(await page.locator('#labels-toggle-text').innerText()),
+  'pd20: accessory list names the six PD20 groups, the stop gap and the U2 exclusion', listed.map(([kind, count]) => `${kind}:${count}`));
+  check(/not fitted electrical parts/.test(await page.locator('#accessory-note').innerText()) && !/PD15|H8|PEEK screw/.test(await page.locator('#accessory-note').innerText()),
+    'pd20: accessories are labelled separately and carry no PD15 wording');
+  for (const query of ['PD20-CS-A1', 'ISO 7380', 'plate']) {
+    await page.locator('#part-search').fill(query);
+    check(await page.locator('#search-results button').count() === 0, `pd20: component search excludes accessory query "${query}"`);
+  }
+  await page.locator('#part-search').fill('');
+  check(state.parts === 338, 'pd20: accessories do not change the fitted electrical model count', state.parts);
+  const labels = await page.locator('.cooler-label').evaluateAll((nodes) => nodes.map((node) => ({ id: node.dataset.label, text: node.textContent, visible: !node.hidden })));
+  check(['H4', 'H5', 'H6', 'H7', 'P1', 'P3'].every((id) => labels.some((row) => row.id === id && row.visible)) && labels.some((row) => row.text === 'P3 · U3'),
+    'pd20: H4-H7 and P1/P3 labels are on screen', labels);
+  const screen = (ref) => page.evaluate(([x, y]) => window.__preview.projectNative(x, -y, -1.6), cooler20.mounts.find((m) => m.ref === ref).xy);
+  await page.locator('[data-view="back"]').click();
+  await stableCamera(page);
+  state = await snapshot(page);
+  let [h7, h4] = [await screen('H7'), await screen('H4')];
+  check(/Rear view/.test(state.viewNote) && /mirrored in X relative to the PCB front drawing/.test(state.viewNote) && h7.x > h4.x,
+    'pd20: rear view states and shows X mirroring', { note: state.viewNote, h7, h4 });
+  await shot(page, 'pd20-rear');
+  const platePoint = await page.evaluate(() => window.__preview.projectNative(70, -55, -5.66));
+  const opaquePlate = await readPixel(page, platePoint.x, platePoint.y);
+  await page.locator('[data-plate="transparent"]').click();
+  state = await snapshot(page);
+  const transparentPlate = await readPixel(page, platePoint.x, platePoint.y);
+  check(state.cooler.plate === 'transparent' && state.cooler.plateTransparent && colourDistance(opaquePlate, transparentPlate) > 6,
+    'pd20: Transparent plate mode renders the plate translucent', { opaquePlate, transparentPlate });
+  await page.locator('[data-plate="hidden"]').click();
+  state = await snapshot(page);
+  const hiddenPlate = await readPixel(page, platePoint.x, platePoint.y);
+  check(state.cooler.plate === 'hidden' && !state.cooler.plateVisible && colourDistance(opaquePlate, hiddenPlate) > 6,
+    'pd20: Hidden plate mode removes the plate and exposes the B20 rear', { opaquePlate, hiddenPlate });
+  await shot(page, 'pd20-rear-plate-hidden');
+  await page.locator('[data-plate="opaque"]').click();
+  await page.locator('[data-view="front"]').click();
+  await stableCamera(page);
+  state = await snapshot(page);
+  [h7, h4] = [await screen('H7'), await screen('H4')];
+  check(/Front view/.test(state.viewNote) && /not mirrored/.test(state.viewNote) && h4.x > h7.x, 'pd20: front view is unmirrored', { h7, h4 });
+  await page.locator('input[data-board="board-p"]').uncheck();
+  state = await snapshot(page);
+  check(state.boards.find((b) => b.id === 'board-p').visible === false && state.cooler.plateVisible, 'pd20: the input module can be hidden with the cooler kept');
+  await page.locator('input[data-board="board-p"]').check();
+  await page.locator('#hardware-toggle').uncheck();
+  await page.locator('#legs-toggle').uncheck();
+  state = await snapshot(page);
+  check(state.cooler.visibleAccessories === 1 && state.cooler.plateVisible, 'pd20: hardware and support toggles hide pads, corner hardware and supports');
+  await page.locator('#hardware-toggle').check();
+  await page.locator('#legs-toggle').check();
+  await page.locator('[data-view="overview"]').click();
+  await page.locator('[data-mode="exploded"]').click();
+  const exploded = await page.evaluate(() => window.__preview.accessoryBounds());
+  const low = (kind) => Math.min(...exploded.accessories.filter((item) => item.kind === kind).map((item) => item.installed[2]));
+  const high = (kind) => Math.max(...exploded.accessories.filter((item) => item.kind === kind).map((item) => item.installed[5]));
+  check(low('pad') > stack.stop_and_pad_gap[0] && low('plate') > high('stop') && low('washer') > high('plate') && low('cornerScrewHead') > high('washer') && near(low('leg'), 0),
+    'pd20: exploded mode separates pads, stops, plate, washers and screws along Z', { pad: low('pad'), plate: low('plate'), screw: low('cornerScrewHead') });
+  await shot(page, 'pd20-exploded-cooler');
+  await page.locator('[data-mode="assembled"]').click();
+  await page.locator('[data-view="overview"]').click();
+}
+
 async function shot(page, name, publicName) {
   await settle(page);
   const output = path.join(outDir, `${name}.png`);
@@ -418,16 +525,7 @@ async function desktopChecks(page, id, expectedParts, expectedBottom, requests, 
     badGeometry.slice(0, 5));
   await shot(page, `${id}-assembled`, `${id}-assembled.png`);
   if (id === 'pd15') await coolerChecks(page);
-  else {
-    const empty = await page.evaluate(() => window.__preview.accessoryBounds());
-    check(state.installed === false && state.cooler === null && empty.accessories.length === 0
-      && await page.locator('#cooler-section, #cooler-labels, #accessory-source-block, [data-plate]').count() === 0
-      && await page.locator('.cooler-label').count() === 0,
-    'pd20: no cooler accessories, and no cooler controls, labels or source markup in the page');
-    await page.locator('[data-view="back"]').click();
-    check(/mirrored in X relative to the PCB front drawing/.test((await snapshot(page)).viewNote), 'pd20: back view states its X mirroring');
-    await page.locator('[data-view="overview"]').click();
-  }
+  else await pd20CoolerChecks(page);
   await xrayRegressionChecks(page, id);
 
   for (const view of ['front', 'back', 'side', 'overview']) {

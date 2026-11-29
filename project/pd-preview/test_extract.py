@@ -119,8 +119,40 @@ class PreviewGeometryTests(unittest.TestCase):
                 self.assertNotIn('<script', layer['svg'])
                 self.assertGreater(len(list(root.iter())), 2)
 
-    def test_cooler_inputs_are_hash_bound_to_pd15_only(self):
-        self.assertEqual(set(self.data['accessories']), {'pd15'})
+    def test_pd20_cooler_inputs_are_hash_bound_and_separate(self):
+        self.assertEqual(set(self.data['accessories']), {'pd15', 'pd20'})
+        cooler = self.data['accessories']['pd20']
+        self.assertEqual((cooler['product'], cooler['revision']), ('PD20', 'PD20-Cooler-A1'))
+        for relative in (extract.PD20_COOLER, extract.PD20_PLATE_STL):
+            digest = hashlib.sha256((extract.ROOT / relative).read_bytes()).hexdigest()
+            self.assertEqual(self.data['inputs'].get(relative), digest, relative)
+        self.assertEqual(cooler['plate']['sha256'], self.data['inputs'][extract.PD20_PLATE_STL])
+        self.assertEqual(cooler['contractSha256'], self.data['inputs'][extract.PD20_COOLER])
+        pd15_only = {extract.COOLER, extract.PLATE_STL}
+        pd20_only = {extract.PD20_COOLER, extract.PD20_PLATE_STL}
+        self.assertFalse(pd15_only & set(self.data['variantInputs']['pd20']))
+        self.assertFalse(pd20_only & set(self.data['variantInputs']['pd15']))
+
+    def test_pd20_cooler_mounts_are_the_b20_corner_supports(self):
+        cooler = self.data['accessories']['pd20']
+        contract = json.loads((extract.ROOT / extract.PD20_COOLER).read_text(encoding='utf-8'))
+        b20 = json.loads((extract.ROOT / 'boards/board-b20-draft/mechanical.json').read_text(encoding='utf-8'))
+        expected = {ref: tuple(xy) for ref, xy in b20['corner_supports']['placements'].items()}
+        self.assertEqual({m['ref']: (m['x'], m['y']) for m in cooler['mounts']}, expected)
+        self.assertEqual({leg['ref']: (leg['x'], leg['y']) for leg in cooler['legs']['positions']}, expected)
+        holes = {(h['x'], h['y']): h for h in self.boards['board-b20-draft']['holes'] if h['ref'] in expected}
+        for xy in expected.values():
+            self.assertIn(xy, holes)
+            self.assertFalse(holes[xy]['plated'])
+        self.assertEqual({p['id']: tuple(p['center']) for p in cooler['pads']},
+                         {p['id']: tuple(p['center']) for p in contract['pad']['patches']})
+        seat = cooler['installed']['translationZ']
+        stack = contract['installed_stack_mm']
+        self.assertEqual(extract.installed_range(cooler['nativeZ']['plate'], seat), stack['plate'])
+        self.assertEqual(extract.installed_range(cooler['nativeZ']['screw_head'], seat), stack['screw_head'])
+        self.assertIn('U2', cooler['noPadDevices'])
+
+    def test_cooler_inputs_are_hash_bound_to_pd15(self):
         cooler = self.data['accessories']['pd15']
         for relative in (extract.COOLER, extract.LEG_SPEC, extract.PLATE_STL):
             digest = hashlib.sha256((extract.ROOT / relative).read_bytes()).hexdigest()
@@ -216,7 +248,7 @@ class PreviewGeometryTests(unittest.TestCase):
         self.assertNotIn('PD15-AG-A1', text)
         self.assertNotIn('gauge', json.dumps(self.data['accessories']['pd15']['hardware']).lower())
         self.assertNotIn('alignment_tool', text)
-        accessory_names = {'PD15-CS-A1', 'PD15-FW-A1', 'SPE-M2', 'SPE-2-W', 'GAP PAD'}
+        accessory_names = {'PD15-CS-A1', 'PD15-FW-A1', 'PD20-CS-A1', 'SPE-M2', 'SPE-2-W', 'GAP PAD', 'ISO 7380'}
         for board in self.data['boards']:
             for footprint in board['footprints']:
                 identity = ' '.join(str(footprint[k]) for k in ('value', 'mpn', 'lcsc', 'footprint'))
@@ -231,30 +263,38 @@ class PreviewGeometryTests(unittest.TestCase):
         vertices, triangles = extract.read_binary_stl(triangle)
         self.assertEqual((len(vertices), triangles), (3, [[0, 1, 2]]))
 
-    def test_variant_input_lists_keep_cooler_inputs_out_of_pd20(self):
+    def test_variant_input_lists_keep_each_cooler_to_its_product(self):
         lists = self.data['variantInputs']
-        cooler = {extract.COOLER, extract.LEG_SPEC, extract.PLATE_STL}
-        self.assertTrue(cooler <= set(lists['pd15']))
-        self.assertFalse(cooler & set(lists['pd20']))
+        pd15_cooler = {extract.COOLER, extract.PLATE_STL}
+        pd20_cooler = {extract.PD20_COOLER, extract.PD20_PLATE_STL}
+        self.assertTrue(pd15_cooler | {extract.LEG_SPEC} <= set(lists['pd15']))
+        self.assertTrue(pd20_cooler | {extract.LEG_SPEC} <= set(lists['pd20']))
+        self.assertFalse(pd15_cooler & set(lists['pd20']))
+        self.assertFalse(pd20_cooler & set(lists['pd15']))
         self.assertIn(extract.RECEIPTS['pd20'], lists['pd20'])
         self.assertNotIn(extract.RECEIPTS['pd15'], lists['pd20'])
         self.assertNotIn('boards/board-b/board-b.kicad_pcb', lists['pd20'])
 
-    def test_built_pd20_page_embeds_no_cooler_inputs_or_markup(self):
+    def test_built_pages_embed_only_their_own_cooler(self):
         page = (extract.ROOT / 'doc/public/assets/pd-preview/pd20-3d.html').read_text(encoding='utf-8')
         match = re.search(r'<script id="preview-data" type="application/json">(.*?)</script>', page, re.S)
         embedded = json.loads(match[1])
         self.assertEqual(set(embedded['inputs']), set(self.data['variantInputs']['pd20']))
-        self.assertIsNone(embedded['accessories'])
+        self.assertEqual((embedded['accessories']['product'], embedded['accessories']['revision']), ('PD20', 'PD20-Cooler-A1'))
         self.assertNotIn('variantInputs', embedded)
-        for relative in (extract.COOLER, extract.LEG_SPEC, extract.PLATE_STL, extract.RECEIPTS['pd15']):
+        for relative in (extract.COOLER, extract.PLATE_STL, extract.RECEIPTS['pd15']):
             self.assertNotIn(relative, page)
             self.assertNotIn(self.data['inputs'][relative], page)
-        for marker in ('id="cooler-section"', 'id="cooler-labels"', 'id="accessory-source-block"', '@@COOLER'):
-            self.assertNotIn(marker, page)
+        self.assertIn(self.data['inputs'][extract.PD20_PLATE_STL], page)
+        for marker in ('id="cooler-section"', 'id="accessory-source-block"'):
+            self.assertIn(marker, page)
+        self.assertNotIn('@@COOLER', page)
         pd15 = (extract.ROOT / 'doc/public/assets/pd-preview/pd15-3d.html').read_text(encoding='utf-8')
         self.assertIn('id="cooler-section"', pd15)
         self.assertIn(self.data['inputs'][extract.PLATE_STL], pd15)
+        for relative in (extract.PD20_COOLER, extract.PD20_PLATE_STL):
+            self.assertNotIn(relative, pd15)
+            self.assertNotIn(self.data['inputs'][relative], pd15)
         self.assertNotIn('@@COOLER', pd15)
 
     def test_external_model_resources_are_rejected(self):

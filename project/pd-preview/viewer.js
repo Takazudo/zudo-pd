@@ -11,6 +11,7 @@ const rad = THREE.MathUtils.degToRad;
 const nextPaint = () => new Promise((resolve) => setTimeout(resolve, 0));
 const COOLER = DATA.accessories || null;
 const INSTALLED = Boolean(COOLER);
+const PD20_COOLER = COOLER?.product === 'PD20';
 const state = { mode: 'assembled', separation: 0, view: 'overview', bodies: true, copper: true, dnp: false, selected: null,
   plate: 'opaque', hardware: true, legs: true, labels: true };
 const boards = new Map();
@@ -31,8 +32,10 @@ const assembly = new THREE.Group();
 root.add(assembly);
 let coolerGroup = null;
 if (INSTALLED) {
+  // Centre on the conversion board's own bounds (PD15 Board B 110 x 85, PD20 B20 110 x 95).
+  const [bx0, by0, bx1, by1] = DATA.boards.find((board) => board.id === variant.conversionBoardId).bounds;
   root.rotation.z = Math.PI;
-  root.position.set(55, 42.5, -11);
+  root.position.set((bx0 + bx1) / 2, (by0 + by1) / 2, -11);
   assembly.rotation.x = rad(COOLER.installed.rotationXDegrees);
   assembly.position.z = COOLER.installed.translationZ;
 } else {
@@ -390,7 +393,8 @@ async function makeBoard(board, index) {
 
 // PD15-Cooler-A1 mechanical accessories. They live in native Board B
 // coordinates beside, not inside, the electrical component population.
-const EXPLODE = { pad: -.12, stop: -.2, plate: -.35, rearWasher: -.45, nut: -.55, screwHead: .3, screwShaft: .3, frontWasher: .18, leg: 0 };
+const EXPLODE = { pad: -.12, stop: -.2, plate: -.35, rearWasher: -.45, nut: -.55, screwHead: .3, screwShaft: .3, frontWasher: .18, leg: 0,
+  washer: -.45, cornerScrewHead: -.6, cornerScrewShaft: -.6 };
 const accessoryMaterials = {};
 let plateItem = null;
 
@@ -442,7 +446,59 @@ function addAccessory(kind, id, label, geometry, material, position = [0, 0, 0])
   return item;
 }
 
+// PD20-Cooler-A1: the plate is clamped at the four shared B20 corner supports H4-H7. Each corner
+// stacks PEEK stop, plate, metal washer and a metal M3 screw whose shank threads into the printed support.
+function makePd20Cooler() {
+  coolerGroup = new THREE.Group();
+  coolerGroup.name = 'pd20-cooler-a1';
+  assembly.add(coolerGroup);
+  const z = COOLER.nativeZ;
+  const hw = COOLER.hardware;
+  const standard = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
+  Object.assign(accessoryMaterials, {
+    plate: standard('#2b2f35', .42, .55), pad: standard('#c4928c', .92), peek: standard('#cdb68c', .55), leg: standard('#5a666e', .8),
+    steel: standard('#a9b1b8', .35, .8),
+  });
+  plateItem = addAccessory('plate', 'plate', `Aluminium cooling plate · ${COOLER.revision}`, decodeMesh(COOLER.plate.mesh),
+    accessoryMaterials.plate, COOLER.plate.nativeTranslation);
+  for (const pad of COOLER.pads) {
+    const [width, height] = pad.size;
+    addAccessory('pad', pad.id, `${pad.id} thermal pad · ${pad.device} · ${width} × ${height} mm`,
+      new THREE.BoxGeometry(width, height, z.pad[1] - z.pad[0]), accessoryMaterials.pad,
+      [pad.center[0], -pad.center[1], (z.pad[0] + z.pad[1]) / 2]);
+  }
+  for (const mount of COOLER.mounts) {
+    const at = [mount.x, -mount.y, 0];
+    addAccessory('stop', mount.ref, `${mount.ref} · compression stop ${hw.stop.part}`, ring(hw.stop.bore / 2, hw.stop.od / 2, z.stop), accessoryMaterials.peek, at);
+    addAccessory('washer', mount.ref, `${mount.ref} · M3 washer`, ring(hw.washer.bore / 2, hw.washer.od / 2, z.washer), accessoryMaterials.steel, at);
+    addAccessory('cornerScrewHead', mount.ref, `${mount.ref} · M3 support screw head · ${hw.screw.part}`,
+      lathe([[0, z.screw_head[0]], [hw.screw.headDiameter / 2, z.screw_head[0]], [hw.screw.headDiameter / 2, z.screw_head[1]], [0, z.screw_head[1]]]), accessoryMaterials.steel, at);
+    addAccessory('cornerScrewShaft', mount.ref, `${mount.ref} · M3 support screw shank · ${hw.screw.length} mm`,
+      lathe([[0, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[1]], [0, z.screw_shaft[1]]], 24), accessoryMaterials.steel, at);
+  }
+  makeLegs(z, 'printed corner support');
+  for (const mount of COOLER.mounts) makeLabel(mount.ref, mount.ref, 'mount', mount);
+  for (const pad of COOLER.pads) makeLabel(`${pad.id} · ${pad.device}`, pad.id, 'pad', { x: pad.center[0], y: pad.center[1] });
+}
+
+function makeLegs(z, noun) {
+  const legs = COOLER.legs;
+  for (const leg of legs.positions) {
+    const [width, depth, thickness] = legs.base;
+    // Native front side: the base meets the floor at the seat height, the pole meets the board front.
+    const base = new THREE.ExtrudeGeometry(roundedRect(width, depth, legs.baseCornerRadius), { depth: thickness, bevelEnabled: false, curveSegments: 6 });
+    base.translate(0, 0, z.leg[1] - thickness);
+    const pole = lathe([[0, z.leg[0]], [legs.poleDiameter / 2, z.leg[0]], [legs.poleDiameter / 2, z.leg[1] - thickness], [0, z.leg[1] - thickness]], 32);
+    const geometry = new THREE.BufferGeometry();
+    const merged = [base, pole].map((part) => (part.index ? part.toNonIndexed() : part));
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.position.array]), 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.normal.array]), 3));
+    addAccessory('leg', leg.ref, `${leg.ref} · ${noun} · ${legs.seatHeight} mm seat`, geometry, accessoryMaterials.leg, [leg.x, -leg.y, 0]);
+  }
+}
+
 function makeCooler() {
+  if (PD20_COOLER) { makePd20Cooler(); return; }
   coolerGroup = new THREE.Group();
   coolerGroup.name = 'pd15-cooler-a1';
   assembly.add(coolerGroup);
@@ -487,19 +543,7 @@ function makeCooler() {
     nut.translate(0, 0, z.nut[0]);
     addAccessory('nut', mount.ref, `${mount.ref} · M2 PEEK nut ${hw.nut.part}`, nut, peek, at);
   }
-  const legs = COOLER.legs;
-  for (const leg of legs.positions) {
-    const [width, depth, thickness] = legs.base;
-    // Native front side: the base meets the floor at the seat height, the pole meets Board B front.
-    const base = new THREE.ExtrudeGeometry(roundedRect(width, depth, legs.baseCornerRadius), { depth: thickness, bevelEnabled: false, curveSegments: 6 });
-    base.translate(0, 0, z.leg[1] - thickness);
-    const pole = lathe([[0, z.leg[0]], [legs.poleDiameter / 2, z.leg[0]], [legs.poleDiameter / 2, z.leg[1] - thickness], [0, z.leg[1] - thickness]], 32);
-    const geometry = new THREE.BufferGeometry();
-    const merged = [base, pole].map((part) => (part.index ? part.toNonIndexed() : part));
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.position.array]), 3));
-    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(merged.flatMap((g) => [...g.attributes.normal.array]), 3));
-    addAccessory('leg', leg.ref, `${leg.ref} · adhesive leg · ${legs.seatHeight} mm seat`, geometry, accessoryMaterials.leg, [leg.x, -leg.y, 0]);
-  }
+  makeLegs(z, 'adhesive leg');
   for (const mount of COOLER.mounts) makeLabel(mount.ref, mount.ref, 'mount', mount);
   for (const pad of COOLER.pads) makeLabel(`${pad.id} · ${pad.device}`, pad.id, 'pad', { x: pad.center[0], y: pad.center[1] });
 }
@@ -539,7 +583,8 @@ function updateLabels() {
   const z = COOLER.nativeZ;
   for (const label of coolerLabels) {
     let height;
-    if (label.kind === 'mount') height = fromFront ? z.screw_head[1] + accessoryOffset('screwHead') : z.nut[0] + accessoryOffset('nut');
+    if (label.kind === 'mount' && PD20_COOLER) height = fromFront ? 0 : z.screw_head[0] + accessoryOffset('cornerScrewHead');
+    else if (label.kind === 'mount') height = fromFront ? z.screw_head[1] + accessoryOffset('screwHead') : z.nut[0] + accessoryOffset('nut');
     else height = fromFront || state.plate === 'hidden' ? (z.pad[0] + z.pad[1]) / 2 + accessoryOffset('pad') : z.plate[0] + accessoryOffset('plate');
     labelPoint.set(label.at.x, -label.at.y, height).applyMatrix4(assembly.matrixWorld).project(camera);
     const hidden = !state.labels || labelPoint.z < -1 || labelPoint.z > 1;
@@ -551,9 +596,38 @@ function updateLabels() {
   }
 }
 
+function populatePd20CoolerControls() {
+  const hw = COOLER.hardware;
+  htmlText($('#cooler-revision'), COOLER.revision);
+  htmlText($('#legs-toggle-text'), 'Corner supports');
+  htmlText($('#labels-toggle-text'), `${COOLER.mounts.map((mount) => mount.ref).join('/')} and pad labels`);
+  htmlText($('#accessory-about'), `${COOLER.revision} plate, pads, PEEK stops, M3 support screws, washers and printed corner supports are nominal, simplified mechanical solids from the canonical PD20 contract. They are not electrical components and do not prove fit, insulation, retention or thermal performance. Pads are drawn at the corner stop gap without simulated compression or PCB bow.`);
+  const count = COOLER.mounts.length;
+  const refs = COOLER.mounts.map((mount) => mount.ref).join('/');
+  const rows = [
+    ['plate', 'Aluminium plate', 1, `6061-T6, black anodized, floating · ${COOLER.plate.thickness} mm`],
+    ['pad', `Thermal pads ${COOLER.pads.map((pad) => pad.id).join('/')}`, COOLER.pads.length,
+      `${COOLER.pads.map((pad) => `${pad.id}→${pad.device}`).join(', ')} · ${COOLER.padNote} U2 has no pad.`],
+    ['screw', 'M3 support screws (metal)', count, `${hw.screw.part} · head Ø${hw.screw.headDiameter} × ${hw.screw.headHeight}, shank Ø${hw.screw.shankDiameter} × ${hw.screw.length}`],
+    ['washer', 'M3 washers (metal)', count, `Ø${hw.washer.od} / Ø${hw.washer.bore} × ${hw.washer.thickness} on the plate`],
+    ['stop', `Compression stops ${hw.stop.part}`, count, `PEEK Ø${hw.stop.od} / Ø${hw.stop.bore} × ${hw.stop.height} on the B20 rear`],
+    ['leg', `Printed corner supports ${refs}`, COOLER.legs.positions.length,
+      `${COOLER.legs.base[0]} × ${COOLER.legs.base[1]} × ${COOLER.legs.base[2]} base, Ø${COOLER.legs.poleDiameter} pole, ${COOLER.legs.seatHeight} mm seat`],
+  ];
+  for (const [kind, title, quantity, detail] of rows) {
+    const item = document.createElement('li'); item.dataset.accessory = kind; item.dataset.count = String(quantity);
+    const name = document.createElement('span'); htmlText(name, `${title} × ${quantity}`);
+    const small = document.createElement('small'); htmlText(small, detail);
+    item.append(name, small); $('#accessory-list').append(item);
+  }
+  htmlText($('#accessory-note'), `Mechanical accessories at the shared corner supports ${refs}, not fitted electrical parts. No new B20 hole: each support screw also clamps the plate. ${COOLER.status}`);
+  htmlText($('#panel-foot-extra'), 'Installed: component face down on 18 mm corner supports · rear plate up');
+}
+
 function populateCoolerControls() {
   if (!COOLER) return;
   $('#cooler-section').hidden = false;
+  if (PD20_COOLER) { populatePd20CoolerControls(); return; }
   const hw = COOLER.hardware;
   const count = COOLER.mounts.length;
   const rows = [
@@ -899,7 +973,7 @@ function wireEvents() {
 function populateInformation() {
   htmlText($('#product-title'), variant.title);
   htmlText($('#product-subtitle'), variant.id === 'pd15' ? '15 V USB-C input / P15 r1 + Board B' : '20 V USB-C input / Board P r3 + B20');
-  htmlText($('#assembly-title'), variant.id === 'pd15' ? 'P15 r1 + Board B · PD15-Cooler-A1' : 'Board P r3 + B20');
+  htmlText($('#assembly-title'), variant.id === 'pd15' ? 'P15 r1 + Board B · PD15-Cooler-A1' : 'Board P r3 + B20 · PD20-Cooler-A1');
   const conversion = DATA.boards.find((board) => board.id === variant.conversionBoardId);
   if (!conversion) throw new Error(`Missing conversion board ${variant.conversionBoardId}`);
   const [cx0, cy0, cx1, cy1] = conversion.bounds;
