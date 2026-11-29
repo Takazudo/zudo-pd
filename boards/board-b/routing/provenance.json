@@ -34,5 +34,16 @@
     "trace_width_mm": 0.4
   },
   "support_fit_boundary": "Three PD mounts use 3.2mm holes; four corner supports use the exact HC11 drawing nominal 3.0mm holes. The 11mm HC11 does not clear the downward-facing assembly above a flat floor.",
-  "physical_geometry_verification": "boards/board-b/assembly-preview/verification.json"
+  "physical_geometry_verification": "boards/board-b/assembly-preview/verification.json",
+  "pd15_cooler_a1": {
+    "revision": "PD15-Cooler-A1 (next Board B revision; received S3 boards do not have H8-H11)",
+    "method": "Native KiCad 10.0.6 pcbnew edit of the routed PCB by scripts/pcb/pd15-cooler/apply-a1-board-b.py (bound to the pre-A1 routed baseline), followed by kicad-cli refill/save. Not a fresh SES replay or autoroute.",
+    "baseline_pcb_sha256": "359aeab7dd1f05d4edeb0c1563b39fe2aaa449233f9cfa136cf69f12ab5d9462",
+    "final_pcb_sha256": "7ac8b31084ac220e408a03cdcc2fbbcee6a427ba7adf8fe99b6d6ab37ef69e0b",
+    "contract": "boards/board-b/cooling/mechanical.json",
+    "routing_change": "Two 1.0 mm F.Cu GND segments crossing H9's copper exclusion replaced by the reviewed four-segment detour recorded in the contract gnd_detour; no other track or via changed.",
+    "added": "Four board-only Cooler_M2_PEEK_NPTH3.2_A1 mounts H8-H11 and four dual-layer PD15_COOLER_* copper rule areas; back artwork clipped around H8/H9/H11 openings.",
+    "fresh_route_note": "place-board-b.py now emits H8-H11 and their rule areas, and prepare-routing.py requires their DSN keepouts. A fresh route must re-review the GND path around H9 and update the contract; the exact detour check in verify-power-layout.py applies to the current routed PCB. Fresh-route preparation is separately blocked by the pre-existing netclass pattern defect #341.",
+    "native_receipts": "manufacturing/verification/pd15-cooler-a1-native-20261129/"
+  }
 }

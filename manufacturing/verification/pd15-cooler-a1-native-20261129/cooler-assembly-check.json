@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "revision": "PD15-Cooler-A1",
+  "pcb_sha256": {
+    "board-b": "7ac8b31084ac220e408a03cdcc2fbbcee6a427ba7adf8fe99b6d6ab37ef69e0b",
+    "board-p15": "97acc5f4c712f0be01dbc5d6809a5bd17ecdceb97f3e6a831bef94500117d065"
+  },
+  "contract_sha256": "dc21bf14b3ba34e54f3ae12af9bb201a8c734faef2021ae518d8b3cc0f3b9125",
+  "plate_step_sha256": "28b248776ba9e9c59c1db256d8c126b25873e29f6338e6b839cb703cc314f100",
+  "leg_spec_sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119",
+  "helper_sha256": "b60e8b9779c23e2fd8ebe9564a583dcff79179c010a4fc703efff1b9abcc08c9",
+  "native_receipt": "boards/board-b/assembly-preview-p15-a1/verification.json",
+  "native_receipt_sha256": "3b8a22373ebfd58015173db3f454dc139b9d516f068df2c95dd5a39296c4f7ed",
+  "exporter_sha256": "5c9e925fc5f1f100e44f39e3fc8634d2c85b8c240726d62be2aba5f8bc12aee2",
+  "checker_sha256": "35c7041a97f46ce93205f6a0f87bed70eb780cf8865719c660fba702078ab002",
+  "native_frame": "Board B front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb; P15 placed by the reviewed face-to-face transform",
+  "stack_z_mm": {
+    "front": 0.0,
+    "rear": -1.6,
+    "contact": -2.8,
+    "plate_top": -5.8,
+    "nut_top": -7.9
+  },
+  "fitted_components": {
+    "board-b": 75,
+    "board-p15": 23
+  },
+  "cooler_solids": [
+    "H10/front_washer",
+    "H10/nut",
+    "H10/rear_washer",
+    "H10/screw_head",
+    "H10/screw_shank",
+    "H10/stop_flange",
+    "H10/stop_pilot",
+    "H11/front_washer",
+    "H11/nut",
+    "H11/rear_washer",
+    "H11/screw_head",
+    "H11/screw_shank",
+    "H11/stop_flange",
+    "H11/stop_pilot",
+    "H8/front_washer",
+    "H8/nut",
+    "H8/rear_washer",
+    "H8/screw_head",
+    "H8/screw_shank",
+    "H8/stop_flange",
+    "H8/stop_pilot",
+    "H9/front_washer",
+    "H9/nut",
+    "H9/rear_washer",
+    "H9/screw_head",
+    "H9/screw_shank",
+    "H9/stop_flange",
+    "H9/stop_pilot",
+    "pad/P4",
+    "pad/P6",
+    "pad/P7",
+    "pad/P8",
+    "plate"
+  ],
+  "legs": [
+    "leg/H4/base",
+    "leg/H4/pole",
+    "leg/H5/base",
+    "leg/H5/pole",
+    "leg/H6/base",
+    "leg/H6/pole",
+    "leg/H7/base",
+    "leg/H7/pole"
+  ],
+  "cooler_vs_assembly": {
+    "bbox_pairs_checked": 15,
+    "allowed_contacts": [],
+    "failures": []
+  },
+  "cooler_internal": {
+    "bbox_pairs_checked": 56,
+    "allowed_contacts": [],
+    "failures": []
+  },
+  "cooler_vs_legs": {
+    "bbox_pairs_checked": 0,
+    "allowed_contacts": [],
+    "failures": []
+  },
+  "mounts": [
+    {
+      "reference": "H8",
+      "center_mm": [
+        15,
+        21.5
+      ],
+      "front_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": [],
+        "nearest": {
+          "distance_mm": 5.59,
+          "item": "H8/front_envelope",
+          "target": "board-b/C32"
+        }
+      },
+      "rear_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": []
+      },
+      "front_hardware_nearest": null,
+      "driver_column": {
+        "diameter_mm": 4.0,
+        "length_mm": 30.0,
+        "obstructed_by": [
+          "board-p15/R20",
+          "board-p15/substrate"
+        ]
+      }
+    },
+    {
+      "reference": "H9",
+      "center_mm": [
+        77,
+        4
+      ],
+      "front_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": [],
+        "nearest": {
+          "distance_mm": 4.0634,
+          "item": "H9/front_envelope",
+          "target": "board-b/U6"
+        }
+      },
+      "rear_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": []
+      },
+      "front_hardware_nearest": {
+        "distance_mm": 4.5634,
+        "item": "H9/front_washer",
+        "target": "board-b/U6"
+      },
+      "driver_column": {
+        "diameter_mm": 4.0,
+        "length_mm": 30.0,
+        "obstructed_by": []
+      }
+    },
+    {
+      "reference": "H10",
+      "center_mm": [
+        11.5,
+        80.5
+      ],
+      "front_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": [],
+        "nearest": {
+          "distance_mm": 1.0166,
+          "item": "H10/front_envelope",
+          "target": "leg/H5/pole"
+        }
+      },
+      "rear_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": []
+      },
+      "front_hardware_nearest": {
+        "distance_mm": 1.5166,
+        "item": "H10/front_washer",
+        "target": "leg/H5/pole"
+      },
+      "driver_column": {
+        "diameter_mm": 4.0,
+        "length_mm": 30.0,
+        "obstructed_by": [
+          "leg/H5/base"
+        ]
+      }
+    },
+    {
+      "reference": "H11",
+      "center_mm": [
+        99.2,
+        80.5
+      ],
+      "front_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": [],
+        "nearest": {
+          "distance_mm": 0.3184,
+          "item": "H11/front_envelope",
+          "target": "leg/H6/pole"
+        }
+      },
+      "rear_face_envelope": {
+        "diameter_mm": 6.0,
+        "status": "PASS",
+        "bbox_pairs_checked": 0,
+        "allowed_contacts": [],
+        "failures": []
+      },
+      "front_hardware_nearest": {
+        "distance_mm": 0.8184,
+        "item": "H11/front_washer",
+        "target": "leg/H6/pole"
+      },
+      "driver_column": {
+        "diameter_mm": 4.0,
+        "length_mm": 30.0,
+        "obstructed_by": [
+          "leg/H6/base"
+        ]
+      }
+    }
+  ],
+  "h8_service": {
+    "driver_column_obstructed_by_p15": true,
+    "consequence": "Install and retain H8 before mating P15; remove P15 before servicing H8."
+  },
+  "rear_tail_and_solder": {
+    "scope": "Every Board B plated through-hole pad, radius + 0.5 mm fillet allowance, extruded 12.0 mm beyond the rear (longer than any tail; plate reliefs are full-depth)",
+    "pads_checked": 42,
+    "bbox_pairs_checked": 42,
+    "allowed_contacts": [],
+    "failures": [],
+    "nearest_to_plate": {
+      "distance_mm": 1.6,
+      "item": "tail/J10.1",
+      "target": "plate"
+    },
+    "j6_j7_manufacturer_maximum_tail_mm": 4.7,
+    "j6_j7_pads": 4
+  },
+  "existing_hardware": {
+    "assumption": "\u00d86.0 \u00d7 3.0 mm rear screw-head envelopes at H1-H7 and \u00d86.0 mm P15 spacer columns at H1-H3; actual hardware unmeasured",
+    "bbox_pairs_checked": 1,
+    "allowed_contacts": [],
+    "failures": [],
+    "nearest_head_to_plate": {
+      "distance_mm": 1.0,
+      "item": "existing/H4/rear_head",
+      "target": "plate"
+    }
+  },
+  "unpadded_rear_clearance": {
+    "nominal_plate_contact_to_rear_copper_mm": 1.2,
+    "minimum_allowed_installed_gap_mm": 1.12,
+    "project_minimum_unpadded_clearance_mm": 0.75
+  },
+  "local_only_step": {
+    "path": "/home/takazudo/repos/circuits/zudo-pd-wt-cooler/boards/board-b/cooling/local-only/pd15-cooler-a1-installed-assembly.step",
+    "sha256": "9d186b0b7771e65a3ddb4498fc04cf4b13d828f49162fd882f43b1d6c5f77a36",
+    "bytes": 159320865,
+    "storage": "ignored local-only derivative; never commit or upload"
+  },
+  "failures": [],
+  "limits": [
+    "Nominal CAD solids; threads, fillets, edge breaks, real tails/solder, hardware tolerance and board bow are not modelled.",
+    "Pads are rigid 1.20 mm blocks at the nominal installed gap; compression and creep are not simulated.",
+    "Existing screw/spacer and driver envelopes are project assumptions, not supplier dimensions.",
+    "No electrical, insulation, thermal or retention qualification is implied."
+  ]
+}

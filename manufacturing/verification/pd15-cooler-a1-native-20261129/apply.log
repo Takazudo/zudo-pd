@@ -1,0 +1,152 @@
+23:30:11: Debug: Adding duplicate image handler for 'PNG file'
+23:30:11: Debug: Adding duplicate image handler for 'JPEG file'
+23:30:11: Debug: Adding duplicate image handler for 'TIFF file'
+23:30:11: Debug: Adding duplicate image handler for 'GIF file'
+23:30:11: Debug: Adding duplicate image handler for 'PNM file'
+23:30:11: Debug: Adding duplicate image handler for 'PCX file'
+23:30:11: Debug: Adding duplicate image handler for 'IFF file'
+23:30:11: Debug: Adding duplicate image handler for 'Windows icon file'
+23:30:11: Debug: Adding duplicate image handler for 'Windows cursor file'
+23:30:11: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+23:30:11: Debug: Adding duplicate image handler for 'TGA file'
+23:30:11: Debug: Adding duplicate image handler for 'XPM file'
+{
+  "schema_version": 1,
+  "revision": "PD15-Cooler-A1",
+  "tool": "KiCad 10.0.6 pcbnew",
+  "baseline_sha256": "359aeab7dd1f05d4edeb0c1563b39fe2aaa449233f9cfa136cf69f12ab5d9462",
+  "output_sha256": "d2c8e51f99c143a3d646aaf4c40cbd309b4fd610817a2200c51720af1dc143e9",
+  "contract_sha256": "dc21bf14b3ba34e54f3ae12af9bb201a8c734faef2021ae518d8b3cc0f3b9125",
+  "removed_segments": [
+    {
+      "start_mm": [
+        102.24,
+        3.365
+      ],
+      "end_mm": [
+        79.245,
+        3.365
+      ],
+      "baseline_uuid": "a4a28696-1f3b-4633-be61-2c937ce64765"
+    },
+    {
+      "start_mm": [
+        79.245,
+        3.365
+      ],
+      "end_mm": [
+        72.944,
+        9.666
+      ],
+      "baseline_uuid": "d2dd1693-d5f7-41b6-b5cd-9989dbf2097c"
+    }
+  ],
+  "added_segments": [
+    {
+      "start_mm": [
+        102.24,
+        3.365
+      ],
+      "end_mm": [
+        83.365,
+        3.365
+      ]
+    },
+    {
+      "start_mm": [
+        83.365,
+        3.365
+      ],
+      "end_mm": [
+        79.4,
+        7.33
+      ]
+    },
+    {
+      "start_mm": [
+        79.4,
+        7.33
+      ],
+      "end_mm": [
+        78.4,
+        7.9
+      ]
+    },
+    {
+      "start_mm": [
+        78.4,
+        7.9
+      ],
+      "end_mm": [
+        72.944,
+        9.666
+      ]
+    }
+  ],
+  "added_mounts": [
+    "H8",
+    "H9",
+    "H10",
+    "H11"
+  ],
+  "added_rule_areas": [
+    "PD15_COOLER_H8",
+    "PD15_COOLER_H9",
+    "PD15_COOLER_H10",
+    "PD15_COOLER_H11"
+  ],
+  "back_artwork_clipping": {
+    "rule": "square mask bounding box (drill 3.2 mm, mask expansion 0.0 mm) plus 0.3 mm",
+    "clipped_polygons": [
+      {
+        "hole": "H8",
+        "polygon_anchor_mm": [
+          13.719,
+          23.434
+        ],
+        "removed_area_mm2": 1.4094,
+        "polygon_removed": false
+      },
+      {
+        "hole": "H8",
+        "polygon_anchor_mm": [
+          13.1,
+          21.374
+        ],
+        "removed_area_mm2": 2.2514,
+        "polygon_removed": false
+      },
+      {
+        "hole": "H9",
+        "polygon_anchor_mm": [
+          27.282,
+          2.58
+        ],
+        "removed_area_mm2": 6.3702,
+        "polygon_removed": false
+      },
+      {
+        "hole": "H11",
+        "polygon_anchor_mm": [
+          27.282,
+          2.58
+        ],
+        "removed_area_mm2": 8.9158,
+        "polygon_removed": false
+      }
+    ]
+  },
+  "counts_before": {
+    "footprints": 89,
+    "tracks": 783,
+    "vias": 106,
+    "zones": 6
+  },
+  "counts_after": {
+    "footprints": 93,
+    "tracks": 785,
+    "vias": 106,
+    "zones": 10
+  },
+  "state": "UNREFILLED native save; refill, DRC/parity and verification follow separately"
+}

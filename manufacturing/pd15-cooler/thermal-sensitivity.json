@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "revision": "PD15-Cooler-A1",
+  "status": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
+  "label": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
+  "assumptions_from_contract_thermal_screen": {
+    "status": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
+    "ambient_C": 40,
+    "natural_convection_h_W_m2K": 5,
+    "emissivity": 0.8,
+    "upper_free_air_clearance_mm": 20,
+    "underside_edge_convection_credit": false,
+    "plate_upper_area_mm2": 6990.537881647719,
+    "equation": "Q=A*[h*(Tp-Ta)+epsilon*sigma*(Tp^4-Ta^4)]",
+    "conditional_device_subtotal_W": 11.444,
+    "limits": [
+      "Calculated heat-rejection sensitivity cases, not junction-temperature predictions or measurements.",
+      "The 11.444 W conditional subtotal is not the complete board heat budget.",
+      "Shared GND copper is counted once; U3 has no dedicated pad or quantified direct cooling credit."
+    ]
+  },
+  "plate_net_area_used_mm2": 6990.536226,
+  "rows": [
+    {
+      "heat_into_plate_W": 2,
+      "plate_temperature_C": 65.35,
+      "contract_recorded_C": 65.4,
+      "matches_contract_to_0.1C": true
+    },
+    {
+      "heat_into_plate_W": 4,
+      "plate_temperature_C": 87.758,
+      "contract_recorded_C": 87.8,
+      "matches_contract_to_0.1C": true
+    },
+    {
+      "heat_into_plate_W": 6,
+      "plate_temperature_C": 107.81,
+      "contract_recorded_C": 107.8,
+      "matches_contract_to_0.1C": true
+    },
+    {
+      "heat_into_plate_W": 11.444,
+      "plate_temperature_C": 153.641,
+      "contract_recorded_C": 153.6,
+      "matches_contract_to_0.1C": true
+    }
+  ],
+  "pad_strain_envelope_percent": {
+    "least": 11.724,
+    "most": 30.0,
+    "nominal_at_mid_gap": 21.26
+  },
+  "pad_total_nominal_area_mm2": 896
+}

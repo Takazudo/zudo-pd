@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "placement": "tmp/a1n-placement/placement.kicad_pcb",
+  "tool": "KiCad 10.0.6",
+  "h1_h7_roles": [
+    {
+      "reference": "H1",
+      "footprint": "zudo-pd:MountingHole_M3",
+      "center_mm": [
+        3.5,
+        16
+      ]
+    },
+    {
+      "reference": "H2",
+      "footprint": "zudo-pd:MountingHole_M3",
+      "center_mm": [
+        3.5,
+        35
+      ]
+    },
+    {
+      "reference": "H3",
+      "footprint": "zudo-pd:MountingHole_M3",
+      "center_mm": [
+        32.1,
+        24.8
+      ]
+    },
+    {
+      "reference": "H4",
+      "footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "center_mm": [
+        106,
+        4
+      ]
+    },
+    {
+      "reference": "H5",
+      "footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "center_mm": [
+        4,
+        81
+      ]
+    },
+    {
+      "reference": "H6",
+      "footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "center_mm": [
+        106,
+        81
+      ]
+    },
+    {
+      "reference": "H7",
+      "footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "center_mm": [
+        4,
+        4
+      ]
+    }
+  ],
+  "cooler_mounts": [
+    {
+      "reference": "H8",
+      "center_mm": [
+        15,
+        21.5
+      ],
+      "drill_mm": 3.2,
+      "plating": "NPTH",
+      "board_only": true,
+      "bom_excluded": true,
+      "cpl_excluded": true
+    },
+    {
+      "reference": "H9",
+      "center_mm": [
+        77,
+        4
+      ],
+      "drill_mm": 3.2,
+      "plating": "NPTH",
+      "board_only": true,
+      "bom_excluded": true,
+      "cpl_excluded": true
+    },
+    {
+      "reference": "H10",
+      "center_mm": [
+        11.5,
+        80.5
+      ],
+      "drill_mm": 3.2,
+      "plating": "NPTH",
+      "board_only": true,
+      "bom_excluded": true,
+      "cpl_excluded": true
+    },
+    {
+      "reference": "H11",
+      "center_mm": [
+        99.2,
+        80.5
+      ],
+      "drill_mm": 3.2,
+      "plating": "NPTH",
+      "board_only": true,
+      "bom_excluded": true,
+      "cpl_excluded": true
+    }
+  ],
+  "cooler_rule_areas": [
+    {
+      "rule_area": "PD15_COOLER_H10",
+      "center_mm": [
+        11.5,
+        80.5
+      ],
+      "vertices": 128,
+      "minimum_boundary_radius_mm": 3.5009,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "rule_area": "PD15_COOLER_H11",
+      "center_mm": [
+        99.2,
+        80.5
+      ],
+      "vertices": 128,
+      "minimum_boundary_radius_mm": 3.5009,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "rule_area": "PD15_COOLER_H8",
+      "center_mm": [
+        15,
+        21.5
+      ],
+      "vertices": 128,
+      "minimum_boundary_radius_mm": 3.5009,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "rule_area": "PD15_COOLER_H9",
+      "center_mm": [
+        77,
+        4
+      ],
+      "vertices": 128,
+      "minimum_boundary_radius_mm": 3.5009,
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "finish_precheck_negative_controls": [
+    "pre-existing copper pour on a placement",
+    "unreviewed rule area",
+    "missing H10 cooler rule area"
+  ]
+}

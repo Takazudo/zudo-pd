@@ -9,6 +9,10 @@ P projects to x=−0.5–39.5 mm, y=12–39 mm, freeing the independent top-left
 Its three Ø3.2 mm holes are H1(3.5,16), H2(3.5,35) and H3(32.1,24.8).
 The four independent HC-11 Ø3.0 mm corner holes are H4(106,4), H5(4,81),
 H6(106,81) and H7(4,4). Keep those interfaces separate.
+The next PD15 revision adds four cooler NPTH mounts H8(15,21.5), H9(77,4),
+H10(11.5,80.5) and H11(99.2,80.5), each with a Ø7 mm all-copper rule area
+`PD15_COOLER_H8`…`H11`. They come from `../cooling/mechanical.json` through the
+opt-in `scripts/pcb/board_b_cooler.py`, not from the shared H1–H7 list.
 
 C5 moves to (18,6), 0°; C46 to (28,6.5), 180°; C32 to (26,22), 0°;
 R3 to (26,29), 180°; R4 to (26,26), 90°; and D2 to (33.75,35), 90°.
@@ -48,3 +52,15 @@ and head/base envelope limits. The separately developed
 [18 mm printed leg](../../../3dp-files/adhesive-leg/README.md) addresses the nominal
 height conflict without changing the PCB or routing. Its own CAD verification and
 physical fit checks are separate from the HC-11 support-option evidence.
+
+## PD15-Cooler-A1 routed-source change
+
+The A1 change was applied to the maintained routed PCB, not by a new autoroute or
+SES replay. It adds H8–H11 and their four rule areas, and replaces the two 1.0 mm
+F.Cu GND segments that crossed H9's exclusion with one 1.0 mm F.Cu GND detour
+(102.240,3.365)→(83.365,3.365)→(79.400,7.330)→(78.400,7.900)→(72.944,9.666).
+Back artwork is clipped at least 0.3 mm outside the new mask openings at H8, H9 and
+H11. Nets, the 106 vias, six copper-zone definitions, outline, stackup, setup and
+text are unchanged. The native refill and checks are recorded in
+`manufacturing/verification/pd15-cooler-a1-native-20261129/`. Contract and
+rationale: [`../cooling/README.md`](../cooling/README.md).

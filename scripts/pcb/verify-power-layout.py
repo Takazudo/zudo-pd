@@ -8,6 +8,8 @@ import argparse
 import collections
 import hashlib
 import json
+import math
+import re
 from pathlib import Path
 import sys
 
@@ -16,6 +18,7 @@ _KICAD_APP = wx.App(False)
 import pcbnew as p
 from pcb_common import pcb_net_name
 from board_b_layout import GROUND_CORRIDOR, GROUND_STITCHES
+import board_b_cooler as cooler
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts/schgen'))
@@ -199,7 +202,84 @@ def verify_ground_stitches(board, ground, expected_centers):
     return result
 
 
-def verify(path):
+def pad_contact_map(board, fps, filled, via_items):
+    """Intersect each A1 pad patch with the actual connected rear fill of its regulator tab.
+
+    Shared GND copper is reported per patch only as the connected polygon inside that
+    patch; patch areas are not summed into independent heatsinks. Other-net rear copper
+    under a patch is listed because the insulating pad must also cover it.
+    """
+    registration = cooler.CONTRACT['plate']['maximum_assembly_registration_radial']
+    allowance = registration + cooler.CONTRACT['pad']['cut_tolerance'] + cooler.CONTRACT['pad']['placement_tolerance']
+    width, height = cooler.CONTRACT['pad']['cut_size']
+    rows = []
+    for patch in cooler.CONTRACT['pad']['patches']:
+        ref = patch['device']
+        tab = next(pad for pad in fps[ref].Pads() if pad.GetNumber() == '6')
+        def norm(net):
+            return re.sub(r'[^0-9A-Za-z.+-]', '', net.replace('{slash}', '/').split('/')[-1]).upper()
+        require(norm(patch['net']) == norm(tab.GetNetname()), f'{ref}: tab net {tab.GetNetname()} disagrees with patch net {patch["net"]}')
+        cx, cy = patch['center']
+        rect = p.SHAPE_POLY_SET()
+        rect.NewOutline()
+        for x, y in [(cx-width/2, cy-height/2), (cx+width/2, cy-height/2), (cx+width/2, cy+height/2), (cx-width/2, cy+height/2)]:
+            rect.Append(p.FromMM(x), p.FromMM(y))
+        matches = [(zone, poly) for zone, poly in filled
+                   if zone.GetLayer() == p.B_Cu and zone.GetNetname() == tab.GetNetname() and poly.Contains(tab.GetPosition())]
+        require(len(matches) == 1, f'{ref}: rear tab copper polygon not found')
+        polygon = matches[0][1]
+        index = [i for i in range(polygon.OutlineCount()) if polygon.Contains(tab.GetPosition(), i)]
+        require(len(index) == 1, f'{ref}: ambiguous rear tab polygon')
+        connected = polygon.UnitSet(index[0])
+        inside = p.SHAPE_POLY_SET(connected)
+        inside.BooleanIntersection(rect)
+        area = inside.Area() / 1e12
+        require(area > 150, f'{patch["id"]}: only {area:.1f} mm2 of connected rear {tab.GetNetname()} fill under the patch')
+        tx, ty = mm(xy(tab.GetPosition()))
+        sx, sy = mm(xy(tab.GetSize()))
+        rx, ry = sx / 2 + 1.0, sy / 2 + 1.0
+        array = [(tx + sign * rx, ty + delta) for sign in (-1, 1) for delta in (-3, 0, 3)]
+        array += [(tx + delta, ty + sign * ry) for sign in (-1, 1) for delta in (-2.5, 0, 2.5)]
+        margins = []
+        for ax, ay in array:
+            found = [v for v in via_items if abs(p.ToMM(v.GetPosition().x) - ax) <= EPS_MM and abs(p.ToMM(v.GetPosition().y) - ay) <= EPS_MM]
+            require(len(found) == 1 and found[0].GetNetname() == tab.GetNetname(), f'{patch["id"]}: {ref} array via at {ax:g},{ay:g} missing')
+            r = p.ToMM(found[0].GetWidth(p.B_Cu)) / 2
+            margins.append(min(ax - r - (cx - width/2), (cx + width/2) - ax - r, ay - r - (cy - height/2), (cy + height/2) - ay - r))
+        thermal = margins
+        require(min(thermal) >= allowance,
+                f'{patch["id"]}: thermal via annuli lack {allowance:g} mm cut/placement/registration coverage')
+        others = []
+        for item in board.GetTracks():
+            if item.GetNetname() == tab.GetNetname() or not item.IsOnLayer(p.B_Cu):
+                continue
+            shape = item.GetEffectiveShape(p.B_Cu)
+            if rect.Collide(shape):
+                others.append({'item': 'via' if isinstance(item, p.PCB_VIA) else 'track', 'net': item.GetNetname(),
+                               'center_mm': mm(xy(item.GetPosition()))})
+        for zone, poly in filled:
+            if zone.GetLayer() != p.B_Cu or zone.GetNetname() == tab.GetNetname():
+                continue
+            overlap = p.SHAPE_POLY_SET(poly)
+            overlap.BooleanIntersection(rect)
+            if overlap.Area() > 0:
+                others.append({'item': 'filled zone', 'net': zone.GetNetname(), 'area_mm2': round(overlap.Area() / 1e12, 3)})
+        rows.append({'patch': patch['id'], 'device': ref, 'center_mm': [cx, cy], 'size_mm': [width, height],
+                     'tab_net': tab.GetNetname(), 'connected_rear_fill_in_patch_mm2': round(area, 3),
+                     'design_screen_mm2': round(patch['connected_rear_fill_in_patch_mm2'], 3),
+                     'thermal_vias_under_patch': len(thermal), 'minimum_via_annulus_margin_mm': round(min(thermal), 4),
+                     'residual_after_cut_placement_registration_mm': round(min(thermal) - allowance, 4),
+                     'other_net_rear_copper_under_patch': [dict(zip(('item', 'net', 'count'), (*key, n)))
+                                                           for key, n in sorted(collections.Counter((o['item'], o['net']) for o in others).items())]})
+    return {'status': 'PASS', 'via_annulus_allowance_mm': {'registration': registration, 'cut': cooler.CONTRACT['pad']['cut_tolerance'],
+                                                           'placement': cooler.CONTRACT['pad']['placement_tolerance']}, 'patches': rows,
+            'u3': 'No dedicated pad or quantified direct-cooling credit',
+            'limits': ['Areas are actual native filled polygons on B.Cu containing each tab, clipped to the nominal patch rectangle.',
+                       'P6 and P7 lie on the same connected GND plane; their areas are not independent heatsinks.',
+                       'Soldermask/silkscreen and anodize are not credited as insulation; the reinforced pad must cover every listed conductor.']}
+
+
+def verify(path, cooler_revision='a1'):
     board = p.LoadBoard(str(path))
     fps = {}
     for fp in board.GetFootprints():
@@ -216,8 +296,10 @@ def verify(path):
                 f'{ref}.{number}: incorrect net')
         return matches[0]
 
-    zones = list(board.Zones())
-    require(zones and all(zone.IsFilled() for zone in zones), 'Fill all zones before checking')
+    # Rule areas are not filled copper: keep them out of every copper/area/return check
+    # and validate the A1 cooler exclusions explicitly below.
+    zones, rule_areas = cooler.split_zones(board)
+    require(zones and all(zone.IsFilled() for zone in zones), 'Fill all copper zones before checking')
     filled = [(zone, zone.GetFilledPolysList(zone.GetLayer())) for zone in zones]
     for zone, polygon in filled:
         require(zone.GetLayer() in LAYERS and polygon.OutlineCount() >= 1,
@@ -308,7 +390,17 @@ def verify(path):
         result=main_path(board,pad('J5','1'),pad('C5','1'),pad(target,pin),1.5)
         input_paths.append({'source':'J5.1','input_bulk':'C5.1','destination':target+'.'+pin,**result})
     samples = ground_width_screen(ground[p.B_Cu],GROUND_CORRIDOR)
+    if cooler_revision == 'a1':
+        cooling = {'revision': cooler.CONTRACT['revision'], 'status': 'PASS',
+                   'rule_areas': cooler.verify_rule_areas(board, p),
+                   'copper_exclusion': cooler.verify_copper_exclusion(board, p),
+                   'gnd_detour': cooler.verify_gnd_detour(board, p),
+                   'pad_contact_map': pad_contact_map(board, fps, filled, via_items)}
+    else:
+        require(not rule_areas, 'Pre-A1 comparison must not contain rule areas')
+        cooling = 'NOT APPLICABLE: pre-A1 baseline comparison'
     return {'board': 'board-b', 'pcb_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'copper_zone_count': len(zones), 'rule_area_count': len(rule_areas), 'pd15_cooler': cooling,
             'terminal_load_paths':terminal_paths,'terminal_ground_both_planes':'PASS','pd_input_paths':input_paths,
             'status': 'PASS', 'thermal_connections': thermal, 'negative_filled_zone_areas': area_records,
             'ground_filled_zone_areas_mm2': {layer_name(layer): poly.Area() / 1e12 for layer, poly in ground.items()},
@@ -323,9 +415,46 @@ def verify(path):
                             'Native DRC, schematic identity, manufacturing checks and electrical bench qualification remain separate.']}
 
 
-def self_test(path):
+def cooler_controls(path, rejects):
+    """Missing, moved, undersized, wrong-layer, permissive and intruded A1 exclusions must fail."""
+    def load():
+        board = p.LoadBoard(str(path))
+        return board, {z.GetZoneName(): z for z in board.Zones() if z.GetIsRuleArea()}
+    def reshape(zone, center, radius):
+        outline = zone.Outline(); outline.RemoveAllContours(); outline.NewOutline()
+        for i in range(128):
+            angle = 2 * math.pi * i / 128
+            outline.Append(p.FromMM(center[0] + radius * math.cos(angle)), p.FromMM(center[1] + radius * math.sin(angle)))
+    board, areas = load(); zone = areas['PD15_COOLER_H9']; board.Remove(zone)
+    rejects('missing cooler rule area', lambda: cooler.verify_rule_areas(board, p), 'missing/extra')
+    board, areas = load(); reshape(areas['PD15_COOLER_H9'], (78, 4), 3.502)
+    rejects('moved cooler rule area', lambda: cooler.verify_rule_areas(board, p), 'below')
+    board, areas = load(); reshape(areas['PD15_COOLER_H8'], (15, 21.5), 3.3)
+    rejects('undersized cooler rule area', lambda: cooler.verify_rule_areas(board, p), 'below')
+    board, areas = load(); layers = p.LSET(); layers.AddLayer(p.F_Cu); areas['PD15_COOLER_H10'].SetLayerSet(layers)
+    rejects('cooler rule area missing B.Cu', lambda: cooler.verify_rule_areas(board, p), 'missing on')
+    board, areas = load(); areas['PD15_COOLER_H11'].SetDoNotAllowVias(False)
+    rejects('cooler rule area permits vias', lambda: cooler.verify_rule_areas(board, p), 'must forbid')
+    board, areas = load(); via = p.PCB_VIA(board); via.SetPosition(point(77, 6.6)); via.SetWidth(p.FromMM(1.0)); via.SetDrill(p.FromMM(.4))
+    via.SetLayerPair(p.F_Cu, p.B_Cu); via.SetNet(board.FindNet('GND')); board.Add(via)
+    rejects('GND via inside H9 copper exclusion', lambda: cooler.verify_copper_exclusion(board, p), 'inside the')
+    board, areas = load()
+    track = next(t for t in board.GetTracks() if type(t) is p.PCB_TRACK
+                 and mm(xy(t.GetStart())) in ([83.365, 3.365], [79.4, 7.33]) and mm(xy(t.GetEnd())) in ([83.365, 3.365], [79.4, 7.33]))
+    board.Remove(track)
+    rejects('broken GND detour', lambda: cooler.verify_gnd_detour(board, p), 'GND detour segment')
+    board, areas = load(); fp = board.FindFootprintByReference('H11'); fp.SetPosition(point(98.9, 80.5))
+    rejects('cooler mount at the pre-correction H11 position', lambda: cooler.verify_holes(board, p), 'not at the contract position 99.2,80.5')
+    board, areas = load(); areas['PD15_COOLER_H9'].SetDoNotAllowZoneFills(False)
+    p.ZONE_FILLER(board).Fill(board.Zones())
+    rejects('refilled GND pour inside H9 after losing the pour restriction', lambda: cooler.verify_copper_exclusion(board, p), 'filled zone GND')
+    board, areas = load(); board.FindFootprintByReference('R22').SetPosition(point(77, 6.5))
+    rejects('component pad moved into the H9 exclusion', lambda: cooler.verify_copper_exclusion(board, p), 'pad R22')
+
+
+def self_test(path, cooler_revision='a1'):
     """Positive current board plus independent failures; never save a mutated board."""
-    positive=verify(path)
+    positive=verify(path, cooler_revision)
     cases=[]
     def rejects(name,call,reason):
         try:call()
@@ -336,7 +465,7 @@ def self_test(path):
     def fixture():
         board=p.LoadBoard(str(path))
         ground={layer:next(z.GetFilledPolysList(layer) for z in board.Zones()
-                          if z.GetLayer()==layer and z.GetNetname()=='GND') for layer in LAYERS}
+                          if not z.GetIsRuleArea() and z.GetLayer()==layer and z.GetNetname()=='GND') for layer in LAYERS}
         return board,ground
     def stitch(board):
         center=point(*GROUND_STITCHES[-1])
@@ -383,6 +512,8 @@ def self_test(path):
             track.SetWidth(p.FromMM(1.0))
     rejects('narrowed PD input feed',
             lambda:main_path(board,pads['J5.1'],pads['C5.1'],pads['U3.1'],1.5),'No complete >=1.5 mm')
+    if cooler_revision == 'a1':
+        cooler_controls(path, rejects)
     require(hashlib.sha256(path.read_bytes()).hexdigest()==positive['pcb_sha256'],'Source PCB changed during self-test')
     return {'status':'PASS','pcb_sha256':positive['pcb_sha256'],'positive_cases':2,'negative_controls':cases,
             'pcb_and_project_files_not_written':True}
@@ -392,9 +523,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pcb', type=Path)
     parser.add_argument('--output', type=Path, help='Write the check report as JSON')
-    parser.add_argument('--self-test',action='store_true',help='Check the supplied board, then exercise ground-screen negative controls without saving it')
+    parser.add_argument('--self-test',action='store_true',help='Check the supplied board, then exercise ground-screen and cooler negative controls without saving it')
+    parser.add_argument('--cooler',choices=('a1','none'),default='a1',
+                        help='PD15-Cooler-A1 exclusions are required on current Board B; "none" only for pre-A1 baseline comparison')
     args = parser.parse_args()
-    result = self_test(args.pcb.resolve()) if args.self_test else verify(args.pcb.resolve())
+    result = self_test(args.pcb.resolve(), args.cooler) if args.self_test else verify(args.pcb.resolve(), args.cooler)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + '\n')

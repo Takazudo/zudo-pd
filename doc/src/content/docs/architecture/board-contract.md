@@ -134,6 +134,26 @@ Its separate CAD report does not qualify printing, adhesive retention, temperatu
 or physical fit. The leg does not change the PCB's electrical design or fabrication
 files. Its CAD verification is separate from the evidence for the HC-11 option.
 
+## Cooling-plate mounts
+
+The next PD15 Board B revision adds four dedicated cooler holes for [PD15-Cooler-A1](../pd15/cooling.md). They are
+separate from P15's H1–H3 and the H4–H7 leg holes, neither of which clamps the plate. Received S3 boards do not
+have them.
+
+| Hole | Board B X (mm) | Board B Y (mm) |
+| --- | --- | --- |
+| H8 | 15.00 | 21.50 |
+| H9 | 77.00 | 4.00 |
+| H10 | 11.50 | 80.50 |
+| H11 | 99.20 | 80.50 |
+
+Each is a Ø3.2 +0.10/−0.05 mm NPTH with Ø0.20 mm diametral true position, a Ø7.0 mm exclusion on every copper layer
+(rule areas `PD15_COOLER_H8`…`H11`), and a Ø6.0 mm hardware envelope on both faces. They are board-only and excluded
+from BOM/CPL, with no net. H11 moved from the design input X = 98.90 after native DRC found a courtyard overlap with
+J11. One 1.0 mm F.Cu GND branch is detoured around H9. The canonical contract is
+`boards/board-b/cooling/mechanical.json`; the shared Board B mounting list stays H1–H7, and B20 does not inherit
+these holes.
+
 ## Seven top-edge contacts
 
 P1 and TP3/TP4/TP5 form a row of 1.5 × 2.5 mm bare contacts on 2.54 mm pitch,

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "board_b_sha256": "7ac8b31084ac220e408a03cdcc2fbbcee6a427ba7adf8fe99b6d6ab37ef69e0b",
+  "baseline_sha256": "359aeab7dd1f05d4edeb0c1563b39fe2aaa449233f9cfa136cf69f12ab5d9462",
+  "board_p15_sha256": "97acc5f4c712f0be01dbc5d6809a5bd17ecdceb97f3e6a831bef94500117d065",
+  "drc": {
+    "drc-baseline-pass1.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "by_type": {
+        "warning:lib_footprint_mismatch": 3,
+        "warning:silk_over_copper": 35,
+        "warning:silk_overlap": 2
+      }
+    },
+    "drc-current-pass1.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "by_type": {
+        "warning:lib_footprint_mismatch": 3,
+        "warning:silk_over_copper": 35,
+        "warning:silk_overlap": 2
+      }
+    },
+    "drc-baseline-pass2.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "by_type": {
+        "warning:lib_footprint_mismatch": 3,
+        "warning:silk_over_copper": 35,
+        "warning:silk_overlap": 2
+      }
+    },
+    "drc-current-pass2.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "by_type": {
+        "warning:lib_footprint_mismatch": 3,
+        "warning:silk_over_copper": 35,
+        "warning:silk_overlap": 2
+      }
+    },
+    "drc-apply-replay.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "by_type": {
+        "warning:lib_footprint_mismatch": 3,
+        "warning:silk_over_copper": 35,
+        "warning:silk_overlap": 2
+      }
+    },
+    "p15-drc.json": {
+      "kicad_version": "10.0.6",
+      "errors": 0,
+      "unconnected": 0,
+      "schematic_parity": 3,
+      "by_type": {
+        "warning:lib_footprint_issues": 3,
+        "warning:lib_footprint_mismatch": 28,
+        "warning:silk_edge_clearance": 2,
+        "warning:silk_over_copper": 2,
+        "warning:text_height": 16
+      }
+    }
+  },
+  "refill_stability": [
+    "baseline: second refill byte-identical",
+    "current: second refill byte-identical",
+    "current: committed bytes equal a fresh refill",
+    "apply replay: refilled patch output equals the committed PCB apart from item UUIDs (filled copper included)"
+  ],
+  "helper_and_contract_sha256": {
+    "scripts/pcb/board_b_cooler.py": "b60e8b9779c23e2fd8ebe9564a583dcff79179c010a4fc703efff1b9abcc08c9",
+    "boards/board-b/cooling/mechanical.json": "dc21bf14b3ba34e54f3ae12af9bb201a8c734faef2021ae518d8b3cc0f3b9125",
+    "scripts/pcb/verify-board-b.py": "d9b52f7a6d5dceae862ac40d79934f1d4d0f90ad623b5da5501df77bccaf670e",
+    "scripts/pcb/verify-power-layout.py": "9c89413203fec0d01d0716906002433271dec8063bf6bf114f219a91c5004c6f"
+  },
+  "statuses": {
+    "board-b-mechanics.json": "PASS",
+    "power-layout-self-test.json": "PASS",
+    "power-layout.json": "PASS",
+    "change-boundary.json": "PASS",
+    "native-owners.json": "PASS"
+  },
+  "p15_net_parity": {
+    "board": "boards/board-p15/board-p15-draft.kicad_pcb",
+    "reference": "scripts/schgen/board_p15_spec.py",
+    "verdict": "PASS",
+    "nets": 20,
+    "net_differences": {},
+    "unconnected_pads": [
+      "J2.4",
+      "U1.14",
+      "U1.15",
+      "U1.17",
+      "U1.19",
+      "U1.3"
+    ],
+    "no_connect_differences": {
+      "pcb_only": [],
+      "spec_only": []
+    }
+  }
+}

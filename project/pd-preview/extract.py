@@ -8,12 +8,14 @@ Run from any directory; --check compares deterministic output without writing.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import html
 import json
 import math
 from pathlib import Path
 import re
+import struct
 
 from kicad_pcb import read_board, outline_loops, polygon_area, rot, _arc_points
 
@@ -23,7 +25,8 @@ OUTPUT = HERE / 'view-data.json'
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 CONTRACT = 'boards/board-b/mechanical.json'
 RECEIPTS = {
-    'pd15': 'boards/board-b/assembly-preview-p15/verification.json',
+    # PD15-Cooler-A1 changed Board B; the earlier P15 receipt stays bound to its own hashes.
+    'pd15': 'boards/board-b/assembly-preview-p15-a1/verification.json',
     'pd20': 'boards/board-b20-draft/assembly-preview/verification.json',
 }
 BOARD_SPECS = [
@@ -36,6 +39,9 @@ VARIANTS = [
     {'id': 'pd15', 'title': 'zudo-pd 15', 'boardIds': ['board-b', 'board-p15']},
     {'id': 'pd20', 'title': 'zudo-pd 20', 'boardIds': ['board-b20-draft', 'board-p']},
 ]
+COOLER = 'boards/board-b/cooling/mechanical.json'
+LEG_SPEC = '3dp-files/adhesive-leg/spec.json'
+PLATE_STL = 'manufacturing/pd15-cooler/cad/PD15-plate-A1.stl'
 NUMBER = r'[-+]?(?:\d*\.\d+|\d+)(?:[Ee][+-]?\d+)?'
 
 
@@ -168,6 +174,161 @@ def assemble_input_point(point):
     return [-y-.5, -x-12, 11.1-z]
 
 
+def read_binary_stl(data):
+    """Index a binary STL without modifying it; returns exact float32 vertices and triangles."""
+    if len(data) < 84:
+        raise ValueError('Truncated binary STL')
+    count = struct.unpack_from('<I', data, 80)[0]
+    if count == 0 or len(data) != 84 + 50 * count:
+        raise ValueError('Binary STL length does not match its triangle count')
+    vertices, lookup, triangles = [], {}, []
+    for i in range(count):
+        values = struct.unpack_from('<12f', data, 84 + 50 * i)
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError('Binary STL contains a non-finite value')
+        triangle = []
+        for k in range(3):
+            point = values[3 + 3 * k:6 + 3 * k]
+            if point not in lookup:
+                lookup[point] = len(vertices)
+                vertices.append(point)
+            triangle.append(lookup[point])
+        if len(set(triangle)) == 3:
+            triangles.append(triangle)
+    return vertices, triangles
+
+
+def packed_mesh(vertices, triangles):
+    index_type = 'uint16' if len(vertices) < 65536 else 'uint32'
+    flat = [i for t in triangles for i in t]
+    return {'vertexCount': len(vertices), 'triangleCount': len(triangles), 'indexType': index_type,
+            'positions': base64.b64encode(struct.pack(f'<{3 * len(vertices)}f', *(c for v in vertices for c in v))).decode('ascii'),
+            'indices': base64.b64encode(struct.pack(f'<{len(flat)}{"H" if index_type == "uint16" else "I"}', *flat)).decode('ascii')}
+
+
+def unpack_mesh(mesh):
+    """Inverse of packed_mesh, used by regression checks on the embedded data."""
+    raw = base64.b64decode(mesh['positions'])
+    numbers = struct.unpack(f'<{len(raw) // 4}f', raw)
+    vertices = [numbers[i:i + 3] for i in range(0, len(numbers), 3)]
+    raw = base64.b64decode(mesh['indices'])
+    code, size = ('H', 2) if mesh['indexType'] == 'uint16' else ('I', 4)
+    flat = struct.unpack(f'<{len(raw) // size}{code}', raw)
+    return vertices, [flat[i:i + 3] for i in range(0, len(flat), 3)]
+
+
+def installed_z(native_z, seat):
+    """Installed display frame: Rx(180 deg) then +seat Z; returns the installed height."""
+    return num(seat - native_z)
+
+
+def installed_range(native, seat):
+    return sorted(installed_z(z, seat) for z in native)
+
+
+def cooler_accessories(read_input, board_b):
+    """PD15-Cooler-A1 mechanical accessories in native Board B coordinates.
+
+    Native frame: Board B front z=0, rear z=-thickness, X=Xpcb, Y=-Ypcb. Nominal,
+    simplified geometry from the canonical contract; not electrical identities.
+    """
+    cooler = json.loads(read_input(COOLER).read_text(encoding='utf-8'))
+    leg = json.loads(read_input(LEG_SPEC).read_text(encoding='utf-8'))
+    plate_bytes = read_input(PLATE_STL).read_bytes()
+    pcb, plate, pad, mount, stack = cooler['pcb'], cooler['plate'], cooler['pad'], cooler['mount'], cooler['installed_stack_mm']
+    if cooler['revision'] != 'PD15-Cooler-A1' or cooler['scope']['product'] != 'PD15':
+        raise ValueError('Unexpected cooler contract revision or product')
+    if cooler['scope']['board_b'] != BOARD_SPECS[0][2] or cooler['scope']['input_module'] != BOARD_SPECS[1][2]:
+        raise ValueError('Cooler contract no longer names the PD15 board pair')
+    seat = cooler['installation_assumptions']['leg_seating_height']
+    if (seat != leg['seat_height_mm'] or cooler['installation_assumptions']['component_face'] != 'DOWN'
+            or cooler['installation_assumptions']['rear_face'] != 'UP'):
+        raise ValueError('Installed leg seating or face orientation changed; review the display transform')
+    thickness = pcb['thickness']
+    if abs(thickness - board_b['thickness']) > 1e-9:
+        raise ValueError('Cooler PCB thickness differs from Board B source thickness')
+    rear = -thickness
+    stop, front_washer = mount['custom_stop'], mount['front_washer']
+    contact = rear - stop['height']
+    plate_low = contact - plate['thickness']
+    if [num(v) for v in stack['native_plate_translation']] != [plate['bounds'][0], -plate['bounds'][3], num(plate_low)]:
+        raise ValueError('Contract plate translation disagrees with plate bounds and stop height')
+    if num(contact) != stack['native_plate_contact_face_z']:
+        raise ValueError('Contract plate contact face disagrees with the stop height')
+    if not pad['installed_gap_min'] <= stop['height'] <= pad['installed_gap_max']:
+        raise ValueError('Nominal stop height is outside the pad installed-gap window')
+    head_low = front_washer['thickness']
+    native = {
+        'front_washer': [0, front_washer['thickness']],
+        'screw_head': [head_low, head_low + mount['screw_head_height']],
+        'screw_shaft': [head_low - mount['screw_length'], head_low],
+        'stop_flange': [contact, rear],
+        'stop_pilot': [rear, rear + stop['pilot_length']],
+        'pad': [contact, rear],
+        'plate': [plate_low, contact],
+        'rear_washer': [plate_low - mount['washer_thickness'], plate_low],
+        'nut': [plate_low - mount['washer_thickness'] - mount['nut_height'], plate_low - mount['washer_thickness']],
+        'leg': [0, seat],
+    }
+    native = {key: [num(a), num(b)] for key, (a, b) in native.items()}
+    expected_installed = {'pad_and_stop': stack['pad_and_stop'], 'plate': stack['plate'], 'rear_washer': stack['rear_washer'],
+                          'nut': stack['nut'], 'screw_head': stack['screw_head'], 'front_washer': stack['front_washer'],
+                          'screw_shaft': stack['screw_shaft']}
+    derived = {'pad_and_stop': native['pad'], 'plate': native['plate'], 'rear_washer': native['rear_washer'],
+               'nut': native['nut'], 'screw_head': native['screw_head'], 'front_washer': native['front_washer'],
+               'screw_shaft': native['screw_shaft']}
+    for key, value in expected_installed.items():
+        if installed_range(derived[key], seat) != [num(v) for v in value]:
+            raise ValueError(f'Derived installed {key} range disagrees with the cooler contract')
+    if installed_range([0, rear], seat) != [stack['board_b_front'], stack['board_b_rear']]:
+        raise ValueError('Board B installed faces disagree with the cooler contract')
+    vertices, triangles = read_binary_stl(plate_bytes)
+    width, height = plate['bounds'][2] - plate['bounds'][0], plate['bounds'][3] - plate['bounds'][1]
+    cad_bounds = points_bounds(vertices)
+    if max(abs(a - b) for a, b in zip(cad_bounds, [0, 0, 0, width, height, plate['thickness']])) > 1e-4:
+        raise ValueError(f'Plate STL bounds {cad_bounds} differ from the contract plate profile')
+    legs = leg['assembly']['corner_centers_pcb_mm']
+    return {
+        'revision': cooler['revision'], 'contract': COOLER, 'contractSha256': sha256(ROOT / COOLER),
+        'status': 'Nominal simplified mechanical accessories; not electrical components, fit, insulation or thermal proof.',
+        'installed': {'description': 'Rx(180 deg) about X, then +Z seat height; Board B component face down, rear plate up.',
+                      'rotationXDegrees': 180, 'translationZ': seat, 'boardBFront': stack['board_b_front'],
+                      'boardBRear': stack['board_b_rear'], 'p15Substrate': stack['p15_substrate']},
+        'nativeZ': native,
+        'plate': {'path': PLATE_STL, 'sha256': sha256(ROOT / PLATE_STL), 'material': plate['material'],
+                  'electricalState': plate['electrical_state'], 'finish': plate['finish'], 'thickness': plate['thickness'],
+                  'profileBounds': plate['bounds'], 'cadBounds': [num(v) for v in cad_bounds],
+                  'cadFrame': 'Xcad=X-8, Ycad=84-Y; +Z face z=3 contacts the PCB-facing pads and stops',
+                  'nativeTranslation': [num(v) for v in stack['native_plate_translation']], 'contactFaceZ': num(contact),
+                  'mesh': packed_mesh(vertices, triangles)},
+        'pads': [{'id': p['id'], 'device': p['device'], 'net': p['net'], 'center': p['center'], 'size': pad['cut_size'],
+                  'shownThickness': num(stop['height']), 'freeThickness': pad['nominal_thickness']} for p in pad['patches']],
+        'padProduct': f"{pad['manufacturer']} {pad['product']}",
+        'padNote': f"Shown at the {stop['height']:.2f} mm nominal stop gap; {fmt(pad['nominal_thickness'])} mm free thickness. Compression is not simulated.",
+        'noPadDevices': {'U3': pad['U3']},
+        'mounts': [{'ref': h['ref'], 'x': h['xy'][0], 'y': h['xy'][1]} for h in cooler['holes']],
+        'hardware': {
+            'screw': {'part': mount['screw'], 'headDiameter': mount['screw_head_diameter'], 'headHeight': mount['screw_head_height'],
+                      'shankDiameter': 2.0, 'length': mount['screw_length']},
+            'frontWasher': {'part': front_washer['part'], 'od': front_washer['od'], 'bore': front_washer['bore'],
+                            'thickness': front_washer['thickness']},
+            'stop': {'part': stop['part'], 'flangeOd': stop['flange_od'], 'bore': stop['bore'], 'height': stop['height'],
+                     'pilotOd': stop['pilot_od'], 'pilotLength': stop['pilot_length']},
+            'rearWasher': {'part': mount['washer'], 'od': mount['washer_od'], 'bore': mount['washer_id'],
+                           'thickness': mount['washer_thickness']},
+            'nut': {'part': mount['nut'], 'acrossFlats': mount['nut_across_flats'], 'height': mount['nut_height'], 'bore': 2.0},
+            'material': mount['all_materials'],
+        },
+        'legs': {'source': LEG_SPEC, 'sha256': sha256(ROOT / LEG_SPEC), 'name': leg['name'], 'seatHeight': leg['seat_height_mm'],
+                 'base': [leg['base']['width_mm'], leg['base']['depth_mm'], leg['base']['thickness_mm']],
+                 'baseCornerRadius': leg['base']['corner_radius_mm'], 'poleDiameter': leg['pole']['diameter_mm'],
+                 'positions': [{'ref': ref, 'x': xy[0], 'y': xy[1]} for ref, xy in sorted(legs.items())]},
+        'limits': ['Accessory geometry is nominal and simplified from the cooler contract; it is not a fit, insulation, retention or thermal proof.',
+                   'Thermal pads are drawn at the nominal stop gap without simulated deformation.',
+                   'Temporary alignment gauges are removed before installation and are not shown.'],
+    }
+
+
 def extract():
     inputs = {}
     def read_input(relative):
@@ -177,14 +338,14 @@ def extract():
 
     for relative in ('project/pd-preview/extract.py', 'project/pd-preview/kicad_pcb.py'):
         read_input(relative)
-    inventory = json.loads(read_input(INVENTORY).read_text())
+    inventory = json.loads(read_input(INVENTORY).read_text(encoding='utf-8'))
     identities = {(p['board'], p['refdes']): line for line in inventory['lines'] for p in line['placements']}
-    contract = json.loads(read_input(CONTRACT).read_text())['pd_stack']
+    contract = json.loads(read_input(CONTRACT).read_text(encoding='utf-8'))['pd_stack']
     if (contract['point_transform'] != 'P(x,y) -> B(y-0.5,x+12)' or
         contract['nominal_board_p_top_z_mm'] != 11.1 or contract['cad_rotation_axis'] != [1, -1, 0] or
         contract['cad_rotation_deg'] != 180):
         raise ValueError('The adopted stack transform changed; review the viewer transform')
-    receipts = {key: json.loads(read_input(path).read_text()) for key, path in RECEIPTS.items()}
+    receipts = {key: json.loads(read_input(path).read_text(encoding='utf-8')) for key, path in RECEIPTS.items()}
     models, boards = {}, []
     for bid, label, relative, variant, receipt_key in BOARD_SPECS:
         path = read_input(relative)
@@ -225,7 +386,7 @@ def extract():
                 if receipt['model_sources_sha256'].get(model_path) != inputs[model_path]:
                     raise ValueError(f'{bid}/{ref}: retained native model hash does not match')
                 if key not in models:
-                    text = source.read_text()
+                    text = source.read_text(encoding='utf-8')
                     wrl_vertices(text)  # Reject unsupported/offline-breaking constructs early.
                     models[key] = {'path': model_path, 'sha256': inputs[model_path], 'source': text,
                                    'description': 'Retained component CAD; illustrative geometry, not physical fit certification.'}
@@ -254,11 +415,25 @@ def extract():
                                      'translation': [-.5, -12, 11.1] if is_input else [0, 0, 0]},
                        'footprints': footprints, 'copper': copper_svg(board, bounds), 'holes': holes,
                        'counts': board.counts, 'nativeReceipt': RECEIPTS[variant]})
+    accessories = {'pd15': cooler_accessories(read_input, boards[0])}
+    shared = {'project/pd-preview/extract.py', 'project/pd-preview/kicad_pcb.py', INVENTORY, CONTRACT}
+    variant_inputs = {}
+    for variant in VARIANTS:
+        paths = set(shared)
+        for board in boards:
+            if board['id'] in variant['boardIds']:
+                paths.update({board['path'], board['nativeReceipt']})
+                paths.update(models[m['key']]['path'] for f in board['footprints'] for m in f['models'])
+        if variant['id'] in accessories:
+            paths.update({COOLER, LEG_SPEC, PLATE_STL})
+        variant_inputs[variant['id']] = sorted(paths)
+    if set().union(*map(set, variant_inputs.values())) != set(inputs):
+        raise ValueError('Per-variant input lists do not cover exactly the extracted inputs')
     return {'schemaVersion': 1, 'units': 'mm', 'coordinates': 'KiCad XY: +Y down; WRL/native XYZ: +Y up',
-            'inputs': dict(sorted(inputs.items())), 'variants': VARIANTS, 'boards': boards,
-            'models': dict(sorted(models.items())),
+            'inputs': dict(sorted(inputs.items())), 'variantInputs': variant_inputs, 'variants': VARIANTS, 'boards': boards,
+            'models': dict(sorted(models.items())), 'accessories': accessories,
             'limits': ['Browser assembly review of current design sources; not received hardware or manufacturing output.',
-                       'Component CAD remains illustrative. Printed legs, screws, wiring and source/cable are not included.',
+                       'Component CAD remains illustrative. Wiring and the source/cable are not included; PD20 supports and screws are not shown.',
                        'Nominal 11.1 mm front-plane spacing does not establish physical fit, clearance or electrical qualification.']}
 
 
@@ -272,11 +447,11 @@ def main():
     args = parser.parse_args()
     text = serialized(extract())
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != text:
+        if not OUTPUT.exists() or OUTPUT.read_text(encoding='utf-8') != text:
             raise SystemExit('PD preview data drift: run python3 project/pd-preview/extract.py')
         print('PD preview extraction is current.')
     else:
-        OUTPUT.write_text(text)
+        OUTPUT.write_text(text, encoding='utf-8')
         print(f'Wrote {OUTPUT.relative_to(ROOT)} ({len(text.encode()):,} bytes).')
 
 

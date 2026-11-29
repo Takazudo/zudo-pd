@@ -72,7 +72,33 @@ function selectVariant(data, id) {
   for (const board of boards) {
     if (data.inputs[board.path] !== board.sha256) throw new Error(`Board ${board.id} has an inconsistent source receipt.`);
   }
-  return { ...data, variant, variants, boards, models };
+  // Mechanical accessories belong only to their own variant (PD15-Cooler-A1 for PD15).
+  const accessories = data.accessories?.[id] ?? null;
+  if (accessories) {
+    for (const [file, sha] of [[accessories.contract, accessories.contractSha256], [accessories.plate.path, accessories.plate.sha256],
+      [accessories.legs.source, accessories.legs.sha256]]) {
+      if (!/^[a-f\d]{64}$/.test(sha) || data.inputs[file] !== sha) throw new Error(`Accessory input ${file} has an inconsistent source receipt.`);
+    }
+  }
+  // Each page embeds only its own variant's input manifest (shared runtime plus its own
+  // boards, receipt, models and accessories), so PD15-only cooler inputs never touch PD20.
+  const listed = data.variantInputs?.[id];
+  if (!Array.isArray(listed) || !listed.length) throw new Error(`Missing per-variant input list for ${id}. Run pnpm previews:3d:generate.`);
+  const inputs = {};
+  for (const file of [...listed].sort()) {
+    if (!Object.hasOwn(data.inputs, file)) throw new Error(`Variant ${id} lists unknown input ${file}.`);
+    inputs[file] = data.inputs[file];
+  }
+  for (const required of [...boards.map((board) => board.path), ...Object.values(models).map((model) => model.path)]) {
+    if (!Object.hasOwn(inputs, required)) throw new Error(`Variant ${id} input list omits ${required}.`);
+  }
+  if (accessories) {
+    for (const required of [accessories.contract, accessories.plate.path, accessories.legs.source]) {
+      if (!Object.hasOwn(inputs, required)) throw new Error(`Variant ${id} input list omits ${required}.`);
+    }
+  }
+  const { variantInputs: _all, ...rest } = data;
+  return { ...rest, inputs, variant, variants, boards, models, accessories };
 }
 
 function safeScript(source, label) {
@@ -150,7 +176,10 @@ async function main() {
       APP: app,
       LICENSES: licenses,
     };
-    const html = shell.replace(/@@(TITLE|VARIANT|DATA|APP|LICENSES)@@/g, (_, name) => substitutions[name]);
+    // Cooler markup ships only on a page that has cooler accessories.
+    const variantShell = shell.replace(/<!--@@COOLER-->([\s\S]*?)<!--@@\/COOLER-->/g, (_, block) => (selected.accessories ? block : ''));
+    if (variantShell.includes('@@COOLER')) throw new Error('Unbalanced cooler markup markers in shell.html.');
+    const html = variantShell.replace(/@@(TITLE|VARIANT|DATA|APP|LICENSES)@@/g, (_, name) => substitutions[name]);
     const bytes = Buffer.from(html);
     if (bytes.length > pageBudget) throw new Error(`${id} preview exceeds ${pageBudget} bytes (${bytes.length}).`);
     return { id, bytes, destination: path.join(outputDirectory, `${id}-3d.html`) };

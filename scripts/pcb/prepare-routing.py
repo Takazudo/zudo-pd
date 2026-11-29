@@ -11,6 +11,7 @@ _KICAD_APP = wx.App(False)
 import pcbnew as p
 
 from pcb_common import pcb_net_name
+import board_b_cooler as cooler
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/schgen'))
@@ -67,8 +68,18 @@ for cls in config['classes']:
     require(math.isfinite(cls['clearance']) and cls['clearance'] >= .25,
             f'{cls["name"]}: routing clearance below 0.25 mm')
 b=p.LoadBoard(str(args.board))
+cooler.require_unflooded_placement(b,p)
 require(p.ExportSpecctraDSN(b,str(args.dsn)), 'Native DSN export failed')
 text=args.dsn.read_text()
+# The router must see every A1 copper exclusion on both copper layers. KiCad writes
+# rule-area keepouts unnamed, in um with Y negated, starting at the +X circumradius vertex.
+keepouts=[(layer,float(x),float(y)) for layer,x,y in
+          re.findall(r'\(keepout "[^"]*" \(polygon (\S+) \S+\s+(-?[\d.]+) (-?[\d.]+)',text)]
+radius=cooler.KEEPOUT['polygon_circumradius_mm']
+for ref,(x,y) in cooler.COOLER_HOLES:
+    for layer in ('F.Cu','B.Cu'):
+        require(any(l==layer and abs(kx-(x+radius)*1000)<1 and abs(ky+y*1000)<1 for l,kx,ky in keepouts),
+                f'Native DSN lost the PD15 cooler {ref} keepout on {layer}')
 # Native pcbnew's headless DSN exporter does not resolve project netclass patterns.
 classes={c['name']:c for c in config['classes']}
 expected_names={pcb_net_name(n) for n in spec.NETS}

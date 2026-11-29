@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "revision": "PD15-Cooler-A1",
+  "status": "PASS - nominal 2D geometric screen of saved files only",
+  "failures": [],
+  "scope": "Contract plate geometry against the saved final Board B: PTH pad copper, H1-H7 footprint positions, H8-H11 footprints and PD15_COOLER_* rule-area outlines, and cached native filled polygons. Existing heads use the contract hardware envelope diameter.",
+  "cooler_holes": [
+    {
+      "reference": "H8",
+      "contract_xy_mm": [
+        15,
+        21.5
+      ],
+      "pcb_footprint_xy_mm": [
+        15.0,
+        21.5
+      ],
+      "pcb_npth_drill_mm": 3.2,
+      "cad_xy_mm": [
+        7.0,
+        62.5
+      ],
+      "rule_area": "PD15_COOLER_H8",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H9",
+      "contract_xy_mm": [
+        77,
+        4
+      ],
+      "pcb_footprint_xy_mm": [
+        77.0,
+        4.0
+      ],
+      "pcb_npth_drill_mm": 3.2,
+      "cad_xy_mm": [
+        69.0,
+        80.0
+      ],
+      "rule_area": "PD15_COOLER_H9",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H10",
+      "contract_xy_mm": [
+        11.5,
+        80.5
+      ],
+      "pcb_footprint_xy_mm": [
+        11.5,
+        80.5
+      ],
+      "pcb_npth_drill_mm": 3.2,
+      "cad_xy_mm": [
+        3.5,
+        3.5
+      ],
+      "rule_area": "PD15_COOLER_H10",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H11",
+      "contract_xy_mm": [
+        99.2,
+        80.5
+      ],
+      "pcb_footprint_xy_mm": [
+        99.2,
+        80.5
+      ],
+      "pcb_npth_drill_mm": 3.2,
+      "cad_xy_mm": [
+        91.2,
+        3.5
+      ],
+      "rule_area": "PD15_COOLER_H11",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    }
+  ],
+  "keepout_copper_screen": [
+    {
+      "reference": "H8",
+      "copper_items_intersecting_keepout": []
+    },
+    {
+      "reference": "H9",
+      "copper_items_intersecting_keepout": []
+    },
+    {
+      "reference": "H10",
+      "copper_items_intersecting_keepout": []
+    },
+    {
+      "reference": "H11",
+      "copper_items_intersecting_keepout": []
+    }
+  ],
+  "patches": [
+    {
+      "patch": "P6",
+      "device": "U6",
+      "contract_net": "GND",
+      "pcb_net": "GND",
+      "center_mm": [
+        70.444,
+        16
+      ],
+      "bounds_mm": [
+        63.444,
+        8.0,
+        77.444,
+        24.0
+      ],
+      "thermal_vias": 12,
+      "connected_rear_fill_in_patch_mm2": 201.343034,
+      "contract_recorded_connected_rear_fill_mm2": 201.34303399031307,
+      "delta_vs_contract_mm2": 0.0,
+      "unconnected_same_net_fill_in_patch_mm2": 2.196551,
+      "same_net_rear_tracks_under_patch": 8,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/-14.145V PRE",
+          "start": [
+            67.2,
+            4.6
+          ],
+          "end": [
+            54.2,
+            17.6
+          ],
+          "area_mm2": 0.125865
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            76.6,
+            8.8
+          ],
+          "end": [
+            76.8,
+            9.0
+          ],
+          "area_mm2": 0.119719
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            74.2,
+            6.6
+          ],
+          "end": [
+            76.4,
+            8.8
+          ],
+          "area_mm2": 0.307347
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            76.4,
+            8.8
+          ],
+          "end": [
+            76.6,
+            8.8
+          ],
+          "area_mm2": 0.099009
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            76.8,
+            16.2
+          ],
+          "end": [
+            80.6,
+            20.0
+          ],
+          "area_mm2": 0.252193
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            76.8,
+            9.0
+          ],
+          "end": [
+            76.8,
+            16.2
+          ],
+          "area_mm2": 1.849009
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+13.44V PRE",
+          "start": [
+            76.5706,
+            24.0141
+          ],
+          "end": [
+            79.715,
+            20.8697
+          ],
+          "area_mm2": 1.191077
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+13.44V PRE",
+          "start": [
+            61.4816,
+            24.0141
+          ],
+          "end": [
+            76.5706,
+            24.0141
+          ],
+          "area_mm2": 6.567204
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [],
+      "rear_artwork_polygon_area_under_patch_mm2": 135.661627,
+      "rear_ink_note": "B.SilkS ink (artwork polygons and approximate text extents) lies between copper and pad; its thickness is part of the measured gap.",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 1.0,
+      "thermal_via_annulus_coverage_nominal_mm": 1.055,
+      "thermal_via_annulus_coverage_after_registration_mm": 0.855
+    },
+    {
+      "patch": "P7",
+      "device": "U7",
+      "contract_net": "GND",
+      "pcb_net": "GND",
+      "center_mm": [
+        73.444,
+        34
+      ],
+      "bounds_mm": [
+        66.444,
+        26.0,
+        80.444,
+        42.0
+      ],
+      "thermal_vias": 12,
+      "connected_rear_fill_in_patch_mm2": 209.3176,
+      "contract_recorded_connected_rear_fill_mm2": 209.318,
+      "delta_vs_contract_mm2": -0.0004,
+      "unconnected_same_net_fill_in_patch_mm2": 0.0,
+      "same_net_rear_tracks_under_patch": 6,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu track",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "start": [
+            79.0445,
+            25.6171
+          ],
+          "end": [
+            92.0806,
+            12.581
+          ],
+          "area_mm2": 0.051233
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "+12V rail",
+          "start": [
+            80.3227,
+            64.7576
+          ],
+          "end": [
+            80.3227,
+            27.5107
+          ],
+          "area_mm2": 9.258237
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "+12V rail",
+          "start": [
+            80.3227,
+            27.5107
+          ],
+          "end": [
+            88.5406,
+            19.2928
+          ],
+          "area_mm2": 0.572181
+        },
+        {
+          "kind": "via",
+          "net": "/DC-DC Conversion/+6.519V PRE",
+          "position": [
+            79.0445,
+            25.6171
+          ],
+          "diameter_mm": 1.2,
+          "area_mm2": 0.139417
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [],
+      "rear_artwork_polygon_area_under_patch_mm2": 129.781617,
+      "rear_ink_note": "B.SilkS ink (artwork polygons and approximate text extents) lies between copper and pad; its thickness is part of the measured gap.",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 1.5,
+      "thermal_via_annulus_coverage_nominal_mm": 1.055,
+      "thermal_via_annulus_coverage_after_registration_mm": 0.855
+    },
+    {
+      "patch": "P8",
+      "device": "U8",
+      "contract_net": "-14.145 V PRE",
+      "pcb_net": "/DC-DC Conversion/-14.145V PRE",
+      "center_mm": [
+        73.444,
+        59.5
+      ],
+      "bounds_mm": [
+        66.444,
+        51.5,
+        80.444,
+        67.5
+      ],
+      "thermal_vias": 12,
+      "connected_rear_fill_in_patch_mm2": 208.967371,
+      "contract_recorded_connected_rear_fill_mm2": 208.967371371304,
+      "delta_vs_contract_mm2": -0.0,
+      "unconnected_same_net_fill_in_patch_mm2": 0.0,
+      "same_net_rear_tracks_under_patch": 7,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu track",
+          "net": "Net-(U6-OUT)",
+          "start": [
+            78.4866,
+            68.5704
+          ],
+          "end": [
+            83.2296,
+            63.8274
+          ],
+          "area_mm2": 1.254407
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "+12V rail",
+          "start": [
+            80.3227,
+            64.7576
+          ],
+          "end": [
+            80.3227,
+            27.5107
+          ],
+          "area_mm2": 8.492982
+        },
+        {
+          "kind": "via",
+          "net": "+12V rail",
+          "position": [
+            80.3227,
+            64.7576
+          ],
+          "diameter_mm": 1.2,
+          "area_mm2": 0.709985
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [],
+      "rear_artwork_polygon_area_under_patch_mm2": 127.809007,
+      "rear_ink_note": "B.SilkS ink (artwork polygons and approximate text extents) lies between copper and pad; its thickness is part of the measured gap.",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 1.0,
+      "thermal_via_annulus_coverage_nominal_mm": 0.666,
+      "thermal_via_annulus_coverage_after_registration_mm": 0.466
+    },
+    {
+      "patch": "P4",
+      "device": "U4",
+      "contract_net": "-14.145 V PRE",
+      "pcb_net": "/DC-DC Conversion/-14.145V PRE",
+      "center_mm": [
+        18.34,
+        60
+      ],
+      "bounds_mm": [
+        11.34,
+        52.0,
+        25.34,
+        68.0
+      ],
+      "thermal_vias": 12,
+      "connected_rear_fill_in_patch_mm2": 221.872886,
+      "contract_recorded_connected_rear_fill_mm2": 221.872885996958,
+      "delta_vs_contract_mm2": 0.0,
+      "unconnected_same_net_fill_in_patch_mm2": 0.0,
+      "same_net_rear_tracks_under_patch": 9,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu track",
+          "net": "+12V rail",
+          "start": [
+            10.0,
+            65.7295
+          ],
+          "end": [
+            19.9672,
+            75.6967
+          ],
+          "area_mm2": 1.315926
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [
+        {
+          "text": "zudo-pd v1",
+          "approximate_area_mm2": 0.0412
+        },
+        {
+          "text": "+5V",
+          "approximate_area_mm2": 4.33695
+        },
+        {
+          "text": "+12V",
+          "approximate_area_mm2": 6.408
+        }
+      ],
+      "rear_artwork_polygon_area_under_patch_mm2": 62.057494,
+      "rear_ink_note": "B.SilkS ink (artwork polygons and approximate text extents) lies between copper and pad; its thickness is part of the measured gap.",
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 1.0,
+      "thermal_via_annulus_coverage_nominal_mm": 0.75,
+      "thermal_via_annulus_coverage_after_registration_mm": 0.55
+    }
+  ],
+  "minimum_patch_plate_edge_or_witness_land_mm": 1.0,
+  "through_hole_reliefs": [
+    {
+      "reference": "J5",
+      "pth_pads": 6,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J6",
+      "pth_pads": 2,
+      "plate_to_actual_PTH_pad_copper_mm": 2.3,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J7",
+      "pth_pads": 2,
+      "plate_to_actual_PTH_pad_copper_mm": 2.3,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J10",
+      "pth_pads": 16,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J11",
+      "pth_pads": 16,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    }
+  ],
+  "minimum_relief_clearance_mm": 2.1,
+  "probe_row_informational": [
+    {
+      "reference": "P1",
+      "pad_layers": [
+        "F.Cu",
+        "F.Mask"
+      ],
+      "xy_distance_plate_to_pad_mm": 2.44
+    },
+    {
+      "reference": "TP3",
+      "pad_layers": [
+        "F.Cu",
+        "F.Mask"
+      ],
+      "xy_distance_plate_to_pad_mm": 3.95
+    },
+    {
+      "reference": "TP4",
+      "pad_layers": [
+        "F.Cu",
+        "F.Mask"
+      ],
+      "xy_distance_plate_to_pad_mm": 3.95
+    },
+    {
+      "reference": "TP5",
+      "pad_layers": [
+        "F.Cu",
+        "F.Mask"
+      ],
+      "xy_distance_plate_to_pad_mm": 1.52
+    }
+  ],
+  "existing_heads": [
+    {
+      "reference": "H1",
+      "role": "P15 support",
+      "xy_mm": [
+        3.5,
+        16.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.5,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H2",
+      "role": "P15 support",
+      "xy_mm": [
+        3.5,
+        35.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.5,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H3",
+      "role": "P15 support",
+      "xy_mm": [
+        32.1,
+        24.8
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.999849,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H4",
+      "role": "adhesive leg",
+      "xy_mm": [
+        106.0,
+        4.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.0,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H5",
+      "role": "adhesive leg",
+      "xy_mm": [
+        4.0,
+        81.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.0,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H6",
+      "role": "adhesive leg",
+      "xy_mm": [
+        106.0,
+        81.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.0,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H7",
+      "role": "adhesive leg",
+      "xy_mm": [
+        4.0,
+        4.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.0,
+      "required_min_mm": 0.75
+    }
+  ],
+  "mount_seats": [
+    {
+      "hole": "H8",
+      "stop_flange_od_mm": 4.5,
+      "stop_seat_missing_area_mm2": 0.0,
+      "nominal_flange_edge_to_nearest_plate_edge_mm": 4.75,
+      "margin_after_linear_sum_of_listed_allowances_mm": 4.3
+    },
+    {
+      "hole": "H9",
+      "stop_flange_od_mm": 4.5,
+      "stop_seat_missing_area_mm2": 0.0,
+      "nominal_flange_edge_to_nearest_plate_edge_mm": 0.75,
+      "margin_after_linear_sum_of_listed_allowances_mm": 0.3
+    },
+    {
+      "hole": "H10",
+      "stop_flange_od_mm": 4.5,
+      "stop_seat_missing_area_mm2": 0.0,
+      "nominal_flange_edge_to_nearest_plate_edge_mm": 1.25,
+      "margin_after_linear_sum_of_listed_allowances_mm": 0.8
+    },
+    {
+      "hole": "H11",
+      "stop_flange_od_mm": 4.5,
+      "stop_seat_missing_area_mm2": 0.0,
+      "nominal_flange_edge_to_nearest_plate_edge_mm": 0.55,
+      "margin_after_linear_sum_of_listed_allowances_mm": 0.1
+    }
+  ],
+  "mount_seat_allowances_mm": {
+    "maximum_stop_to_plate_hole_eccentricity": 0.15,
+    "plate_profile_tolerance": 0.15,
+    "local_stop_contact_face_edge_break_max": 0.1,
+    "plate_hole_true_position_radius": 0.05
+  },
+  "plate": {
+    "net_area_mm2": 6990.536226,
+    "contract_plate_upper_area_mm2": 6990.537881647719,
+    "area_delta_vs_contract_mm2": -0.001656,
+    "thickness_mm": 3.0,
+    "step_solid_volume_mm3": 20971.577005,
+    "density_g_cm3": 2.7,
+    "nominal_mass_g": 56.623258
+  },
+  "not_proven": [
+    "Native KiCad DRC, refill and connectivity (recorded separately)",
+    "Actual solder fillet and lead-tail envelopes",
+    "Existing screw-head dimensions (envelope assumed)",
+    "Physical insulation, contact, gap, bow, retention and registration",
+    "Thermal performance"
+  ],
+  "cad_validation": {
+    "plate_volume_mm3": 20971.57700510464,
+    "plate_dxf": {
+      "translation_applied_mm": [
+        47.0,
+        41.5
+      ],
+      "mount_circles_verified": 4
+    },
+    "parts": {
+      "PD15-plate-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 20971.577005,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          94.0,
+          83.0,
+          3.0
+        ]
+      },
+      "PD15-CS-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 17.586636,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          -2.25,
+          -2.25,
+          -1.3,
+          2.25,
+          2.25,
+          1.2
+        ]
+      },
+      "PD15-FW-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 7.916813,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          -2.5,
+          -2.5,
+          0.0,
+          2.5,
+          2.5,
+          0.5
+        ]
+      },
+      "PD15-AG-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 136.110287,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          -3.0,
+          -3.0,
+          -5.2,
+          3.0,
+          3.0,
+          4.0
+        ]
+      }
+    },
+    "plate_contact_face": {
+      "z_mm": 3.0,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  }
+}

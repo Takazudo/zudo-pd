@@ -10,6 +10,7 @@ import pcbnew as p
 
 from pcb_common import pcb_net_name, sync_lcsc_aliases
 from board_b_layout import WIDTH, HEIGHT, NEGATIVE_ZONES, PLACEMENTS, POGO_LEGEND_CENTER
+import board_b_cooler as cooler
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/schgen'))
@@ -28,7 +29,8 @@ def main():
     args=parser.parse_args()
     if args.output.exists():raise SystemExit('Refusing to overwrite; use a new routed output path')
     board=p.LoadBoard(str(args.placement))
-    if board.GetAreaCount():raise ValueError('Use the unflooded placement, not an already routed board')
+    # Only the four reviewed PD15-Cooler-A1 rule areas may precede the pours.
+    cooler.require_unflooded_placement(board,p)
     refs={f.GetReference() for f in board.GetFootprints()}
     if not set(spec.COMPONENTS)<=refs or {'J8','J9'}&refs:raise ValueError('Placement does not match the current terminal specification')
     if not p.ImportSpecctraSES(board,str(args.session)):raise SystemExit('KiCad rejected the routing session')
