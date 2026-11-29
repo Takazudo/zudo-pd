@@ -232,21 +232,21 @@
   "source_generator": "scripts/pcb/board-b20/power-report.py",
   "source_generator_sha256": "66b53ed60ce23794219c51996af71deddf69fb1eadac5eeca680b7b8800c4001",
   "thermal_source": "boards/board-b20-draft/thermal-check.json",
-  "thermal_source_sha256": "ed33a94df6d725e8452505ac5931912a5e31380f88b28bec9159f9524a30bf5e",
+  "thermal_source_sha256": "a1ee0e04863c90872a5a52781e537cbccf9a8d4f9fcc2fd0fb22ab3238c5ce63",
   "native_input_binding": {
     "path": "boards/board-b20-draft/report-input-receipt.json",
-    "sha256": "b7aca53b4f922885d51a067cd56440aac0fe3f60c0e9ce133fcec46b5c9b0711",
-    "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
+    "sha256": "06b951a0816061f04f5b06b2b97b56f3d1c310990fe7fe1348c86a5af22749ca",
+    "pcb_sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3",
     "scope": "Native input and calculation freshness only; not current, thermal or electrical qualification"
   },
   "board_p_spec_sha256": "9c6b7772a28de35c5a2af6e3f20a2a1bad4d8a6f837df97403b634ab744dca4a",
   "board_b20_draft_spec_sha256": "4c36a095238d285ce5e1789223a9b8dd16cd648a3eecd485b7be8be70ddb4c31",
   "protection_pcb_source_sha256": {
     "board-p": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f",
-    "board-b20-draft": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
+    "board-b20-draft": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3"
   },
   "actual_filled_copper": {
-    "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
+    "pcb_sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3",
     "negative_zones": [
       {
         "regulator": "U3",
@@ -264,9 +264,9 @@
       }
     ],
     "ground_zone_areas_mm2": {
-      "B.Cu": 7003.738,
-      "F.Cu": 5475.527,
-      "In1.Cu": 9364.71
+      "B.Cu": 6871.317,
+      "F.Cu": 5336.951,
+      "In1.Cu": 9232.31
     }
   },
   "open_qualification": [
