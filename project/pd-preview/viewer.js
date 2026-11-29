@@ -900,6 +900,10 @@ function populateInformation() {
   htmlText($('#product-title'), variant.title);
   htmlText($('#product-subtitle'), variant.id === 'pd15' ? '15 V USB-C input / P15 r1 + Board B' : '20 V USB-C input / Board P r3 + B20');
   htmlText($('#assembly-title'), variant.id === 'pd15' ? 'P15 r1 + Board B · PD15-Cooler-A1' : 'Board P r3 + B20');
+  const conversion = DATA.boards.find((board) => board.id === variant.conversionBoardId);
+  if (!conversion) throw new Error(`Missing conversion board ${variant.conversionBoardId}`);
+  const [cx0, cy0, cx1, cy1] = conversion.bounds;
+  htmlText($('#panel-foot-size'), `${cx1 - cx0} × ${cy1 - cy0} mm`);
   if (INSTALLED) {
     htmlText($('[data-view="front"]'), 'Front');
     htmlText($('[data-view="back"]'), 'Rear');

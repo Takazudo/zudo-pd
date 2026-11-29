@@ -36,8 +36,8 @@ BOARD_SPECS = [
     ('board-p', 'Board P r3 · USB-C input', 'boards/board-p/board-p.kicad_pcb', 'pd20', 'board-p'),
 ]
 VARIANTS = [
-    {'id': 'pd15', 'title': 'zudo-pd 15', 'boardIds': ['board-b', 'board-p15']},
-    {'id': 'pd20', 'title': 'zudo-pd 20', 'boardIds': ['board-b20-draft', 'board-p']},
+    {'id': 'pd15', 'title': 'zudo-pd 15', 'boardIds': ['board-b', 'board-p15'], 'conversionBoardId': 'board-b'},
+    {'id': 'pd20', 'title': 'zudo-pd 20', 'boardIds': ['board-b20-draft', 'board-p'], 'conversionBoardId': 'board-b20-draft'},
 ]
 COOLER = 'boards/board-b/cooling/mechanical.json'
 LEG_SPEC = '3dp-files/adhesive-leg/spec.json'
@@ -417,6 +417,11 @@ def extract():
                        'counts': board.counts, 'nativeReceipt': RECEIPTS[variant]})
     accessories = {'pd15': cooler_accessories(read_input, boards[0])}
     shared = {'project/pd-preview/extract.py', 'project/pd-preview/kicad_pcb.py', INVENTORY, CONTRACT}
+    for variant in VARIANTS:
+        # The footer size is read from this board's own outline bounds; it must be a non-input board of the pair.
+        main = [b for b in boards if b['id'] == variant['conversionBoardId']]
+        if variant['conversionBoardId'] not in variant['boardIds'] or len(main) != 1 or any(main[0]['transform']['translation']):
+            raise ValueError(f"Variant {variant['id']} conversion board is not its untransformed main board")
     variant_inputs = {}
     for variant in VARIANTS:
         paths = set(shared)

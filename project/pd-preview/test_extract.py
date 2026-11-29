@@ -21,6 +21,17 @@ class PreviewGeometryTests(unittest.TestCase):
     def test_checked_in_projection_is_current(self):
         self.assertEqual(extract.OUTPUT.read_text(encoding='utf-8'), extract.serialized(self.data))
 
+    def test_conversion_board_bounds_come_from_source(self):
+        expected = {'pd15': ('board-b', 110, 85), 'pd20': ('board-b20-draft', 110, 95)}
+        for variant in self.data['variants']:
+            bid, width, height = expected[variant['id']]
+            self.assertEqual(variant['conversionBoardId'], bid)
+            x0, y0, x1, y1 = self.boards[bid]['bounds']
+            self.assertEqual((x1 - x0, y1 - y0), (width, height), bid)
+        # Footer text is produced from bounds at run time; the shell carries no literal size.
+        shell = (extract.ROOT / 'project/pd-preview/shell.html').read_text(encoding='utf-8')
+        self.assertNotRegex(shell, r'\d+ × \d+ mm</strong> conversion board')
+
     def test_variant_identity_and_double_sided_population(self):
         self.assertEqual({v['id']: v['boardIds'] for v in self.data['variants']}, {
             'pd15': ['board-b', 'board-p15'], 'pd20': ['board-b20-draft', 'board-p']})
