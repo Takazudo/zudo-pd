@@ -146,8 +146,9 @@ async function xrayRegressionChecks(page, id) {
   const [mainBoard, inputBoard] = state.boards.map((board) => board.id);
   await page.locator('[data-mode="assembled"]').click();
   await page.locator(`input[data-board="${inputBoard}"]`).uncheck();
-  // PD20's L1 sits over the P1 pad and plate; hide the plate so the probe pixel has the same dark background as PD15.
-  if (id === 'pd20') await page.locator('[data-plate="hidden"]').click();
+  // Installed PD20 views L1 from below against the bright B20 F.Cu pour and the plate; hide both so the probe
+  // pixel measures the body itself against a dark background, as on PD15.
+  if (id === 'pd20') { await page.locator('[data-plate="hidden"]').click(); await page.locator('#copper-toggle').uncheck(); }
   await page.locator('[data-view="front"]').click();
   await stableCamera(page);
   const point = await page.evaluate(({ board }) => window.__preview.projectPart(board, 'L1'), { board: mainBoard });
@@ -170,7 +171,7 @@ async function xrayRegressionChecks(page, id) {
     && row.transparent === row.base.transparent && row.depthWrite === row.base.depthWrite && row.opaqueDefine === !row.base.transparent),
   `${id}: leaving X-ray restores each WRL material's own opacity, transparency and program`, { opaque, restored, rows: restoredPrograms.slice(0, 3) });
   check(opaquePrograms.every((row) => row.opaqueDefine === !row.base.transparent), `${id}: opaque L1 programs keep the OPAQUE define before X-ray`);
-  if (id === 'pd20') await page.locator('[data-plate="opaque"]').click();
+  if (id === 'pd20') { await page.locator('[data-plate="opaque"]').click(); await page.locator('#copper-toggle').check(); }
   await page.locator(`input[data-board="${inputBoard}"]`).check();
 
   await page.locator('[data-mode="xray"]').click();
