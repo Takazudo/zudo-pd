@@ -37,6 +37,13 @@ uv run --with gerbonara --with resvg-py python scripts/pcb/verify-jlcpcb.py --wr
 checksums. Without `--write`, use `--out <directory>` to keep a reviewed package unchanged.
 The verifier reads source hashes from the **current working tree**; it does not retrieve historical source bytes.
 
+The current PD20 package, `manufacturing/releases/pd20-cooler-a1-review-20261130/` (2026-11-30 JST), was exported with
+`--kicad-cli scripts/pcb/pd20-cooler/bin/kicad-cli --kicad-python scripts/pcb/pd20-cooler/bin/kicad-python` (the pinned
+KiCad 10.0.6 image) after a fresh STEP-datum check and pair assembly preview. Its PD20 packet adds the selected
+PD20-Cooler-A1 hardware under `mechanical/selected-support/` and labels the HC-11 evidence historical; PD15 exports keep
+`mechanical/supports/`. Check its six upload files with `python3 scripts/pcb/pd20-order/verify-upload-files.py`; a
+complete `verify-jlcpcb.py` replay also needs its two local-only assembled STEPs.
+
 ## Fixed P15 package and historical receipts
 
 `manufacturing/releases/corner-support-review/` is the fixed P15+B package at manifest base `3b9821b`.

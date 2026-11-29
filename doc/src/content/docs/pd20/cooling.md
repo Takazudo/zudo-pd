@@ -380,6 +380,8 @@ Confirm each item on the exact final hashes before a fabrication review:
 5. The PD20 corner support (`3dp-files/pd20-corner-support/`, 7.0 mm blind bore).
 6. A **new** PD20 order package and receipt from the exact final B20 revision. The frozen
    `pd20-sourcing-review-20261122` package describes the superseded two-sided B20 and is not an export of this revision.
+   Prepared 2026-11-30 JST: [`pd20-cooler-a1-review-20261130`](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/releases/pd20-cooler-a1-review-20261130/ORDER-SHEET.md)
+   (B20 `03ca5a24…`, manifest `5b4cf516…`), with the cooler hardware packet; supplier review is still to do.
 
 A successful fabrication review does not establish temperature, insulation durability, pad compression or retention.
 

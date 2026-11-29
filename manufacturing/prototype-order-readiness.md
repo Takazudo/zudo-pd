@@ -1,6 +1,7 @@
 # Prototype order readiness — execution ledger
 
-Current summary: 2026-11-27 UTC (2026-11-28 JST), closeout [#331](https://github.com/Takazudo/zudo-pd/issues/331); D-register
+Current summary: 2026-11-27 UTC (2026-11-28 JST), closeout [#331](https://github.com/Takazudo/zudo-pd/issues/331); PD20 package
+row updated 2026-11-29 UTC (2026-11-30 JST) for [#347](https://github.com/Takazudo/zudo-pd/issues/347); D-register
 dispositions from campaign [#318](https://github.com/Takazudo/zudo-pd/issues/318), 2026-11-20. Parent
 [#228](https://github.com/Takazudo/zudo-pd/issues/228). This ledger separates source integration, local manufacturing
 inputs, supplier review and physical qualification. It is not an order authorization or a measured rating. The
@@ -12,7 +13,7 @@ received, programmed and measured) is owned by
 | --- | --- | --- | --- | --- |
 | Shared P15 r1 | None | Fixed package `manufacturing/releases/corner-support-review/board-p15/`, [handoff](p15-order-handoff.md) | Owner: upload, two assembled sets (black mask, top-side only), D5 / D9 placement preview, current quote. All 14 codes in JLC public stock for two boards on 2026-11-22 and 2026-11-27 UTC | P15-NVM-1–7, then LED first |
 | PD15 | None for ordering: no new Board B is ordered | P15 only; reuse the received S3 Board B | Same as P15 | Board B unpowered check, staged PD15 bring-up |
-| PD20 | **None.** D1–D12 each have an explicit disposition below; D10–D12 left the hold list on 2026-11-20 and D2 after its 2026-11-20 retiming | **No current order package.** The front-only B20 revision (2026-11-28, [#337](https://github.com/Takazudo/zudo-pd/issues/337); [record](verification/pd20-b20-upper-edge-20261128/README.md)) supersedes the B20 files of `manufacturing/releases/pd20-sourcing-review-20261122/` ([order sheet](releases/pd20-sourcing-review-20261122/ORDER-SHEET.md), 12 reviewed substitutions under the [sourcing policy](../doc/src/content/docs/decisions/sourcing.mdx), 2026-11-22), which stays intact as history with `pd20-prototype-review/`. A development export of the current pair passes `verify-jlcpcb.py`; it is not an order package | Owner: quantity decision; exact-part supply at that quantity for Board P D5 C523793, B20 R66 C861076, B20 RVU1 C861233 and B20 U11/U12 C179864 (JLC public stock 2 / 11 / 15 / 13 on 2026-11-22, 1 / 11 / **0** / 10 on 2026-11-27 UTC, [evidence](verification/supply-observation-20261127/README.md)), and a re-check of every adopted code; a new order package from the current revision and its upload-file integrity check; Standard PCBA both-side settings for Board P and top-side settings for B20, Board P bottom-side rotation and via/stencil review in the supplier preview; current quote | Per-unit NVM provisioning once a 20 V image is reviewed (T4), T1–T8 |
+| PD20 | **None.** D1–D12 each have an explicit disposition below; D10–D12 left the hold list on 2026-11-20 and D2 after its 2026-11-20 retiming | **Current package prepared and verified (2026-11-30 JST, [#347](https://github.com/Takazudo/zudo-pd/issues/347)):** `manufacturing/releases/pd20-cooler-a1-review-20261130/` ([order sheet](releases/pd20-cooler-a1-review-20261130/ORDER-SHEET.md), [evidence](verification/pd20-cooler-a1-review-20261130/README.md)), Board P r3 `3cc1affe…` + front-only PD20-Cooler-A1 B20 `03ca5a24…`, manifest `5b4cf516…`, with the cooler hardware packet. The front-only revision (2026-11-28, [#337](https://github.com/Takazudo/zudo-pd/issues/337)) superseded the B20 files of `pd20-sourcing-review-20261122/` (12 reviewed substitutions under the [sourcing policy](../doc/src/content/docs/decisions/sourcing.mdx), 2026-11-22), which stays intact as history with `pd20-prototype-review/` | Owner: quantity decision; exact-part supply at that quantity for Board P D5 C523793, B20 R66 C861076, B20 RVU1 C861233 and B20 U11/U12 C179864 (JLC public stock 2 / 11 / 15 / 13 on 2026-11-22, 1 / 11 / **0** / 10 on 2026-11-27 UTC, [evidence](verification/supply-observation-20261127/README.md)), and a re-check of every adopted code; the current package's upload-file integrity check before upload; Standard PCBA both-side settings for Board P and top-side settings for B20, Board P bottom-side rotation and via/stencil review in the supplier preview; current quote | Per-unit NVM provisioning once a 20 V image is reviewed (T4), T1–T8 |
 | LED Lamp | None: 0 new Board L | P15 from the shared order | — | LED preparation and arrival sequence |
 
 “No pre-order hold” means every open item needs an assembled board or a supplier preview to close. It is not electrical
@@ -162,7 +163,17 @@ netlist/owner checks do not turn it into full electrical qualification.
 
 ## Revision-bound development package
 
-Current package: `releases/pd20-sourcing-review-20261122/` (2026-11-22), with its
+Current package: `releases/pd20-cooler-a1-review-20261130/` (2026-11-30 JST), with its
+[order sheet](releases/pd20-cooler-a1-review-20261130/ORDER-SHEET.md), [pad-1 reference](releases/pd20-cooler-a1-review-20261130/POLARITY-REFERENCE.md)
+and [evidence](verification/pd20-cooler-a1-review-20261130/README.md): the first export of the front-only PD20-Cooler-A1 B20
+`03ca5a24…` with Board P r3 `3cc1affe…`, source commit `a3bc8dc`, manifest `5b4cf516…`. DRC 0 errors and 0 unconnected on
+both boards (Board P r3 keeps its 95 warnings and MH1–MH3 parity items; B20 0 parity and four reviewed warnings), ERC 0
+errors, `verify-jlcpcb.py --write` and a read-only re-run PASS, upload-file integrity PASS 6/6. Board P r3 44 fitted /
+27 lines (22 top, 22 bottom); B20 294 fitted / 88 lines, all top, four layers, 110 × 95 mm. The PD20-Cooler-A1 plate,
+matched PD20-CS-A1 stops and 7.0 mm-bore PD20 corner support are packaged under `mechanical/selected-support/`; HC-11
+evidence is labelled historical. Its two assembled STEPs are local-only.
+
+Superseded 2026-11-22 package (two-sided B20): `releases/pd20-sourcing-review-20261122/`, with its
 [order sheet](releases/pd20-sourcing-review-20261122/ORDER-SHEET.md) and
 [evidence](verification/pd20-sourcing-review-20261122/README.md): the 12 substitutions adopted under the
 [sourcing policy](../doc/src/content/docs/decisions/sourcing.mdx), manifest `940e805f…`, B20 PCB `b4de1f6b…`, Board P r3

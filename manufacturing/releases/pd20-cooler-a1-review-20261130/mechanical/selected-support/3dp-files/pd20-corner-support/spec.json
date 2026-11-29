@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "name": "PD20 corner support (PD20-Cooler-A1)",
+ "product": "PD20",
+ "units": "mm",
+ "derived_from": {
+  "spec": "3dp-files/adhesive-leg/spec.json",
+  "sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119",
+  "unchanged": "seat height, base, pole and the untapped M3 aperture profile",
+  "changed": "blind bore depth 4.5 -> 7.0 mm"
+ },
+ "print_origin": "Pole axis at X0,Y0; flat adhesive face at Z0; PCB seating face at Z18",
+ "seat_height_mm": 18.0,
+ "base": {
+  "width_mm": 14.0,
+  "depth_mm": 14.0,
+  "thickness_mm": 2.0,
+  "corner_radius_mm": 2.0,
+  "adhesive_surface": "Entire flat underside; no recess or screw breakthrough"
+ },
+ "pole": {
+  "diameter_mm": 7.0,
+  "seating_diameter_mm": 7.0,
+  "top_taper_height_mm": 0.0,
+  "root_fillet_radius_mm": 2.0
+ },
+ "screw_bore": {
+  "aperture_reference": "3dp-files/adhesive-leg/reference-bore.json",
+  "aperture_reference_sha256": "b477213a94f4b9d96af8c753022c90d40783c83c020cadf97e275d14c379e4c2",
+  "aperture": "exact 27-vertex untapped profile, straight extrusion, no threads, no chamfer, no circular substitute",
+  "total_blind_depth_mm": 7.0,
+  "depth_tolerance_mm": 0.2,
+  "interpretation": "M3 screw enters from the PCB back through the plate stack into one 7.0 mm blind bore. The aperture is the user-tested profile; its 4.5 mm tested depth is extended to 7.0 mm as a project choice."
+ },
+ "print": {
+  "orientation": "Flat adhesive base on the bed; screw opening upward",
+  "supports": "No supports required; straight vertical blind bore opens upward.",
+  "process": "Use the same material, printer and hole compensation as the proven reference when practical; dimensions are unscaled CAD geometry."
+ },
+ "assembly": {
+  "quantity": 4,
+  "board": "boards/board-b20-draft/board-b20-draft.kicad_pcb",
+  "corner_supports": "H4, H5, H6, H7 (boards/board-b20-draft/mechanical.json)",
+  "screw": "ISO 7380-1 M3 x 10 through B20, PEEK stop, plate and washer (boards/board-b20-draft/cooling/mechanical.json)"
+ },
+ "status": "Project design. Print, M3 grip at 7.0 mm depth, retention and fit are NOT RUN.",
+ "revision": "pd20-corner-support-7mm-bore"
+}

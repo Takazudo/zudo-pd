@@ -58,7 +58,9 @@ source locks, reports and named blockers. Use [package preparation](../project/j
 An export is neither an executed order nor a release. Prototype residual acceptance does not waive product qualification.
 Part supply and cost choices follow the [sourcing policy](../decisions/sourcing.mdx): before an order, re-check each
 adopted exact code, its stock at the real quantity and the hash of the latest package. Adoption, consistent
-manufacturing files and measured acceptance remain separate states.
+manufacturing files and measured acceptance remain separate states. The latest PD20 package is
+`pd20-cooler-a1-review-20261130` (manifest `5b4cf516…`); its preparation and verification do not satisfy supplier
+review, quotation, order, programming or physical gates.
 
 The two-P15 local packet and the PD20 development pair have separate dispositions
 in the [execution ledger](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/prototype-order-readiness.md).

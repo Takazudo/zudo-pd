@@ -45,8 +45,10 @@ on:
       - 'manufacturing/power-layout.json'
       - 'manufacturing/power-layout-b20.json'
       - 'manufacturing/releases/corner-support-review/**'
-      # PD20 order package read by scripts/pcb/pd20-order/ (upload-file verifier and its tests), and only the
-      # source PCB/CPL inputs the polarity tests read from the retained 2026-11-20 package.
+      # Active PD20 order package read by scripts/pcb/pd20-order/ (upload-file verifier, polarity reference and their
+      # tests), the 2026-11-22 package its historical check reads, and only the source PCB/CPL inputs the polarity
+      # tests read from the retained 2026-11-20 package.
+      - 'manufacturing/releases/pd20-cooler-a1-review-20261130/**'
       - 'manufacturing/releases/pd20-sourcing-review-20261122/**'
       - 'manufacturing/releases/pd20-prototype-review/*/cpl.csv'
       - 'manufacturing/releases/pd20-prototype-review/*/source/*.kicad_pcb'
@@ -94,8 +96,10 @@ on:
       - 'manufacturing/power-layout.json'
       - 'manufacturing/power-layout-b20.json'
       - 'manufacturing/releases/corner-support-review/**'
-      # PD20 order package read by scripts/pcb/pd20-order/ (upload-file verifier and its tests), and only the
-      # source PCB/CPL inputs the polarity tests read from the retained 2026-11-20 package.
+      # Active PD20 order package read by scripts/pcb/pd20-order/ (upload-file verifier, polarity reference and their
+      # tests), the 2026-11-22 package its historical check reads, and only the source PCB/CPL inputs the polarity
+      # tests read from the retained 2026-11-20 package.
+      - 'manufacturing/releases/pd20-cooler-a1-review-20261130/**'
       - 'manufacturing/releases/pd20-sourcing-review-20261122/**'
       - 'manufacturing/releases/pd20-prototype-review/*/cpl.csv'
       - 'manufacturing/releases/pd20-prototype-review/*/source/*.kicad_pcb'

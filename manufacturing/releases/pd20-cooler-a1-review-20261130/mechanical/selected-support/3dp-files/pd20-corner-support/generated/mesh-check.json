@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "part": "PD20 corner support (PD20-Cooler-A1)",
+  "cad_valid": true,
+  "solids": 1,
+  "cad_volume_mm3": 980.45214,
+  "bounds_mm": [
+    -7.000386,
+    -7.000386,
+    -0.000386,
+    7.000386,
+    7.000386,
+    18.000692
+  ],
+  "stl": {
+    "watertight": true,
+    "triangles": 14032,
+    "volume_mm3": 980.299
+  },
+  "bore": {
+    "aperture_vertices": 27,
+    "blind_depth_mm": 7.0,
+    "floor_z_mm": 11.0,
+    "open_above_floor": true,
+    "solid_below_floor": true,
+    "open_at_seat": true
+  },
+  "source_sha256": {
+    "generate.py": "94c4eee1e755e2fcb16b1f6f4fa4cea377f464c822d1d6eb78abb3d76512ad28",
+    "spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/adhesive-leg/reference-bore.json": "b477213a94f4b9d96af8c753022c90d40783c83c020cadf97e275d14c379e4c2"
+  },
+  "limits": "Geometry only. The 7.0 mm depth extends a 4.5 mm aperture that the user tested; print, M3 grip and retention are NOT RUN."
+}

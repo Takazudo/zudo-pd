@@ -42,6 +42,41 @@ PAIRS = {
                                      'notes': 'package-notes-b20.md', 'preview': 'boards/board-b20-draft/assembly-preview',
                                      'contract': 'boards/board-b20-draft/mechanical.json'},
 }
+# Mechanical packet copied into mechanical/ beside the stack preview: {package path: repository path}. Directories are
+# copied whole. PD15 keeps its HC-11 support evidence at mechanical/supports. PD20's selected hardware is the
+# PD20-Cooler-A1 plate, matched PD20-CS-A1 stops and the PD20 corner support (7.0 mm blind M3 bore); the HC-11
+# evidence stays only because the B20 assembly preview's support-collar screen reads it, under a historical name.
+PD20_SELECTED_SUPPORT = (
+    'boards/board-b20-draft/cooling/mechanical.json', 'boards/board-b20-draft/cooling/README.md',
+    'manufacturing/pd20-cooler/README.md', 'manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf',
+    'manufacturing/pd20-cooler/generation-receipt.json', 'manufacturing/pd20-cooler/geometric-screen.json',
+    'manufacturing/pd20-cooler/cad/Hardware-and-pad-BOM.csv', 'manufacturing/pd20-cooler/cad/PCB-and-plate-hole-table.csv',
+    'manufacturing/pd20-cooler/cad/Pad-contact-table.csv', 'manufacturing/pd20-cooler/cad/PD20-plate-A1.step',
+    'manufacturing/pd20-cooler/cad/PD20-plate-A1.dxf', 'manufacturing/pd20-cooler/cad/PD20-pad-contact-map-A1.dxf',
+    'manufacturing/pd20-cooler/cad/PD20-CS-A1.step', 'manufacturing/pd20-cooler/cad/PD20-CS-A1.stl',
+    'manufacturing/verification/pd20-cooler-a1-native-20261129/README.md',
+    'manufacturing/verification/pd20-cooler-a1-native-20261129/summary.json',
+    # complete cooler assembly screen re-run on the regenerated pair preview this package locks
+    'manufacturing/verification/pd20-cooler-a1-review-20261130/cooler-assembly-check.json',
+    '3dp-files/pd20-corner-support/README.md', '3dp-files/pd20-corner-support/spec.json',
+    '3dp-files/pd20-corner-support/generated/manifest.json', '3dp-files/pd20-corner-support/generated/mesh-check.json',
+    '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.step',
+    '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.stl',
+)
+PD20_MECHANICAL_README = '''# PD20 mechanical packet
+
+Selected hardware for this Board P r3 + B20 package is **PD20-Cooler-A1**: the 6061-T6 plate, two thermal-pad
+patches, the matched PD20-CS-A1 PEEK stop set (1.02 / 1.08 / 1.14 / 1.20 mm, chosen from the measured W1/W3 gap) and the
+printed PD20 corner support (18 mm seat, exact 27-vertex untapped M3 aperture, 7.0 mm blind bore) at H4-H7.
+`selected-support/` holds copies of the repository files under their repository paths; the package source locks bind
+each one. The canonical contract is `selected-support/boards/board-b20-draft/cooling/mechanical.json`.
+
+`historical-hc11-supports/` is the HC-11 evidence that the B20 assembly preview's diameter-6 mm support-collar screen
+still reads. It is NOT the selected PD20 support.
+
+Nominal CAD and calculation only. Plate profile and flatness, matched stop supply, pad, alloy and hardware are supplier
+confirmations; printing, fit, insulation, compression, retention and temperature are NOT RUN.
+'''
 POWER_BUDGETS = {p: pair['budget'] for (p, _), pair in PAIRS.items()}
 ORDER_NOTES = {p: pair['notes'] for (p, _), pair in PAIRS.items()}
 PARTNER = {**{p: b for p, b in PAIRS}, **{b: p for p, b in PAIRS}}
@@ -54,6 +89,16 @@ def power_report_files(pair):
     if pair == ('board-p15', 'board-b'):
         return (reports['budget'], 'power-budget.md', reports['layout'])
     return (reports['budget'], reports['layout'])
+
+
+def mechanical_packet(pair):
+    """{package path: repository path} copied under the package's mechanical/ folder for a reviewed pair."""
+    require(pair in PAIRS, f'No reviewed stack pairing for {pair}')
+    if pair == ('board-p15', 'board-b'):
+        return {'supports': 'boards/board-b/supports'}
+    packet = {'historical-hc11-supports': 'boards/board-b/supports'}
+    packet.update({'selected-support/' + path: path for path in PD20_SELECTED_SUPPORT})
+    return packet
 
 
 def pcb_path(name, root=None):
@@ -352,6 +397,8 @@ def export_board(name, output, cli, inventory, kicad_python, board_p='board-p', 
     dependencies.update(path for path in original.rglob('*') if path.is_file() and path.suffix in ('.json', '.bin'))
     dependencies.update((ROOT / 'boards/board-b').glob('*.json'))
     dependencies.update(path for path in (ROOT/'boards/board-b/supports').rglob('*') if path.is_file())
+    if board_b == 'board-b20-draft':
+        dependencies.update(ROOT/path for path in PD20_SELECTED_SUPPORT)
     dependencies.update(path for path in (ROOT/'boards/board-b/artwork').rglob('*')
                         if path.is_file() and path.suffix.lower() in ('.svg', '.md', '.json', '.png'))
     if name in B_BOARDS:
@@ -502,9 +549,6 @@ def main():
     run([sys.executable, ROOT / '.claude/skills/circuit-spec-integration/scripts/check_forward_tests.py', '--strict'], output / 'preflight.log')
     inventory = json.loads((ROOT / '.claude/skills/component-spec-audit/references/inventory.json').read_text())
     results = [export_board(name, output, args.kicad_cli, inventory, args.kicad_python, board_p, board_b) for name in args.boards]
-    for result in results:
-        for path, expected in result['source_hashes'].items():
-            require(digest(ROOT / path) == expected, f'Source changed during export: {path}')
     manifest = {'purpose': 'Development review files, not an order: fabrication and assembly review; electrical validation is separate',
                 'kicad_version': subprocess.check_output([args.kicad_cli, '--version'], text=True).strip(),
                 'git_base': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -515,7 +559,20 @@ def main():
     shutil.copyfile(ROOT/'footprints/kicad/step-datum-verification.json',output/'step-datum-verification.json')
     shutil.copyfile(ROOT/'scripts/pcb/step-datum-normalizations.json',output/'step-datum-normalizations.json')
     shutil.copytree(ROOT/pair['preview'],output/'mechanical/assembly',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    shutil.copytree(ROOT/'boards/board-b/supports',output/'mechanical/supports')
+    for target, source in mechanical_packet((board_p, board_b)).items():
+        destination, origin = output/'mechanical'/target, ROOT/source
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        (shutil.copytree if origin.is_dir() else shutil.copyfile)(origin, destination)
+    if board_b == 'board-b20-draft':
+        (output/'mechanical/README.md').write_text(PD20_MECHANICAL_README)
+        for target, source in mechanical_packet((board_p, board_b)).items():
+            if target.startswith('selected-support/'):
+                require(all(digest(output/'mechanical'/target) == r['source_hashes'][source] for r in results),
+                        f'Packaged copy differs from its source lock: {source}')
+    # after every copy, so a source edited while the package was being assembled is refused
+    for result in results:
+        for path, expected in result['source_hashes'].items():
+            require(digest(ROOT / path) == expected, f'Source changed during export: {path}')
     manifest['artifact_hashes'] = {str(path.relative_to(output)): digest(path) for path in sorted(output.rglob('*')) if path.is_file() and path.suffix not in ('.lck', '.kicad_prl')}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     files = [path for path in sorted(output.rglob('*')) if path.is_file() and path.suffix not in ('.lck', '.kicad_prl')]

@@ -25,8 +25,11 @@
     },
     {
       "path": "boards/board-b20-draft/assembly-preview/populated-stack.step",
-      "sha256": "bb1e92832eb61f1fd139e83e2c1ff070308facf612a8d781ed5706a72985f759",
-      "bytes": 367398974
+      "sha256": "d5fe73d0253c9a7b12e8d82570999b3997c77dd0767f508514938db99bd89c3a",
+      "bytes": 367398974,
+      "superseded_sha256": "bb1e92832eb61f1fd139e83e2c1ff070308facf612a8d781ed5706a72985f759",
+      "superseded_bytes": 367398974,
+      "superseded_note": "2026-11-29 PD20-Cooler-A1 native run; regenerated in place 2026-11-29 UTC for pd20-cooler-a1-review-20261130 (OpenCASCADE STEP output is not byte-reproducible: header timestamp and colour-style entity order differ; the verification screens are identical)"
     },
     {
       "path": "manufacturing/releases/pd20-prototype-review/mechanical/assembly/populated-stack.step",
@@ -57,6 +60,28 @@
       "path": "boards/board-b20-draft/cooling/local-only/pd20-cooler-a1-installed-assembly.step",
       "sha256": "3482967c014fa38453a9179a23cb1e5d303bc170ac49e6c9051f70f8379e8750",
       "bytes": 368127849
+    },
+    {
+      "path": "boards/board-b20-draft/assembly-preview/board-p-stacked.step",
+      "sha256": "fe57b8b7cd50135f8069e42c5f76e20374c0b1d5358318b86719129c0394338f",
+      "bytes": 53766727,
+      "superseded_sha256": "663d63eeefd3389a326e90c17a22efd3355f64fa730d93d08e9f00ff47ca78f3",
+      "superseded_note": "Hash recorded in model-paths.json at 03bde77 (byte count not recorded); regenerated in place 2026-11-29 UTC for pd20-cooler-a1-review-20261130 (OpenCASCADE STEP output is not byte-reproducible)"
+    },
+    {
+      "path": "boards/board-b20-draft/cooling/local-only/pd20-cooler-a1-installed-assembly-20261130.step",
+      "sha256": "0efc967bd415b6c550664d97ef2e00899202d230833075a7eaf98262fbf1c6ad",
+      "bytes": 368127849
+    },
+    {
+      "path": "manufacturing/releases/pd20-cooler-a1-review-20261130/mechanical/assembly/populated-stack.step",
+      "sha256": "d5fe73d0253c9a7b12e8d82570999b3997c77dd0767f508514938db99bd89c3a",
+      "bytes": 367398974
+    },
+    {
+      "path": "manufacturing/releases/pd20-cooler-a1-review-20261130/mechanical/assembly/board-p-stacked.step",
+      "sha256": "fe57b8b7cd50135f8069e42c5f76e20374c0b1d5358318b86719129c0394338f",
+      "bytes": 53766727
     }
   ]
 }
