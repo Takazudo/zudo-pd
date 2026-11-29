@@ -1,0 +1,4 @@
+#!/bin/bash
+# Executable kicad-cli wrapper for tools that take --kicad-cli: runs the pinned KiCad 10.0.6 image through
+# scripts/pcb/pd15-cooler/kicad-native.sh (which holds /tmp/kicad-native.lock). Paths must be inside the checkout.
+exec "$(cd "$(dirname "$0")/../../pd15-cooler" && pwd)/kicad-native.sh" kicad-cli "$@"
