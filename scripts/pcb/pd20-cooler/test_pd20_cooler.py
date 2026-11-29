@@ -43,6 +43,14 @@ class ContractAndBoard(unittest.TestCase):
         for mount in self.contract['mounts']:
             self.assertEqual(placements[mount['ref']], mount['xy'], mount['ref'])
 
+    def test_contract_binds_the_pd20_corner_support(self):
+        source = self.contract['mount']['support']['source']
+        self.assertEqual(sha(ROOT / source['spec']), source['spec_sha256'])
+        self.assertEqual(sha(ROOT / source['stl']), source['stl_sha256'])
+        spec = json.loads((ROOT / source['spec']).read_text())
+        self.assertEqual(spec['screw_bore']['total_blind_depth_mm'], self.contract['mount']['support']['blind_bore_depth'])
+        self.assertEqual(sha(ROOT / spec['screw_bore']['aperture_reference']), spec['screw_bore']['aperture_reference_sha256'])
+
     def test_saved_board_has_all_layer_rule_areas(self):
         found = {}
         for zone in find_all(self.tree, 'zone'):

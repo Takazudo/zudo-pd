@@ -28,6 +28,7 @@ compression, insulation and retention remain unmeasured.
 """
 import argparse
 import copy
+import itertools
 import hashlib
 import importlib.util
 import json
@@ -42,7 +43,8 @@ from sexp import atom, find_all, load  # noqa: E402
 
 CONTRACT_PATH = ROOT / 'boards/board-b20-draft/cooling/mechanical.json'
 B20_CONTRACT_PATH = ROOT / 'boards/board-b20-draft/mechanical.json'
-LEG_SPEC = ROOT / '3dp-files/adhesive-leg/spec.json'
+SUPPORT_SPEC = ROOT / '3dp-files/pd20-corner-support/spec.json'
+PD15_LEG_SPEC = ROOT / '3dp-files/adhesive-leg/spec.json'
 EXPORTER = ROOT / 'scripts/pcb/export-assembly-preview.py'
 B20_DRIVER = ROOT / 'scripts/pcb/board-b20/assembly-preview.py'
 B20_PCB = ROOT / 'boards/board-b20-draft/board-b20-draft.kicad_pcb'
@@ -80,7 +82,7 @@ def validate_receipt(receipt, hashes, exporter_sha):
     require(receipt.get('generator_sha256') == exporter_sha, 'Receipt was produced by a different exporter')
 
 
-def validate_mechanics(contract, b20_contract):
+def validate_mechanics(contract, b20_contract, support_spec):
     """Fail closed on a self-inconsistent PD20 cooler contract (cheap; no CAD)."""
     require(contract.get('product') == 'PD20' and contract.get('revision') == 'PD20-Cooler-A1', 'Not the PD20 cooler contract')
     pcb, pad, mount, plate = contract['pcb'], contract['pad'], contract['mount'], contract['plate']
@@ -104,16 +106,20 @@ def validate_mechanics(contract, b20_contract):
     tip_floor = sup['blind_bore_depth'] - insertion
     require(abs(insertion - sup['nominal_insertion']) < 1e-6 and abs(tip_floor - sup['nominal_tip_to_floor']) < 1e-6,
             'Contract screw insertion/tip values disagree with the stack')
-    # Bottoming: longest screw, thinnest stack (thinnest selectable stop, creep), shallowest printed bore.
+    bore_spec = support_spec['screw_bore']
+    depth, depth_tol = bore_spec['total_blind_depth_mm'], bore_spec.get('depth_tolerance_mm', sup['bore_depth_tolerance'])
+    # Bottoming: longest screw, thinnest stack (thinnest selectable stop, creep), shallowest printed bore of the actual support.
     stack_min = (pcb['thickness'] * .9 + min(heights) - stop['height_tolerance'] - stop['creep_allowance']
                  + plate['thickness'] - plate['thickness_tolerance'] + mount['washer_thickness'] - mount['washer_thickness_tolerance'])
-    worst_tip = sup['blind_bore_depth'] - sup['bore_depth_tolerance'] - (mount['screw_length'] + mount['screw_length_tolerance'] - stack_min)
+    worst_tip = depth - depth_tol - (mount['screw_length'] + mount['screw_length_tolerance'] - stack_min)
     require(worst_tip >= sup['minimum_tip_margin'], f"Screw can bottom in the support bore (worst tip margin {worst_tip:.3f} mm < {sup['minimum_tip_margin']} mm)")
     # Engagement: shortest screw, thickest stack (thickest selectable stop).
     stack_max = (pcb['thickness'] * 1.1 + max(heights) + stop['height_tolerance'] + plate['thickness'] + plate['thickness_tolerance']
                  + mount['washer_thickness'] + mount['washer_thickness_tolerance'])
     worst_engagement = mount['screw_length'] - mount['screw_length_tolerance'] - stack_max
     require(worst_engagement >= sup['minimum_engagement'], f"Thread engagement {worst_engagement:.3f} mm below {sup['minimum_engagement']} mm")
+    require(depth == sup['blind_bore_depth'] and depth_tol == sup['bore_depth_tolerance'], 'Support spec bore differs from the cooler contract')
+    require(support_spec.get('product') == 'PD20' and sha(SUPPORT_SPEC) == sup['source']['spec_sha256'], 'Support spec is not the contract-bound PD20 corner support')
     st = contract['installed_stack_mm']
     require(abs(st['plate'][0] - st['b20_rear'] - stop['height']) < 1e-6 and abs(st['plate'][1] - st['plate'][0] - plate['thickness']) < 1e-6,
             'Installed stack heights disagree with stop/plate thickness')
@@ -141,7 +147,7 @@ def validate_patches(contract):
             require(not hit, f"{patch['id']} overlaps relief {r['id']}")
 
 
-def self_test(contract, b20_contract, receipt, hashes, exporter_sha):
+def self_test(contract, b20_contract, receipt, hashes, exporter_sha, support):
     """Each mutation must be rejected by its intended guard: the rejection text must contain the expected reason."""
     cases = []
 
@@ -182,13 +188,16 @@ def self_test(contract, b20_contract, receipt, hashes, exporter_sha):
             ('plate hole does not pass M3', ('plate', 'mount_hole_diameter'), 2.9, 'does not pass the M3 screw', False),
             ('exclusion omits In2.Cu', ('copper_keepout', 'layers'), ['F.Cu', 'In1.Cu', 'B.Cu'], 'all four copper layers', False)]:
         bad = mutated(path, value, consistent)
-        case(f'invalid mechanics: {name}', expected, lambda bad=bad: validate_mechanics(bad, b20_contract))
+        case(f'invalid mechanics: {name}', expected, lambda bad=bad: validate_mechanics(bad, b20_contract, support))
     moved = copy.deepcopy(contract)
     moved['pad']['patches'][0]['center'] = [37.2, 24.0]
     case('patch moved over the J5/H3 relief', 'overlaps relief', lambda: validate_patches(moved))
     wrong = copy.deepcopy(contract)
     wrong['product'] = 'PD15'
-    case('PD15-labelled contract', 'Not the PD20 cooler contract', lambda: validate_mechanics(wrong, b20_contract))
+    case('PD15-labelled contract', 'Not the PD20 cooler contract', lambda: validate_mechanics(wrong, b20_contract, support))
+    pd15_leg = json.loads(PD15_LEG_SPEC.read_text())
+    case('PD15 adhesive leg (4.5 mm bore) as the corner support', 'can bottom in the support bore',
+         lambda: validate_mechanics(contract, b20_contract, pd15_leg))
     return cases
 
 
@@ -208,12 +217,13 @@ def main():
     receipt = json.loads(args.receipt.read_text())
     hashes = {'board-b20-draft': sha(B20_PCB), 'board-p': sha(P_PCB)}
     exporter_sha = sha(EXPORTER)
-    controls = self_test(contract, b20_contract, receipt, hashes, exporter_sha)
+    support = json.loads(SUPPORT_SPEC.read_text())
+    controls = self_test(contract, b20_contract, receipt, hashes, exporter_sha, support)
     base = {'schema_version': 1, 'revision': contract['revision'], 'product': contract['product'], 'pcb_sha256': hashes,
             'contract_sha256': sha(CONTRACT_PATH), 'checker_sha256': sha(Path(__file__)), 'negative_controls': controls}
     try:
         validate_receipt(receipt, hashes, exporter_sha)
-        mechanics = validate_mechanics(contract, b20_contract)
+        mechanics = validate_mechanics(contract, b20_contract, support)
         validate_patches(contract)
     except Rejected as error:
         report = {**base, 'status': 'FAIL', 'input_rejected': str(error)}
@@ -252,8 +262,10 @@ def main():
         lb = {k: bounds(v) for k, v in left.items()}
         rb = {k: bounds(v) for k, v in right.items()}
         contacts, failures, checked = [], [], 0
-        for a, sa in left.items():
-            for b, sb in right.items():
+        pairs = (itertools.combinations(left.items(), 2) if left is right
+                 else ((a_, b_) for a_ in left.items() for b_ in right.items()))
+        for (a, sa), (b, sb) in pairs:
+            if True:
                 if a == b or not near(lb[a], rb[b]):
                     continue
                 checked += 1
@@ -280,7 +292,9 @@ def main():
                     best = (d, name, target)
         return None if best is None else {'distance_mm': round(best[0], 4), 'item': best[1], 'target': best[2]}
 
-    legs_spec = json.loads(LEG_SPEC.read_text())
+    legs_spec = support
+    profile = json.loads((ROOT / support['screw_bore']['aperture_reference']).read_text())['selected_profile']['centered_vertices_xy_mm']
+    bore_depth = support['screw_bore']['total_blind_depth_mm']
     b_tree, p_tree = load(B20_PCB), load(P_PCB)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='pd20-cooler-assembly-', dir=args.output.parent) as temporary:
@@ -317,10 +331,12 @@ def main():
         cooler[f'{ref}/screw_shank'] = ring(contract['pcb']['hole_diameter'], 0, washer_outer, washer_outer + mount['screw_length'], x, y)
     seat = legs_spec['seat_height_mm']
     base_s, pole = legs_spec['base'], legs_spec['pole']
-    legs = {}
+    legs, floors = {}, {}
     for m in contract['mounts']:
         ref, (x, y) = m['ref'], m['xy']
-        legs[f'support/{ref}/pole'] = ring(pole['diameter_mm'], 0, front, seat - base_s['thickness_mm'], x, y)
+        bore = cq.Workplane('XY').polyline(profile).close().extrude(bore_depth).translate((x, -y, front)).val()
+        legs[f'support/{ref}/pole'] = ring(pole['diameter_mm'], 0, front, seat - base_s['thickness_mm'], x, y).cut(bore)
+        floors[f'support/{ref}/below_bore_floor'] = ring(pole['diameter_mm'], 0, front + bore_depth, seat, x, y)
         legs[f'support/{ref}/base'] = (cq.Workplane('XY').rect(base_s['width_mm'], base_s['depth_mm']).extrude(base_s['thickness_mm'])
                                        .edges('|Z').fillet(base_s['corner_radius_mm']).translate((x, -y, seat - base_s['thickness_mm'])).val())
     board = {'b20/substrate': b_core, **{'b20/' + k: v for k, v in b_parts.items()},
@@ -330,6 +346,8 @@ def main():
     cooler_vs_board = screen(cooler, board, shank_allowed)
     cooler_internal = screen(cooler, cooler)
     cooler_vs_supports = screen(cooler, legs, shank_allowed)
+    # The shank may cut the aperture walls (thread forming) only above the modelled bore floor.
+    shank_vs_floor = screen({k: v for k, v in cooler.items() if k.endswith('/screw_shank')}, floors)
     supports_vs_board = screen(legs, board)
     mount_rows = []
     for m in contract['mounts']:
@@ -382,7 +400,7 @@ def main():
     allowance = ((stop['height'] - min(stop['selectable_heights'])) + stop['height_tolerance'] + stop['creep_allowance']
                  + contract['compression_model']['plate_flatness_allowance_mm'])
     min_gap = plate_c['minimum_measured_unpadded_conductor_clearance'] + allowance
-    failures = (cooler_vs_board['failures'] + cooler_internal['failures'] + cooler_vs_supports['failures'] + supports_vs_board['failures']
+    failures = (cooler_vs_board['failures'] + cooler_internal['failures'] + cooler_vs_supports['failures'] + shank_vs_floor['failures'] + supports_vs_board['failures']
                 + tail_screen['failures'] + bump_screen['failures'] + head_screen['failures']
                 + [f for r in mount_rows for f in r['rear_stop_envelope']['failures']]
                 + [{'driver_obstructed': r['reference'], 'by': r['driver_column']['obstructed_by']} for r in mount_rows if r['driver_column']['obstructed_by']])
@@ -400,7 +418,7 @@ def main():
     ap.clean_step(args.step_output)
     report = {
         **base, 'status': status, 'checks': checks, 'mechanics': mechanics,
-        'plate_step_sha256': sha(args.plate_step), 'leg_spec_sha256': sha(LEG_SPEC), 'b20_contract_sha256': sha(B20_CONTRACT_PATH),
+        'plate_step_sha256': sha(args.plate_step), 'support_spec_sha256': sha(SUPPORT_SPEC), 'b20_contract_sha256': sha(B20_CONTRACT_PATH),
         'native_receipt': str(args.receipt.relative_to(ROOT)) if args.receipt.is_relative_to(ROOT) else str(args.receipt),
         'native_receipt_sha256': sha(args.receipt), 'exporter_sha256': exporter_sha, 'b20_driver_sha256': sha(B20_DRIVER),
         'native_frame': 'B20 front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb; Board P r3 placed by the reviewed face-to-face transform at +11.1 mm',
@@ -409,7 +427,9 @@ def main():
         'fitted_components': {'board-b20-draft': len(b_parts), 'board-p': len(p_parts)},
         'cooler_solids': sorted(cooler), 'supports': sorted(legs),
         'cooler_vs_assembly': cooler_vs_board, 'cooler_internal': cooler_internal, 'cooler_vs_supports': cooler_vs_supports,
-        'supports_vs_boards': supports_vs_board, 'mounts': mount_rows,
+        'supports_vs_boards': supports_vs_board, 'shank_vs_support_bore_floor': shank_vs_floor, 'mounts': mount_rows,
+        'support': {'spec': str(SUPPORT_SPEC.relative_to(ROOT)), 'spec_sha256': sha(SUPPORT_SPEC), 'bore_depth_mm': bore_depth,
+                    'aperture_vertices': len(profile), 'nominal_shank_tip_to_bore_floor_mm': round(bore_depth - (washer_outer + mount['screw_length'] - front), 4)},
         'rear_tails': {'scope': f'Every leaded B20 PTH pad (J5/J6/J7/J10/J11), radius + {FILLET_ALLOWANCE_MM} mm fillet allowance, '
                                 f'extruded {THROUGH_TAIL_DEPTH_MM} mm beyond the rear', 'pads_checked': len(leaded), **tail_screen,
                        'nearest_to_plate': tail_distance},

@@ -207,6 +207,9 @@ def verify_copper_exclusion(board, p):
                 hit(pad, f'pad {fp.GetReference()}.{pad.GetNumber()}')
             for item in fp.GraphicalItems():
                 hit(item, f'{fp.GetReference()} {item.GetClass()}')
+            for field in fp.GetFields():
+                if field.IsVisible():
+                    hit(field, f'{fp.GetReference()} field {field.GetName()}')
         for zone in board.Zones():
             if zone.GetIsRuleArea():
                 continue

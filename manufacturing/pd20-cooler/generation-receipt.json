@@ -5,11 +5,11 @@
   "date_jst": "2026-11-29",
   "status": "Design files for fabrication review. Not physically qualified.",
   "native_kicad_statement": "This generator parses saved KiCad files only and never runs KiCad. Native KiCad load, refill, DRC, parity and connectivity verification of B20 is a separate record and is not established by these outputs.",
-  "contract_sha256": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b",
+  "contract_sha256": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
   "inputs": {
     "contract": {
       "path": "boards/board-b20-draft/cooling/mechanical.json",
-      "sha256": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b"
+      "sha256": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481"
     },
     "b20_mechanical_contract": {
       "path": "boards/board-b20-draft/mechanical.json",
@@ -27,16 +27,16 @@
       "path": "boards/board-b20-draft/thermal-check.json",
       "sha256": "bf3f4b6d03ea570bdeb140515e99001fc4a49202fe40f75b33bfa187d53a3878"
     },
-    "adhesive_leg_spec": {
-      "path": "3dp-files/adhesive-leg/spec.json",
-      "sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119"
+    "pd20_corner_support_spec": {
+      "path": "3dp-files/pd20-corner-support/spec.json",
+      "sha256": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345"
     }
   },
   "generator": {
     "entry": "scripts/pcb/pd20-cooler/cad/generate-cooler-cad.py",
     "files": {
-      "scripts/pcb/pd20-cooler/cad/generate-cooler-cad.py": "66df2f866025844fc2b75e4805004eb6f985db162dede510f6aabef38172686a",
-      "scripts/pcb/pd20-cooler/cad/cooler_common.py": "b32317418e53b0b184619e932a6cad13df65fcbd8c15f4b84209cac8ec4365c8",
+      "scripts/pcb/pd20-cooler/cad/generate-cooler-cad.py": "1d9dd0a0f0471efeccc17a3915ac0055e5f69879189b55d5bff7a0ca09e54319",
+      "scripts/pcb/pd20-cooler/cad/cooler_common.py": "a02d21c983ad2a37df43628af5d77d6b4130c2139ff6472fc6d1215ca4504b93",
       "scripts/pcb/pd20-cooler/cad/pcb_geometry.py": "6b12faa7d70f2287b0027d804430d8aa6a857d868804d0fc251f715112172baf",
       "scripts/pcb/pd20-cooler/cad/parts.py": "c4d96b2deb56540957ad9801dbf037a60de75e813fab260b08c74cbdedca1308",
       "scripts/pcb/pd20-cooler/cad/screens.py": "882898836aa9c07d91a9cbd331407aff311d8d3f136dfc61cb628c171e759043",
@@ -62,13 +62,13 @@
   "outputs": [
     {
       "path": "manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf",
-      "sha256": "ba2af5d4a97c1d28d925ad7de0873d50edac2b9f8a6e07d15c293a679e7513f3",
-      "bytes": 2781599
+      "sha256": "50620000194ce28c98c36cae848ef0671604dd0ff2349f0e8b38f7252bf2aeb3",
+      "bytes": 2782324
     },
     {
       "path": "manufacturing/pd20-cooler/cad/Hardware-and-pad-BOM.csv",
-      "sha256": "d207b651dc6181ae431dad9356f9745245b0da5f4180fe5ad54763b3feaff06f",
-      "bytes": 887
+      "sha256": "20d89c7b651bca9c5ac69c4dd4a06ebcbd01854a579eab6e1e8ff882ea46a2c5",
+      "bytes": 861
     },
     {
       "path": "manufacturing/pd20-cooler/cad/PCB-and-plate-hole-table.csv",
@@ -117,83 +117,83 @@
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/01-front-overlay.png",
-      "sha256": "0de92e74c9a9d1656a9f0cb761a85f46f4a9e0d287501acc2154fe88c2edb70b",
-      "bytes": 910881
+      "sha256": "6d6f38f0d51e2258c7e32f3a29f50d9c9e9d39b20218c60e59024d5e27ff82b8",
+      "bytes": 910968
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/01-front-overlay.svg",
-      "sha256": "d594f758482bc144560bbcf28494263ea3ee8f8036d868f69f228706ec3db946",
-      "bytes": 6630498
+      "sha256": "187b77187e565b3769145751927e02b43a464de8dc3fd44aee90051c4cfb2864",
+      "bytes": 6630570
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/02-rear-overlay.png",
-      "sha256": "2fa9481c367d2bb1da833034e571a715b25068eede8be85bd0e37ffa66963137",
-      "bytes": 790671
+      "sha256": "270638b5d40ea2d57a78f49f472680a96608ce478713d9323d3c8853c101e444",
+      "bytes": 790750
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/02-rear-overlay.svg",
-      "sha256": "edf7730ecc9bb8d8adfd7ce3e54f4f1641990d307276077aa812d041d16ef2f2",
-      "bytes": 4395799
+      "sha256": "6ad21d0ee3272dffcd0faa85214f92eda9d78e2141c1463aa6e931fe4808f428",
+      "bytes": 4395526
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/03-dimensioned-plate.png",
-      "sha256": "debc7125b1282262efa9c27aa20c5e675a124f3362c6b09591789d7aec2f8ddb",
-      "bytes": 251762
+      "sha256": "e971282238b0ef4d7aa28075c7b17bd88ea386573a24dc6068327ccdd4f5184c",
+      "bytes": 251858
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/03-dimensioned-plate.svg",
-      "sha256": "6a0b49ac3a42c88cd2e2d27746273bf6dde06de64dbe9eeaa5847240c3582b49",
-      "bytes": 312923
+      "sha256": "35fccf977761511eff84e8b0aaf3acd455030d5d5ddf611511adc20ad792302e",
+      "bytes": 312995
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/04-pad-contact-map.png",
-      "sha256": "adbb5395c282b4b304924a2d86ce8f640f4f5b1d0ce689af9882297583992080",
-      "bytes": 238046
+      "sha256": "640b0b0dca94a20357efe872247b2ca83ae1c7d24c350b58df8a32e5353d8d31",
+      "bytes": 238063
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/04-pad-contact-map.svg",
-      "sha256": "0ef4bb4c80d30b20c145989a1942912f26911d5f280f0cfc6621f1f7a871f91d",
-      "bytes": 766019
+      "sha256": "f59f34cb394c84fc227e4b642d48cff873350678e651ae00d94af8a1693dd422",
+      "bytes": 766257
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/05-clamp-section.png",
-      "sha256": "69b4d4211ed6b3e4bb5bdc0aa3c48a780ef3af7e2c74e2f75b57507ab5bd3b48",
-      "bytes": 162095
+      "sha256": "b104218788e818eadaf7438ea34fe5f5862919cb9de384d25dd5f2055e25c363",
+      "bytes": 162292
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/05-clamp-section.svg",
-      "sha256": "a796bb257429f9639d7045690a42b62157287bf5f2b05d247783eedd8060c038",
-      "bytes": 169949
+      "sha256": "3bfbd26410311ea2358d3c5f5202a3e72409118e912601b18e42c2b4f86ef9ba",
+      "bytes": 169676
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/06-custom-parts.png",
-      "sha256": "658eafb4c0f2c7cf454183947addd7b56afd90a36dd52b4e0f526923c17c0bfb",
-      "bytes": 161165
+      "sha256": "799930abdbad8d97a683df835b3e9c3a4a80137d4db5ac6794d7bfd56d1a9d0d",
+      "bytes": 162226
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/06-custom-parts.svg",
-      "sha256": "86fd9328bc44b0f93087eb4299a0843b065ad4fa11fe5f1a8dbf300e6b6aaf2c",
-      "bytes": 170162
+      "sha256": "3251f8f98c130b5a39ef030142d3d5f011fab81fa3e2b519182d29b55d7d56c6",
+      "bytes": 168090
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/07-stack-exploded.png",
-      "sha256": "d8fb423ea8ce7efd94d03b2fe77454c14da99cbb142e9704ec2df7a95dc4ebab",
-      "bytes": 158727
+      "sha256": "af899add08b49b6ab24277ffe776ade9c0b4fa31607a25a84ae63bfa13f58779",
+      "bytes": 158823
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/07-stack-exploded.svg",
-      "sha256": "f144073794f2f1307aa8da1de5458361be0d2145c7583095c81036598b37192d",
-      "bytes": 165343
+      "sha256": "b9c2f02609f605b2a1b0fbcb22fbad4d9e0e816e1370f1e2e36988e5d6de00f2",
+      "bytes": 165070
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/08-mount-site-survey.png",
-      "sha256": "5f2722fafed09bc64d9eb7d6eadf85c309c2013340a46cb0ca4ab2ffe35ed597",
-      "bytes": 199366
+      "sha256": "5e214fbb10a5fd67c39e07d220116e6ef585a19a87aabbf64ce7607c316e61bd",
+      "bytes": 199450
     },
     {
       "path": "manufacturing/pd20-cooler/drawings/08-mount-site-survey.svg",
-      "sha256": "8e5333cbdbdf64071b8626bee3e6ff534ee7476d3cc4f96fa92d2ee1b88a6d4d",
-      "bytes": 664930
+      "sha256": "2bb7f7ee251a0197b56db38a829a36818f5931b27f876afca3073db081bd7318",
+      "bytes": 665002
     },
     {
       "path": "manufacturing/pd20-cooler/geometric-screen.json",

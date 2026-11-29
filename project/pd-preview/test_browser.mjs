@@ -412,6 +412,7 @@ async function pd20CoolerChecks(page) {
   const listed = await page.locator('#accessory-list li').evaluateAll((items) => items.map((item) => [item.dataset.accessory, Number(item.dataset.count), item.textContent]));
   check(await page.locator('#cooler-section').isVisible() && listed.length === 6
     && listed.some(([kind, , text]) => kind === 'pad' && /1\.20 mm/.test(text) && /not simulated/.test(text) && /U2 has no pad/.test(text))
+    && listed.some(([kind, , text]) => kind === 'leg' && /PD20 corner supports/.test(text) && /7 mm blind M3 bore/.test(text))
     && (await page.locator('#cooler-revision').textContent()) === 'PD20-Cooler-A1' && /H7\/H4\/H5\/H6 and pad labels/.test(await page.locator('#labels-toggle-text').textContent()),
   'pd20: accessory list names the six PD20 groups, the stop gap and the U2 exclusion', listed.map(([kind, count]) => `${kind}:${count}`));
   check(/not fitted electrical parts/.test(await page.locator('#accessory-note').innerText()) && !/PD15|H8|PEEK screw/.test(await page.locator('#accessory-note').innerText()),

@@ -72,7 +72,7 @@ def generate(args, out, label_root):
 
     board = pcb_geometry.read_pcb(args.b20)
     board_p = pcb_geometry.read_pcb(args.board_p)
-    stack = json.loads(DEFAULT_B20_CONTRACT.read_text())['pd_stack']
+    stack = json.loads(args.b20_contract.read_text())['pd_stack']
     if stack['point_transform'] != 'P(x,y) -> B(y-0.5,x+12)' or stack['board_b_offset_mm'] != [-0.5, 12]:
         raise SystemExit('B20 contract stack transform changed; review the Board P projection')
     dx, dy = stack['board_b_offset_mm']
@@ -100,9 +100,9 @@ def generate(args, out, label_root):
     pack.build_pack(ctx, drw_dir, out / f'{contract.revision}-Drawings.pdf', screen, thermal, compression)
 
     outputs = sorted(p for p in out.rglob('*') if p.is_file() and p.name not in HAND_WRITTEN and p.name != 'generation-receipt.json')
-    inputs = {'contract': args.contract, 'b20_mechanical_contract': DEFAULT_B20_CONTRACT, 'b20_pcb': args.b20, 'board_p_pcb': args.board_p, 'b20_thermal_check': args.thermal}
+    inputs = {'contract': args.contract, 'b20_mechanical_contract': args.b20_contract, 'b20_pcb': args.b20, 'board_p_pcb': args.board_p, 'b20_thermal_check': args.thermal}
     if leg is not None:
-        inputs['adhesive_leg_spec'] = args.leg_spec
+        inputs['pd20_corner_support_spec'] = args.leg_spec
     receipt = {
         'schema_version': 1,
         'revision': contract.revision,
@@ -160,13 +160,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--contract', type=Path, default=DEFAULT_CONTRACT)
     ap.add_argument('--b20', type=Path, default=DEFAULT_B20)
+    ap.add_argument('--b20-contract', type=Path, default=DEFAULT_B20_CONTRACT, help='B20 mechanical contract (Board P stack transform)')
     ap.add_argument('--board-p', type=Path, default=DEFAULT_BOARD_P)
     ap.add_argument('--thermal', type=Path, default=DEFAULT_THERMAL)
     ap.add_argument('--leg-spec', type=Path, default=DEFAULT_LEG_SPEC)
     ap.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     ap.add_argument('--check', action='store_true', help='regenerate into a temporary directory and byte-compare; write nothing')
     args = ap.parse_args()
-    for name in ('contract', 'b20', 'board_p', 'thermal', 'leg_spec', 'output'):
+    for name in ('contract', 'b20', 'b20_contract', 'board_p', 'thermal', 'leg_spec', 'output'):
         setattr(args, name, getattr(args, name).resolve())
     label_root = rel(args.output)
     if args.check:

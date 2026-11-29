@@ -200,6 +200,32 @@ def compare(baseline, candidate):
                     far.append({'zone_layer': label, 'xy': [x, y], 'nearest_mount_mm': round(reach, 4),
                                 'distance_to_other_revision_boundary_mm': round(deviation, 6)})
 
+    reviewed_rows, reviewed_ok = [], True
+    for spec in REVIEWED_FILL_CHANGES:
+        x0, y0, x1, y1 = spec['bounds']
+        inbox = lambda v: x0 <= float(v[0]) <= x1 and y0 <= float(v[1]) <= y1
+        lost_n = gained_outside = gained_inside = 0
+        for key in sorted(set(fa_fill) | set(fb_fill)):
+            if key[1] != spec['layer'] or zone_name_by_uuid.get(key[0]) != spec['zone']:
+                continue
+            lost = fa_fill.get(key, collections.Counter()) - fb_fill.get(key, collections.Counter())
+            gained = fb_fill.get(key, collections.Counter()) - fa_fill.get(key, collections.Counter())
+            for v in lost.elements():
+                if inbox(v) and _boundary_distance(index_b.get(key, {}), float(v[0]), float(v[1])) > FILL_BOUNDARY_TOL_MM:
+                    lost_n += 1
+            for v in gained.elements():
+                if inbox(v) and _boundary_distance(index_a.get(key, {}), float(v[0]), float(v[1])) > FILL_BOUNDARY_TOL_MM:
+                    if _vip.fill_inside((float(v[0]), float(v[1])), rings_a.get(key, [])):
+                        gained_inside += 1
+                    else:
+                        gained_outside += 1
+        exp = spec['expected']
+        ok = lost_n <= exp['max_lost_off_boundary_vertices'] and gained_outside <= exp['gained_copper_vertices_allowed']
+        reviewed_ok &= ok
+        reviewed_rows.append({'mount': spec['mount'], 'zone': spec['zone'], 'layer': spec['layer'], 'lost_off_boundary_vertices': lost_n,
+                              'new_boundary_vertices_inside_former_fill': gained_inside, 'gained_copper_vertices': gained_outside,
+                              'expected': exp, 'within_bound': ok})
+
     report = {
         'schema_version': 1, 'revision': cooler.CONTRACT['revision'], 'product': cooler.CONTRACT['product'],
         'baseline': {'path': _rel(baseline), 'sha256': hashlib.sha256(Path(baseline).read_bytes()).hexdigest()},
@@ -219,7 +245,7 @@ def compare(baseline, candidate):
                                    'the connectivity report cover islands and unconnected items).'),
                           'changed_vertices': changed_vertices, 'per_zone_layer': per_zone,
                           'worst_far_vertex_deviation_mm': round(worst_far_deviation, 6),
-                          'reviewed_fill_changes': REVIEWED_FILL_CHANGES, 'reviewed_fill_change_vertices': reviewed_hits,
+                          'reviewed_fill_changes': reviewed_rows, 'reviewed_fill_change_vertices_beyond_reach': reviewed_hits,
                           'outside_reach_and_off_boundary': far[:50], 'outside_reach_and_off_boundary_count': len(far)},
     }
     checks = {
@@ -232,6 +258,7 @@ def compare(baseline, candidate):
         'graphics_text_outline_unchanged': ga == gb and texts_a == texts_b,
         'setup_stackup_layers_unchanged': setup_a == setup_b and layers_a == layers_b and general_a == general_b,
         'fill_changes_local_to_mounts': not far,
+        'reviewed_fill_changes_within_bound': reviewed_ok,
     }
     report['checks'] = checks
     report['status'] = 'PASS' if all(checks.values()) else 'FAIL'

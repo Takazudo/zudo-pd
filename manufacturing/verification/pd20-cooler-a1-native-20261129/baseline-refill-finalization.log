@@ -1,6 +1,6 @@
-Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-p_iv8den
-Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-p_iv8den
-Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-p_iv8den
+Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-vv3_hs_t
+Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-vv3_hs_t
+Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-vv3_hs_t
 {
   "scope": "Owned serialized reload/refill finalization; two fresh pinned Docker CLI processes, no heuristic rerouting.",
   "input_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
@@ -41,8 +41,8 @@ Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-p_iv8den
       "json",
       "--severity-all",
       "-o",
-      "${REPO}/tmp/b20-finalize-p_iv8den/drc-1.json",
-      "${REPO}/tmp/b20-finalize-p_iv8den/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-vv3_hs_t/drc-1.json",
+      "${REPO}/tmp/b20-finalize-vv3_hs_t/board-b20-draft.kicad_pcb"
     ],
     [
       "docker",
@@ -73,11 +73,11 @@ Isolated finalization diagnostics: ${REPO}/tmp/b20-finalize-p_iv8den
       "json",
       "--severity-all",
       "-o",
-      "${REPO}/tmp/b20-finalize-p_iv8den/drc-2.json",
-      "${REPO}/tmp/b20-finalize-p_iv8den/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-vv3_hs_t/drc-2.json",
+      "${REPO}/tmp/b20-finalize-vv3_hs_t/board-b20-draft.kicad_pcb"
     ]
   ],
-  "diagnostics": "tmp/b20-finalize-p_iv8den",
+  "diagnostics": "tmp/b20-finalize-vv3_hs_t",
   "source_hashes": {
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify_staged_geometry.py": "b31e443d2c91171010018d389fbe6a652090eeaff73ff9b9122a2351bc936631",

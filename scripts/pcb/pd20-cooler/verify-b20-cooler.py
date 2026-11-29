@@ -70,9 +70,29 @@ def add_track(board, a, b, layer):
     board.Add(track)
 
 
+def add_filled_zone(board, center, layer):
+    """A non-rule-area GND pour whose saved fill lies inside an exclusion (as if refilled around the rule area)."""
+    x, y = center
+    square = [(x - .8, y - .8), (x + .8, y - .8), (x + .8, y + .8), (x - .8, y + .8)]
+    zone = p.ZONE(board)
+    zone.SetLayer(layer)
+    zone.SetNet(board.FindNet('GND'))
+    zone.Outline().NewOutline()
+    fill = p.SHAPE_POLY_SET()
+    fill.NewOutline()
+    for px, py in square:
+        zone.Outline().Append(p.FromMM(px), p.FromMM(py))
+        fill.Append(p.FromMM(px), p.FromMM(py))
+    zone.SetFilledPolysList(layer, fill)
+    zone.SetIsFilled(True)
+    board.Add(zone)
+
+
 def self_test(path):
     """Each mutation is checked by its intended guard and must fail with the expected reason."""
     h5 = dict(cooler.MOUNTS)['H5']
+    h6 = dict(cooler.MOUNTS)['H6']
+    h7 = dict(cooler.MOUNTS)['H7']
     removed = cooler.REMOVED_VIAS['vias'][0]['at']
     cases = [
         ('rule area H4 missing In1.Cu', lambda b: mutate_layer(b, 'H4', p.In1_Cu),
@@ -81,8 +101,10 @@ def self_test(path):
          lambda b: cooler.verify_rule_areas(b, p), "PD20_COOLER_H6: copper exclusion missing on ['In2.Cu']"),
         ('via inside H5 exclusion', lambda b: add_via(b, (h5[0] + 2.0, h5[1] - 1.0)),
          lambda b: cooler.verify_copper_exclusion(b, p), 'H5: copper inside the'),
-        ('In2.Cu track inside H7 exclusion', lambda b: add_track(b, (2.0, -6.0), (6.0, -6.0), p.In2_Cu),
+        ('In2.Cu track inside H7 exclusion', lambda b: add_track(b, (h7[0] - 2.0, h7[1]), (h7[0] + 2.0, h7[1]), p.In2_Cu),
          lambda b: cooler.verify_copper_exclusion(b, p), "H7: copper inside the"),
+        ('filled In1.Cu pour inside H6 exclusion', lambda b: add_filled_zone(b, (h6[0] - 2.0, h6[1]), p.In1_Cu),
+         lambda b: cooler.verify_copper_exclusion(b, p), 'filled zone GND on In1.Cu'),
         ('removed GND via restored (removed-via guard alone)', lambda b: add_via(b, removed),
          lambda b: cooler.verify_removed_vias(b, p), f'Removed GND via at {removed} is still present'),
     ]

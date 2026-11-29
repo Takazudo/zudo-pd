@@ -28,7 +28,7 @@
   "decision": {
     "retention": "Four corner mounts shared with the PD20 corner supports at the existing B20 holes H4-H7. No new B20 hole is added.",
     "reason": "A survey of the saved B20 (manufacturing/pd20-cooler/mount-site-survey.json) maps every candidate hole centre at least 4 mm inside the outline where a through-board fastener's front hardware (minimum \u00d84.0 mm envelope) clears every F.CrtYd and the Board P r3 C3 keepout, then checks copper inside the \u00d87 mm exclusion on all four layers. The only sites that need no more than GND stitching-via removal lie within 15 mm of a corner support (upper strip and upper-left corner). Every interior front-clear site has component pads or signal/power copper (VIN, J5, protection, discharge and sensing nets) inside the exclusion, so dedicated mounts near the inverter or U1/D1 would need a reroute or placement change outside this bounded PCB edit, and edge-only dedicated mounts could not hold the plate over the inverter.",
-    "support_consequence": "The cooler requires screw-retained 18 mm corner supports with an M3 receiving bore at H4-H7. The printed 18 mm adhesive leg design (3dp-files/adhesive-leg, unchanged) is the reference support. HC-11 snap supports cannot carry the plate and already conflict with a flat floor in the front-down stack; they are not compatible with this cooler.",
+    "support_consequence": "The cooler requires screw-retained 18 mm corner supports with a 7.0 mm blind M3 bore at H4-H7: the PD20 corner support in 3dp-files/pd20-corner-support (the PD15 adhesive-leg body and exact untapped aperture, deeper bore; the PD15 leg is unchanged). HC-11 snap supports cannot carry the plate and already conflict with a flat floor in the front-down stack; they are not compatible with this cooler.",
     "alternatives_rejected": [
       "PD15-style four dedicated interior mounts: no interior front-clear site is free of pads and signal/power copper (survey).",
       "Dedicated mounts in the upper strip only: one-edge clamp, no stop or retention near the inverter patch.",
@@ -387,7 +387,7 @@
       "creep_allowance": 0.05
     },
     "support": {
-      "design": "3dp-files/adhesive-leg geometry with a PD20-specific 7.0 mm blind M3 bore (same aperture profile); the PD15 leg's 4.5 mm bore is too shallow for the plate stack",
+      "design": "3dp-files/pd20-corner-support (PD20 corner support: the adhesive-leg body and exact 27-vertex untapped M3 aperture, 7.0 mm blind bore)",
       "seat_height": 18.0,
       "blind_bore_depth": 7.0,
       "nominal_insertion": 3.7,
@@ -395,7 +395,13 @@
       "status": "PD20 support variant is a project design; printed bore depth, thread retention, M3 passage through the \u00d83.0 mm PCB hole and support fit are physically unmeasured.",
       "bore_depth_tolerance": 0.2,
       "minimum_tip_margin": 0.3,
-      "minimum_engagement": 3.0
+      "minimum_engagement": 3.0,
+      "source": {
+        "spec": "3dp-files/pd20-corner-support/spec.json",
+        "spec_sha256": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+        "stl": "3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.stl",
+        "stl_sha256": "fa6f875cc43e68e67e0329318519694762bbbb04b8e8fe519d359da99630a934"
+      }
     },
     "torque_status": "No torque value is specified. Tighten until the washer seats on the plate and the stop is clamped; the stops and measured gaps control pad compression, not torque.",
     "maximum_total_closing_force_N": 8,
@@ -503,7 +509,13 @@
         110.0,
         81.0
       ],
-      "change": "The GND_F pour sliver between the H6 exclusion and the right board edge (about x 105.4-109.7, y 74.5-80) loses its connection and is removed as an island (about 16.7 mm2 of F.Cu GND). Its far vertices lie 7.2-7.4 mm from H6, beyond the 6.5 mm fill reach. Native DRC reports 0 unconnected items; the In1.Cu and B.Cu GND planes still cover the corner."
+      "change": "The GND_F pour sliver between the H6 exclusion and the right board edge (about x 105.4-109.7, y 74.5-80) loses its connection and is removed as an island (about 16.7 mm2 of F.Cu GND). Its far vertices lie 7.2-7.4 mm from H6, beyond the 6.5 mm fill reach. Native DRC reports 0 unconnected items; the In1.Cu and B.Cu GND planes still cover the corner.",
+      "expected": {
+        "kind": "island removal only",
+        "max_lost_off_boundary_vertices": 260,
+        "gained_copper_vertices_allowed": 0,
+        "basis": "Measured on the adopted refill: 224 removed off-boundary vertices and 7 new boundary vertices, all inside the former fill (the pour edge moved inward)."
+      }
     }
   ],
   "fabrication_review_blockers": [

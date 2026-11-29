@@ -123,7 +123,9 @@ class PreviewGeometryTests(unittest.TestCase):
         self.assertEqual(set(self.data['accessories']), {'pd15', 'pd20'})
         cooler = self.data['accessories']['pd20']
         self.assertEqual((cooler['product'], cooler['revision']), ('PD20', 'PD20-Cooler-A1'))
-        for relative in (extract.PD20_COOLER, extract.PD20_PLATE_STL):
+        self.assertEqual(cooler['legs']['source'], extract.PD20_SUPPORT_SPEC)
+        self.assertEqual(cooler['legs']['boreDepth'], 7.0)
+        for relative in (extract.PD20_COOLER, extract.PD20_PLATE_STL, extract.PD20_SUPPORT_SPEC):
             digest = hashlib.sha256((extract.ROOT / relative).read_bytes()).hexdigest()
             self.assertEqual(self.data['inputs'].get(relative), digest, relative)
         self.assertEqual(cooler['plate']['sha256'], self.data['inputs'][extract.PD20_PLATE_STL])
@@ -268,7 +270,8 @@ class PreviewGeometryTests(unittest.TestCase):
         pd15_cooler = {extract.COOLER, extract.PLATE_STL}
         pd20_cooler = {extract.PD20_COOLER, extract.PD20_PLATE_STL}
         self.assertTrue(pd15_cooler | {extract.LEG_SPEC} <= set(lists['pd15']))
-        self.assertTrue(pd20_cooler | {extract.LEG_SPEC} <= set(lists['pd20']))
+        self.assertTrue(pd20_cooler | {extract.PD20_SUPPORT_SPEC} <= set(lists['pd20']))
+        self.assertNotIn(extract.LEG_SPEC, lists['pd20'])
         self.assertFalse(pd15_cooler & set(lists['pd20']))
         self.assertFalse(pd20_cooler & set(lists['pd15']))
         self.assertIn(extract.RECEIPTS['pd20'], lists['pd20'])

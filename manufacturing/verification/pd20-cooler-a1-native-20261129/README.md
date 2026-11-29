@@ -12,7 +12,7 @@ retention and temperature are NOT RUN. Nothing was uploaded, quoted, ordered, fa
 | Pre-cooler B20 (main `85684a4c`, from #338 merge `102d0b5`) | `239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a` |
 | Final B20 | `03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5` |
 | Board P r3 (unchanged) | `3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f` |
-| Contract | `5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b` |
+| Contract | `ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481` |
 
 Receipts record repository-relative paths; the driver replaces the checkout root with `${REPO}`.
 
@@ -28,14 +28,14 @@ on WSL2 through `scripts/pcb/pd15-cooler/kicad-native.sh` (holds `/tmp/kicad-nat
 | `finalize_refill.py`: two fresh-process refills | Byte-identical; non-fill geometry and native item identities unchanged |
 | B20 DRC with refill and schematic parity (both passes) | **0 errors, 0 unconnected, 0 parity**; only the four reviewed J6/J7/J10/J11 `lib_footprint_mismatch` warnings |
 | Pre-cooler B20 through the same finalizer | Fixed point; same four warnings |
-| Semantic change boundary | PASS (zone polygons match the contract 128-gon, inscribed radius ≥ 3.5 mm, all five keepout flags checked): only four all-layer `PD20_COOLER_*` rule areas added and five GND vias removed (845 → 840); footprints, tracks, nets, outline, setup, stackup unchanged; fill changes local except the reviewed H6 GND_F island |
-| Native cooler verifier | PASS; five mutations each rejected by its intended guard with the expected reason (H4 missing In1.Cu, H6 missing In2.Cu, via in H5, In2.Cu track in H7, removed via restored checked by the removed-via guard alone) |
+| Semantic change boundary | PASS (reviewed H6 GND_F island removal bounded: 224 removed vertices ≤ 260, no gained copper; zone polygons match the contract 128-gon, inscribed radius ≥ 3.5 mm, all five keepout flags checked): only four all-layer `PD20_COOLER_*` rule areas added and five GND vias removed (845 → 840); footprints, tracks, nets, outline, setup, stackup unchanged; fill changes local except the reviewed H6 GND_F island |
+| Native cooler verifier | PASS; five mutations each rejected by its intended guard with the expected reason (H4 missing In1.Cu, H6 missing In2.Cu, via in H5, In2.Cu track in H7, filled In1.Cu pour inside H6 (`filled zone` reason), removed via restored checked by the removed-via guard alone) |
 | Omitted-In2.Cu candidate | Rejected by the native verifier for `copper exclusion missing on ['In2.Cu']` and by the boundary comparator on its zone check only, as required |
 | B20 mechanics (`verify-mechanics.py`) | PASS |
 | Board P r3 DRC (unchanged, separate) | 0 errors, 95 warnings, 0 unconnected, 3 parity (the documented MH1–MH3 baseline); not part of the B20 zero-parity claim |
 | STEP datums (`verify-step-datums.py`) | PASS, 48 pairs (run before assembly export) |
 | Pair assembly preview (`assembly-preview.py --board-p board-p`, wrapper executables) | PASS, `boards/board-b20-draft/assembly-preview/verification.json` |
-| Complete cooler assembly (`check-cooler-assembly.py`) | PASS: no unintended intersections among cooler, supports, 294 B20 and 44 Board P r3 parts and both substrates; required nominal clearance 1.10 mm (0.75 mm measured criterion plus thinnest-stop, stop tolerance/creep and plate-flatness allowances); nearest leaded tail (J11.1, +0.5 mm fillet) 1.60 mm from the plate; nearest uncovered thermal-hole solder envelope (U2.9) 1.73 mm (U2 sits under relief R6); nearest H1–H3 head envelope 2.00 mm; no driver column obstructed; support poles 0.275 mm (H5/Q52), 1.25 mm (H6/R68), 5.19 mm (H7), 6.45 mm (H4) from the nearest component; screw worst-case tip margin 2.25 mm and engagement 3.08 mm; 12 input-validator negative controls each rejected for its expected reason |
+| Complete cooler assembly (`check-cooler-assembly.py`) | PASS: no unintended intersections among cooler, supports, 294 B20 and 44 Board P r3 parts and both substrates; required nominal clearance 1.10 mm (0.75 mm measured criterion plus thinnest-stop, stop tolerance/creep and plate-flatness allowances); nearest leaded tail (J11.1, +0.5 mm fillet) 1.60 mm from the plate; nearest uncovered thermal-hole solder envelope (U2.9) 1.73 mm (U2 sits under relief R6); nearest H1–H3 head envelope 2.00 mm; no driver column obstructed; support poles 0.275 mm (H5/Q52), 1.25 mm (H6/R68), 5.19 mm (H7), 6.45 mm (H4) from the nearest component; PD20 corner support (7.0 mm aperture bore modelled) with no shank reaching the bore floor; screw worst-case tip margin 2.25 mm and engagement 3.08 mm; 13 input-validator negative controls each rejected for its expected reason |
 
 ## Files
 

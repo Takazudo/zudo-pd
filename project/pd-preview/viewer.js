@@ -476,7 +476,7 @@ function makePd20Cooler() {
     addAccessory('cornerScrewShaft', mount.ref, `${mount.ref} · M3 support screw shank · ${hw.screw.length} mm`,
       lathe([[0, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[0]], [hw.screw.shankDiameter / 2, z.screw_shaft[1]], [0, z.screw_shaft[1]]], 24), accessoryMaterials.steel, at);
   }
-  makeLegs(z, 'printed corner support');
+  makeLegs(z, `PD20 corner support (${COOLER.legs.boreDepth} mm blind M3 bore)`);
   for (const mount of COOLER.mounts) makeLabel(mount.ref, mount.ref, 'mount', mount);
   for (const pad of COOLER.pads) makeLabel(`${pad.id} · ${pad.device}`, pad.id, 'pad', { x: pad.center[0], y: pad.center[1] });
 }
@@ -611,8 +611,8 @@ function populatePd20CoolerControls() {
     ['screw', 'M3 support screws (metal)', count, `${hw.screw.part} · head Ø${hw.screw.headDiameter} × ${hw.screw.headHeight}, shank Ø${hw.screw.shankDiameter} × ${hw.screw.length}`],
     ['washer', 'M3 washers (metal)', count, `Ø${hw.washer.od} / Ø${hw.washer.bore} × ${hw.washer.thickness} on the plate`],
     ['stop', `Compression stops ${hw.stop.part}`, count, `PEEK Ø${hw.stop.od} / Ø${hw.stop.bore} × ${hw.stop.height} on the B20 rear`],
-    ['leg', `Printed corner supports ${refs}`, COOLER.legs.positions.length,
-      `${COOLER.legs.base[0]} × ${COOLER.legs.base[1]} × ${COOLER.legs.base[2]} base, Ø${COOLER.legs.poleDiameter} pole, ${COOLER.legs.seatHeight} mm seat`],
+    ['leg', `PD20 corner supports ${refs}`, COOLER.legs.positions.length,
+      `${COOLER.legs.base[0]} × ${COOLER.legs.base[1]} × ${COOLER.legs.base[2]} base, Ø${COOLER.legs.poleDiameter} pole, ${COOLER.legs.seatHeight} mm seat, ${COOLER.legs.boreDepth} mm blind M3 bore`],
   ];
   for (const [kind, title, quantity, detail] of rows) {
     const item = document.createElement('li'); item.dataset.accessory = kind; item.dataset.count = String(quantity);

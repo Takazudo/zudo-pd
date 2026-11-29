@@ -10,7 +10,7 @@
     "path": "tmp/pd20-native3/candidate.kicad_pcb",
     "sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5"
   },
-  "contract_sha256": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b",
+  "contract_sha256": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
   "footprints": {
     "baseline": 308,
     "candidate": 308,
@@ -178,16 +178,19 @@
         "mount": "H6",
         "zone": "GND_F",
         "layer": "F.Cu",
-        "bounds": [
-          105.0,
-          74.0,
-          110.0,
-          81.0
-        ],
-        "change": "The GND_F pour sliver between the H6 exclusion and the right board edge (about x 105.4-109.7, y 74.5-80) loses its connection and is removed as an island (about 16.7 mm2 of F.Cu GND). Its far vertices lie 7.2-7.4 mm from H6, beyond the 6.5 mm fill reach. Native DRC reports 0 unconnected items; the In1.Cu and B.Cu GND planes still cover the corner."
+        "lost_off_boundary_vertices": 224,
+        "new_boundary_vertices_inside_former_fill": 7,
+        "gained_copper_vertices": 0,
+        "expected": {
+          "kind": "island removal only",
+          "max_lost_off_boundary_vertices": 260,
+          "gained_copper_vertices_allowed": 0,
+          "basis": "Measured on the adopted refill: 224 removed off-boundary vertices and 7 new boundary vertices, all inside the former fill (the pour edge moved inward)."
+        },
+        "within_bound": true
       }
     ],
-    "reviewed_fill_change_vertices": {
+    "reviewed_fill_change_vertices_beyond_reach": {
       "H6/GND_F": 14
     },
     "outside_reach_and_off_boundary": [],
@@ -201,7 +204,8 @@
     "zone_definitions_retained_and_four_all_layer_rule_areas_added": true,
     "graphics_text_outline_unchanged": true,
     "setup_stackup_layers_unchanged": true,
-    "fill_changes_local_to_mounts": true
+    "fill_changes_local_to_mounts": true,
+    "reviewed_fill_changes_within_bound": true
   },
   "status": "PASS"
 }

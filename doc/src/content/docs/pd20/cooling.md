@@ -26,9 +26,9 @@ physical or thermal qualification. The PD20 load cases (continuous +12 / −12 /
 | PCB change | Four `PD20_COOLER_H4…H7` Ø7 mm rule areas on **F.Cu, In1.Cu, In2.Cu and B.Cu**; five GND stitching vias inside the H5/H6 exclusions removed. Nothing else changes |
 | Plate | 6061-T6 sheet, 109.50 × 94.50 × 3 mm, electrically **floating**, black anodize with masked contacts |
 | Pads | Two 14 × 14 mm patches of Henkel/Bergquist GAP PAD TGP 3500ULM, fiberglass-reinforced, 1.524 mm free thickness |
-| Corner stack | ISO 7380-1 M3 × 10 A2 button head, ISO 7089 M3 A2 washer, custom PEEK stop PD20-CS-A1 (Ø6 / Ø3.3, selectable 1.02 / 1.08 / 1.14 / 1.20 mm, nominal 1.20), 18 mm printed corner support with a PD20-specific 7.0 mm blind M3 bore |
+| Corner stack | ISO 7380-1 M3 × 10 A2 button head, ISO 7089 M3 A2 washer, custom PEEK stop PD20-CS-A1 (Ø6 / Ø3.3, selectable 1.02 / 1.08 / 1.14 / 1.20 mm, nominal 1.20), 18 mm PD20 corner support (`3dp-files/pd20-corner-support/`, the adhesive-leg body and exact untapped aperture with a 7.0 mm blind M3 bore) |
 | Cooled devices | P1 on U1 (+12 V stage) and the D1 GND land; P3 on U3 and the M12_RAW inverter island under D3. U2 (+5 V, ≤ 0.32 W stage loss) has no pad |
-| Corner supports | Must be **screw-retained** with an M3 receiving bore (the existing [printed 18 mm leg](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/adhesive-leg) design). HC-11 snap supports cannot carry the plate |
+| Corner supports | Must be **screw-retained**: the [PD20 corner support](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/pd20-corner-support) (the [PD15 adhesive leg](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/adhesive-leg) body and exact untapped aperture, 7.0 mm blind M3 bore). HC-11 snap supports cannot carry the plate |
 
 The canonical machine-readable contract is
 [`boards/board-b20-draft/cooling/mechanical.json`](https://github.com/Takazudo/zudo-pd/blob/main/boards/board-b20-draft/cooling/mechanical.json).
@@ -182,7 +182,8 @@ Nominal screw insertion into the PD20 support is 3.70 mm with 3.30 mm to the bor
 floor. Worst case for bottoming (screw +0.29, thinnest 1.02 mm stop −0.02 −0.05 creep, PCB −10 %, plate and washer −tol, printed bore
 −0.20 mm) leaves **2.25 mm**, above the 0.3 mm minimum; worst-case thread engagement (screw −0.29,
 thickest 1.20 mm stop +0.02, PCB +10 %, plate and washer +tol) is **3.08 mm**, above 3.0 mm. The
-PD15 leg's 4.5 mm bore cannot meet both with the plate stack, so PD20 needs the 7.0 mm bore variant. Measure the printed parts.
+PD15 leg's 4.5 mm bore cannot meet both with the plate stack, so PD20 uses its own corner support
+(`3dp-files/pd20-corner-support/`: the same body and exact untapped aperture, 7.0 mm deep; generated STL/STEP with `--check`). Measure the printed parts.
 
 ## Plate
 
@@ -361,14 +362,14 @@ transient models.
 | `finalize_refill.py`: two fresh-process refills | Byte-identical; non-fill geometry and native item identities unchanged |
 | B20 DRC with refill and schematic parity (both passes) | **0 errors, 0 unconnected, 0 parity**; only the four reviewed J6/J7/J10/J11 `lib_footprint_mismatch` warnings |
 | Pre-cooler B20 through the same finalizer | Fixed point; same four warnings |
-| Semantic change boundary | PASS (zone polygons match the contract 128-gon, inscribed radius ≥ 3.5 mm, all five keepout flags checked): only four all-layer `PD20_COOLER_*` rule areas added and five GND vias removed (845 → 840); footprints, tracks, nets, outline, setup, stackup unchanged; fill changes local except the reviewed H6 GND_F island |
-| Native cooler verifier | PASS; five mutations each rejected by its intended guard with the expected reason (H4 missing In1.Cu, H6 missing In2.Cu, via in H5, In2.Cu track in H7, removed via restored checked by the removed-via guard alone) |
+| Semantic change boundary | PASS (reviewed H6 GND_F island removal bounded: 224 removed vertices ≤ 260, no gained copper; zone polygons match the contract 128-gon, inscribed radius ≥ 3.5 mm, all five keepout flags checked): only four all-layer `PD20_COOLER_*` rule areas added and five GND vias removed (845 → 840); footprints, tracks, nets, outline, setup, stackup unchanged; fill changes local except the reviewed H6 GND_F island |
+| Native cooler verifier | PASS; five mutations each rejected by its intended guard with the expected reason (H4 missing In1.Cu, H6 missing In2.Cu, via in H5, In2.Cu track in H7, filled In1.Cu pour inside H6 (`filled zone` reason), removed via restored checked by the removed-via guard alone) |
 | Omitted-In2.Cu candidate | Rejected by the native verifier for `copper exclusion missing on ['In2.Cu']` and by the boundary comparator on its zone check only, as required |
 | B20 mechanics (`verify-mechanics.py`) | PASS |
 | Board P r3 DRC (unchanged, separate) | 0 errors, 95 warnings, 0 unconnected, 3 parity (the documented MH1–MH3 baseline); not part of the B20 zero-parity claim |
 | STEP datums (`verify-step-datums.py`) | PASS, 48 pairs (run before assembly export) |
 | Pair assembly preview (`assembly-preview.py --board-p board-p`, wrapper executables) | PASS, `boards/board-b20-draft/assembly-preview/verification.json` |
-| Complete cooler assembly (`check-cooler-assembly.py`) | PASS: no unintended intersections among cooler, supports, 294 B20 and 44 Board P r3 parts and both substrates; required nominal clearance 1.10 mm (0.75 mm measured criterion plus thinnest-stop, stop tolerance/creep and plate-flatness allowances); nearest leaded tail (J11.1, +0.5 mm fillet) 1.60 mm from the plate; nearest uncovered thermal-hole solder envelope (U2.9) 1.73 mm (U2 sits under relief R6); nearest H1–H3 head envelope 2.00 mm; no driver column obstructed; support poles 0.275 mm (H5/Q52), 1.25 mm (H6/R68), 5.19 mm (H7), 6.45 mm (H4) from the nearest component; screw worst-case tip margin 2.25 mm and engagement 3.08 mm; 12 input-validator negative controls each rejected for its expected reason |
+| Complete cooler assembly (`check-cooler-assembly.py`) | PASS: no unintended intersections among cooler, supports, 294 B20 and 44 Board P r3 parts and both substrates; required nominal clearance 1.10 mm (0.75 mm measured criterion plus thinnest-stop, stop tolerance/creep and plate-flatness allowances); nearest leaded tail (J11.1, +0.5 mm fillet) 1.60 mm from the plate; nearest uncovered thermal-hole solder envelope (U2.9) 1.73 mm (U2 sits under relief R6); nearest H1–H3 head envelope 2.00 mm; no driver column obstructed; support poles 0.275 mm (H5/Q52), 1.25 mm (H6/R68), 5.19 mm (H7), 6.45 mm (H4) from the nearest component; PD20 corner support (7.0 mm aperture bore modelled) with no shank reaching the bore floor; screw worst-case tip margin 2.25 mm and engagement 3.08 mm; 13 input-validator negative controls (including the PD15 4.5 mm leg, rejected for bottoming) each rejected for its expected reason |
 | Plate geometry against the saved B20 | PASS, nominal 2D screen ([`geometric-screen.json`](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/pd20-cooler/geometric-screen.json)) |
 | CAD/drawing reproduction | `generate-cooler-cad.py --check` byte-identical |
 | Compression and thermal | Calculated sensitivities only |
@@ -409,7 +410,9 @@ Confirm each item on the exact final hashes before a fabrication review:
 12. The stop-set dependency: supply the full PD20-CS-A1 matched sets (1.02 / 1.08 / 1.14 / 1.20 mm); the gap window is
     accepted only by the measured W1/W3 gaps, and the OPEN decisions `PD20-COOLER-BOW` and `PD20-COOLER-GAP-SPREAD`
     must be resolved.
-13. The PD20 corner-support variant with a 7.0 mm blind M3 bore (the PD15 leg's 4.5 mm bore is too shallow).
+13. The PD20 corner support (`3dp-files/pd20-corner-support/`, 7.0 mm blind bore of the user-tested aperture; the PD15 leg's
+    4.5 mm bore is too shallow and is rejected by the assembly check). Print, M3 grip at 7.0 mm depth, retention and fit are
+    NOT RUN.
 
 A successful fabrication review does not establish temperature, insulation durability, pad compression or retention.
 

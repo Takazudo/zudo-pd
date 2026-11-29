@@ -44,6 +44,7 @@ LEG_SPEC = '3dp-files/adhesive-leg/spec.json'
 PLATE_STL = 'manufacturing/pd15-cooler/cad/PD15-plate-A1.stl'
 PD20_COOLER = 'boards/board-b20-draft/cooling/mechanical.json'
 PD20_PLATE_STL = 'manufacturing/pd20-cooler/cad/PD20-plate-A1.stl'
+PD20_SUPPORT_SPEC = '3dp-files/pd20-corner-support/spec.json'
 NUMBER = r'[-+]?(?:\d*\.\d+|\d+)(?:[Ee][+-]?\d+)?'
 
 
@@ -338,7 +339,9 @@ def pd20_cooler_accessories(read_input, b20):
     The corner screws are shared with the printed supports, so supports stand at the contract mounts.
     """
     cooler = json.loads(read_input(PD20_COOLER).read_text(encoding='utf-8'))
-    leg = json.loads(read_input(LEG_SPEC).read_text(encoding='utf-8'))
+    leg = json.loads(read_input(PD20_SUPPORT_SPEC).read_text(encoding='utf-8'))
+    if leg.get('product') != 'PD20':
+        raise ValueError('PD20 corner support spec is not the PD20 support')
     plate_bytes = read_input(PD20_PLATE_STL).read_bytes()
     pcb, plate, pad, mount, stack = cooler['pcb'], cooler['plate'], cooler['pad'], cooler['mount'], cooler['installed_stack_mm']
     if cooler['revision'] != 'PD20-Cooler-A1' or cooler['product'] != 'PD20':
@@ -402,13 +405,13 @@ def pd20_cooler_accessories(read_input, b20):
             'washer': {'part': mount['washer'], 'od': mount['washer_od'], 'bore': mount['washer_id'], 'thickness': mount['washer_thickness']},
             'stop': {'part': stop['part'], 'od': stop['od'], 'bore': stop['bore'], 'height': stop['height'], 'material': stop['material']},
         },
-        'legs': {'source': LEG_SPEC, 'sha256': sha256(ROOT / LEG_SPEC), 'name': leg['name'], 'seatHeight': leg['seat_height_mm'],
+        'legs': {'source': PD20_SUPPORT_SPEC, 'sha256': sha256(ROOT / PD20_SUPPORT_SPEC), 'boreDepth': leg['screw_bore']['total_blind_depth_mm'], 'name': leg['name'], 'seatHeight': leg['seat_height_mm'],
                  'base': [leg['base']['width_mm'], leg['base']['depth_mm'], leg['base']['thickness_mm']],
                  'baseCornerRadius': leg['base']['corner_radius_mm'], 'poleDiameter': leg['pole']['diameter_mm'],
                  'positions': [{'ref': m['ref'], 'x': m['xy'][0], 'y': m['xy'][1]} for m in sorted(cooler['mounts'], key=lambda m: m['ref'])]},
         'limits': ['Accessory geometry is nominal and simplified from the PD20 cooler contract; it is not a fit, insulation, retention or thermal proof.',
                    'Thermal pads are drawn at the corner stop gap; the calculated interior gap and PCB bow are not simulated.',
-                   'The corner supports are the printed 18 mm leg design placed at B20 H4-H7; their fit is unmeasured.'],
+                   'The corner supports are the PD20 printed support (7.0 mm blind M3 bore) at B20 H4-H7; print, grip and fit are unmeasured.'],
     }
 
 
@@ -515,7 +518,7 @@ def extract():
         if variant['id'] == 'pd15':
             paths.update({COOLER, LEG_SPEC, PLATE_STL})
         elif variant['id'] == 'pd20':
-            paths.update({PD20_COOLER, LEG_SPEC, PD20_PLATE_STL})
+            paths.update({PD20_COOLER, PD20_SUPPORT_SPEC, PD20_PLATE_STL})
         variant_inputs[variant['id']] = sorted(paths)
     if set().union(*map(set, variant_inputs.values())) != set(inputs):
         raise ValueError('Per-variant input lists do not cover exactly the extracted inputs')
