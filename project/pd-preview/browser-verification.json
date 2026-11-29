@@ -1,7 +1,7 @@
 {
   "checked_date": "2026-11-29",
-  "source_base": "f5c8b9bd457a9ba8ecc592a8394399a1806e1817",
-  "source_base_note": "Run on an uncommitted worktree based on source_base; the exact viewer and data are identified by the artifact and source-data hashes.",
+  "source_base": "9b4dc17efbabb6878101d28e9bea91a85866468d",
+  "source_base_note": "Run on the committed source_base.",
   "browser": "Google Chrome 146.0.7680.153 (/usr/bin/google-chrome, headless WebGL2)",
   "viewports": [
     {
@@ -30,7 +30,7 @@
     }
   ],
   "passed": true,
-  "check_count": 226,
+  "check_count": 232,
   "checks": [
     {
       "ok": true,
@@ -66,6 +66,31 @@
     {
       "ok": true,
       "message": "pd15: current product link identified"
+    },
+    {
+      "ok": true,
+      "message": "pd15: footer reads the board-b conversion board",
+      "detail": {
+        "conversionBoardId": "board-b",
+        "path": "boards/board-b/board-b.kicad_pcb"
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: visible footer shows 110 × 85 mm from the source outline bounds",
+      "detail": {
+        "shown": "110 × 85 mm",
+        "bounds": [
+          0,
+          0,
+          110,
+          85
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd15: footer keeps its conversion-board wording"
     },
     {
       "ok": true,
@@ -493,8 +518,8 @@
         },
         "moved": {
           "position": [
-            -47.65856955436687,
-            -182.44486711202583,
+            -47.65856955436682,
+            -182.4448671120258,
             110.94643805780913
           ],
           "target": [
@@ -505,9 +530,9 @@
         },
         "resized": {
           "position": [
-            -47.65889824925043,
-            -182.4451291296356,
-            110.94589452840347
+            -47.65889824925039,
+            -182.44512912963557,
+            110.94589452840358
           ],
           "target": [
             -13,
@@ -517,9 +542,9 @@
         },
         "restoredSize": {
           "position": [
-            -47.65894232460734,
-            -182.44516426428189,
-            110.94582164482257
+            -47.658942324607295,
+            -182.44516426428183,
+            110.94582164482266
           ],
           "target": [
             -13,
@@ -666,10 +691,10 @@
       "ok": true,
       "message": "pd15: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7592653585980527,
-        "right": 0.8015217551818331,
-        "bottom": -0.34880510416031446,
-        "top": 0.36120395903575214
+        "left": -0.7592653585980532,
+        "right": 0.8015217551818329,
+        "bottom": -0.3488051041603145,
+        "top": 0.3612039590357522
       }
     },
     {
@@ -2052,6 +2077,31 @@
     },
     {
       "ok": true,
+      "message": "pd20: footer reads the board-b20-draft conversion board",
+      "detail": {
+        "conversionBoardId": "board-b20-draft",
+        "path": "boards/board-b20-draft/board-b20-draft.kicad_pcb"
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: visible footer shows 110 × 95 mm from the source outline bounds",
+      "detail": {
+        "shown": "110 × 95 mm",
+        "bounds": [
+          0,
+          -10,
+          110,
+          85
+        ]
+      }
+    },
+    {
+      "ok": true,
+      "message": "pd20: footer keeps its conversion-board wording"
+    },
+    {
+      "ok": true,
       "message": "pd20: all 338 actual Three.js model bounds match native receipts within 0.012 mm",
       "detail": []
     },
@@ -2181,8 +2231,8 @@
         },
         "moved": {
           "position": [
-            -47.65856955436687,
-            -182.44486711202583,
+            -47.65856955436682,
+            -182.4448671120258,
             110.94643805780913
           ],
           "target": [
@@ -2193,9 +2243,9 @@
         },
         "resized": {
           "position": [
-            -47.65889824925043,
-            -182.4451291296356,
-            110.94589452840347
+            -47.65889824925039,
+            -182.44512912963557,
+            110.94589452840358
           ],
           "target": [
             -13,
@@ -2205,9 +2255,9 @@
         },
         "restoredSize": {
           "position": [
-            -47.65894232460734,
-            -182.44516426428189,
-            110.94582164482257
+            -47.658942324607295,
+            -182.44516426428183,
+            110.94582164482266
           ],
           "target": [
             -13,
@@ -2315,8 +2365,8 @@
       "ok": true,
       "message": "pd20: focused input component projects inside the viewport",
       "detail": {
-        "x": 720,
-        "y": 449.9999999999997
+        "x": 720.0000000000003,
+        "y": 449.9999999999996
       }
     },
     {
@@ -2372,10 +2422,10 @@
       "ok": true,
       "message": "pd20: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7649862793166793,
-        "right": 0.8221983204391567,
-        "bottom": -0.37888284345659357,
-        "top": 0.3837228296413331
+        "left": -0.7649862793189469,
+        "right": 0.8221983204405042,
+        "bottom": -0.3788828434560787,
+        "top": 0.3837228296401346
       }
     },
     {
@@ -2404,10 +2454,10 @@
       "ok": true,
       "message": "pd20: focused mobile L1 fits above the detail card",
       "detail": {
-        "left": -0.471159380685173,
-        "right": 0.46419697801708365,
-        "bottom": 0.1823625195565447,
-        "top": 0.6261721898214048
+        "left": -0.4711593806845271,
+        "right": 0.46419697801746096,
+        "bottom": 0.18236251955660138,
+        "top": 0.6261721898211606
       }
     },
     {
@@ -2415,10 +2465,10 @@
       "message": "pd20: model-less H1 focus keeps a finite, useful camera distance",
       "detail": {
         "bounds": {
-          "left": -0.48012650533578805,
-          "right": 0.4974789242187861,
-          "bottom": 0.16577906795067404,
-          "top": 0.6314798427047142
+          "left": -0.4801265053356641,
+          "right": 0.4974789242190669,
+          "bottom": 0.16577906795074002,
+          "top": 0.6314798427045698
         },
         "distance": 26.400000000000006
       }
@@ -3871,12 +3921,12 @@
       "note": "Recorded for the pre-fix #335 viewer; not re-run here."
     }
   },
-  "source_data_sha256": "4f1fe11c32f121ebd7ce3dd47e91f8dad6af99aaa983b131b9ef6d400f07eac2",
+  "source_data_sha256": "332f5b4e8d3c736cb8203b145f602fa4c4a2b729035c90d197fb72be8eaeacaf",
   "artifacts": {
-    "pd15-3d.html": "fe32a107fe3e3e70c8d71cb06bf7378c809686fc4af861b7305efa888197b518",
+    "pd15-3d.html": "6c15dd56adbceaf8875a24521b80fc2db1d466e7b3da7525c04c78a694729632",
     "pd15-assembled.png": "c32890b2ec7d2379f89f16422f58362f67a7d0d0c3adee2e896be8e40bf465c9",
     "pd15-exploded.png": "ae69becad8b5d46b803882dfc6975a04c61b4810b1a712b8aae24b6167fdae47",
-    "pd20-3d.html": "7619440c548d459b1f5979d77abb6551e4f34d01acbc255bfabfb6219049b9c0",
+    "pd20-3d.html": "a84372ceee8096835ae41c6a3fb810dad0fe0326e805f1fd0404d307d7f58c8c",
     "pd20-assembled.png": "0df41f68d3921555b0983a4d3f85d698360ccbf8f9240452b7a36f20ed0ec6bb",
     "pd20-exploded.png": "2cb3604fe97dc1e3636d811304c4b1973876a1e05f17730430323e83bff372d4"
   },
