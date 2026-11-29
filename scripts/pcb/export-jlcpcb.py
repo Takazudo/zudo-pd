@@ -548,9 +548,6 @@ def main():
     run([sys.executable, ROOT / '.claude/skills/circuit-spec-integration/scripts/check_forward_tests.py', '--strict'], output / 'preflight.log')
     inventory = json.loads((ROOT / '.claude/skills/component-spec-audit/references/inventory.json').read_text())
     results = [export_board(name, output, args.kicad_cli, inventory, args.kicad_python, board_p, board_b) for name in args.boards]
-    for result in results:
-        for path, expected in result['source_hashes'].items():
-            require(digest(ROOT / path) == expected, f'Source changed during export: {path}')
     manifest = {'purpose': 'Development review files, not an order: fabrication and assembly review; electrical validation is separate',
                 'kicad_version': subprocess.check_output([args.kicad_cli, '--version'], text=True).strip(),
                 'git_base': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -567,6 +564,14 @@ def main():
         (shutil.copytree if origin.is_dir() else shutil.copyfile)(origin, destination)
     if board_b == 'board-b20-draft':
         (output/'mechanical/README.md').write_text(PD20_MECHANICAL_README)
+        for target, source in mechanical_packet((board_p, board_b)).items():
+            if target.startswith('selected-support/'):
+                require(all(digest(output/'mechanical'/target) == r['source_hashes'][source] for r in results),
+                        f'Packaged copy differs from its source lock: {source}')
+    # after every copy, so a source edited while the package was being assembled is refused
+    for result in results:
+        for path, expected in result['source_hashes'].items():
+            require(digest(ROOT / path) == expected, f'Source changed during export: {path}')
     manifest['artifact_hashes'] = {str(path.relative_to(output)): digest(path) for path in sorted(output.rglob('*')) if path.is_file() and path.suffix not in ('.lck', '.kicad_prl')}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     files = [path for path in sorted(output.rglob('*')) if path.is_file() and path.suffix not in ('.lck', '.kicad_prl')]
