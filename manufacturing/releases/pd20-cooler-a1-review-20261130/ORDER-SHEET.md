@@ -17,6 +17,11 @@ Export source commit `a3bc8dc4fc191fef1be17b2d019fabc4900efaf6` (`manifest.json`
 `../pd20-sourcing-review-20261122/` and `../pd20-prototype-review/` describe the superseded two-sided B20 and stay
 unchanged as history. Evidence: [package evidence](../../verification/pd20-cooler-a1-review-20261130/README.md).
 
+Native results are per board. Board P r3: DRC 0 errors and 0 unconnected, with 3 schematic-parity items, the
+documented MH1–MH3 `extra_footprint` mounting holes, and 95 dispositioned warnings. B20: DRC 0 errors, 0 unconnected
+and 0 parity items, with the 4 reviewed J6 / J7 / J10 / J11 `lib_footprint_mismatch` warnings. B20's clean parity does
+not cover Board P.
+
 ## Files to upload
 
 Upload one board at a time. Each board is a separate JLC PCB + PCBA order line. Upload exactly these six files:
