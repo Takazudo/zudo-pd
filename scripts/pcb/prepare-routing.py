@@ -64,6 +64,12 @@ _configure_spec=importlib.util.spec_from_file_location('configure_board_b', Path
 _configure=importlib.util.module_from_spec(_configure_spec);_configure_spec.loader.exec_module(_configure)
 _policy_errors=_configure.policy_errors(project)
 require(not _policy_errors, 'board-b.kicad_pro differs from the generated netclass policy; run configure-board-b.py after the last native save: '+'; '.join(_policy_errors))
+# pcbnew loads the project beside the board, not the repository copy. A fresh
+# placement's SaveBoard writes a default sibling; replace it with the reviewed one.
+sibling=args.board.with_suffix('.kicad_pro')
+require(sibling.is_file(), f'{sibling}: missing; copy boards/board-b/board-b.kicad_pro beside the placement')
+_sibling_errors=_configure.policy_errors(json.loads(sibling.read_text()))
+require(not _sibling_errors, f'{sibling} differs from the generated netclass policy; copy boards/board-b/board-b.kicad_pro beside the placement: '+'; '.join(_sibling_errors[:5]))
 config=project['net_settings']
 required_widths = {'Default': .25, 'Power': 1.0, 'PD feed': 1.5}
 class_names = [c['name'] for c in config['classes']]
@@ -76,6 +82,13 @@ for cls in config['classes']:
     require(math.isfinite(cls['clearance']) and cls['clearance'] >= .25,
             f'{cls["name"]}: routing clearance below 0.25 mm')
 b=p.LoadBoard(str(args.board))
+# Native resolution must apply the reviewed policy to every spec net (#341).
+_native_settings=b.GetDesignSettings().m_NetSettings
+_expected_classes={pcb_net_name(n):'Default' for n in spec.NETS}
+_expected_classes.update(_configure.expected_assignments())
+_native_mismatch={n:_native_settings.GetEffectiveNetClass(n).GetName() for n in _expected_classes}
+_native_mismatch={n:c for n,c in _native_mismatch.items() if c!=_expected_classes[n]}
+require(not _native_mismatch, f'KiCad effective netclasses differ from the generated policy: {_native_mismatch}')
 cooler.require_unflooded_placement(b,p)
 require(p.ExportSpecctraDSN(b,str(args.dsn)), 'Native DSN export failed')
 text=args.dsn.read_text()

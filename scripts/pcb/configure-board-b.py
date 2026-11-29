@@ -129,7 +129,9 @@ def main():
               f'({len(expected_assignments())} explicit assignments over {len(spec.NETS)} nets)')
         return
     args.project.write_text(json.dumps(apply_policy(data), indent=2) + '\n')
-    assert not policy_errors(json.loads(args.project.read_text()))
+    errors = policy_errors(json.loads(args.project.read_text()))
+    if errors:
+        raise SystemExit('FAIL: rewritten project still differs from the policy: ' + '; '.join(errors))
     print('Board B: Default0.25mm, Power1.0mm, PDfeed1.5mm; explicit power-net assignments')
 
 

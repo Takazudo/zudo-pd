@@ -37,15 +37,25 @@ after native project changes to restore the reviewed routing/manufacturing rules
 
 Ordering matters: a KiCad 10.0.6 `SaveBoard` of `board-b.kicad_pcb` rewrites the sibling
 `board-b.kicad_pro` and collapses the three `{slash}DC-DC Conversion{slash}…PRE`
-patterns into one invalid `slash` entry (#341). Run `configure-board-b.py` **after**
-the last native save, never before it. `configure-board-b.py --check` (in the
-project Python gates) and `prepare-routing.py` reject any drift from the complete
-generated policy: 14 exact assignments over the 31 spec nets, Default 0.25 mm,
-Power 1.0 mm, PD feed 1.5 mm.
+patterns into one invalid `slash` entry (#341). Every in-place native save of
+`boards/board-b/` therefore needs `configure-board-b.py` rerun **after** it, never before.
+The `{slash}` form is the only one tried that KiCad resolves: with it all 31 spec nets
+take their policy class natively, while `/` or `\/` patterns survive a save but leave
+the three rails Default. `configure-board-b.py --check` (in the project Python gates)
+and `prepare-routing.py` reject any drift from the complete generated policy: 14 exact
+assignments over the 31 spec nets, Default 0.25 mm, Power 1.0 mm, PD feed 1.5 mm.
 
-For a fresh route, `place-board-b.py` generates current placement,
-`prepare-routing.py` applies explicit net classes, and `finish-board-b.py`
-imports the new session and adds pours. Do not apply a prior session's special
+The `assembly-preview*/preview.kicad_pro` copies and the frozen
+`corner-support-review` package still carry `slash`. That predates #341 and their
+receipts bind those bytes, so they are deliberately not regenerated.
+
+For a fresh route: run `place-board-b.py` to a new path; copy the checked
+`board-b.kicad_pro` over the default project it writes beside the placement; run
+`prepare-routing.py`, which refuses a drifted repository or sibling project, asserts
+KiCad's effective class for every spec net and writes the policy's width/clearance
+classes into the DSN; then `finish-board-b.py` imports the new session and adds pours.
+If the result is saved into `boards/board-b/`, rerun `configure-board-b.py` and
+`configure-board-b.py --check` last. Do not apply a prior session's special
 completion paths. Every new route requires native and geometry checks.
 
 Only the latest PCB and its current workflow are maintained. The PCB is implemented and native layout
