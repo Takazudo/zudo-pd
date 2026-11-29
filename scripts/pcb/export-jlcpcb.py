@@ -56,7 +56,8 @@ PD20_SELECTED_SUPPORT = (
     'manufacturing/pd20-cooler/cad/PD20-CS-A1.step', 'manufacturing/pd20-cooler/cad/PD20-CS-A1.stl',
     'manufacturing/verification/pd20-cooler-a1-native-20261129/README.md',
     'manufacturing/verification/pd20-cooler-a1-native-20261129/summary.json',
-    'manufacturing/verification/pd20-cooler-a1-native-20261129/cooler-assembly-check.json',
+    # complete cooler assembly screen re-run on the regenerated pair preview this package locks
+    'manufacturing/verification/pd20-cooler-a1-review-20261130/cooler-assembly-check.json',
     '3dp-files/pd20-corner-support/README.md', '3dp-files/pd20-corner-support/spec.json',
     '3dp-files/pd20-corner-support/generated/manifest.json', '3dp-files/pd20-corner-support/generated/mesh-check.json',
     '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.step',
