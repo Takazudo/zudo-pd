@@ -1,7 +1,7 @@
 {
   "scope": "Owned serialized reload/refill finalization; two fresh pinned Docker CLI processes, no heuristic rerouting.",
-  "input_sha256": "ea026ecd2f93d649e0ff1b3a92aae1ce2469a1504387af89150e759400f68a75",
-  "pcb_sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3",
+  "input_sha256": "fb6b3a0d78a8cd29db45fa10b581e13156a481c49b97e89a0cf1a1434821b12a",
+  "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
   "project_sha256": "7457763da2c2e125bca274d22133e2b0ba30f06864d020d50c2a2d9d662eedab",
   "byte_identical_second_refill": true,
   "nonfill_geometry_unchanged": true,
@@ -38,8 +38,8 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-si0sprnc/drc-1.json",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-si0sprnc/board-b20-draft.kicad_pcb"
+      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-os68ogvm/drc-1.json",
+      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-os68ogvm/board-b20-draft.kicad_pcb"
     ],
     [
       "docker",
@@ -70,11 +70,11 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-si0sprnc/drc-2.json",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-si0sprnc/board-b20-draft.kicad_pcb"
+      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-os68ogvm/drc-2.json",
+      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-os68ogvm/board-b20-draft.kicad_pcb"
     ]
   ],
-  "diagnostics": "tmp/b20-finalize-si0sprnc",
+  "diagnostics": "tmp/b20-finalize-os68ogvm",
   "source_hashes": {
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify_staged_geometry.py": "b31e443d2c91171010018d389fbe6a652090eeaff73ff9b9122a2351bc936631",

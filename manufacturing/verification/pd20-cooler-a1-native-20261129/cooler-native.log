@@ -1,0 +1,102 @@
+08:11:16: Debug: Adding duplicate image handler for 'PNG file'
+08:11:16: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:16: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:16: Debug: Adding duplicate image handler for 'GIF file'
+08:11:16: Debug: Adding duplicate image handler for 'PNM file'
+08:11:16: Debug: Adding duplicate image handler for 'PCX file'
+08:11:16: Debug: Adding duplicate image handler for 'IFF file'
+08:11:16: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:16: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:16: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:16: Debug: Adding duplicate image handler for 'TGA file'
+08:11:16: Debug: Adding duplicate image handler for 'XPM file'
+08:11:17: Debug: Adding duplicate image handler for 'PNG file'
+08:11:17: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:17: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:17: Debug: Adding duplicate image handler for 'GIF file'
+08:11:17: Debug: Adding duplicate image handler for 'PNM file'
+08:11:17: Debug: Adding duplicate image handler for 'PCX file'
+08:11:17: Debug: Adding duplicate image handler for 'IFF file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'TGA file'
+08:11:17: Debug: Adding duplicate image handler for 'XPM file'
+08:11:17: Debug: Adding duplicate image handler for 'PNG file'
+08:11:17: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:17: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:17: Debug: Adding duplicate image handler for 'GIF file'
+08:11:17: Debug: Adding duplicate image handler for 'PNM file'
+08:11:17: Debug: Adding duplicate image handler for 'PCX file'
+08:11:17: Debug: Adding duplicate image handler for 'IFF file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'TGA file'
+08:11:17: Debug: Adding duplicate image handler for 'XPM file'
+08:11:17: Debug: Adding duplicate image handler for 'PNG file'
+08:11:17: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:17: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:17: Debug: Adding duplicate image handler for 'GIF file'
+08:11:17: Debug: Adding duplicate image handler for 'PNM file'
+08:11:17: Debug: Adding duplicate image handler for 'PCX file'
+08:11:17: Debug: Adding duplicate image handler for 'IFF file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'TGA file'
+08:11:17: Debug: Adding duplicate image handler for 'XPM file'
+08:11:17: Debug: Adding duplicate image handler for 'PNG file'
+08:11:17: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:17: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:17: Debug: Adding duplicate image handler for 'GIF file'
+08:11:17: Debug: Adding duplicate image handler for 'PNM file'
+08:11:17: Debug: Adding duplicate image handler for 'PCX file'
+08:11:17: Debug: Adding duplicate image handler for 'IFF file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:17: Debug: Adding duplicate image handler for 'TGA file'
+08:11:17: Debug: Adding duplicate image handler for 'XPM file'
+08:11:18: Debug: Adding duplicate image handler for 'PNG file'
+08:11:18: Debug: Adding duplicate image handler for 'JPEG file'
+08:11:18: Debug: Adding duplicate image handler for 'TIFF file'
+08:11:18: Debug: Adding duplicate image handler for 'GIF file'
+08:11:18: Debug: Adding duplicate image handler for 'PNM file'
+08:11:18: Debug: Adding duplicate image handler for 'PCX file'
+08:11:18: Debug: Adding duplicate image handler for 'IFF file'
+08:11:18: Debug: Adding duplicate image handler for 'Windows icon file'
+08:11:18: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:11:18: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:11:18: Debug: Adding duplicate image handler for 'TGA file'
+08:11:18: Debug: Adding duplicate image handler for 'XPM file'
+{
+  "status": "PASS",
+  "negative_controls": [
+    {
+      "case": "rule area H4 missing In1.Cu",
+      "rejected": true,
+      "reason": "PD20_COOLER_H4: copper exclusion missing on ['In1.Cu']"
+    },
+    {
+      "case": "rule area H6 missing In2.Cu",
+      "rejected": true,
+      "reason": "PD20_COOLER_H6: copper exclusion missing on ['In2.Cu']"
+    },
+    {
+      "case": "via inside H5 exclusion",
+      "rejected": true,
+      "reason": "H5: copper inside the \u00d87 mm exclusion: ['PCB_VIA GND on B.Cu', 'PCB_VIA GND on F.Cu', 'PCB_VIA GND on In1.Cu', 'PCB_VIA GND on In2.Cu']"
+    },
+    {
+      "case": "In2.Cu track inside H7 exclusion",
+      "rejected": true,
+      "reason": "H7: copper inside the \u00d87 mm exclusion: ['PCB_TRACK GND on In2.Cu']"
+    },
+    {
+      "case": "removed GND via restored",
+      "rejected": true,
+      "reason": "H5: copper inside the \u00d87 mm exclusion: ['PCB_VIA GND on B.Cu', 'PCB_VIA GND on F.Cu', 'PCB_VIA GND on In1.Cu', 'PCB_VIA GND on In2.Cu']"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "product": "PD20",
+  "baseline": {
+    "path": "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-pre-cooler.kicad_pcb",
+    "sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
+  },
+  "candidate": {
+    "path": "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/pd20-native2/negative/omit-in2.kicad_pcb",
+    "sha256": "6b728797fb348e140609a9aec853a3a19dd52ab0ed4cd5ac3d6e2d74d5d6ef5a"
+  },
+  "contract_sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
+  "footprints": {
+    "baseline": 308,
+    "candidate": 308,
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "nets": {
+    "added": [],
+    "removed": []
+  },
+  "track_items": {
+    "baseline": 3582,
+    "candidate": 3582,
+    "removed": 0,
+    "added": 0
+  },
+  "vias": {
+    "baseline": 845,
+    "candidate": 840,
+    "removed": [
+      [
+        [
+          1.5,
+          79.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          1.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          7.5,
+          79.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          7.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          103.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ]
+    ],
+    "added": []
+  },
+  "zones": {
+    "baseline_definitions_retained": true,
+    "added": [
+      {
+        "name": "PD20_COOLER_H7",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        }
+      },
+      {
+        "name": "PD20_COOLER_H5",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        }
+      },
+      {
+        "name": "PD20_COOLER_H6",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        }
+      },
+      {
+        "name": "PD20_COOLER_H4",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        }
+      }
+    ],
+    "removed": 0
+  },
+  "filled_copper": {
+    "reach_mm": 6.5,
+    "boundary_tolerance_mm": 0.01,
+    "rule": "Every changed fill vertex (fracture slits removed) lies within reach_mm of a mount centre, or on the other revision's fill boundary within boundary_tolerance_mm (vertex screen; DRC and the connectivity report cover islands and unconnected items).",
+    "changed_vertices": 0,
+    "per_zone_layer": {},
+    "worst_far_vertex_deviation_mm": 0.0,
+    "reviewed_fill_changes": [
+      {
+        "mount": "H6",
+        "zone": "GND_F",
+        "layer": "F.Cu",
+        "bounds": [
+          105.0,
+          74.0,
+          110.0,
+          81.0
+        ],
+        "change": "The GND_F pour sliver between the H6 exclusion and the right board edge (about x 105.4-109.7, y 74.5-80) loses its connection and is removed as an island (about 16.7 mm2 of F.Cu GND). Its far vertices lie 7.2-7.4 mm from H6, beyond the 6.5 mm fill reach. Native DRC reports 0 unconnected items; the In1.Cu and B.Cu GND planes still cover the corner."
+      }
+    ],
+    "reviewed_fill_change_vertices": {},
+    "outside_reach_and_off_boundary": [],
+    "outside_reach_and_off_boundary_count": 0
+  },
+  "checks": {
+    "footprints_unchanged": true,
+    "nets_unchanged": true,
+    "tracks_unchanged": true,
+    "only_contract_vias_removed": true,
+    "zone_definitions_retained_and_four_all_layer_rule_areas_added": false,
+    "graphics_text_outline_unchanged": true,
+    "setup_stackup_layers_unchanged": true,
+    "fill_changes_local_to_mounts": true
+  },
+  "status": "FAIL"
+}

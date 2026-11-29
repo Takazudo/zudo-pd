@@ -4,19 +4,19 @@
   "draft": true,
   "status": "PASS",
   "status_scope": "PASS means only that the listed geometry gates hold on the current saved PCB: routing is complete, every hot-loop branch and high-current path is routed, and the pours are filled. It is not a current-capacity, loop-inductance, EMI or thermal pass. DRAFT desk screen of an unvalidated draft board. Nothing is measured; values come from routed geometry and datasheet-maximum desk models and do not establish ratings, temperatures or qualification.",
-  "pcb_sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3",
+  "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
   "source_generator": "scripts/pcb/board-b20/power-report.py",
   "source_generator_sha256": "66b53ed60ce23794219c51996af71deddf69fb1eadac5eeca680b7b8800c4001",
   "source_reports_sha256": {
     "boards/board-b20-draft/routing-report.json": "8e4bc77594c3aa6350c414c41c50319be1e7a680ebfd1a626dc656820e78275c",
-    "boards/board-b20-draft/loop-check.json": "621e00fc534058154cd1a6b596b0ded532843ef22a79b280cab0901d258e4e62",
-    "boards/board-b20-draft/current-check.json": "2f994d596bb2a101bf5dafca7f08bd0cafcf378f7a43e6ed29eece79833aaff1",
-    "boards/board-b20-draft/thermal-check.json": "a1ee0e04863c90872a5a52781e537cbccf9a8d4f9fcc2fd0fb22ab3238c5ce63"
+    "boards/board-b20-draft/loop-check.json": "3204030865c69b0713b84d8818de0346d3cf49c5620bb32a50a5e212322ae424",
+    "boards/board-b20-draft/current-check.json": "2129d2d7a3f0e40bf1b7eef672d04d1fcebef8cfcdb0fbb2690d23366814867b",
+    "boards/board-b20-draft/thermal-check.json": "bf3f4b6d03ea570bdeb140515e99001fc4a49202fe40f75b33bfa187d53a3878"
   },
   "native_input_binding": {
     "path": "boards/board-b20-draft/report-input-receipt.json",
-    "sha256": "06b951a0816061f04f5b06b2b97b56f3d1c310990fe7fe1348c86a5af22749ca",
-    "pcb_sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3",
+    "sha256": "cc1855d9959feca74d62a3cbd454e4180c7f9b5e3ebd599186aad506bfcf7278",
+    "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
     "scope": "Native input and calculation freshness only; not current, thermal or electrical qualification"
   },
   "checks": {

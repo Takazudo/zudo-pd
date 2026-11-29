@@ -142,7 +142,7 @@ A semantic comparison against the pre-cooler B20 (`239e7912…`) passes with the
 
 The re-derived desk reports keep every loop, current and thermal value; `power-layout-b20.json` shows the GND fill falling
 by about 132–139 mm² per layer. No D2 discharge, protection or sensing net copper changed, so the D2 resistance corners
-and decks are not re-run. Final B20 SHA-256 `{B20}`; Board P r3 unchanged at
+and decks are not re-run. Final B20 SHA-256 `03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5`; Board P r3 unchanged at
 `3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f`.
 
 ## Corner stack and exploded view
@@ -337,7 +337,30 @@ transient models.
 
 ## Verification status
 
-TODO-NATIVE-VERIFICATION
+| Check | Result |
+| --- | --- |
+| Two independent fresh applies from the baseline | Byte-identical unfilled output |
+| Committed B20 vs fresh replay (apply → finalizer) | Byte-identical (`03ca5a24…`) |
+| `finalize_refill.py`: two fresh-process refills | Byte-identical; non-fill geometry and native item identities unchanged |
+| B20 DRC with refill and schematic parity (both passes) | **0 errors, 0 unconnected, 0 parity**; only the four reviewed J6/J7/J10/J11 `lib_footprint_mismatch` warnings |
+| Pre-cooler B20 through the same finalizer | Fixed point; same four warnings |
+| Semantic change boundary | PASS: only four all-layer `PD20_COOLER_*` rule areas added and five GND vias removed (845 → 840); footprints, tracks, nets, outline, setup, stackup unchanged; fill changes local except the reviewed H6 GND_F island |
+| Native cooler verifier | PASS; five mutations rejected (H4 missing In1.Cu, H6 missing In2.Cu, via in H5, In2.Cu track in H7, removed via restored) |
+| Omitted-In2.Cu candidate | Rejected by the native verifier (FAIL) and by the boundary comparator (FAIL), as required |
+| B20 mechanics (`verify-mechanics.py`) | PASS |
+| Board P r3 DRC (unchanged, separate) | 0 errors, 95 warnings, 0 unconnected, 3 parity (the documented MH1–MH3 baseline); not part of the B20 zero-parity claim |
+| STEP datums (`verify-step-datums.py`) | PASS, 48 pairs (run before assembly export) |
+| Pair assembly preview (`assembly-preview.py --board-p board-p`, wrapper executables) | PASS, `boards/board-b20-draft/assembly-preview/verification.json` |
+| Complete cooler assembly (`check-cooler-assembly.py`) | PASS: no unintended intersections among cooler, supports, 294 B20 and 44 Board P r3 parts and both substrates; nearest leaded tail (J11.1, +0.5 mm fillet) 1.6 mm from the plate; nearest uncovered thermal-hole solder envelope (U2.9, 0.25 mm assumed) 0.81 mm; nearest H1–H3 head envelope (H3) 2.0 mm; no driver column obstructed; support poles 0.275 mm (H5/Q52), 1.25 mm (H6/R68), 5.19 mm (H7/C23), 6.45 mm (H4/R64) from the nearest component; 11 input-validator negative controls rejected |
+| Plate geometry against the saved B20 | PASS, nominal 2D screen ([`geometric-screen.json`](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/pd20-cooler/geometric-screen.json)) |
+| CAD/drawing reproduction | `generate-cooler-cad.py --check` byte-identical |
+| Compression and thermal | Calculated sensitivities only |
+| Physical fit, M3 passage, support retention, real tails/solder, insulation, compression, creep, temperatures | **NOT RUN** |
+
+Receipts: [`manufacturing/verification/pd20-cooler-a1-native-20261129/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/verification/pd20-cooler-a1-native-20261129).
+CAD, drawings and the [drawing pack](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf)
+are in [`manufacturing/pd20-cooler/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/pd20-cooler). The H5
+support pole sits only 0.275 mm (nominal CAD) from Q52; confirm it with the real printed support.
 
 ## Pre-PCB-order freeze list
 
@@ -347,14 +370,15 @@ Confirm each item on the exact final hashes before a fabrication review:
    Native evidence is recorded for the hashes above; any later B20 edit repeats it.
 2. The corner support decision: screw-retained 18 mm supports with an M3 bore at H4–H7 (HC-11 is incompatible), the M3
    passage through the Ø3.0 mm holes (zero nominal clearance), and support retention with the plate load.
-3. Plate outline, holes and contact-face datum; the 0.25 mm washer-to-plate-edge margin at each corner after profile
+3. The H5 support pole clears Q52 by only 0.275 mm in nominal CAD (H6/R68 1.25 mm); confirm with the printed support.
+4. Plate outline, holes and contact-face datum; the 0.25 mm washer-to-plate-edge margin at each corner after profile
    tolerance; reliefs and witness holes; supplier capability for profile, hole position and flatness.
-4. Stop height 1.06 mm against measured gaps; pad identity and patch positions on the final fills.
-5. Thermal-hole solder: tent, plug or control the U1–U3 drilled thermal holes so bumps stay within the 0.25 mm assumption.
-6. Vendor evidence: merge the pending circuit-dev-resources source locks (PR #10) and confirm the pad construction and
+5. Stop height 1.06 mm against measured gaps; pad identity and patch positions on the final fills.
+6. Thermal-hole solder: tent, plug or control the U1–U3 drilled thermal holes so bumps stay within the 0.25 mm assumption.
+7. Vendor evidence: merge the pending circuit-dev-resources source locks (PR #10) and confirm the pad construction and
    plate alloy/temper on supplier certificates. ISO screw and washer dimensions are standard nominal values, not retained
    sources; confirm them on the purchased parts.
-7. A **new** PD20 order package and receipt from the exact final B20 revision. The frozen
+8. A **new** PD20 order package and receipt from the exact final B20 revision. The frozen
    `pd20-sourcing-review-20261122` package describes the superseded two-sided B20 and is not an export of this revision.
 
 A successful fabrication review does not establish temperature, insulation durability, pad compression or retention.

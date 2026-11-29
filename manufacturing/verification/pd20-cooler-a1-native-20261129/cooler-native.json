@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "product": "PD20",
+  "pcb": "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/pd20-native2/candidate.kicad_pcb",
+  "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
+  "contract_sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
+  "helper_sha256": "9c9a3a8a5f96176caa0baaf0bf9fa7417f6f69bcf2a7a905e336812044653cfb",
+  "verifier_sha256": "ec48588075d0b27027c5fc4f952ee80df22e87733a3791360ec61d1f390c71d8",
+  "tool": "KiCad 10.0.6",
+  "result": {
+    "copper_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "support_roles": [
+      {
+        "reference": "H7",
+        "center_mm": [
+          4,
+          -6
+        ],
+        "drill_mm": 3.0,
+        "plating": "NPTH",
+        "footprint": "zudo-pd:MountingHole_HC11_3mm"
+      },
+      {
+        "reference": "H4",
+        "center_mm": [
+          106,
+          -6
+        ],
+        "drill_mm": 3.0,
+        "plating": "NPTH",
+        "footprint": "zudo-pd:MountingHole_HC11_3mm"
+      },
+      {
+        "reference": "H5",
+        "center_mm": [
+          4,
+          81
+        ],
+        "drill_mm": 3.0,
+        "plating": "NPTH",
+        "footprint": "zudo-pd:MountingHole_HC11_3mm"
+      },
+      {
+        "reference": "H6",
+        "center_mm": [
+          106,
+          81
+        ],
+        "drill_mm": 3.0,
+        "plating": "NPTH",
+        "footprint": "zudo-pd:MountingHole_HC11_3mm"
+      }
+    ],
+    "rule_areas": [
+      {
+        "rule_area": "PD20_COOLER_H4",
+        "center_mm": [
+          106,
+          -6
+        ],
+        "vertices": 128,
+        "minimum_boundary_radius_mm": 3.5009,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "forbids": [
+          "tracks",
+          "vias",
+          "copper pours"
+        ],
+        "pads": "allowed natively; every copper pad is excluded by verify_copper_exclusion"
+      },
+      {
+        "rule_area": "PD20_COOLER_H5",
+        "center_mm": [
+          4,
+          81
+        ],
+        "vertices": 128,
+        "minimum_boundary_radius_mm": 3.5009,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "forbids": [
+          "tracks",
+          "vias",
+          "copper pours"
+        ],
+        "pads": "allowed natively; every copper pad is excluded by verify_copper_exclusion"
+      },
+      {
+        "rule_area": "PD20_COOLER_H6",
+        "center_mm": [
+          106,
+          81
+        ],
+        "vertices": 128,
+        "minimum_boundary_radius_mm": 3.5009,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "forbids": [
+          "tracks",
+          "vias",
+          "copper pours"
+        ],
+        "pads": "allowed natively; every copper pad is excluded by verify_copper_exclusion"
+      },
+      {
+        "rule_area": "PD20_COOLER_H7",
+        "center_mm": [
+          4,
+          -6
+        ],
+        "vertices": 128,
+        "minimum_boundary_radius_mm": 3.5009,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "forbids": [
+          "tracks",
+          "vias",
+          "copper pours"
+        ],
+        "pads": "allowed natively; every copper pad is excluded by verify_copper_exclusion"
+      }
+    ],
+    "copper_exclusion": [
+      {
+        "reference": "H7",
+        "exclusion_diameter_mm": 7.0,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "copper_items_inside": 0,
+        "filled_copper_inside": 0
+      },
+      {
+        "reference": "H4",
+        "exclusion_diameter_mm": 7.0,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "copper_items_inside": 0,
+        "filled_copper_inside": 0
+      },
+      {
+        "reference": "H5",
+        "exclusion_diameter_mm": 7.0,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "copper_items_inside": 0,
+        "filled_copper_inside": 0
+      },
+      {
+        "reference": "H6",
+        "exclusion_diameter_mm": 7.0,
+        "copper_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "copper_items_inside": 0,
+        "filled_copper_inside": 0
+      }
+    ],
+    "removed_vias": [
+      {
+        "at_mm": [
+          1.5,
+          79.5
+        ],
+        "net": "GND",
+        "present": false
+      },
+      {
+        "at_mm": [
+          1.5,
+          82.5
+        ],
+        "net": "GND",
+        "present": false
+      },
+      {
+        "at_mm": [
+          7.5,
+          79.5
+        ],
+        "net": "GND",
+        "present": false
+      },
+      {
+        "at_mm": [
+          7.5,
+          82.5
+        ],
+        "net": "GND",
+        "present": false
+      },
+      {
+        "at_mm": [
+          103.5,
+          82.5
+        ],
+        "net": "GND",
+        "present": false
+      }
+    ],
+    "rear_fitted_footprints": []
+  },
+  "negative_controls": [
+    {
+      "case": "rule area H4 missing In1.Cu",
+      "rejected": true,
+      "reason": "PD20_COOLER_H4: copper exclusion missing on ['In1.Cu']"
+    },
+    {
+      "case": "rule area H6 missing In2.Cu",
+      "rejected": true,
+      "reason": "PD20_COOLER_H6: copper exclusion missing on ['In2.Cu']"
+    },
+    {
+      "case": "via inside H5 exclusion",
+      "rejected": true,
+      "reason": "H5: copper inside the \u00d87 mm exclusion: ['PCB_VIA GND on B.Cu', 'PCB_VIA GND on F.Cu', 'PCB_VIA GND on In1.Cu', 'PCB_VIA GND on In2.Cu']"
+    },
+    {
+      "case": "In2.Cu track inside H7 exclusion",
+      "rejected": true,
+      "reason": "H7: copper inside the \u00d87 mm exclusion: ['PCB_TRACK GND on In2.Cu']"
+    },
+    {
+      "case": "removed GND via restored",
+      "rejected": true,
+      "reason": "H5: copper inside the \u00d87 mm exclusion: ['PCB_VIA GND on B.Cu', 'PCB_VIA GND on F.Cu', 'PCB_VIA GND on In1.Cu', 'PCB_VIA GND on In2.Cu']"
+    }
+  ],
+  "status": "PASS"
+}
