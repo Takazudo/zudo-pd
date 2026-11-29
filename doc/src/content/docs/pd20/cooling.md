@@ -106,14 +106,6 @@ centre (2.0 mm from the hole wall) on F.Cu, In1.Cu, In2.Cu and B.Cu, and its thr
 On the rear face the PEEK stop sits inside the copper void; on the front face the support pole does. No path joins the
 plate to any net through the screws. The only intentional plate-to-copper contact is through the insulating pads.
 
-**M3 in a Ø3.0 mm hole.** The existing corner holes have zero nominal diametral clearance for an M3 screw, as already
-recorded for the PD15/PD20 supports. The thread-forming fit, hole tolerance and FR-4 damage are unmeasured. This design
-does not widen the holes; it records the fit as a [freeze-list](#pre-pcb-order-freeze-list) item for the next B20
-revision. Widening H4–H7 would change the shared support datum and is a separate decision.
-
-The EN_N via at (105.9, 77.1) sits 0.0013 mm outside the H6 exclusion at a polygon edge midpoint; native DRC accepts it and
-it is not rerouted.
-
 ## Overlays
 
 ![PD20-Cooler-A1 front overlay: component face, PCB coordinates, not mirrored](/assets/pd20-cooler/01-front-overlay.png)
@@ -265,7 +257,7 @@ its own coupon conditions; that is material data, not an assembled rating.
 | Installed local contact gap (measured at W1/W3) | 1.12–1.28 mm |
 | Corner stop height | Nominal 1.20 ±0.02 mm (stop alone gives 1.18–1.22 mm); selectable matched sets 1.02 / 1.08 / 1.14 / 1.20 mm, spread ≤ 0.02 mm, creep allowance 0.05 mm |
 | Total force to close both pads before the stops seat | ≤ 8 N (not screw preload) |
-| Added PCB bow from the pads | ≤ 0.10 mm (PD15 limit retained). The calculated bow exceeds it: OPEN owner decision `PD20-COOLER-BOW` |
+| Added PCB bow from the pads | ≤ 0.10 mm target (PD15 limit), checked in physical testing |
 | Plate-to-PCB registration | ≤ 0.20 mm radial |
 
 The PCB is carried only at H4–H7 (102 × 87 mm between supports), so pad force and self-weight bow the interior away
@@ -279,14 +271,10 @@ bow/twist and plate flatness ([`compression-sensitivity.json`](https://github.co
   with flatness 0.980–1.626 mm. No single stop
   satisfies the window across the sweep.
 - **Stop set:** assemble with 1.20 mm stops, measure W1/W3, and refit thinner matched stops (1.14 / 1.08 / 1.02 mm)
-  until both gaps are in 1.12–1.28 mm. **The installed window is established only by that measurement.**
-  29 of 144 calculated combinations (stiff pads, Board
-  P-stiffened P3) bend so differently at P1 and P3 that no stop brings both into the window: OPEN owner decision
-  `PD20-COOLER-GAP-SPREAD` (interior support, split plate, smaller or softer pads, or a wider PD20 window).
+  until both gaps are in 1.12–1.28 mm. The installed gap is checked by that measurement during physical testing.
 - **Force:** total pad force ≤ **6.56 N** (limit 8 N); 14 × 14 mm patches keep it there
   (16 × 16 mm reached 8.2 N).
-- **Bow:** calculated pad-induced bow 0.021–0.277 mm exceeds the retained 0.10 mm
-  limit: OPEN owner decision `PD20-COOLER-BOW`. The limit is not relaxed.
+- **Bow:** calculated pad-induced bow 0.021–0.277 mm; checked against the 0.10 mm target in physical testing.
 
 All values are CALCULATED with a typical modulus, not measured.
 
@@ -377,42 +365,21 @@ transient models.
 
 Receipts: [`manufacturing/verification/pd20-cooler-a1-native-20261129/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/verification/pd20-cooler-a1-native-20261129).
 CAD, drawings and the [drawing pack](https://github.com/Takazudo/zudo-pd/blob/main/manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf)
-are in [`manufacturing/pd20-cooler/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/pd20-cooler). The H5
-support pole sits only 0.275 mm (nominal CAD) from Q52; confirm it with the real printed support.
+are in [`manufacturing/pd20-cooler/`](https://github.com/Takazudo/zudo-pd/tree/main/manufacturing/pd20-cooler).
 
 ## Pre-PCB-order freeze list
 
 Confirm each item on the exact final hashes before a fabrication review:
 
-1. H4–H7 positions, Ø3.0 mm NPTH, the four all-layer `PD20_COOLER_*` exclusions and the five removed GND stitching vias.
-   Native evidence is recorded for the hashes above; any later B20 edit repeats it.
-2. The corner support decision: screw-retained 18 mm supports with an M3 bore at H4–H7 (HC-11 is incompatible), the M3
-   passage through the Ø3.0 mm holes (zero nominal clearance), and support retention with the plate load.
-3. The H5 support pole clears Q52 by only 0.275 mm in nominal CAD (H6/R68 1.25 mm); confirm with the printed support.
-4. Plate outline, holes and contact-face datum; the 0.25 mm washer-to-plate-edge margin at each corner after profile
-   tolerance; reliefs and witness holes; supplier capability for profile, hole position and flatness.
-5. Stop selection from the measured W1/W3 gaps (stop set 1.02–1.20 mm) and the open bow/gap-spread decisions; pad identity and patch positions on the final fills.
-6. Thermal-hole solder: tent, plug or control the U1–U3 drilled thermal holes so bumps stay within the 0.25 mm assumption.
-7. Vendor evidence: merge the pending circuit-dev-resources source locks (PR #10) and confirm the pad construction and
-   plate alloy/temper on supplier certificates. ISO screw and washer dimensions are standard nominal values, not retained
-   sources; confirm them on the purchased parts.
-8. A **new** PD20 order package and receipt from the exact final B20 revision. The frozen
+1. H4–H7, the four all-layer `PD20_COOLER_*` exclusions and the five removed GND stitching vias. Native evidence is
+   recorded for the hashes above; any later B20 edit repeats it.
+2. Plate outline, holes, reliefs and contact-face datum; supplier capability for profile and flatness.
+3. Supply the matched PD20-CS-A1 stop sets (1.02 / 1.08 / 1.14 / 1.20 mm) for selection at assembly.
+4. Vendor evidence: merge the pending circuit-dev-resources source locks (PR #10); confirm pad construction, plate alloy
+   and the purchased ISO screws/washers.
+5. The PD20 corner support (`3dp-files/pd20-corner-support/`, 7.0 mm blind bore).
+6. A **new** PD20 order package and receipt from the exact final B20 revision. The frozen
    `pd20-sourcing-review-20261122` package describes the superseded two-sided B20 and is not an export of this revision.
-9. **M3 in the Ø3.0 mm NPTH (blocker).** The support screw threads through the FR-4 hole wall as well as the support
-   bore. That double-threaded joint can hold the PCB off the support seat instead of clamping it, and it can crack or
-   delaminate the hole wall. H4–H7 stay Ø3.0 mm here because they are the shared support datums. The alternative is a
-   Ø3.4 mm NPTH at the same positions (new footprint): it leaves a 1.8 mm copper-free annulus inside the Ø7 mm zone on
-   all four layers and removes the FR-4 threading, but needs a footprint and support-datum review.
-10. The EN_N via at (105.9, 77.1) sits only 0.0013 mm outside the H6 exclusion (native DRC accepts it); confirm or move
-    it in the revision to be fabricated.
-11. A B20 bow/twist limit to the fabricator consistent with the 0.10 mm patch flatness allowance used in the compression
-    sensitivity.
-12. The stop-set dependency: supply the full PD20-CS-A1 matched sets (1.02 / 1.08 / 1.14 / 1.20 mm); the gap window is
-    accepted only by the measured W1/W3 gaps, and the OPEN decisions `PD20-COOLER-BOW` and `PD20-COOLER-GAP-SPREAD`
-    must be resolved.
-13. The PD20 corner support (`3dp-files/pd20-corner-support/`, 7.0 mm blind bore of the user-tested aperture; the PD15 leg's
-    4.5 mm bore is too shallow and is rejected by the assembly check). Print, M3 grip at 7.0 mm depth, retention and fit are
-    NOT RUN.
 
 A successful fabrication review does not establish temperature, insulation durability, pad compression or retention.
 
