@@ -53,6 +53,7 @@ function selectVariant(data, id) {
   const variants = data.variants.filter(variant => variant.id === id);
   if (variants.length !== 1) throw new Error(`Expected exactly one ${id} variant.`);
   const variant = variants[0];
+  if (!variant.boardIds.includes(variant.conversionBoardId)) throw new Error(`Variant ${id} conversion board ${variant.conversionBoardId} is not one of its boards.`);
   const boards = variant.boardIds.map(boardId => {
     const matches = data.boards.filter(board => board.id === boardId);
     if (matches.length !== 1) throw new Error(`Expected exactly one board ${boardId} for ${id}.`);
