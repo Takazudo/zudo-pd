@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Export a placement to DSN with explicit project widths for local routing."""
 import argparse
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -56,7 +57,14 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('board',type=Path)
 parser.add_argument('dsn',type=Path)
 args=parser.parse_args()
-config=json.loads((ROOT/'boards/board-b/board-b.kicad_pro').read_text())['net_settings']
+project=json.loads((ROOT/'boards/board-b/board-b.kicad_pro').read_text())
+# A native pcbnew save of board-b.kicad_pcb rewrites this project and corrupts
+# {slash}-escaped patterns (#341); refuse any drift from the generated policy.
+_configure_spec=importlib.util.spec_from_file_location('configure_board_b', Path(__file__).with_name('configure-board-b.py'))
+_configure=importlib.util.module_from_spec(_configure_spec);_configure_spec.loader.exec_module(_configure)
+_policy_errors=_configure.policy_errors(project)
+require(not _policy_errors, 'board-b.kicad_pro differs from the generated netclass policy; run configure-board-b.py after the last native save: '+'; '.join(_policy_errors))
+config=project['net_settings']
 required_widths = {'Default': .25, 'Power': 1.0, 'PD feed': 1.5}
 class_names = [c['name'] for c in config['classes']]
 require(len(class_names) == len(set(class_names)), 'Duplicate project netclass names')

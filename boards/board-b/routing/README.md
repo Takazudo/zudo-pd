@@ -35,6 +35,14 @@ then promote only after native DRC and mechanical/power checks pass. Run parity
 against the actual matching schematic and project. Use `configure-board-b.py`
 after native project changes to restore the reviewed routing/manufacturing rules.
 
+Ordering matters: a KiCad 10.0.6 `SaveBoard` of `board-b.kicad_pcb` rewrites the sibling
+`board-b.kicad_pro` and collapses the three `{slash}DC-DC Conversion{slash}…PRE`
+patterns into one invalid `slash` entry (#341). Run `configure-board-b.py` **after**
+the last native save, never before it. `configure-board-b.py --check` (in the
+project Python gates) and `prepare-routing.py` reject any drift from the complete
+generated policy: 14 exact assignments over the 31 spec nets, Default 0.25 mm,
+Power 1.0 mm, PD feed 1.5 mm.
+
 For a fresh route, `place-board-b.py` generates current placement,
 `prepare-routing.py` applies explicit net classes, and `finish-board-b.py`
 imports the new session and adds pours. Do not apply a prior session's special

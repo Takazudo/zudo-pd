@@ -551,7 +551,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "slash"
+        "pattern": "{slash}DC-DC Conversion{slash}+13.44V PRE"
       },
       {
         "netclass": "Power",
@@ -559,7 +559,15 @@
       },
       {
         "netclass": "Power",
+        "pattern": "{slash}DC-DC Conversion{slash}+6.519V PRE"
+      },
+      {
+        "netclass": "Power",
         "pattern": "Net-(D3-K)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "{slash}DC-DC Conversion{slash}-14.145V PRE"
       },
       {
         "netclass": "Power",
