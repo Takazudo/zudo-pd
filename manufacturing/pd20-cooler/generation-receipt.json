@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "product": "PD20",
+  "date_jst": "2026-11-29",
+  "status": "Design files for fabrication review. Not physically qualified.",
+  "native_kicad_statement": "This generator parses saved KiCad files only and never runs KiCad. Native KiCad load, refill, DRC, parity and connectivity verification of B20 is a separate record and is not established by these outputs.",
+  "contract_sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
+  "inputs": {
+    "contract": {
+      "path": "boards/board-b20-draft/cooling/mechanical.json",
+      "sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804"
+    },
+    "b20_pcb": {
+      "path": "boards/board-b20-draft/board-b20-draft.kicad_pcb",
+      "sha256": "e15041c0f49be7a953a6b5c6c792fc01630a94bb769e3d453e7bbf758dfcfec3"
+    },
+    "board_p_pcb": {
+      "path": "boards/board-p/board-p.kicad_pcb",
+      "sha256": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f"
+    },
+    "b20_thermal_check": {
+      "path": "boards/board-b20-draft/thermal-check.json",
+      "sha256": "a1ee0e04863c90872a5a52781e537cbccf9a8d4f9fcc2fd0fb22ab3238c5ce63"
+    },
+    "adhesive_leg_spec": {
+      "path": "3dp-files/adhesive-leg/spec.json",
+      "sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119"
+    }
+  },
+  "generator": {
+    "entry": "scripts/pcb/pd20-cooler/cad/generate-cooler-cad.py",
+    "files": {
+      "scripts/pcb/pd20-cooler/cad/generate-cooler-cad.py": "583ccc1118289f9e69f63219344530b0cf6f296cc362397bd9a33d7326b7bd49",
+      "scripts/pcb/pd20-cooler/cad/cooler_common.py": "b32317418e53b0b184619e932a6cad13df65fcbd8c15f4b84209cac8ec4365c8",
+      "scripts/pcb/pd20-cooler/cad/pcb_geometry.py": "6b12faa7d70f2287b0027d804430d8aa6a857d868804d0fc251f715112172baf",
+      "scripts/pcb/pd20-cooler/cad/parts.py": "c4d96b2deb56540957ad9801dbf037a60de75e813fab260b08c74cbdedca1308",
+      "scripts/pcb/pd20-cooler/cad/screens.py": "3ba6b5a8a88ee45a0dd4d381701a60d73a90116fe010286714d286f2eb63d5a3",
+      "scripts/pcb/pd20-cooler/cad/drawings.py": "292c9a4e59630beb71692f14cd3be9316c434fd4cb53f3c1894e4091638047ec",
+      "scripts/pcb/pd20-cooler/cad/pack.py": "e9eaf1e5f1bbb54601dbaf5f28a6329e43ae4ca60fb3c935359542d4f9e2ebc8",
+      "scripts/schgen/sexp.py": "ba08b45d7c9bab16242687f0826bd252207ce5973a326202cbfd7063e940c920",
+      "scripts/pcb/board_b_layout.py": "0ef9eb9393892c107cf3c276277d71b1a59b8193b57db218d2fc3e8a0cfec821"
+    }
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "dependencies": {
+      "cadquery": "2.6.1",
+      "cadquery-ocp": "7.8.1.1.post1",
+      "shapely": "2.1.2",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "ezdxf": "1.4.5",
+      "reportlab": "5.1.2"
+    }
+  },
+  "determinism": "STEP FILE_NAME timestamp/name fixed; DXF fixed metadata; SVG hash salt and no date; PNG without software tag; PDF in ReportLab invariant mode. Byte reproducibility assumes the pinned runtime.",
+  "outputs": [
+    {
+      "path": "manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf",
+      "sha256": "1a28a99c1d25ea96f4ecf725a30b9825a44c01a7ba4a494e18244da953aacc4b",
+      "bytes": 2794028
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/Hardware-and-pad-BOM.csv",
+      "sha256": "889c541bbd31bd2ac523149db1beb904e17037fcd5595899768c679f2bbce049",
+      "bytes": 761
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PCB-and-plate-hole-table.csv",
+      "sha256": "0f9507d8011590352d3e44b575c7d9babf0c1b115478f857ca11d7803132a7af",
+      "bytes": 754
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-CS-A1.step",
+      "sha256": "3058209dc2bd8d302804d8de7ef5651306b825a60ea82e4c904907456d6af026",
+      "bytes": 9565
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-CS-A1.stl",
+      "sha256": "4cb3d3a225366cc939f2f5b22fc92b3699f17a415fff11d151c17b72f2c767f6",
+      "bytes": 100884
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-pad-contact-map-A1.dxf",
+      "sha256": "bf1a2be9e4abb8d2b1f52d2914bcc5526d9bee4e56012dd54773569fa00ffeb5",
+      "bytes": 16174
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-plate-A1.dxf",
+      "sha256": "48fb092d761d4a4fac93765ef1d84c69b79044338d198a17274d353e5dc7ab66",
+      "bytes": 21154
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-plate-A1.step",
+      "sha256": "d61b8b9f4b54d59177d5271a942d45cd7bb1c788d8c992a1b74591b444359479",
+      "bytes": 177023
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/PD20-plate-A1.stl",
+      "sha256": "6119daaa42cd22765e23458a3ee554b85b8f7f9d071471172a2eeed7f775638f",
+      "bytes": 1024284
+    },
+    {
+      "path": "manufacturing/pd20-cooler/cad/Pad-contact-table.csv",
+      "sha256": "1fa8ff139b211072c72e5ec72f4293be2faa74d8e4fc97a4d70573f6e0b3cd7f",
+      "bytes": 278
+    },
+    {
+      "path": "manufacturing/pd20-cooler/compression-sensitivity.json",
+      "sha256": "51a86c3f302757e1ff4f1e33542aa578af164211fac7896446e5f60edd66e3b9",
+      "bytes": 21166
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/01-front-overlay.png",
+      "sha256": "f5c60b4353bc4ed69760a3fd01911b80be0a57091e879885e35b424f0e181710",
+      "bytes": 910334
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/01-front-overlay.svg",
+      "sha256": "f0098dc6b1f0077142f84f801eb185b16ca0a87c28afd625f07fc8cccf0bf7be",
+      "bytes": 6624103
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/02-rear-overlay.png",
+      "sha256": "3b2f2553b97f347d6da498524dc2f465a95eff3d350b7bd243f132082110769c",
+      "bytes": 789677
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/02-rear-overlay.svg",
+      "sha256": "b6084e3ebafd628dd93f566bec128ecacc9d69f11ceacdc4c14799227f5f2a8b",
+      "bytes": 4388921
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/03-dimensioned-plate.png",
+      "sha256": "cd5e5dbda059fe6c0fcdcfe717ac7fb55ed0d569132fa22decd91c05d6b44694",
+      "bytes": 247470
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/03-dimensioned-plate.svg",
+      "sha256": "a5858716515ab9d2bbc5b4fbbb7ce1710642105a8dbea5741955cccd1a7409b0",
+      "bytes": 304055
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/04-pad-contact-map.png",
+      "sha256": "24eac3ede596b7ff2649363f4570c5267f6c9023d189cfb83cf3c73d4d9d3608",
+      "bytes": 266605
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/04-pad-contact-map.svg",
+      "sha256": "0c93707f0db4c44769f4b276090aa963c76ca5686e858180fe7c542dd99dcde2",
+      "bytes": 893910
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/05-clamp-section.png",
+      "sha256": "a6ae4c1046e9de044c9beb48b35298c2aefed1406a6b0bcbfd770e7d5d5f89a9",
+      "bytes": 162594
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/05-clamp-section.svg",
+      "sha256": "44bdf8abfeb791858d63124493f24c1abef623741b0182c4b01e1896edf3d3bf",
+      "bytes": 170846
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/06-custom-parts.png",
+      "sha256": "0164304e8c4d49eeca89e1ea4210a68c6687cb29ea397322a79a4f2651385eca",
+      "bytes": 142805
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/06-custom-parts.svg",
+      "sha256": "4551723103526bff7d5757b96d904e0887a33be8e3e4a43d0ff3ed3ac96f3b51",
+      "bytes": 153481
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/07-stack-exploded.png",
+      "sha256": "a0a5c087d174ef8735e876fe7b01d2ca6eac1a3ceabfe59d822195a0e53a8a75",
+      "bytes": 159744
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/07-stack-exploded.svg",
+      "sha256": "79cd22453767866748771f9428ee14ef5f45966061d8f9ae2c9c4353681266e2",
+      "bytes": 167061
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/08-mount-site-survey.png",
+      "sha256": "b9d17d94ab045e39d8e78ed3d37de98dad12e5b816f1e2a7ce92923af4b3aa73",
+      "bytes": 200143
+    },
+    {
+      "path": "manufacturing/pd20-cooler/drawings/08-mount-site-survey.svg",
+      "sha256": "a51e0a8a7085cb457c2a3db10f00b12a56e96f2f6f525a60c9f1a736be8065b4",
+      "bytes": 665005
+    },
+    {
+      "path": "manufacturing/pd20-cooler/geometric-screen.json",
+      "sha256": "12ac0cfdc8393d9385795688f2f15b4c5e1067124d123aec603e16dccf2eb3ef",
+      "bytes": 26647
+    },
+    {
+      "path": "manufacturing/pd20-cooler/mount-site-survey.json",
+      "sha256": "b7d7c03359656fc8993cd7b57b4edc244933b044c15b090f55033581c789dcbc",
+      "bytes": 11916
+    },
+    {
+      "path": "manufacturing/pd20-cooler/thermal-sensitivity.json",
+      "sha256": "f3ba62fdc99d63258dda1e182ceeb368b252398645b1aff33aeca923376b643d",
+      "bytes": 4072
+    }
+  ]
+}

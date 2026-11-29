@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "status": "CALCULATED SENSITIVITY, NOT MEASUREMENT",
+  "label": "CALCULATED SENSITIVITY, NOT MEASUREMENT",
+  "method": "Kirchhoff plate (Rayleigh-Ritz polynomial basis) of the 110 x 95 mm B20 supported at H4-H7 only; plate treated as rigid relative to the PCB; pad force linear in strain with the TDS typical modulus",
+  "assumptions": {
+    "pad_typical_youngs_modulus_kPa": 27.5,
+    "pad_modulus_source": "Henkel TDS typical value at 10 % strain on 1 mm material; not a specification, not a 60 mil curve",
+    "patch_area_mm2": 256,
+    "fr4_flexural_modulus_GPa": [
+      18,
+      24
+    ],
+    "poisson_ratio": 0.15,
+    "board_assembly_weight_N": [
+      1.0,
+      2.0
+    ],
+    "support_points": [
+      "H7",
+      "H4",
+      "H5",
+      "H6"
+    ],
+    "plate_rigid_relative_to_pcb": true,
+    "pad_force_linear_in_strain": true
+  },
+  "cases": [
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.184034,
+        "P3": 1.170835
+      },
+      "local_strain_percent": {
+        "P1": 18.342461,
+        "P3": 19.252754
+      },
+      "pad_force_N": {
+        "P1": 1.291309,
+        "P3": 1.355394
+      },
+      "total_pad_force_N": 2.646703,
+      "pad_induced_bow_mm": 0.1197,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.197961,
+        "P3": 1.18539
+      },
+      "local_strain_percent": {
+        "P1": 17.381996,
+        "P3": 18.248985
+      },
+      "pad_force_N": {
+        "P1": 1.223693,
+        "P3": 1.284729
+      },
+      "total_pad_force_N": 2.508421,
+      "pad_induced_bow_mm": 0.113445,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.211888,
+        "P3": 1.199944
+      },
+      "local_strain_percent": {
+        "P1": 16.421531,
+        "P3": 17.245217
+      },
+      "pad_force_N": {
+        "P1": 1.156076,
+        "P3": 1.214063
+      },
+      "total_pad_force_N": 2.370139,
+      "pad_induced_bow_mm": 0.107189,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.201674,
+        "P3": 1.186601
+      },
+      "local_strain_percent": {
+        "P1": 21.150002,
+        "P3": 22.139034
+      },
+      "pad_force_N": {
+        "P1": 1.48896,
+        "P3": 1.558588
+      },
+      "total_pad_force_N": 3.047548,
+      "pad_induced_bow_mm": 0.137848,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.215812,
+        "P3": 1.201348
+      },
+      "local_strain_percent": {
+        "P1": 20.222286,
+        "P3": 21.171421
+      },
+      "pad_force_N": {
+        "P1": 1.423649,
+        "P3": 1.490468
+      },
+      "total_pad_force_N": 2.914117,
+      "pad_induced_bow_mm": 0.131812,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.229951,
+        "P3": 1.216094
+      },
+      "local_strain_percent": {
+        "P1": 19.294571,
+        "P3": 20.203808
+      },
+      "pad_force_N": {
+        "P1": 1.358338,
+        "P3": 1.422348
+      },
+      "total_pad_force_N": 2.780686,
+      "pad_induced_bow_mm": 0.125775,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.218554,
+        "P3": 1.201678
+      },
+      "local_strain_percent": {
+        "P1": 23.840355,
+        "P3": 24.895105
+      },
+      "pad_force_N": {
+        "P1": 1.678361,
+        "P3": 1.752615
+      },
+      "total_pad_force_N": 3.430976,
+      "pad_induced_bow_mm": 0.155211,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.232895,
+        "P3": 1.216608
+      },
+      "local_strain_percent": {
+        "P1": 22.944046,
+        "P3": 23.961993
+      },
+      "pad_force_N": {
+        "P1": 1.615261,
+        "P3": 1.686924
+      },
+      "total_pad_force_N": 3.302185,
+      "pad_induced_bow_mm": 0.149384,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.247236,
+        "P3": 1.231538
+      },
+      "local_strain_percent": {
+        "P1": 22.047737,
+        "P3": 23.028882
+      },
+      "pad_force_N": {
+        "P1": 1.552161,
+        "P3": 1.621233
+      },
+      "total_pad_force_N": 3.173394,
+      "pad_induced_bow_mm": 0.143557,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.027853,
+        "P3": 0.026579
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.203567,
+        "P3": 1.19004
+      },
+      "local_strain_percent": {
+        "P1": 16.995387,
+        "P3": 17.928256
+      },
+      "pad_force_N": {
+        "P1": 1.196475,
+        "P3": 1.262149
+      },
+      "total_pad_force_N": 2.458624,
+      "pad_induced_bow_mm": 0.111165,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.217494,
+        "P3": 1.204595
+      },
+      "local_strain_percent": {
+        "P1": 16.034922,
+        "P3": 16.924487
+      },
+      "pad_force_N": {
+        "P1": 1.128859,
+        "P3": 1.191484
+      },
+      "total_pad_force_N": 2.320342,
+      "pad_induced_bow_mm": 0.104909,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.23142,
+        "P3": 1.21915
+      },
+      "local_strain_percent": {
+        "P1": 15.074457,
+        "P3": 15.920719
+      },
+      "pad_force_N": {
+        "P1": 1.061242,
+        "P3": 1.120819
+      },
+      "total_pad_force_N": 2.18206,
+      "pad_induced_bow_mm": 0.098654,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.221497,
+        "P3": 1.206066
+      },
+      "local_strain_percent": {
+        "P1": 19.849281,
+        "P3": 20.861841
+      },
+      "pad_force_N": {
+        "P1": 1.397389,
+        "P3": 1.468674
+      },
+      "total_pad_force_N": 2.866063,
+      "pad_induced_bow_mm": 0.129612,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.235635,
+        "P3": 1.220812
+      },
+      "local_strain_percent": {
+        "P1": 18.921566,
+        "P3": 19.894228
+      },
+      "pad_force_N": {
+        "P1": 1.332078,
+        "P3": 1.400554
+      },
+      "total_pad_force_N": 2.732632,
+      "pad_induced_bow_mm": 0.123575,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.249774,
+        "P3": 1.235558
+      },
+      "local_strain_percent": {
+        "P1": 17.99385,
+        "P3": 18.926615
+      },
+      "pad_force_N": {
+        "P1": 1.266767,
+        "P3": 1.332434
+      },
+      "total_pad_force_N": 2.599201,
+      "pad_induced_bow_mm": 0.117539,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.238655,
+        "P3": 1.221391
+      },
+      "local_strain_percent": {
+        "P1": 22.584049,
+        "P3": 23.663086
+      },
+      "pad_force_N": {
+        "P1": 1.589917,
+        "P3": 1.665881
+      },
+      "total_pad_force_N": 3.255798,
+      "pad_induced_bow_mm": 0.147261,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.252996,
+        "P3": 1.23632
+      },
+      "local_strain_percent": {
+        "P1": 21.68774,
+        "P3": 22.729975
+      },
+      "pad_force_N": {
+        "P1": 1.526817,
+        "P3": 1.60019
+      },
+      "total_pad_force_N": 3.127007,
+      "pad_induced_bow_mm": 0.141433,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 18,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.267337,
+        "P3": 1.25125
+      },
+      "local_strain_percent": {
+        "P1": 20.791431,
+        "P3": 21.796863
+      },
+      "pad_force_N": {
+        "P1": 1.463717,
+        "P3": 1.534499
+      },
+      "total_pad_force_N": 2.998216,
+      "pad_induced_bow_mm": 0.135606,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.055707,
+        "P3": 0.053158
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.156581,
+        "P3": 1.14561
+      },
+      "local_strain_percent": {
+        "P1": 20.235801,
+        "P3": 20.992412
+      },
+      "pad_force_N": {
+        "P1": 1.4246,
+        "P3": 1.477866
+      },
+      "total_pad_force_N": 2.902466,
+      "pad_induced_bow_mm": 0.098511,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.171667,
+        "P3": 1.161213
+      },
+      "local_strain_percent": {
+        "P1": 19.195394,
+        "P3": 19.916359
+      },
+      "pad_force_N": {
+        "P1": 1.351356,
+        "P3": 1.402112
+      },
+      "total_pad_force_N": 2.753467,
+      "pad_induced_bow_mm": 0.093453,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.186753,
+        "P3": 1.176816
+      },
+      "local_strain_percent": {
+        "P1": 18.154986,
+        "P3": 18.840306
+      },
+      "pad_force_N": {
+        "P1": 1.278111,
+        "P3": 1.326358
+      },
+      "total_pad_force_N": 2.604469,
+      "pad_induced_bow_mm": 0.088395,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.170492,
+        "P3": 1.158026
+      },
+      "local_strain_percent": {
+        "P1": 23.196072,
+        "P3": 24.014017
+      },
+      "pad_force_N": {
+        "P1": 1.633003,
+        "P3": 1.690587
+      },
+      "total_pad_force_N": 3.32359,
+      "pad_induced_bow_mm": 0.112816,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.185762,
+        "P3": 1.173795
+      },
+      "local_strain_percent": {
+        "P1": 22.194088,
+        "P3": 22.979307
+      },
+      "pad_force_N": {
+        "P1": 1.562464,
+        "P3": 1.617743
+      },
+      "total_pad_force_N": 3.180207,
+      "pad_induced_bow_mm": 0.107949,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.201032,
+        "P3": 1.189564
+      },
+      "local_strain_percent": {
+        "P1": 21.192104,
+        "P3": 21.944598
+      },
+      "pad_force_N": {
+        "P1": 1.491924,
+        "P3": 1.5449
+      },
+      "total_pad_force_N": 3.036824,
+      "pad_induced_bow_mm": 0.103081,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.183733,
+        "P3": 1.169838
+      },
+      "local_strain_percent": {
+        "P1": 26.016717,
+        "P3": 26.885115
+      },
+      "pad_force_N": {
+        "P1": 1.831577,
+        "P3": 1.892712
+      },
+      "total_pad_force_N": 3.724289,
+      "pad_induced_bow_mm": 0.12643,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.199178,
+        "P3": 1.185765
+      },
+      "local_strain_percent": {
+        "P1": 25.051361,
+        "P3": 25.889674
+      },
+      "pad_force_N": {
+        "P1": 1.763616,
+        "P3": 1.822633
+      },
+      "total_pad_force_N": 3.586249,
+      "pad_induced_bow_mm": 0.121743,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 1.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.214624,
+        "P3": 1.201692
+      },
+      "local_strain_percent": {
+        "P1": 24.086005,
+        "P3": 24.894233
+      },
+      "pad_force_N": {
+        "P1": 1.695655,
+        "P3": 1.752554
+      },
+      "total_pad_force_N": 3.448209,
+      "pad_induced_bow_mm": 0.117057,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.02089,
+        "P3": 0.019934
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.172423,
+        "P3": 1.161077
+      },
+      "local_strain_percent": {
+        "P1": 19.14325,
+        "P3": 19.925737
+      },
+      "pad_force_N": {
+        "P1": 1.347685,
+        "P3": 1.402772
+      },
+      "total_pad_force_N": 2.750457,
+      "pad_induced_bow_mm": 0.093335,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.187509,
+        "P3": 1.17668
+      },
+      "local_strain_percent": {
+        "P1": 18.102843,
+        "P3": 18.849684
+      },
+      "pad_force_N": {
+        "P1": 1.27444,
+        "P3": 1.327018
+      },
+      "total_pad_force_N": 2.601458,
+      "pad_induced_bow_mm": 0.088277,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.45,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.202595,
+        "P3": 1.192282
+      },
+      "local_strain_percent": {
+        "P1": 17.062435,
+        "P3": 17.773631
+      },
+      "pad_force_N": {
+        "P1": 1.201195,
+        "P3": 1.251264
+      },
+      "total_pad_force_N": 2.452459,
+      "pad_induced_bow_mm": 0.08322,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.186523,
+        "P3": 1.173662
+      },
+      "local_strain_percent": {
+        "P1": 22.144133,
+        "P3": 22.988071
+      },
+      "pad_force_N": {
+        "P1": 1.558947,
+        "P3": 1.61836
+      },
+      "total_pad_force_N": 3.177307,
+      "pad_induced_bow_mm": 0.107835,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.201794,
+        "P3": 1.189431
+      },
+      "local_strain_percent": {
+        "P1": 21.142149,
+        "P3": 21.953362
+      },
+      "pad_force_N": {
+        "P1": 1.488407,
+        "P3": 1.545517
+      },
+      "total_pad_force_N": 3.033924,
+      "pad_induced_bow_mm": 0.102968,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.524,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.217064,
+        "P3": 1.2052
+      },
+      "local_strain_percent": {
+        "P1": 20.140165,
+        "P3": 20.918653
+      },
+      "pad_force_N": {
+        "P1": 1.417868,
+        "P3": 1.472673
+      },
+      "total_pad_force_N": 2.890541,
+      "pad_induced_bow_mm": 0.0981,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.04,
+      "local_gap_mm": {
+        "P1": 1.199945,
+        "P3": 1.185634
+      },
+      "local_strain_percent": {
+        "P1": 25.003468,
+        "P3": 25.897876
+      },
+      "pad_force_N": {
+        "P1": 1.760244,
+        "P3": 1.82321
+      },
+      "total_pad_force_N": 3.583455,
+      "pad_induced_bow_mm": 0.121634,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.06,
+      "local_gap_mm": {
+        "P1": 1.21539,
+        "P3": 1.201561
+      },
+      "local_strain_percent": {
+        "P1": 24.038112,
+        "P3": 24.902435
+      },
+      "pad_force_N": {
+        "P1": 1.692283,
+        "P3": 1.753131
+      },
+      "total_pad_force_N": 3.445415,
+      "pad_induced_bow_mm": 0.116948,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    },
+    {
+      "fr4_E_GPa": 24,
+      "board_weight_N": 2.0,
+      "pad_free_mm": 1.6,
+      "stop_mm": 1.08,
+      "local_gap_mm": {
+        "P1": 1.230836,
+        "P3": 1.217488
+      },
+      "local_strain_percent": {
+        "P1": 23.072756,
+        "P3": 23.906993
+      },
+      "pad_force_N": {
+        "P1": 1.624322,
+        "P3": 1.683052
+      },
+      "total_pad_force_N": 3.307374,
+      "pad_induced_bow_mm": 0.112261,
+      "self_weight_deflection_at_patches_mm": {
+        "P1": 0.04178,
+        "P3": 0.039868
+      }
+    }
+  ],
+  "checks": {
+    "gap_window": [
+      1.12,
+      1.28
+    ],
+    "calculated_gap_range_mm": [
+      1.14561,
+      1.267337
+    ],
+    "gap_within_window": true,
+    "maximum_total_force_N": 3.724289,
+    "force_within_limit": true,
+    "maximum_pad_induced_bow_mm": 0.155211,
+    "bow_within_limit": true
+  },
+  "failures": [],
+  "limits": [
+    "Typical pad modulus extrapolated linearly; real gap pads stiffen with strain and relax with time.",
+    "FR-4 modulus range is a project assumption for a four-layer 1.6 mm board; component stiffening is ignored.",
+    "Initial board/plate flatness is not modelled; it adds directly to the local gap and must be measured.",
+    "Board P r3 is treated as part of the uniform self-weight; its J5/H1-H3 stiffening is ignored."
+  ]
+}

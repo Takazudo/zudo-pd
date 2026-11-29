@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Host freshness and binding gate for PD20-Cooler-A1 (stdlib only; no KiCad, no CAD stack).
+
+    python3 -m unittest discover -s scripts/pcb/pd20-cooler -p 'test_*.py'
+
+It proves that the committed B20 PCB, contract, native receipts, CAD outputs, assembly
+check and published drawings still bind each other, so an edit to any of them without
+regenerating the others fails. It does not re-run KiCad or CadQuery and is not native
+or physical acceptance.
+"""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'scripts/schgen'))
+from sexp import atom, find_all, load  # noqa: E402
+
+CONTRACT = ROOT / 'boards/board-b20-draft/cooling/mechanical.json'
+B20 = ROOT / 'boards/board-b20-draft/board-b20-draft.kicad_pcb'
+BOARD_P = ROOT / 'boards/board-p/board-p.kicad_pcb'
+NATIVE = ROOT / 'manufacturing/verification/pd20-cooler-a1-native-20261129'
+CAD = ROOT / 'manufacturing/pd20-cooler'
+PUBLISHED = ROOT / 'doc/public/assets/pd20-cooler'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class ContractAndBoard(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.contract = json.loads(CONTRACT.read_text())
+        cls.tree = load(B20)
+
+    def test_contract_is_pd20_only(self):
+        self.assertEqual((self.contract['product'], self.contract['revision']), ('PD20', 'PD20-Cooler-A1'))
+        self.assertNotIn('board-b/board-b.kicad_pcb', json.dumps(self.contract['scope']['board_b20']))
+        placements = json.loads((ROOT / 'boards/board-b20-draft/mechanical.json').read_text())['corner_supports']['placements']
+        for mount in self.contract['mounts']:
+            self.assertEqual(placements[mount['ref']], mount['xy'], mount['ref'])
+
+    def test_saved_board_has_all_layer_rule_areas(self):
+        found = {}
+        for zone in find_all(self.tree, 'zone'):
+            names = find_all(zone, 'name')
+            name = atom(names[0][1]) if names else ''
+            if name.startswith('PD20_COOLER_'):
+                layers = sorted(atom(x) for node in find_all(zone, 'layers') + find_all(zone, 'layer') for x in node[1:])
+                found[name] = layers
+        self.assertEqual(sorted(found), [f'PD20_COOLER_{r}' for r in ('H4', 'H5', 'H6', 'H7')])
+        for name, layers in found.items():
+            self.assertEqual(layers, ['B.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu'], name)
+
+    def test_removed_vias_are_absent(self):
+        vias = {tuple(round(float(atom(v)), 3) for v in find_all(n, 'at')[0][1:3]) for n in self.tree
+                if isinstance(n, list) and n and atom(n[0]) == 'via'}
+        for via in self.contract['removed_vias']['vias']:
+            self.assertNotIn(tuple(via['at']), vias)
+
+
+class Receipts(unittest.TestCase):
+    def test_native_summary_binds_current_bytes(self):
+        summary = json.loads((NATIVE / 'summary.json').read_text())
+        self.assertEqual(summary['status'], 'PASS')
+        self.assertTrue(all(summary['checks'].values()), summary['checks'])
+        self.assertEqual(summary['b20_sha256'], sha(B20))
+        self.assertEqual(summary['board_p_sha256'], sha(BOARD_P))
+        self.assertEqual(summary['baseline_b20_sha256'], json.loads(CONTRACT.read_text())['provenance']['baseline_b20_sha256'])
+        for path, digest in summary['source_sha256'].items():
+            if path.endswith('mechanical.json') or path.endswith('.kicad_pro'):
+                self.assertEqual(sha(ROOT / path), digest, path)
+
+    def test_refill_receipt_binds_current_board(self):
+        receipt = json.loads((ROOT / 'boards/board-b20-draft/refill-finalization.json').read_text())
+        self.assertEqual(receipt['pcb_sha256'], sha(B20))
+
+    def test_cad_receipt_binds_inputs_and_outputs(self):
+        receipt = json.loads((CAD / 'generation-receipt.json').read_text())
+        self.assertEqual(receipt['contract_sha256'], sha(CONTRACT))
+        for name, row in receipt['inputs'].items():
+            self.assertEqual(sha(ROOT / row['path']), row['sha256'], name)
+        for row in receipt['outputs']:
+            self.assertEqual(sha(ROOT / row['path']), row['sha256'], row['path'])
+
+    def test_assembly_check_binds_current_bytes(self):
+        report = json.loads((NATIVE / 'cooler-assembly-check.json').read_text())
+        self.assertEqual(report['status'], 'PASS')
+        self.assertEqual(report['pcb_sha256'], {'board-b20-draft': sha(B20), 'board-p': sha(BOARD_P)})
+        self.assertEqual(report['contract_sha256'], sha(CONTRACT))
+        self.assertEqual(report['plate_step_sha256'], sha(CAD / 'cad/PD20-plate-A1.step'))
+        self.assertTrue(report['negative_controls'] and all(c['rejected'] for c in report['negative_controls']))
+
+    def test_published_drawings_are_byte_copies(self):
+        published = sorted(p for p in PUBLISHED.iterdir() if p.suffix in ('.svg', '.png'))
+        self.assertTrue(published)
+        for path in published:
+            self.assertEqual(sha(path), sha(CAD / 'drawings' / path.name), path.name)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,1270 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "status": "PASS - nominal 2D geometric screen of saved files only",
+  "failures": [],
+  "scope": "Contract plate geometry against the saved final B20: PTH pad copper, H1-H7 footprint positions, PD20_COOLER_* rule-area outlines and cached native filled polygons on all four copper layers.",
+  "cooler_mounts": [
+    {
+      "reference": "H7",
+      "role": "corner support + cooler mount",
+      "contract_xy_mm": [
+        4,
+        -6
+      ],
+      "pcb_footprint_xy_mm": [
+        4.0,
+        -6.0
+      ],
+      "pcb_footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "pcb_npth_drill_mm": 3.0,
+      "cad_xy_mm": [
+        3.75,
+        90.75
+      ],
+      "rule_area": "PD20_COOLER_H7",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu",
+        "In1.Cu",
+        "In2.Cu"
+      ],
+      "rule_area_keepout": {
+        "tracks": "not_allowed",
+        "vias": "not_allowed",
+        "pads": "allowed",
+        "copperpour": "not_allowed",
+        "footprints": "allowed"
+      },
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H4",
+      "role": "corner support + cooler mount",
+      "contract_xy_mm": [
+        106,
+        -6
+      ],
+      "pcb_footprint_xy_mm": [
+        106.0,
+        -6.0
+      ],
+      "pcb_footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "pcb_npth_drill_mm": 3.0,
+      "cad_xy_mm": [
+        105.75,
+        90.75
+      ],
+      "rule_area": "PD20_COOLER_H4",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu",
+        "In1.Cu",
+        "In2.Cu"
+      ],
+      "rule_area_keepout": {
+        "tracks": "not_allowed",
+        "vias": "not_allowed",
+        "pads": "allowed",
+        "copperpour": "not_allowed",
+        "footprints": "allowed"
+      },
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H5",
+      "role": "corner support + cooler mount",
+      "contract_xy_mm": [
+        4,
+        81
+      ],
+      "pcb_footprint_xy_mm": [
+        4.0,
+        81.0
+      ],
+      "pcb_footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "pcb_npth_drill_mm": 3.0,
+      "cad_xy_mm": [
+        3.75,
+        3.75
+      ],
+      "rule_area": "PD20_COOLER_H5",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu",
+        "In1.Cu",
+        "In2.Cu"
+      ],
+      "rule_area_keepout": {
+        "tracks": "not_allowed",
+        "vias": "not_allowed",
+        "pads": "allowed",
+        "copperpour": "not_allowed",
+        "footprints": "allowed"
+      },
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    },
+    {
+      "reference": "H6",
+      "role": "corner support + cooler mount",
+      "contract_xy_mm": [
+        106,
+        81
+      ],
+      "pcb_footprint_xy_mm": [
+        106.0,
+        81.0
+      ],
+      "pcb_footprint": "zudo-pd:MountingHole_HC11_3mm",
+      "pcb_npth_drill_mm": 3.0,
+      "cad_xy_mm": [
+        105.75,
+        3.75
+      ],
+      "rule_area": "PD20_COOLER_H6",
+      "rule_area_layers": [
+        "F.Cu",
+        "B.Cu",
+        "In1.Cu",
+        "In2.Cu"
+      ],
+      "rule_area_keepout": {
+        "tracks": "not_allowed",
+        "vias": "not_allowed",
+        "pads": "allowed",
+        "copperpour": "not_allowed",
+        "footprints": "allowed"
+      },
+      "rule_area_min_boundary_radius_mm": 3.500945,
+      "plate_mount_hole_present": true
+    }
+  ],
+  "keepout_copper_screen": [
+    {
+      "reference": "H7",
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "copper_items_intersecting_keepout": [],
+      "nearest_track_or_via_edge_mm": 7.116659
+    },
+    {
+      "reference": "H4",
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "copper_items_intersecting_keepout": [],
+      "nearest_track_or_via_edge_mm": 7.116659
+    },
+    {
+      "reference": "H5",
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "copper_items_intersecting_keepout": [],
+      "nearest_track_or_via_edge_mm": 3.710961
+    },
+    {
+      "reference": "H6",
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "copper_items_intersecting_keepout": [],
+      "nearest_track_or_via_edge_mm": 3.501282
+    }
+  ],
+  "patches": [
+    {
+      "patch": "P1",
+      "device": "U1",
+      "description": "U1 (+12 V TPS54560 stage) with D1 GND land",
+      "net": "GND",
+      "center_mm": [
+        50.0,
+        10.0
+      ],
+      "bounds_mm": [
+        42.0,
+        2.0,
+        58.0,
+        18.0
+      ],
+      "device_thermal_holes": 8,
+      "connected_rear_fill_in_patch_mm2": 138.838821,
+      "unconnected_same_net_fill_in_patch_mm2": 39.857854,
+      "same_net_vias_under_patch": 11,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            51.4,
+            13.0
+          ],
+          "end": [
+            51.4,
+            13.2
+          ],
+          "area_mm2": 0.071365
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            50.1,
+            14.7
+          ],
+          "end": [
+            50.0,
+            14.8
+          ],
+          "area_mm2": 0.05965
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            48.6,
+            14.8
+          ],
+          "end": [
+            37.8,
+            25.6
+          ],
+          "area_mm2": 0.920779
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            55.2,
+            8.0
+          ],
+          "end": [
+            51.4,
+            13.0
+          ],
+          "area_mm2": 1.287391
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            50.0,
+            14.8
+          ],
+          "end": [
+            48.6,
+            14.8
+          ],
+          "area_mm2": 0.311365
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            51.3,
+            13.5
+          ],
+          "end": [
+            50.1,
+            14.7
+          ],
+          "area_mm2": 0.370777
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            51.4,
+            13.2
+          ],
+          "end": [
+            51.4,
+            13.3
+          ],
+          "area_mm2": 0.051365
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "PDOK",
+          "start": [
+            51.4,
+            13.3
+          ],
+          "end": [
+            51.3,
+            13.5
+          ],
+          "area_mm2": 0.076087
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_DG",
+          "start": [
+            43.15,
+            15.6
+          ],
+          "end": [
+            43.15,
+            17.15
+          ],
+          "area_mm2": 0.436509
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            48.85,
+            1.9
+          ],
+          "end": [
+            48.9,
+            2.55
+          ],
+          "area_mm2": 1.709591
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            57.1,
+            17.05
+          ],
+          "end": [
+            51.2,
+            24.85
+          ],
+          "area_mm2": 2.6689
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            49.7,
+            -6.4
+          ],
+          "end": [
+            48.85,
+            1.9
+          ],
+          "area_mm2": 0.732715
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            56.6,
+            7.699999
+          ],
+          "end": [
+            57.1,
+            13.6
+          ],
+          "area_mm2": 10.646033
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            56.1,
+            6.85
+          ],
+          "end": [
+            56.45,
+            7.25
+          ],
+          "area_mm2": 2.561569
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            53.4,
+            6.6
+          ],
+          "end": [
+            55.6,
+            6.6
+          ],
+          "area_mm2": 5.064309
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            57.1,
+            13.6
+          ],
+          "end": [
+            57.1,
+            17.05
+          ],
+          "area_mm2": 6.939309
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            56.45,
+            7.25
+          ],
+          "end": [
+            56.6,
+            7.699999
+          ],
+          "area_mm2": 2.47582
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            48.9,
+            2.55
+          ],
+          "end": [
+            53.4,
+            6.6
+          ],
+          "area_mm2": 10.7061
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OUT",
+          "start": [
+            55.6,
+            6.6
+          ],
+          "end": [
+            56.1,
+            6.85
+          ],
+          "area_mm2": 2.602834
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "A_FB",
+          "start": [
+            54.3,
+            12.6
+          ],
+          "end": [
+            55.6,
+            12.5
+          ],
+          "area_mm2": 0.374969
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "A_EN",
+          "start": [
+            47.2,
+            2.9
+          ],
+          "end": [
+            46.7,
+            7.7
+          ],
+          "area_mm2": 1.255501
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "A_EN",
+          "start": [
+            46.5,
+            8.0
+          ],
+          "end": [
+            46.2,
+            11.3
+          ],
+          "area_mm2": 0.877411
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "A_EN",
+          "start": [
+            46.6,
+            7.8
+          ],
+          "end": [
+            46.5,
+            8.0
+          ],
+          "area_mm2": 0.10491
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "A_EN",
+          "start": [
+            46.7,
+            7.7
+          ],
+          "end": [
+            46.6,
+            7.8
+          ],
+          "area_mm2": 0.084364
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "SV12",
+          "start": [
+            54.7,
+            2.9
+          ],
+          "end": [
+            67.6,
+            15.8
+          ],
+          "area_mm2": 0.949064
+        },
+        {
+          "kind": "via",
+          "net": "PDOK",
+          "position": [
+            55.2,
+            8.0
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "M12_DG",
+          "position": [
+            43.15,
+            15.6
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "M12_DG",
+          "position": [
+            43.15,
+            17.15
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_FB",
+          "position": [
+            52.9,
+            2.9
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_FB",
+          "position": [
+            55.6,
+            12.5
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_FB",
+          "position": [
+            54.0,
+            12.8
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_BOOT",
+          "position": [
+            54.2,
+            11.2
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_BOOT",
+          "position": [
+            47.4,
+            8.3
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_EN",
+          "position": [
+            46.0,
+            11.6
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_EN",
+          "position": [
+            47.2,
+            2.9
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_COMP",
+          "position": [
+            49.1,
+            15.6
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "A_COMP",
+          "position": [
+            44.7,
+            11.9
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "SV12",
+          "position": [
+            54.7,
+            2.9
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "P12_PRE",
+          "position": [
+            58.2,
+            18.0
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.049126
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [],
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 1.0,
+      "thermal_hole_land_coverage_nominal_mm": 4.75,
+      "thermal_hole_land_coverage_after_registration_mm": 4.55
+    },
+    {
+      "patch": "P3",
+      "device": "U3",
+      "description": "U3 (-12 V inverting TPS54560 stage) and the M12_RAW island under D3",
+      "net": "M12_RAW",
+      "center_mm": [
+        32.0,
+        47.5
+      ],
+      "bounds_mm": [
+        24.0,
+        39.5,
+        40.0,
+        55.5
+      ],
+      "device_thermal_holes": 8,
+      "connected_rear_fill_in_patch_mm2": 99.432261,
+      "unconnected_same_net_fill_in_patch_mm2": 0.0,
+      "same_net_vias_under_patch": 9,
+      "unrelated_conductors_under_patch": [
+        {
+          "kind": "B.Cu fill",
+          "net": "GND",
+          "area_mm2": 67.047977
+        },
+        {
+          "kind": "B.Cu fill",
+          "net": "GND",
+          "area_mm2": 27.441762
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "P12_OUT",
+          "start": [
+            28.7,
+            37.5
+          ],
+          "end": [
+            21.1,
+            44.1
+          ],
+          "area_mm2": 3.174655
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "SV12N",
+          "start": [
+            37.6,
+            54.6
+          ],
+          "end": [
+            31.6,
+            61.4
+          ],
+          "area_mm2": 0.255735
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "C_FB",
+          "start": [
+            33.0,
+            51.0
+          ],
+          "end": [
+            32.9,
+            53.6
+          ],
+          "area_mm2": 0.699489
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "P5_OUT",
+          "start": [
+            37.5,
+            52.1
+          ],
+          "end": [
+            31.6,
+            58.4
+          ],
+          "area_mm2": 2.936054
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "M12_OFFX",
+          "start": [
+            40.1,
+            55.4
+          ],
+          "end": [
+            39.7,
+            55.8
+          ],
+          "area_mm2": 0.01
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "C_CZ",
+          "start": [
+            24.4,
+            51.9
+          ],
+          "end": [
+            23.4,
+            51.9
+          ],
+          "area_mm2": 0.124504
+        },
+        {
+          "kind": "B.Cu track",
+          "net": "C_CZ",
+          "start": [
+            27.4,
+            52.8
+          ],
+          "end": [
+            24.4,
+            51.9
+          ],
+          "area_mm2": 0.832032
+        },
+        {
+          "kind": "via",
+          "net": "PDOK",
+          "position": [
+            38.3,
+            55.5
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.251302
+        },
+        {
+          "kind": "via",
+          "net": "SV12N",
+          "position": [
+            37.8,
+            54.2
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_FB",
+          "position": [
+            33.2,
+            50.7
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_FB",
+          "position": [
+            25.7,
+            55.2
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.466351
+        },
+        {
+          "kind": "via",
+          "net": "C_FB",
+          "position": [
+            32.9,
+            53.6
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "P5_OUT",
+          "position": [
+            37.5,
+            52.1
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_EN",
+          "position": [
+            26.0,
+            48.6
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_EN",
+          "position": [
+            24.1,
+            52.8
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.330457
+        },
+        {
+          "kind": "via",
+          "net": "C_BOOT",
+          "position": [
+            26.4,
+            43.1
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_BOOT",
+          "position": [
+            34.2,
+            48.2
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_RT",
+          "position": [
+            29.0,
+            55.2
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.466351
+        },
+        {
+          "kind": "via",
+          "net": "C_RT",
+          "position": [
+            27.0,
+            50.7
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_COMP",
+          "position": [
+            27.6,
+            55.1
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_COMP",
+          "position": [
+            34.2,
+            49.3
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        },
+        {
+          "kind": "via",
+          "net": "C_CZ",
+          "position": [
+            27.7,
+            53.0
+          ],
+          "diameter_mm": 0.8,
+          "area_mm2": 0.502604
+        }
+      ],
+      "rear_silkscreen_text_under_patch": [],
+      "outside_plate_mm2": 0.0,
+      "nominal_plate_edge_or_witness_land_mm": 2.5,
+      "thermal_hole_land_coverage_nominal_mm": 5.05,
+      "thermal_hole_land_coverage_after_registration_mm": 4.85
+    }
+  ],
+  "through_hole_reliefs": [
+    {
+      "reference": "J5",
+      "pth_pads": 6,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J6",
+      "pth_pads": 2,
+      "plate_to_actual_PTH_pad_copper_mm": 2.3,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J7",
+      "pth_pads": 2,
+      "plate_to_actual_PTH_pad_copper_mm": 2.3,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J10",
+      "pth_pads": 16,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    },
+    {
+      "reference": "J11",
+      "pth_pads": 16,
+      "plate_to_actual_PTH_pad_copper_mm": 2.1,
+      "required_min_mm": 2.0
+    }
+  ],
+  "minimum_relief_clearance_mm": 2.1,
+  "pth_under_plate_outside_reliefs": [
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U1.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U3.9",
+      "net": "M12_RAW",
+      "drill_mm": 0.3,
+      "under_pad_patch": true
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    },
+    {
+      "pad": "U2.9",
+      "net": "GND",
+      "drill_mm": 0.3,
+      "under_pad_patch": false
+    }
+  ],
+  "input_module_heads": [
+    {
+      "reference": "H1",
+      "role": "Board P r3 stack screw",
+      "xy_mm": [
+        3.5,
+        16.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 2.5,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H2",
+      "role": "Board P r3 stack screw",
+      "xy_mm": [
+        3.5,
+        35.0
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 3.8,
+      "required_min_mm": 0.75
+    },
+    {
+      "reference": "H3",
+      "role": "Board P r3 stack screw",
+      "xy_mm": [
+        32.1,
+        24.8
+      ],
+      "assumed_head_envelope_diameter_mm": 6.0,
+      "plate_edge_gap_mm": 1.999849,
+      "required_min_mm": 0.75
+    }
+  ],
+  "mount_seats": [
+    {
+      "hole": "H7",
+      "stop_od_seat_missing_area_mm2": 0.0,
+      "stop_od_edge_to_nearest_plate_edge_mm": 0.75,
+      "washer_od_seat_missing_area_mm2": 0.0,
+      "washer_od_edge_to_nearest_plate_edge_mm": 0.25
+    },
+    {
+      "hole": "H4",
+      "stop_od_seat_missing_area_mm2": 0.0,
+      "stop_od_edge_to_nearest_plate_edge_mm": 0.75,
+      "washer_od_seat_missing_area_mm2": 0.0,
+      "washer_od_edge_to_nearest_plate_edge_mm": 0.25
+    },
+    {
+      "hole": "H5",
+      "stop_od_seat_missing_area_mm2": 0.0,
+      "stop_od_edge_to_nearest_plate_edge_mm": 0.75,
+      "washer_od_seat_missing_area_mm2": 0.0,
+      "washer_od_edge_to_nearest_plate_edge_mm": 0.25
+    },
+    {
+      "hole": "H6",
+      "stop_od_seat_missing_area_mm2": 0.0,
+      "stop_od_edge_to_nearest_plate_edge_mm": 0.75,
+      "washer_od_seat_missing_area_mm2": 0.0,
+      "washer_od_edge_to_nearest_plate_edge_mm": 0.25
+    }
+  ],
+  "nominal_unpadded_rear_gap_mm": 1.06,
+  "plate": {
+    "net_area_mm2": 9137.846608,
+    "thickness_mm": 3.0,
+    "step_solid_volume_mm3": 27413.50621,
+    "density_g_cm3": 2.7,
+    "nominal_mass_g": 74.016467
+  },
+  "not_proven": [
+    "Native KiCad DRC, refill and connectivity (recorded separately)",
+    "Actual solder fillet, via-in-pad solder and lead-tail envelopes",
+    "Existing Board P r3 stack screw-head dimensions (envelope assumed)",
+    "Physical insulation, contact, gap, bow, retention and registration",
+    "Thermal performance"
+  ],
+  "cad_validation": {
+    "plate_volume_mm3": 27413.50621028506,
+    "plate_dxf": {
+      "translation_applied_mm": [
+        54.75,
+        47.25
+      ],
+      "mount_circles_verified": 4
+    },
+    "parts": {
+      "PD20-plate-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 27413.50621,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          109.5,
+          94.5,
+          3.0
+        ]
+      },
+      "PD20-CS-A1": {
+        "reimport_valid": true,
+        "solids": 1,
+        "volume_mm3": 20.904629,
+        "volume_difference_vs_built_mm3": 0.0,
+        "bounds_mm": [
+          -3.0,
+          -3.0,
+          0.0,
+          3.0,
+          3.0,
+          1.06
+        ]
+      }
+    },
+    "plate_contact_face": {
+      "z_mm": 3.0,
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  }
+}
