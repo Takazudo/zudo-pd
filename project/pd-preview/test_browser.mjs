@@ -402,9 +402,9 @@ async function desktopChecks(page, id, expectedParts, expectedBottom, requests, 
   else {
     const empty = await page.evaluate(() => window.__preview.accessoryBounds());
     check(state.installed === false && state.cooler === null && empty.accessories.length === 0
-      && await page.locator('#cooler-section').isHidden() && await page.locator('.cooler-label').count() === 0
-      && await page.locator('#accessory-source-block').isHidden(),
-    'pd20: no cooler accessories, controls or labels');
+      && await page.locator('#cooler-section, #cooler-labels, #accessory-source-block, [data-plate]').count() === 0
+      && await page.locator('.cooler-label').count() === 0,
+    'pd20: no cooler accessories, and no cooler controls, labels or source markup in the page');
     await page.locator('[data-view="back"]').click();
     check(/mirrored in X relative to the PCB front drawing/.test((await snapshot(page)).viewNote), 'pd20: back view states its X mirroring');
     await page.locator('[data-view="overview"]').click();

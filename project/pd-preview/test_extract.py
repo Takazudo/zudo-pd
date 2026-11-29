@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import re
 import struct
 from pathlib import Path
 import unittest
@@ -216,6 +217,32 @@ class PreviewGeometryTests(unittest.TestCase):
         triangle = b'\0' * 80 + struct.pack('<I', 1) + struct.pack('<12f', 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0) + b'\0\0'
         vertices, triangles = extract.read_binary_stl(triangle)
         self.assertEqual((len(vertices), triangles), (3, [[0, 1, 2]]))
+
+    def test_variant_input_lists_keep_cooler_inputs_out_of_pd20(self):
+        lists = self.data['variantInputs']
+        cooler = {extract.COOLER, extract.LEG_SPEC, extract.PLATE_STL}
+        self.assertTrue(cooler <= set(lists['pd15']))
+        self.assertFalse(cooler & set(lists['pd20']))
+        self.assertIn(extract.RECEIPTS['pd20'], lists['pd20'])
+        self.assertNotIn(extract.RECEIPTS['pd15'], lists['pd20'])
+        self.assertNotIn('boards/board-b/board-b.kicad_pcb', lists['pd20'])
+
+    def test_built_pd20_page_embeds_no_cooler_inputs_or_markup(self):
+        page = (extract.ROOT / 'doc/public/assets/pd-preview/pd20-3d.html').read_text(encoding='utf-8')
+        match = re.search(r'<script id="preview-data" type="application/json">(.*?)</script>', page, re.S)
+        embedded = json.loads(match[1])
+        self.assertEqual(set(embedded['inputs']), set(self.data['variantInputs']['pd20']))
+        self.assertIsNone(embedded['accessories'])
+        self.assertNotIn('variantInputs', embedded)
+        for relative in (extract.COOLER, extract.LEG_SPEC, extract.PLATE_STL, extract.RECEIPTS['pd15']):
+            self.assertNotIn(relative, page)
+            self.assertNotIn(self.data['inputs'][relative], page)
+        for marker in ('id="cooler-section"', 'id="cooler-labels"', 'id="accessory-source-block"', '@@COOLER'):
+            self.assertNotIn(marker, page)
+        pd15 = (extract.ROOT / 'doc/public/assets/pd-preview/pd15-3d.html').read_text(encoding='utf-8')
+        self.assertIn('id="cooler-section"', pd15)
+        self.assertIn(self.data['inputs'][extract.PLATE_STL], pd15)
+        self.assertNotIn('@@COOLER', pd15)
 
     def test_external_model_resources_are_rejected(self):
         for construct in ('Inline', 'ImageTexture', 'MovieTexture', 'Transform'):

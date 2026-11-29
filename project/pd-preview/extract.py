@@ -416,8 +416,21 @@ def extract():
                        'footprints': footprints, 'copper': copper_svg(board, bounds), 'holes': holes,
                        'counts': board.counts, 'nativeReceipt': RECEIPTS[variant]})
     accessories = {'pd15': cooler_accessories(read_input, boards[0])}
+    shared = {'project/pd-preview/extract.py', 'project/pd-preview/kicad_pcb.py', INVENTORY, CONTRACT}
+    variant_inputs = {}
+    for variant in VARIANTS:
+        paths = set(shared)
+        for board in boards:
+            if board['id'] in variant['boardIds']:
+                paths.update({board['path'], board['nativeReceipt']})
+                paths.update(models[m['key']]['path'] for f in board['footprints'] for m in f['models'])
+        if variant['id'] in accessories:
+            paths.update({COOLER, LEG_SPEC, PLATE_STL})
+        variant_inputs[variant['id']] = sorted(paths)
+    if set().union(*map(set, variant_inputs.values())) != set(inputs):
+        raise ValueError('Per-variant input lists do not cover exactly the extracted inputs')
     return {'schemaVersion': 1, 'units': 'mm', 'coordinates': 'KiCad XY: +Y down; WRL/native XYZ: +Y up',
-            'inputs': dict(sorted(inputs.items())), 'variants': VARIANTS, 'boards': boards,
+            'inputs': dict(sorted(inputs.items())), 'variantInputs': variant_inputs, 'variants': VARIANTS, 'boards': boards,
             'models': dict(sorted(models.items())), 'accessories': accessories,
             'limits': ['Browser assembly review of current design sources; not received hardware or manufacturing output.',
                        'Component CAD remains illustrative. Wiring and the source/cable are not included; PD20 supports and screws are not shown.',

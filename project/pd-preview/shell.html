@@ -16,7 +16,7 @@
 </head>
 <body data-variant="@@VARIANT@@">
   <div id="viewport" role="img" aria-label="Interactive 3D circuit board assembly. Use the view buttons or drag to rotate."></div>
-  <div id="cooler-labels" aria-hidden="true"></div>
+  <!--@@COOLER--><div id="cooler-labels" aria-hidden="true"></div><!--@@/COOLER-->
   <header>
     <div class="brand">
       <div class="brandline"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><div class="eyebrow">Takazudo Modular / Assembly study</div><h1 id="product-title">zudo-pd</h1></div></div>
@@ -35,7 +35,7 @@
       <div class="explode-control"><label class="section-label" for="explode">Board separation <output id="explode-value" for="explode">0 mm</output></label><input id="explode" type="range" min="0" max="65" step="1" value="0" aria-label="Additional board separation in millimeters"></div>
     </section>
     <section class="section"><h2 class="section-label">Boards <span id="board-count">02</span></h2><div id="board-controls"></div></section>
-    <section class="section" id="cooler-section" hidden>
+    <!--@@COOLER--><section class="section" id="cooler-section" hidden>
       <h2 class="section-label">Cooler accessories <output>PD15-Cooler-A1</output></h2>
       <div class="mode-row cooler-modes" role="group" aria-label="Cooling plate display"><button type="button" data-plate="opaque" aria-pressed="true">Opaque</button><button type="button" data-plate="transparent" aria-pressed="false">Transparent</button><button type="button" data-plate="hidden" aria-pressed="false">Hidden</button></div>
       <label class="checkbox-row"><input id="hardware-toggle" type="checkbox" checked>Pads &amp; mount hardware</label>
@@ -43,7 +43,7 @@
       <label class="checkbox-row"><input id="labels-toggle" type="checkbox" checked>H8–H11 and pad labels</label>
       <ul id="accessory-list" class="accessory-list" aria-label="Mechanical accessories"></ul>
       <p class="accessory-note" id="accessory-note"></p>
-    </section>
+    </section><!--@@/COOLER-->
     <section class="section">
       <h2 class="section-label">Display</h2>
       <label class="checkbox-row"><input id="components-toggle" type="checkbox" checked>Component bodies</label>
@@ -71,7 +71,7 @@
   <footer><span id="status"><i class="status-dot"></i><span id="status-text">Loading geometry…</span></span><span class="instructions"><span><b>Drag</b> orbit</span><span class="zoom"><b>Scroll</b> zoom</span><span class="pan"><b>Right-drag</b> pan</span></span><button id="about-open" type="button">Sources &amp; preview notes</button></footer>
   <div id="hover-label" hidden></div>
   <div id="loading" role="status"><div class="loader"></div><strong>@@TITLE@@</strong><span id="loading-message">Building the assembly…</span></div>
-  <dialog id="about"><button type="button" class="close-button" id="about-close" aria-label="Close sources and preview notes">×</button><h2>About this assembly</h2><p>These interactive models use the current native PCB outlines, copper, holes and component placements. The input module follows the repository’s face-to-face stack transform. Board B’s component face points down when installed.</p><p>Retained project WRL models include both detailed and illustrative geometry. This browser rendering is a visual reference; physical fit and electrical qualification remain governed by the project’s verification records. DNP components are omitted unless their outline display is enabled.</p><h3>Source boards</h3><div id="source-list"></div><div id="accessory-source-block" hidden><h3>Cooler accessories</h3><p>PD15-Cooler-A1 plate, pads, PEEK mount hardware and adhesive legs are nominal, simplified mechanical solids from the canonical contract. They are not electrical components and do not prove fit, insulation, retention or thermal performance. Pads are drawn at the nominal stop gap without simulated compression.</p><div id="accessory-sources"></div></div><h3>Reproduction</h3><p>Generated offline from the source boards. All model data and rendering code are embedded in this page; no external resources are needed to open it.</p><h3>Credits</h3><p>Viewer approach adapted from Takazudo / zudo-osc-hole-field. Built with Three.js and the existing zudo-pd component models.</p><details><summary>Third-party licenses</summary><pre>@@LICENSES@@</pre></details></dialog>
+  <dialog id="about"><button type="button" class="close-button" id="about-close" aria-label="Close sources and preview notes">×</button><h2>About this assembly</h2><p>These interactive models use the current native PCB outlines, copper, holes and component placements. The input module follows the repository’s face-to-face stack transform. Board B’s component face points down when installed.</p><p>Retained project WRL models include both detailed and illustrative geometry. This browser rendering is a visual reference; physical fit and electrical qualification remain governed by the project’s verification records. DNP components are omitted unless their outline display is enabled.</p><h3>Source boards</h3><div id="source-list"></div><!--@@COOLER--><div id="accessory-source-block" hidden><h3>Cooler accessories</h3><p>PD15-Cooler-A1 plate, pads, PEEK mount hardware and adhesive legs are nominal, simplified mechanical solids from the canonical contract. They are not electrical components and do not prove fit, insulation, retention or thermal performance. Pads are drawn at the nominal stop gap without simulated compression.</p><div id="accessory-sources"></div></div><!--@@/COOLER--><h3>Reproduction</h3><p>Generated offline from the source boards. All model data and rendering code are embedded in this page; no external resources are needed to open it.</p><h3>Credits</h3><p>Viewer approach adapted from Takazudo / zudo-osc-hole-field. Built with Three.js and the existing zudo-pd component models.</p><details><summary>Third-party licenses</summary><pre>@@LICENSES@@</pre></details></dialog>
   <noscript><div style="position:fixed;inset:0;z-index:10;background:#0b1219;padding:40px;color:#e9efef">JavaScript is required to display the interactive 3D assembly. The source PCB files and project documentation are available at <a href="https://github.com/Takazudo/zudo-pd">Takazudo/zudo-pd</a>.</div></noscript>
   <script id="preview-data" type="application/json">@@DATA@@</script>
   <script>@@APP@@</script>

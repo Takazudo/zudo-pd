@@ -1,6 +1,6 @@
 {
-  "checked_date": "2026-11-28",
-  "source_base": "75cc318f744ee19e2373a2d3a61d36c39991d515",
+  "checked_date": "2026-11-29",
+  "source_base": "50b10dedf6fd28f463a8e28937cfe916ae5dd152",
   "source_base_note": "Run on an uncommitted worktree based on source_base; the exact viewer and data are identified by the artifact and source-data hashes.",
   "browser": "Google Chrome 146.0.7680.153 (/usr/bin/google-chrome, headless WebGL2)",
   "viewports": [
@@ -2057,7 +2057,7 @@
     },
     {
       "ok": true,
-      "message": "pd20: no cooler accessories, controls or labels"
+      "message": "pd20: no cooler accessories, and no cooler controls, labels or source markup in the page"
     },
     {
       "ok": true,
@@ -2315,8 +2315,8 @@
       "ok": true,
       "message": "pd20: focused input component projects inside the viewport",
       "detail": {
-        "x": 720,
-        "y": 449.9999999999997
+        "x": 720.0000000000003,
+        "y": 449.9999999999998
       }
     },
     {
@@ -2372,10 +2372,10 @@
       "ok": true,
       "message": "pd20: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7603934990942973,
-        "right": 0.816895259912511,
-        "bottom": -0.3494648519030018,
-        "top": 0.35813523879889564
+        "left": -0.7603934990923382,
+        "right": 0.8168952599113531,
+        "bottom": -0.34946485190343474,
+        "top": 0.35813523879987763
       }
     },
     {
@@ -2404,10 +2404,10 @@
       "ok": true,
       "message": "pd20: focused mobile L1 fits above the detail card",
       "detail": {
-        "left": -0.471159380685173,
-        "right": 0.46419697801708365,
-        "bottom": 0.1823625195565447,
-        "top": 0.6261721898214048
+        "left": -0.4711593806854377,
+        "right": 0.464196978016929,
+        "bottom": 0.1823625195565223,
+        "top": 0.6261721898215058
       }
     },
     {
@@ -2415,12 +2415,12 @@
       "message": "pd20: model-less H1 focus keeps a finite, useful camera distance",
       "detail": {
         "bounds": {
-          "left": -0.48012650533578805,
-          "right": 0.4974789242187861,
-          "bottom": 0.16577906795067404,
-          "top": 0.6314798427047142
+          "left": -0.48012650533583545,
+          "right": 0.4974789242186752,
+          "bottom": 0.1657790679506467,
+          "top": 0.6314798427047738
         },
-        "distance": 26.400000000000006
+        "distance": 26.4
       }
     },
     {
@@ -3976,14 +3976,14 @@
       "note": "Recorded for the pre-fix #335 viewer; not re-run here."
     }
   },
-  "source_data_sha256": "a0642b4f4619c3781d0ec241a4c8ee6b8d4f4a9548a44bc803575e4be2c7d430",
+  "source_data_sha256": "7656410ea4a3142724d997bb5d5d10e8a3830a15f41cd12996e96bf530ea5943",
   "artifacts": {
-    "pd15-3d.html": "533385741de5b3e8dc8244722edcc798be36054f364f97e8c596b41808512d83",
+    "pd15-3d.html": "fe32a107fe3e3e70c8d71cb06bf7378c809686fc4af861b7305efa888197b518",
     "pd15-assembled.png": "c32890b2ec7d2379f89f16422f58362f67a7d0d0c3adee2e896be8e40bf465c9",
     "pd15-exploded.png": "ae69becad8b5d46b803882dfc6975a04c61b4810b1a712b8aae24b6167fdae47",
-    "pd20-3d.html": "829ff5a76776b641fb1141d99f76a5cc03aca3d756a584c8195fcbeea5aaebeb",
-    "pd20-assembled.png": "5ce271ce40eaf251b2b6d68ce6d31a8eb3784faea3b2351331b5264874a5ef69",
-    "pd20-exploded.png": "0216233edb4a279feca0363f5211938a6b5cd86821504f58e3c91d27c1e0b9dc"
+    "pd20-3d.html": "980c35eb7627966b9267ae5a567862f28273558193e8419dde4e7806221d7f8e",
+    "pd20-assembled.png": "0a55061060b0d014250ce59531e2f713d77bd04ab5eb4ca30a737d0815a226c5",
+    "pd20-exploded.png": "26ab0a87b409c3d1ea8f4f8b865ea60dd70360aba26422275f7e5dcb7f6c30d5"
   },
   "scope": "Browser rendering and interaction checks, including actual fitted-model bounds against retained native CAD reports and installed PD15-Cooler-A1 accessory geometry against the cooler contract; no new native CAD run or physical qualification. The complete suite ran on the final viewer HTML bytes listed here."
 }

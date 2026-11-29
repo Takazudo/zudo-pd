@@ -80,7 +80,25 @@ function selectVariant(data, id) {
       if (!/^[a-f\d]{64}$/.test(sha) || data.inputs[file] !== sha) throw new Error(`Accessory input ${file} has an inconsistent source receipt.`);
     }
   }
-  return { ...data, variant, variants, boards, models, accessories };
+  // Each page embeds only its own variant's input manifest (shared runtime plus its own
+  // boards, receipt, models and accessories), so PD15-only cooler inputs never touch PD20.
+  const listed = data.variantInputs?.[id];
+  if (!Array.isArray(listed) || !listed.length) throw new Error(`Missing per-variant input list for ${id}. Run pnpm previews:3d:generate.`);
+  const inputs = {};
+  for (const file of [...listed].sort()) {
+    if (!Object.hasOwn(data.inputs, file)) throw new Error(`Variant ${id} lists unknown input ${file}.`);
+    inputs[file] = data.inputs[file];
+  }
+  for (const required of [...boards.map((board) => board.path), ...Object.values(models).map((model) => model.path)]) {
+    if (!Object.hasOwn(inputs, required)) throw new Error(`Variant ${id} input list omits ${required}.`);
+  }
+  if (accessories) {
+    for (const required of [accessories.contract, accessories.plate.path, accessories.legs.source]) {
+      if (!Object.hasOwn(inputs, required)) throw new Error(`Variant ${id} input list omits ${required}.`);
+    }
+  }
+  const { variantInputs: _all, ...rest } = data;
+  return { ...rest, inputs, variant, variants, boards, models, accessories };
 }
 
 function safeScript(source, label) {
@@ -158,7 +176,10 @@ async function main() {
       APP: app,
       LICENSES: licenses,
     };
-    const html = shell.replace(/@@(TITLE|VARIANT|DATA|APP|LICENSES)@@/g, (_, name) => substitutions[name]);
+    // Cooler markup ships only on a page that has cooler accessories.
+    const variantShell = shell.replace(/<!--@@COOLER-->([\s\S]*?)<!--@@\/COOLER-->/g, (_, block) => (selected.accessories ? block : ''));
+    if (variantShell.includes('@@COOLER')) throw new Error('Unbalanced cooler markup markers in shell.html.');
+    const html = variantShell.replace(/@@(TITLE|VARIANT|DATA|APP|LICENSES)@@/g, (_, name) => substitutions[name]);
     const bytes = Buffer.from(html);
     if (bytes.length > pageBudget) throw new Error(`${id} preview exceeds ${pageBudget} bytes (${bytes.length}).`);
     return { id, bytes, destination: path.join(outputDirectory, `${id}-3d.html`) };
