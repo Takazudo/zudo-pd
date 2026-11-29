@@ -171,7 +171,7 @@ def draw_holes(ax, ctx, mirror, side):
                 color=COL['cooler'], zorder=15, bbox=label_box)
 
 
-RELIEF_LABEL_AT = {'R1': (5.2, 25.5), 'R2': (37.2, 33.0), 'R3': (28.0, 20.0), 'R4': (41.4, 66.6), 'R5': (81.5, 66.6)}
+RELIEF_LABEL_AT = {'R1': (5.2, 25.5), 'R2': (37.2, 33.0), 'R3': (28.0, 20.0), 'R4': (41.4, 66.6), 'R5': (81.5, 66.6), 'R6': (78.0, 16.6)}
 
 
 def draw_plate_features(ax, ctx, mirror, filled):
@@ -210,14 +210,15 @@ def draw_board_p(ax, ctx, mirror):
             bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': .5, 'alpha': .8})
 
 
-def legend(ax, extra):
+def legend(ax, extra, c=None):
+    w, h = (c.pad['cut_size'] if c else (0, 0))
     handles = [
         Line2D([], [], color=COL['cooler'], marker='o', ls='--', ms=7,
                label='H4-H7 shared support + cooler mount: existing Ø3.0 NPTH,\nPD20_COOLER_* Ø7 all-layer rule area (dashed)'),
         Line2D([], [], color=COL['bp'], marker='o', ls=':', ms=6, label='H1-H3 Board P r3 stack holes (Ø6 head envelope)'),
-        Line2D([], [], color=COL['plate'], lw=1.4, label='Plate outline with reliefs R1-R5'),
+        Line2D([], [], color=COL['plate'], lw=1.4, label=f"Plate outline with reliefs R1-R{len(c.plate['through_reliefs']) if c else ''}"),
         Line2D([], [], color=COL['plate'], marker='o', mfc='white', ls='none', ms=6, label='W1/W3/W5 plate-only gap witness holes'),
-        Line2D([], [], color='#a94427', lw=1.2, label='Pad patches P1/P3 (16 x 16)'),
+        Line2D([], [], color='#a94427', lw=1.2, label=f'Pad patches P1/P3 ({fmt(w)} x {fmt(h)})'),
         Line2D([], [], color=COL['bp'], lw=1.2, ls='-.', label='Board P r3 outline projection'),
         MPolygon([[0, 0]], fc=COL['gnd'], alpha=.5, label='Filled copper: GND'),
         MPolygon([[0, 0]], fc=COL['neg'], alpha=.5, label='Filled copper: M12_RAW (inverter)'),
@@ -239,7 +240,7 @@ def overlays(ctx, out):
     draw_board_p(ax, ctx, False)
     draw_plate_features(ax, ctx, False, False)
     draw_holes(ax, ctx, False, 'F.Cu')
-    legend(ax, [Line2D([], [], color=COL['leg'], lw=.8, label='Ø7 printed-support pole envelope (front)')])
+    legend(ax, [Line2D([], [], color=COL['leg'], lw=.8, label='Ø7 printed-support pole envelope (front)')], c)
     fig.text(.765, .30, 'No hole is added. H4-H7 keep their Ø3.0 NPTH,\nHC-11 footprint and positions; each gets an\n'
              'all-layer Ø7 copper void and carries the\nplate through the support screw.\n\n'
              'Five GND stitching vias inside the H5/H6\nvoids are removed; nothing else moves.',
@@ -260,7 +261,7 @@ def overlays(ctx, out):
     draw_holes(ax, ctx, True, 'B.Cu')
     ax.text(.985, .985, 'MIRRORED', transform=ax.transAxes, ha='right', va='top', fontsize=13, fontweight='bold',
             color=COL['hot'], zorder=20, bbox={'facecolor': 'white', 'edgecolor': COL['hot'], 'pad': 3})
-    legend(ax, [Line2D([], [], color=COL['cooler'], lw=.7, label='Ø6 PEEK stop on the rear face')])
+    legend(ax, [Line2D([], [], color=COL['cooler'], lw=.7, label='Ø6 PEEK stop on the rear face')], c)
     fig.text(.765, .30, 'Single floating aluminium plate;\ntwo separate insulating pad patches.\n\n'
              'U2 (+5 V) gets no pad and no direct\ncooling credit.\n\nRepeat covered output legends on the\nexposed plate face.',
              fontsize=8.5, color=COL['ink'], va='top')
@@ -281,7 +282,7 @@ def dim(ax, a, b, text, color='#334f60', fs=7.5):
         ax.text(mid[0] + 0.25, mid[1], text, fontsize=fs, color=color, ha='left', va='center', rotation=90, bbox=box_style)
 
 
-PLATE_RELIEF_LABEL_AT = {'R1': (5.0, 39.0), 'R2': (37.2, 31.0), 'R3': (31.0, 24.8), 'R4': (41.4, 72.8), 'R5': (81.5, 72.8)}
+PLATE_RELIEF_LABEL_AT = {'R1': (5.0, 39.0), 'R2': (37.2, 31.0), 'R3': (31.0, 24.8), 'R4': (41.4, 72.8), 'R5': (81.5, 72.8), 'R6': (78.0, 11.0)}
 
 
 def plate_drawing(ctx, out):
@@ -457,7 +458,7 @@ def pad_map(ctx, out):
                  va='top', linespacing=1.3)
     fig.text(.875, .82, 'KEY', fontsize=10, fontweight='bold', color=COL['ink'])
     key = [(COL['gnd'], 'GND connected fill'), (COL['neg'], 'M12_RAW connected fill'), (COL['bad'], 'unrelated conductor'),
-           ('white', 'device thermal hole'), (COL['hot'], 'patch 16 x 16 outline'), (COL['plate'], 'plate edge / witness hole')]
+           ('white', 'device thermal hole'), (COL['hot'], f"patch {fmt(c.pad['cut_size'][0])} x {fmt(c.pad['cut_size'][1])} outline"), (COL['plate'], 'plate edge / witness hole')]
     for i, (col, text) in enumerate(key):
         yy = .785 - i * .035
         fig.patches.append(Rectangle((.875, yy), .011, .02, transform=fig.transFigure, fc=col, ec=COL['ink'], lw=.5))
@@ -544,7 +545,7 @@ def custom_parts(ctx, out):
     fig.patch.set_facecolor(COL['bg'])
     headline(fig, 'Custom insulating stop and standard hardware',
              'All dimensions mm. The stop is natural / unfilled PEEK, machined. Do not substitute printed, carbon-filled, antistatic or metal stops.')
-    fig.text(.04, .845, f"{s['part']} | 4 required (matched set)", fontsize=13, fontweight='bold', color=COL['plate'])
+    fig.text(.04, .845, f"{s['part']} | 4 per height, matched sets {', '.join(f'{v:.2f}' for v in s['selectable_heights'])} mm", fontsize=13, fontweight='bold', color=COL['plate'])
     ax = fig.add_axes([.04, .38, .40, .44])
     ax.set_aspect('equal')
     ax.axis('off')
@@ -555,7 +556,8 @@ def custom_parts(ctx, out):
     ax.add_patch(Rectangle((-br, 0), 2 * br, s['height'], fc=COL['bg'], ec=COL['ink'], lw=1))
     dim(ax, (-r, 2.6), (r, 2.6), f"Ø{s['od']:.2f} ±{s['general_diameter_tolerance']:.2f}", fs=8)
     dim(ax, (4.0, 0), (4.0, s['height']), f"{s['height']:.2f} ±{s['height_tolerance']:.2f}", fs=8)
-    ax.text(0, -1.4, f"Bore Ø{s['bore']:.2f} ±{s['general_diameter_tolerance']:.2f} THRU (clears the M3 screw)\n"
+    ax.text(0, -1.4, f"Height set {' / '.join(f'{v:.2f}' for v in s['selectable_heights'])} (choose from measured W1/W3 gap)\n"
+            f"Bore Ø{s['bore']:.2f} ±{s['general_diameter_tolerance']:.2f} THRU (clears the M3 screw)\n"
             f"Face parallelism {s['face_parallelism']:.2f}; matched-set height spread ≤{s['matched_set_height_spread_max']:.2f}\n"
             'Edge break ≤0.05; remove all burrs', ha='center', fontsize=8.5, color=COL['ink'])
     ax.text(0, 3.9, 'z = 0 seats on the B20 rear inside the Ø7 copper void;\nz = height carries the plate contact face',

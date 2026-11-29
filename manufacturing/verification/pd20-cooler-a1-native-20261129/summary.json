@@ -92,9 +92,9 @@
     "b20_drc_zero_errors_unconnected_parity": true,
     "b20_only_reviewed_warnings": true,
     "change_boundary_pass": true,
-    "cooler_native_pass_with_all_mutations_rejected": true,
-    "omitted_layer_rejected_by_native_verifier": true,
-    "omitted_layer_rejected_by_boundary": true,
+    "cooler_native_pass_with_every_mutation_rejected_for_its_expected_reason": true,
+    "omitted_layer_rejected_by_native_verifier_for_missing_in2": true,
+    "omitted_layer_rejected_by_boundary_on_zone_check": true,
     "b20_mechanics_pass": true
   },
   "board_p_r3_drc_separate_baseline": {
@@ -298,13 +298,14 @@
   },
   "source_sha256": {
     "scripts/pcb/pd20-cooler/b20_cooler.py": "9c9a3a8a5f96176caa0baaf0bf9fa7417f6f69bcf2a7a905e336812044653cfb",
+    "scripts/pcb/board-b20/verify-insert-parts.py": "dce74922af5923187c4fd13f5e88cd3de1e0d9dfd4f84a3ec5b8f84d8bf33179",
     "scripts/pcb/pd20-cooler/apply-pd20-cooler.py": "d3bb9636abf851b31957dce25837cc37e17fafe4820f14002d38603c920a681f",
-    "scripts/pcb/pd20-cooler/compare-b20-revisions.py": "84447555df48db2e6a7ef28f71edc8f197d18e17626ed42a007daab080643353",
-    "scripts/pcb/pd20-cooler/verify-b20-cooler.py": "ec48588075d0b27027c5fc4f952ee80df22e87733a3791360ec61d1f390c71d8",
-    "scripts/pcb/pd20-cooler/run-native-acceptance.sh": "28f38d82914f274acf3b21a84687aac8185aecb27e0c85d91600cfe7d0897d75",
+    "scripts/pcb/pd20-cooler/compare-b20-revisions.py": "fb14498ea3135e4d472e807ac79f3ad2e274b34b830864a17b26d295eca87919",
+    "scripts/pcb/pd20-cooler/verify-b20-cooler.py": "533bea8405c917c1de3cf720b94c4df867982a828bcc311da8800ba76ec4bcbc",
+    "scripts/pcb/pd20-cooler/run-native-acceptance.sh": "37d2fff26f65c4c8651e488ab94d1a4d9ccee639cd99597aaf7d378833885a49",
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify-mechanics.py": "0d146567604f2f56b8a87e903a413e3d656868d3df0c07bb4191ab34fc056945",
-    "boards/board-b20-draft/cooling/mechanical.json": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
+    "boards/board-b20-draft/cooling/mechanical.json": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b",
     "boards/board-b20-draft/mechanical.json": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
     "boards/board-b20-draft/board-b20-draft.kicad_pro": "7457763da2c2e125bca274d22133e2b0ba30f06864d020d50c2a2d9d662eedab"
   },

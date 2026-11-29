@@ -357,67 +357,109 @@ def _ritz(contract, E_mpa, loads, uniform_n=0.0, order=12):
 
 
 def compression_screen(contract):
-    """Pad compression with the PCB carried only at H4-H7; the plate is treated as rigid relative to the PCB."""
+    """Interior pad gap with the PCB carried only at H4-H7; the plate is treated as rigid relative to the PCB.
+
+    Sweeps FR-4 modulus, board weight, pad modulus (0.5x-2x typical), incoming pad thickness, stop height and
+    tolerance, initial PCB bow/twist and plate flatness, and a Board P-stiffened P3 case. For each case it records
+    which stop of the selectable set would put the local gaps in the window; the window itself is accepted only by
+    the measured W1/W3 gaps.
+    """
     p, s, cm = contract.pad, contract.mount['custom_stop'], contract.compression
     centers = [tuple(q['center']) for q in p['patches']]
+    ids = [q['id'] for q in p['patches']]
     area = p['cut_size'][0] * p['cut_size'][1]
-    E_pad = p['typical_youngs_modulus_kPa'] * 1e-3  # N/mm²
+    lo_w, hi_w = p['installed_gap_min'], p['installed_gap_max']
+    flat = cm['initial_pcb_flatness_allowance_mm'] + cm['plate_flatness_allowance_mm']
     x0, y0, x1, y1 = contract.bounds
     probe = [(x, y) for x in np.linspace(x0, x1, 23) for y in np.linspace(y0, y1, 20)]
-    rows, failures = [], []
+    cases = []
     for E in cm['fr4_flexural_modulus_GPa']:
         unit = [_ritz(contract, E * 1000, [(c, 1.0)]) for c in centers]
-        Cm = np.array([[unit[j](*centers[i]) for j in range(len(centers))] for i in range(len(centers))])
+        Cfull = np.array([[unit[j](*centers[i]) for j in range(len(centers))] for i in range(len(centers))])
+        bow_unit = [[u(*q) for q in probe] for u in unit]
         for weight in cm['board_assembly_weight_N']:
             wg = _ritz(contract, E * 1000, [], uniform_n=weight)
-            wgv = np.array([wg(*c) for c in centers])
-            for t0 in (p['incoming_local_thickness_min'], p['nominal_thickness'], p['incoming_local_thickness_max']):
-                for g in (s['height'] - s['height_tolerance'], s['height'], s['height'] + s['height_tolerance']):
-                    k = E_pad * area / t0
-                    F = np.linalg.solve(np.eye(len(centers)) + k * Cm, k * (t0 - g - wgv))
-                    F = np.clip(F, 0, None)
-                    wv = Cm @ F + wgv
-                    gaps = g + wv
-                    total = float(F.sum())
-                    shape = _ritz(contract, E * 1000, list(zip(centers, F)))
-                    bow = max(shape(*q) for q in probe)
-                    row = {'fr4_E_GPa': E, 'board_weight_N': weight, 'pad_free_mm': t0, 'stop_mm': r6(g),
-                           'local_gap_mm': {q['id']: r6(v) for q, v in zip(p['patches'], gaps)},
-                           'local_strain_percent': {q['id']: r6((1 - v / t0) * 100) for q, v in zip(p['patches'], gaps)},
-                           'pad_force_N': {q['id']: r6(v) for q, v in zip(p['patches'], F)},
-                           'total_pad_force_N': r6(total), 'pad_induced_bow_mm': r6(bow),
-                           'self_weight_deflection_at_patches_mm': {q['id']: r6(v) for q, v in zip(p['patches'], wgv)}}
-                    rows.append(row)
-    gap_min = min(v for r in rows for v in r['local_gap_mm'].values())
-    gap_max = max(v for r in rows for v in r['local_gap_mm'].values())
-    force_max = max(r['total_pad_force_N'] for r in rows)
-    bow_max = max(r['pad_induced_bow_mm'] for r in rows)
-    checks = {'gap_window': [p['installed_gap_min'], p['installed_gap_max']],
-              'calculated_gap_range_mm': [r6(gap_min), r6(gap_max)],
-              'gap_within_window': p['installed_gap_min'] - 1e-9 <= gap_min and gap_max <= p['installed_gap_max'] + 1e-9,
+            wgv_full = np.array([wg(*c) for c in centers])
+            for stiff in (False, True):
+                Cm, wgv = Cfull.copy(), wgv_full.copy()
+                if stiff:
+                    i3 = ids.index('P3')
+                    Cm[i3, :] = 0.0
+                    wgv[i3] = 0.0
+                for factor in cm['pad_modulus_factors']:
+                    E_pad = p['typical_youngs_modulus_kPa'] * 1e-3 * factor
+                    for t0 in (p['incoming_local_thickness_min'], p['nominal_thickness'], p['incoming_local_thickness_max']):
+                        for stop in s['selectable_heights']:
+                            for sign in (-1, 1):
+                                g = stop + sign * s['height_tolerance']
+                                k = E_pad * area / t0
+                                F = np.clip(np.linalg.solve(np.eye(len(centers)) + k * Cm, k * (t0 - g - wgv)), 0, None)
+                                wv = Cm @ F + wgv
+                                gaps = g + wv
+                                bow = max(sum(F[j] * bow_unit[j][n] for j in range(len(centers))) for n in range(len(probe)))
+                                cases.append({'fr4_E_GPa': E, 'board_weight_N': weight, 'board_p_stiffened_p3': stiff,
+                                              'pad_modulus_factor': factor, 'pad_free_mm': t0, 'selected_stop_mm': stop, 'stop_tolerance_sign': sign, 'stop_mm': r6(g),
+                                              'local_gap_mm': {i: r6(v) for i, v in zip(ids, gaps)},
+                                              'local_gap_with_flatness_mm': {i: [r6(v - flat), r6(v + flat)] for i, v in zip(ids, gaps)},
+                                              'pad_force_N': {i: r6(v) for i, v in zip(ids, F)}, 'total_pad_force_N': r6(F.sum()),
+                                              'pad_induced_bow_mm': r6(bow)})
+    nominal = [c for c in cases if c['selected_stop_mm'] == s['height']]
+    def rng(rows, key):
+        vals = [v for r in rows for v in (r[key].values() if isinstance(r[key], dict) else [r[key]])]
+        return [r6(min(vals)), r6(max(vals))]
+    gap_nominal_stop = rng(nominal, 'local_gap_mm')
+    flat_vals = [x for r in nominal for pair in r['local_gap_with_flatness_mm'].values() for x in pair]
+    # Coverage: every non-stop combination must have some selectable stop that puts its gaps in the window
+    # (flatness excluded: it is what the W1/W3 measurement captures).
+    groups = {}
+    for c in cases:
+        key = (c['fr4_E_GPa'], c['board_weight_N'], c['board_p_stiffened_p3'], c['pad_modulus_factor'], c['pad_free_mm'], c['stop_tolerance_sign'])
+        groups.setdefault(key, []).append(c)
+    uncovered = [list(k) for k, rows in groups.items()
+                 if not any(all(lo_w - 1e-9 <= v <= hi_w + 1e-9 for v in r['local_gap_mm'].values()) for r in rows)]
+    single_stop_ok = all(lo_w - 1e-9 <= v <= hi_w + 1e-9 for r in nominal for v in r['local_gap_mm'].values())
+    failures, open_items = [], []
+    force_max = max(c['total_pad_force_N'] for c in cases)
+    bow_range = rng(cases, 'pad_induced_bow_mm')
+    limit_bow = contract.mount['maximum_added_board_bow_mm']
+    checks = {'gap_window': [lo_w, hi_w], 'stop_alone_gap_mm': [r6(s['height'] - s['height_tolerance']), r6(s['height'] + s['height_tolerance'])],
+              'stop_alone_gap_within_window': lo_w <= s['height'] - s['height_tolerance'] and s['height'] + s['height_tolerance'] <= hi_w,
+              'calculated_gap_range_nominal_stop_mm': gap_nominal_stop,
+              'calculated_gap_range_nominal_stop_with_flatness_mm': [r6(min(flat_vals)), r6(max(flat_vals))],
+              'single_stop_satisfies_window_without_flatness': single_stop_ok,
+              'stop_set': s['selectable_heights'], 'combinations_evaluated': len(groups), 'combinations_without_a_suitable_stop': uncovered,
+              'stop_set_covers_every_combination': not uncovered,
               'maximum_total_force_N': r6(force_max), 'force_within_limit': force_max <= contract.mount['maximum_total_closing_force_N'],
-              'maximum_pad_induced_bow_mm': r6(bow_max), 'bow_within_limit': bow_max <= contract.mount['maximum_added_board_bow_mm']}
-    if not checks['gap_within_window']:
-        failures.append('calculated local gap leaves the installed window')
+              'pad_induced_bow_range_mm': bow_range, 'bow_limit_mm': limit_bow,
+              'bow_within_limit': bow_range[1] <= limit_bow}
+    if not checks['stop_alone_gap_within_window']:
+        failures.append('stop alone does not put the gap inside the window')
+    if not checks['stop_set_covers_every_combination']:
+        open_items.append({'id': 'PD20-COOLER-GAP-SPREAD', 'status': 'OPEN owner decision',
+                           'detail': f"{len(uncovered)} of {len(groups)} calculated combinations have no selectable stop that puts both P1 and P3 in the window"})
     if not checks['force_within_limit']:
         failures.append('calculated total pad force exceeds the limit')
     if not checks['bow_within_limit']:
-        failures.append('calculated pad-induced bow exceeds the limit')
+        open_items.append({'id': 'PD20-COOLER-BOW', 'status': 'OPEN owner decision',
+                           'detail': f"calculated pad-induced bow {bow_range[0]:.3f}-{bow_range[1]:.3f} mm exceeds the {limit_bow:.2f} mm limit"})
     return {
         'schema_version': 1, 'revision': contract.revision, 'status': cm['status'],
         'label': 'CALCULATED SENSITIVITY, NOT MEASUREMENT',
         'method': cm['method'],
-        'assumptions': {'pad_typical_youngs_modulus_kPa': p['typical_youngs_modulus_kPa'],
+        'assumptions': {'pad_typical_youngs_modulus_kPa': p['typical_youngs_modulus_kPa'], 'pad_modulus_factors': cm['pad_modulus_factors'],
                         'pad_modulus_source': 'Henkel TDS typical value at 10 % strain on 1 mm material; not a specification, not a 60 mil curve',
                         'patch_area_mm2': area, 'fr4_flexural_modulus_GPa': cm['fr4_flexural_modulus_GPa'],
                         'poisson_ratio': cm['poisson_ratio'], 'board_assembly_weight_N': cm['board_assembly_weight_N'],
-                        'support_points': [h['ref'] for h in contract.holes],
-                        'plate_rigid_relative_to_pcb': True, 'pad_force_linear_in_strain': True},
-        'cases': rows, 'checks': checks, 'failures': failures,
-        'limits': ['Typical pad modulus extrapolated linearly; real gap pads stiffen with strain and relax with time.',
-                   'FR-4 modulus range is a project assumption for a four-layer 1.6 mm board; component stiffening is ignored.',
-                   'Initial board/plate flatness is not modelled; it adds directly to the local gap and must be measured.',
-                   'Board P r3 is treated as part of the uniform self-weight; its J5/H1-H3 stiffening is ignored.'],
+                        'initial_pcb_flatness_allowance_mm': cm['initial_pcb_flatness_allowance_mm'],
+                        'plate_flatness_allowance_mm': cm['plate_flatness_allowance_mm'],
+                        'board_p_stiffening': cm['board_p_stiffening'],
+                        'support_points': [h['ref'] for h in contract.holes], 'plate_rigid_relative_to_pcb': True,
+                        'pad_force_linear_in_strain': True},
+        'stop_selection': s['selection'],
+        'checks': checks, 'failures': failures, 'open_items': open_items, 'cases': cases,
+        'limits': ['Pad modulus is swept 0.5x-2x a typical value; real gap pads stiffen with strain and relax with time.',
+                   'FR-4 modulus range is a project assumption for a four-layer 1.6 mm board; component stiffening is ignored except the Board P-stiffened P3 case.',
+                   'Initial board/plate flatness is an allowance, not a measurement; the installed window is accepted only by the measured W1/W3 gaps.'],
     }
 
 

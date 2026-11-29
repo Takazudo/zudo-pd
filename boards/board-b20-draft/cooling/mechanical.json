@@ -171,7 +171,7 @@
       "item": "EN_N via (105.9, 77.1), \u00d80.8",
       "mount": "H6",
       "edge_to_centre_mm": 3.5013,
-      "note": "Outside the \u00d87.0 mm exclusion by 0.0013 mm; it lies at a polygon edge midpoint (inscribed radius 3.500). Native DRC is the authority; no reroute."
+      "note": "Outside the \u00d87.0 mm exclusion by 0.0013 mm; it lies at a polygon edge midpoint (inscribed radius 3.500). Native DRC is the authority; no reroute. Listed on the fabrication-review freeze list."
     }
   ],
   "preserved_layout": {
@@ -264,6 +264,18 @@
           77.05
         ],
         "radius": 1.0
+      },
+      {
+        "id": "R6",
+        "name": "U2 uncovered thermal-hole array (no pad) and its solder",
+        "kind": "roundrect",
+        "bounds": [
+          75.6,
+          7.3,
+          80.4,
+          14.7
+        ],
+        "radius": 1.0
       }
     ],
     "gap_witness_holes": [
@@ -308,8 +320,8 @@
     "incoming_local_thickness_min": 1.45,
     "incoming_local_thickness_max": 1.6,
     "cut_size": [
-      16,
-      16
+      14,
+      14
     ],
     "cut_tolerance": 0.1,
     "placement_tolerance": 0.2,
@@ -341,7 +353,8 @@
       "U14": "AP63201 P5_SUP supply; no pad",
       "inductors": "L1-L7 get no pad; their heat reaches the plate only through board copper and air"
     },
-    "placement_datum": "Plate contact-face datum; separately verify plate-to-PCB registration <= 0.20 mm radial."
+    "placement_datum": "Plate contact-face datum; separately verify plate-to-PCB registration <= 0.20 mm radial.",
+    "cut_size_basis": "14 x 14 mm keeps the calculated total pad force within the 8 N limit across the 0.5x-2x pad-modulus sweep (16 x 16 mm reached 8.2 N) while still covering every U1/U3 thermal hole with margin."
   },
   "mount": {
     "screw": "ISO 7380-1 M3 x 10 button head, A2-70 stainless (standard part; ISO dimensions are not retained sources)",
@@ -359,25 +372,47 @@
       "material": "Natural/unfilled PEEK",
       "od": 6.0,
       "bore": 3.3,
-      "height": 1.06,
+      "height": 1.2,
       "height_tolerance": 0.02,
       "matched_set_height_spread_max": 0.02,
       "general_diameter_tolerance": 0.05,
-      "face_parallelism": 0.02
+      "face_parallelism": 0.02,
+      "selectable_heights": [
+        1.02,
+        1.08,
+        1.14,
+        1.2
+      ],
+      "selection": "Assemble with the 1.20 mm stops (the stop alone sets the 1.20 mm nominal gap at the centre of the 1.12-1.28 mm window). Measure the local gaps at W1 and W3; if either exceeds 1.28 mm, refit all four corners with the next thinner matched set and re-measure. The installed-gap window is established only by this physical measurement, not by the calculation.",
+      "creep_allowance": 0.05
     },
     "support": {
-      "design": "3dp-files/adhesive-leg (unchanged)",
+      "design": "3dp-files/adhesive-leg geometry with a PD20-specific 7.0 mm blind M3 bore (same aperture profile); the PD15 leg's 4.5 mm bore is too shallow for the plate stack",
       "seat_height": 18.0,
-      "blind_bore_depth": 4.5,
-      "nominal_insertion": 3.84,
-      "nominal_tip_to_floor": 0.66,
-      "status": "Printed support fit, M3 passage through the \u00d83.0 mm PCB hole and thread retention are physically unmeasured (existing PD15/PD20 support gate)."
+      "blind_bore_depth": 7.0,
+      "nominal_insertion": 3.7,
+      "nominal_tip_to_floor": 3.3,
+      "status": "PD20 support variant is a project design; printed bore depth, thread retention, M3 passage through the \u00d83.0 mm PCB hole and support fit are physically unmeasured.",
+      "bore_depth_tolerance": 0.2,
+      "minimum_tip_margin": 0.3,
+      "minimum_engagement": 3.0
     },
     "torque_status": "No torque value is specified. Tighten until the washer seats on the plate and the stop is clamped; the stops and measured gaps control pad compression, not torque.",
     "maximum_total_closing_force_N": 8,
-    "maximum_added_board_bow_mm": 0.2,
-    "bow_limit_basis": "PROJECT CHOICE for PD20. The PCB is carried only at H4-H7 (102 x 87 mm support span), so pad force bows it more than PD15's interior-mounted Board B; 0.20 mm (about 0.2 % of the span) bounds the added strain at J5 and the stack. It is an acceptance limit to measure, not a supplier value.",
-    "stop_height_basis": "CALCULATED: 1.06 mm centres the calculated interior pad gap (compression-sensitivity.json) inside 1.12-1.28 mm, because the unsupported PCB deflects away from the plate under pad force and self-weight."
+    "maximum_added_board_bow_mm": 0.1,
+    "bow_limit_basis": "PD15-Cooler-A1 project limit, retained for PD20. The calculated pad-induced bow of the corner-supported B20 exceeds it (compression-sensitivity.json); that is an OPEN owner decision, not an adopted relaxation.",
+    "open_decisions": [
+      {
+        "id": "PD20-COOLER-BOW",
+        "status": "OPEN",
+        "question": "The corner-supported B20 is calculated to bow more than 0.10 mm under the pad force. Accept a PD20-specific limit with a J5/H1-H3 strain basis, stiffen the plate-to-board load path, reduce the pad force, or keep 0.10 mm and reject builds that exceed it on measurement."
+      },
+      {
+        "id": "PD20-COOLER-GAP-SPREAD",
+        "status": "OPEN",
+        "question": "For some calculated combinations (stiff pad, Board P stiffening P3) the corner-supported B20 bends enough that no single stop height puts both P1 and P3 inside 1.12-1.28 mm. If the measured W1/W3 gaps cannot both be brought into the window with the stop set, decide between an interior support under the board, a split plate, smaller/softer pads or a wider PD20 gap window."
+      }
+    ]
   },
   "installed_stack_mm": {
     "frame": "Installed display frame: native B20 (front z=0, rear z=-1.6, X=Xpcb, Y=-Ypcb) rotated 180 deg about X, then +18 mm Z (support seat height). The component face is down.",
@@ -385,31 +420,32 @@
     "b20_rear": 19.6,
     "stop_and_pad_gap": [
       19.6,
-      20.66
+      20.8
     ],
     "plate": [
-      20.66,
-      23.66
+      20.8,
+      23.8
     ],
     "washer": [
-      23.66,
-      24.16
+      23.8,
+      24.3
     ],
     "screw_head": [
-      24.16,
-      25.81
+      24.3,
+      25.95
     ],
     "screw_shaft": [
-      14.16,
-      24.16
+      14.3,
+      24.3
     ],
-    "support_bore_floor": 13.5,
+    "support_bore_floor": 11.0,
     "board_p_substrate": [
       5.3,
       6.9
     ],
-    "native_plate_contact_face_z": -2.66,
-    "installed_plate_transform": "Rx(180 deg) then translate (0.25, 84.75, 23.66) on the CNC-datum plate solid; never mirror the plate solid"
+    "native_plate_contact_face_z": -2.8,
+    "installed_plate_transform": "Rx(180 deg) then translate (0.25, 84.75, 23.8) on the CNC-datum plate solid; never mirror the plate solid",
+    "note": "Heights for the nominal 1.20 mm stop; a thinner selected stop lowers the plate, washer and screw by the difference."
   },
   "installation_assumptions": {
     "component_face": "DOWN",
@@ -430,7 +466,17 @@
     "board_assembly_weight_N": [
       1.0,
       2.0
-    ]
+    ],
+    "pad_modulus_factors": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "pad_modulus_note": "0.5x-2x the 27.5 kPa typical value; gap pads stiffen with strain, so the 2x case bounds the stiffer response",
+    "initial_pcb_flatness_allowance_mm": 0.1,
+    "plate_flatness_allowance_mm": 0.1,
+    "flatness_note": "B20 local bow/twist relative to the corner-support plane at each patch (a fabrication requirement on the freeze list) and the plate's overall flatness, each \u00b10.10 mm",
+    "board_p_stiffening": "P3 lies beside the Board P r3 stack (J5, H1-H3); a stiffened case with no PCB deflection at P3 is included as the worst case for a small gap"
   },
   "thermal_screen": {
     "status": "CALCULATED SENSITIVITY, NOT PREDICTION OR MEASUREMENT",
@@ -458,6 +504,20 @@
         81.0
       ],
       "change": "The GND_F pour sliver between the H6 exclusion and the right board edge (about x 105.4-109.7, y 74.5-80) loses its connection and is removed as an island (about 16.7 mm2 of F.Cu GND). Its far vertices lie 7.2-7.4 mm from H6, beyond the 6.5 mm fill reach. Native DRC reports 0 unconnected items; the In1.Cu and B.Cu GND planes still cover the corner."
+    }
+  ],
+  "fabrication_review_blockers": [
+    {
+      "id": "M3-IN-3.0-NPTH",
+      "item": "The M3 support screw threads through the \u00d83.0 mm NPTH (zero nominal clearance), making a double-threaded joint: the screw can hold the PCB off the support seat instead of clamping it, and it can crack or delaminate the FR-4 hole wall. H4-H7 stay \u00d83.0 mm because they are the shared support datums. Option: a \u00d83.4 mm NPTH (new footprint at the same positions) leaves 1.8 mm of copper-free annulus inside the \u00d87 mm zone on all four layers and removes the FR-4 threading; it needs a footprint and support-datum review."
+    },
+    {
+      "id": "B20-FLATNESS",
+      "item": "Specify a B20 bow/twist limit to the fabricator compatible with the 0.10 mm patch flatness allowance used in compression-sensitivity.json."
+    },
+    {
+      "id": "STOP-SET",
+      "item": "The installed pad gap depends on choosing a PD20-CS-A1 stop height from the measured W1/W3 gap; supply the full matched stop set."
     }
   ]
 }

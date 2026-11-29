@@ -411,7 +411,7 @@ async function pd20CoolerChecks(page) {
   check(padErrors.length === 0, 'pd20: P1/P3 pads are 16 x 16 mm at their contract centres', padErrors);
   const listed = await page.locator('#accessory-list li').evaluateAll((items) => items.map((item) => [item.dataset.accessory, Number(item.dataset.count), item.textContent]));
   check(await page.locator('#cooler-section').isVisible() && listed.length === 6
-    && listed.some(([kind, , text]) => kind === 'pad' && /1\.06 mm/.test(text) && /not simulated/.test(text) && /U2 has no pad/.test(text))
+    && listed.some(([kind, , text]) => kind === 'pad' && /1\.20 mm/.test(text) && /not simulated/.test(text) && /U2 has no pad/.test(text))
     && (await page.locator('#cooler-revision').textContent()) === 'PD20-Cooler-A1' && /H7\/H4\/H5\/H6 and pad labels/.test(await page.locator('#labels-toggle-text').textContent()),
   'pd20: accessory list names the six PD20 groups, the stop gap and the U2 exclusion', listed.map(([kind, count]) => `${kind}:${count}`));
   check(/not fitted electrical parts/.test(await page.locator('#accessory-note').innerText()) && !/PD15|H8|PEEK screw/.test(await page.locator('#accessory-note').innerText()),
@@ -433,7 +433,7 @@ async function pd20CoolerChecks(page) {
   check(/Rear view/.test(state.viewNote) && /mirrored in X relative to the PCB front drawing/.test(state.viewNote) && h7.x > h4.x,
     'pd20: rear view states and shows X mirroring', { note: state.viewNote, h7, h4 });
   await shot(page, 'pd20-rear');
-  const platePoint = await page.evaluate(() => window.__preview.projectNative(70, -55, -5.66));
+  const platePoint = await page.evaluate(() => window.__preview.projectNative(70, -55, -5.8));
   const opaquePlate = await readPixel(page, platePoint.x, platePoint.y);
   await page.locator('[data-plate="transparent"]').click();
   state = await snapshot(page);

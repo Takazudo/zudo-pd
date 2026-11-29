@@ -71,8 +71,13 @@ class Receipts(unittest.TestCase):
         self.assertEqual(summary['board_p_sha256'], sha(BOARD_P))
         self.assertEqual(summary['baseline_b20_sha256'], json.loads(CONTRACT.read_text())['provenance']['baseline_b20_sha256'])
         for path, digest in summary['source_sha256'].items():
-            if path.endswith('mechanical.json') or path.endswith('.kicad_pro'):
-                self.assertEqual(sha(ROOT / path), digest, path)
+            self.assertEqual(sha(ROOT / path), digest, path)
+
+    def test_receipts_record_no_absolute_paths(self):
+        for path in list(NATIVE.iterdir()) + [ROOT / 'boards/board-b20-draft/refill-finalization.json']:
+            text = path.read_text(errors='ignore')
+            self.assertNotIn(str(ROOT), text, path.name)
+            self.assertNotIn('/home/', text, path.name)
 
     def test_refill_receipt_binds_current_board(self):
         receipt = json.loads((ROOT / 'boards/board-b20-draft/refill-finalization.json').read_text())
@@ -83,6 +88,8 @@ class Receipts(unittest.TestCase):
         self.assertEqual(receipt['contract_sha256'], sha(CONTRACT))
         for name, row in receipt['inputs'].items():
             self.assertEqual(sha(ROOT / row['path']), row['sha256'], name)
+        for path, digest in receipt['generator']['files'].items():
+            self.assertEqual(sha(ROOT / path), digest, path)
         for row in receipt['outputs']:
             self.assertEqual(sha(ROOT / row['path']), row['sha256'], row['path'])
 
@@ -92,7 +99,8 @@ class Receipts(unittest.TestCase):
         self.assertEqual(report['pcb_sha256'], {'board-b20-draft': sha(B20), 'board-p': sha(BOARD_P)})
         self.assertEqual(report['contract_sha256'], sha(CONTRACT))
         self.assertEqual(report['plate_step_sha256'], sha(CAD / 'cad/PD20-plate-A1.step'))
-        self.assertTrue(report['negative_controls'] and all(c['rejected'] for c in report['negative_controls']))
+        self.assertTrue(report['negative_controls'] and all(c['rejected'] and c['reason_matches'] for c in report['negative_controls']))
+        self.assertEqual(report['checker_sha256'], sha(ROOT / 'scripts/pcb/pd20-cooler/check-cooler-assembly.py'))
 
     def test_published_drawings_are_byte_copies(self):
         published = sorted(p for p in PUBLISHED.iterdir() if p.suffix in ('.svg', '.png'))

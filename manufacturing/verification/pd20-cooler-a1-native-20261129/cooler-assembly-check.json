@@ -6,63 +6,92 @@
     "board-b20-draft": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
     "board-p": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f"
   },
-  "contract_sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
-  "checker_sha256": "19bc6a3d8bebe012d7cc732170a107edb2e34d546f5057cc416e7e3d3d92b4de",
+  "contract_sha256": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b",
+  "checker_sha256": "7024d909ccc3b6bebf0a04c794432d200c7874c22b7271ec5ac9211202b9f764",
   "negative_controls": [
     {
       "case": "wrong-product receipt (PD15 Board B + P15)",
+      "expected_reason": "not the PD20 pair",
       "rejected": true,
-      "reason": "Receipt is for None + board-p15, not the PD20 pair"
+      "reason": "Receipt is for None + board-p15, not the PD20 pair",
+      "reason_matches": true
     },
     {
       "case": "stale receipt (pre-cooler B20 hash)",
+      "expected_reason": "hashes are stale",
       "rejected": true,
-      "reason": "Receipt PCB hashes are stale for the current B20 + Board P r3 bytes"
+      "reason": "Receipt PCB hashes are stale for the current B20 + Board P r3 bytes",
+      "reason_matches": true
     },
     {
       "case": "receipt from a different exporter",
+      "expected_reason": "different exporter",
       "rejected": true,
-      "reason": "Receipt was produced by a different exporter"
+      "reason": "Receipt was produced by a different exporter",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: stop below unpadded clearance",
+      "expected_reason": "minimum unpadded rear clearance",
       "rejected": true,
-      "reason": "Stop height leaves less than the minimum unpadded rear clearance"
+      "reason": "Stop height leaves less than the minimum unpadded rear clearance",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: stop above gap window",
+      "expected_reason": "exceeds the gap window",
       "rejected": true,
-      "reason": "Stop height exceeds the gap window"
+      "reason": "Stop height exceeds the gap window",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: screw bottoms in support bore",
+      "expected_reason": "can bottom in the support bore",
       "rejected": true,
-      "reason": "Contract screw insertion/tip values disagree with the stack"
+      "reason": "Screw can bottom in the support bore (worst tip margin 0.250 mm < 0.3 mm)",
+      "reason_matches": true
+    },
+    {
+      "case": "invalid mechanics: screw too short for thread engagement",
+      "expected_reason": "Thread engagement",
+      "rejected": true,
+      "reason": "Thread engagement 1.080 mm below 3.0 mm",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: pad thinner than the gap window",
+      "expected_reason": "cannot fill the maximum installed gap",
       "rejected": true,
-      "reason": "Pad cannot fill the maximum installed gap"
+      "reason": "Pad cannot fill the maximum installed gap",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: plate hole does not pass M3",
+      "expected_reason": "does not pass the M3 screw",
       "rejected": true,
-      "reason": "Plate hole does not pass the M3 screw"
+      "reason": "Plate hole does not pass the M3 screw",
+      "reason_matches": true
     },
     {
       "case": "invalid mechanics: exclusion omits In2.Cu",
+      "expected_reason": "all four copper layers",
       "rejected": true,
-      "reason": "Exclusion must cover all four copper layers"
+      "reason": "Exclusion must cover all four copper layers",
+      "reason_matches": true
     },
     {
       "case": "patch moved over the J5/H3 relief",
+      "expected_reason": "overlaps relief",
       "rejected": true,
-      "reason": "P1 overlaps relief R2"
+      "reason": "P1 overlaps relief R2",
+      "reason_matches": true
     },
     {
       "case": "PD15-labelled contract",
+      "expected_reason": "Not the PD20 cooler contract",
       "rejected": true,
-      "reason": "Not the PD20 cooler contract"
+      "reason": "Not the PD20 cooler contract",
+      "reason_matches": true
     }
   ],
   "status": "PASS",
@@ -74,12 +103,14 @@
     "negative_controls_all_rejected": true
   },
   "mechanics": {
-    "stack_mm": 6.16,
-    "nominal_insertion_mm": 3.84,
-    "nominal_tip_to_floor_mm": 0.66,
-    "worst_case_tip_to_floor_mm": 0.04
+    "stack_mm": 6.3,
+    "nominal_insertion_mm": 3.7,
+    "nominal_tip_to_floor_mm": 3.3,
+    "worst_case_tip_margin_mm": 2.25,
+    "worst_case_engagement_mm": 3.08,
+    "basis": "tip: L+0.29, thinnest selectable stop -tol -creep, PCB -10 %, plate/washer -tol, bore depth -0.2; engagement: L-0.29, thickest selectable stop +tol, PCB +10 %, plate/washer +tol"
   },
-  "plate_step_sha256": "d61b8b9f4b54d59177d5271a942d45cd7bb1c788d8c992a1b74591b444359479",
+  "plate_step_sha256": "e07701be9a153119624835c98b651b07a06787c9b81c0e5a55878b5459081b37",
   "leg_spec_sha256": "839a22bfd0bd18fdd0accd00afea1c8fba56560ad4806227f42297d9b1b45119",
   "b20_contract_sha256": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
   "native_receipt": "boards/board-b20-draft/assembly-preview/verification.json",
@@ -90,10 +121,10 @@
   "stack_z_mm": {
     "front": 0.0,
     "rear": -1.6,
-    "contact": -2.66,
-    "plate_outer": -5.66,
-    "washer_outer": -6.16,
-    "head_outer": -7.81
+    "contact": -2.8,
+    "plate_outer": -5.8,
+    "washer_outer": -6.3,
+    "head_outer": -7.95
   },
   "fitted_components": {
     "board-b20-draft": 294,
@@ -136,7 +167,7 @@
     "failures": []
   },
   "cooler_internal": {
-    "bbox_pairs_checked": 24,
+    "bbox_pairs_checked": 28,
     "allowed_contacts": [],
     "failures": []
   },
@@ -146,22 +177,22 @@
       {
         "a": "H7/screw_shank",
         "b": "support/H7/pole",
-        "intersection_mm3": 27.1434
+        "intersection_mm3": 26.1538
       },
       {
         "a": "H4/screw_shank",
         "b": "support/H4/pole",
-        "intersection_mm3": 27.1434
+        "intersection_mm3": 26.1538
       },
       {
         "a": "H5/screw_shank",
         "b": "support/H5/pole",
-        "intersection_mm3": 27.1434
+        "intersection_mm3": 26.1538
       },
       {
         "a": "H6/screw_shank",
         "b": "support/H6/pole",
-        "intersection_mm3": 27.1434
+        "intersection_mm3": 26.1538
       }
     ],
     "failures": []
@@ -288,7 +319,7 @@
     "allowed_contacts": [],
     "failures": [],
     "outside_patches_nearest_to_plate": {
-      "distance_mm": 0.81,
+      "distance_mm": 1.7335,
       "item": "bump/U2.9@77.35,9.05",
       "target": "plate"
     }
@@ -306,9 +337,14 @@
   },
   "local_only_step": {
     "path": "boards/board-b20-draft/cooling/local-only/pd20-cooler-a1-installed-assembly.step",
-    "sha256": "93bc9296bca77e3d37c42f496e541b7f681ae45430f6f932d8dae4a5c2f25f4e",
-    "bytes": 367623827,
+    "sha256": "66ded767555ab3f50d779c9f57988383381c61d26641e25285e595e79b3795af",
+    "bytes": 367657771,
     "storage": "ignored local-only derivative; never commit or upload"
+  },
+  "clearance_requirement": {
+    "measured_criterion_mm": 0.75,
+    "allowance_thinnest_stop_tolerance_creep_plate_flatness_mm": 0.35,
+    "required_nominal_cad_clearance_mm": 1.1
   },
   "failures": [],
   "limits": [

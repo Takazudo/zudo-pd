@@ -204,9 +204,13 @@ def build_pack(ctx, drawings_dir, path, screen, thermal, compression):
                  left, yl, [200, 330], 8)
     ck = compression['checks']
     yl = k.p('Compression (calculated)', left, yl, 530, HEAD)
-    k.p(f"Calculated local gap {ck['calculated_gap_range_mm'][0]:.3f}-{ck['calculated_gap_range_mm'][1]:.3f} mm against "
-        f"{ck['gap_window'][0]:.2f}-{ck['gap_window'][1]:.2f}; total pad force ≤{ck['maximum_total_force_N']:.2f} N; "
-        f"pad-induced bow ≤{ck['maximum_pad_induced_bow_mm']:.3f} mm. {compression['label']}.", left, yl, 530, SMALL)
+    k.p(f"Stop alone: gap {ck['stop_alone_gap_mm'][0]:.2f}-{ck['stop_alone_gap_mm'][1]:.2f} mm. With the nominal "
+        f"{s['height']:.2f} mm stop the calculated interior gap spans {ck['calculated_gap_range_nominal_stop_mm'][0]:.3f}-"
+        f"{ck['calculated_gap_range_nominal_stop_mm'][1]:.3f} mm ({ck['calculated_gap_range_nominal_stop_with_flatness_mm'][0]:.3f}-"
+        f"{ck['calculated_gap_range_nominal_stop_with_flatness_mm'][1]:.3f} mm with flatness), so the stop is chosen from the set "
+        f"{', '.join(f'{v:.2f}' for v in ck['stop_set'])} mm by measuring W1/W3. Total pad force up to {ck['maximum_total_force_N']:.2f} N; "
+        f"pad-induced bow {ck['pad_induced_bow_range_mm'][0]:.3f}-{ck['pad_induced_bow_range_mm'][1]:.3f} mm against the {ck['bow_limit_mm']:.2f} mm limit "
+        f"(OPEN decisions: {', '.join(o['id'] for o in compression['open_items']) or 'none'}). {compression['label']}.", left, yl, 530, SMALL)
     yr = k.p('Thermal sensitivity', right, y, 530, HEAD)
     yr = k.table([['Heat into plate W', 'Basis', 'Plate °C']] + [[f"{r['heat_into_plate_W']:g}", r['basis'][:70], f"{r['plate_temperature_C']:.1f}"] for r in thermal['rows']],
                  right, yr, [90, 360, 80], 7.5)

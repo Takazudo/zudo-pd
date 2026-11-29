@@ -20,9 +20,9 @@
       "--user",
       "0",
       "-v",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336:/home/takazudo/repos/circuits/zudo-pd-wt-336",
+      "${REPO}:${REPO}",
       "-w",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336",
+      "${REPO}",
       "--entrypoint",
       "/bin/bash",
       "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
@@ -38,8 +38,8 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-7eevc9_3/drc-1.json",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-7eevc9_3/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-3dgm0ci0/drc-1.json",
+      "${REPO}/tmp/b20-finalize-3dgm0ci0/board-b20-draft.kicad_pcb"
     ],
     [
       "docker",
@@ -52,9 +52,9 @@
       "--user",
       "0",
       "-v",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336:/home/takazudo/repos/circuits/zudo-pd-wt-336",
+      "${REPO}:${REPO}",
       "-w",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336",
+      "${REPO}",
       "--entrypoint",
       "/bin/bash",
       "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
@@ -70,11 +70,11 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-7eevc9_3/drc-2.json",
-      "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-finalize-7eevc9_3/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-3dgm0ci0/drc-2.json",
+      "${REPO}/tmp/b20-finalize-3dgm0ci0/board-b20-draft.kicad_pcb"
     ]
   ],
-  "diagnostics": "tmp/b20-finalize-7eevc9_3",
+  "diagnostics": "tmp/b20-finalize-3dgm0ci0",
   "source_hashes": {
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify_staged_geometry.py": "b31e443d2c91171010018d389fbe6a652090eeaff73ff9b9122a2351bc936631",

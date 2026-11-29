@@ -67,6 +67,11 @@ def _boundary_distance(index, x, y):
     return best
 
 
+def _rel(path):
+    path = Path(path).resolve()
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name
+
+
 def strip(node):
     if not isinstance(node, list):
         return atom(node) if isinstance(node, tuple) else node
@@ -146,11 +151,21 @@ def compare(baseline, candidate):
         name = zone_name(zone)
         keep = find_all(zone, 'keepout')
         flags = {atom(k[0]): atom(k[1]) for k in keep[0][1:]} if keep else {}
-        row = {'name': name, 'layers': sorted(zone_layers(zone)), 'keepout': flags}
+        pts = [(float(atom(q[1])), float(atom(q[2]))) for poly in find_all(zone, 'polygon') for pn in find_all(poly, 'pts')
+               for q in find_all(pn, 'xy')]
+        ref = name[len(cooler.KEEPOUT_PREFIX):]
+        centre = dict(cooler.MOUNTS).get(ref)
+        expected_pts = cooler.keepout_points(centre) if centre else []
+        polygon_ok = bool(centre) and len(pts) == len(expected_pts) and all(
+            math.dist(a_, b_) <= 1e-5 for a_, b_ in zip(pts, expected_pts))
+        inscribed = min((_vip.seg_distance(centre, a_, b_) for a_, b_ in zip(pts, pts[1:] + pts[:1])), default=0) if centre else 0
+        expected_flags = {'tracks': 'not_allowed', 'vias': 'not_allowed', 'copperpour': 'not_allowed',
+                          'pads': 'allowed', 'footprints': 'allowed'}
+        row = {'name': name, 'layers': sorted(zone_layers(zone)), 'keepout': flags, 'vertices': len(pts),
+               'polygon_matches_contract': polygon_ok, 'minimum_inscribed_radius_mm': round(inscribed, 6)}
         rule_rows.append(row)
-        rule_ok &= (name.startswith(cooler.KEEPOUT_PREFIX) and row['layers'] == want_layers
-                    and flags.get('tracks') == 'not_allowed' and flags.get('vias') == 'not_allowed'
-                    and flags.get('copperpour') == 'not_allowed')
+        rule_ok &= (name.startswith(cooler.KEEPOUT_PREFIX) and row['layers'] == want_layers and flags == expected_flags
+                    and polygon_ok and inscribed >= cooler.KEEPOUT_MIN_RADIUS_MM - 1e-6)
     rule_ok &= sorted(r['name'] for r in rule_rows) == sorted(cooler.rule_area_name(ref) for ref in cooler.MOUNT_REFS)
 
     centres = [xy for _, xy in cooler.MOUNTS]
@@ -187,8 +202,8 @@ def compare(baseline, candidate):
 
     report = {
         'schema_version': 1, 'revision': cooler.CONTRACT['revision'], 'product': cooler.CONTRACT['product'],
-        'baseline': {'path': str(baseline), 'sha256': hashlib.sha256(Path(baseline).read_bytes()).hexdigest()},
-        'candidate': {'path': str(candidate), 'sha256': hashlib.sha256(Path(candidate).read_bytes()).hexdigest()},
+        'baseline': {'path': _rel(baseline), 'sha256': hashlib.sha256(Path(baseline).read_bytes()).hexdigest()},
+        'candidate': {'path': _rel(candidate), 'sha256': hashlib.sha256(Path(candidate).read_bytes()).hexdigest()},
         'contract_sha256': hashlib.sha256(cooler.CONTRACT_PATH.read_bytes()).hexdigest(),
         'footprints': {'baseline': len(fa), 'candidate': len(fb), 'added': added_fp, 'removed': removed_fp, 'changed': changed_fp},
         'nets': {'added': sorted(nets(b) - nets(a)), 'removed': sorted(nets(a) - nets(b))},

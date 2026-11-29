@@ -3,14 +3,14 @@
   "revision": "PD20-Cooler-A1",
   "product": "PD20",
   "baseline": {
-    "path": "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/b20-pre-cooler.kicad_pcb",
+    "path": "tmp/b20-pre-cooler.kicad_pcb",
     "sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
   },
   "candidate": {
-    "path": "/home/takazudo/repos/circuits/zudo-pd-wt-336/tmp/pd20-native2/candidate.kicad_pcb",
+    "path": "tmp/pd20-native3/candidate.kicad_pcb",
     "sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5"
   },
-  "contract_sha256": "b15e197c3a7656dd17a2177f58de28300202bf36926295ad026ccf98f256e804",
+  "contract_sha256": "5592e635fff3ac0ce8929a764a6f5c1129684c77631606fe7b8a9e8807d21b7b",
   "footprints": {
     "baseline": 308,
     "candidate": 308,
@@ -97,7 +97,10 @@
           "pads": "allowed",
           "copperpour": "not_allowed",
           "footprints": "allowed"
-        }
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
       },
       {
         "name": "PD20_COOLER_H5",
@@ -113,7 +116,10 @@
           "pads": "allowed",
           "copperpour": "not_allowed",
           "footprints": "allowed"
-        }
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
       },
       {
         "name": "PD20_COOLER_H6",
@@ -129,7 +135,10 @@
           "pads": "allowed",
           "copperpour": "not_allowed",
           "footprints": "allowed"
-        }
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
       },
       {
         "name": "PD20_COOLER_H4",
@@ -145,7 +154,10 @@
           "pads": "allowed",
           "copperpour": "not_allowed",
           "footprints": "allowed"
-        }
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
       }
     ],
     "removed": 0

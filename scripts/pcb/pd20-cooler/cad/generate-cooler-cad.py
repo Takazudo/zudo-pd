@@ -40,11 +40,10 @@ if os.environ.get('PYTHONHASHSEED') != '0':
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from cooler_common import (DEFAULT_B20, DEFAULT_BOARD_P, DEFAULT_CONTRACT, DEFAULT_LEG_SPEC, DEFAULT_OUTPUT,  # noqa: E402
+from cooler_common import (DEFAULT_B20, DEFAULT_B20_CONTRACT, DEFAULT_BOARD_P, DEFAULT_CONTRACT, DEFAULT_LEG_SPEC, DEFAULT_OUTPUT,  # noqa: E402
                            DEFAULT_THERMAL, GENERATION_DATE_JST, ROOT, Contract, rel, sha256)
 
 sys.path.insert(0, str(ROOT / 'scripts/pcb'))
-from board_b_layout import pd_to_board_b  # noqa: E402
 
 import drawings  # noqa: E402
 import pack  # noqa: E402
@@ -73,7 +72,11 @@ def generate(args, out, label_root):
 
     board = pcb_geometry.read_pcb(args.b20)
     board_p = pcb_geometry.read_pcb(args.board_p)
-    bp_outline = pcb_geometry.input_projection(board_p, pd_to_board_b)
+    stack = json.loads(DEFAULT_B20_CONTRACT.read_text())['pd_stack']
+    if stack['point_transform'] != 'P(x,y) -> B(y-0.5,x+12)' or stack['board_b_offset_mm'] != [-0.5, 12]:
+        raise SystemExit('B20 contract stack transform changed; review the Board P projection')
+    dx, dy = stack['board_b_offset_mm']
+    bp_outline = pcb_geometry.input_projection(board_p, lambda q: (q[1] + dx, q[0] + dy))
     leg = json.loads(args.leg_spec.read_text()) if args.leg_spec and args.leg_spec.is_file() else None
     thermal_check = json.loads(args.thermal.read_text())
     if thermal_check['input_binding']['inputs_sha256']['pcb'] != board['sha256']:
@@ -97,7 +100,7 @@ def generate(args, out, label_root):
     pack.build_pack(ctx, drw_dir, out / f'{contract.revision}-Drawings.pdf', screen, thermal, compression)
 
     outputs = sorted(p for p in out.rglob('*') if p.is_file() and p.name not in HAND_WRITTEN and p.name != 'generation-receipt.json')
-    inputs = {'contract': args.contract, 'b20_pcb': args.b20, 'board_p_pcb': args.board_p, 'b20_thermal_check': args.thermal}
+    inputs = {'contract': args.contract, 'b20_mechanical_contract': DEFAULT_B20_CONTRACT, 'b20_pcb': args.b20, 'board_p_pcb': args.board_p, 'b20_thermal_check': args.thermal}
     if leg is not None:
         inputs['adhesive_leg_spec'] = args.leg_spec
     receipt = {
@@ -113,8 +116,7 @@ def generate(args, out, label_root):
         'inputs': {k: {'path': rel(v), 'sha256': sha256(v)} for k, v in inputs.items()},
         'generator': {'entry': rel(HERE / 'generate-cooler-cad.py'),
                       'files': {rel(HERE / f): sha256(HERE / f) for f in GENERATOR_FILES} |
-                      {rel(ROOT / 'scripts/schgen/sexp.py'): sha256(ROOT / 'scripts/schgen/sexp.py'),
-                       rel(ROOT / 'scripts/pcb/board_b_layout.py'): sha256(ROOT / 'scripts/pcb/board_b_layout.py')}},
+                      {rel(ROOT / 'scripts/schgen/sexp.py'): sha256(ROOT / 'scripts/schgen/sexp.py')}},
         'runtime': {'python': platform.python_version(),
                     'dependencies': {d: importlib.metadata.version(d) for d in DEPENDENCIES}},
         'determinism': ('STEP FILE_NAME timestamp/name fixed; DXF fixed metadata; SVG hash salt and no date; PNG without '

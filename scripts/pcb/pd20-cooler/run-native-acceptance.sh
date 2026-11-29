@@ -55,6 +55,9 @@ python3 scripts/pcb/pd20-cooler/compare-b20-revisions.py "$BASE" "$WORK/negative
 mkdir -p "$WORK-board-p"; cp boards/board-p/board-p.kicad_pcb boards/board-p/board-p.kicad_pro boards/board-p/board-p.kicad_sch boards/board-p/fp-lib-table boards/board-p/sym-lib-table "$WORK-board-p/"
 (cd "$WORK-board-p" && "$ROOT/$N" kicad-cli pcb drc --refill-zones --schematic-parity --format json --severity-all --output "$OUT/board-p-drc.json" board-p.kicad_pcb) > "$OUT/board-p-drc.log" 2>&1
 set -e
+# Receipts record repository-relative paths only: replace this checkout's absolute root (Docker mounts it at the same path).
+{ grep -rlF "$ROOT" "$OUT" || true; } | while read -r f; do sed -i "s#$ROOT#\${REPO}#g" "$f"; done
+! grep -rqF "$ROOT" "$OUT" || { echo "absolute checkout path left in receipts" >&2; exit 1; }
 python3 - "$OUT" "$BASE" <<'PYEOF'
 import collections, hashlib, json, sys
 from pathlib import Path
@@ -85,9 +88,13 @@ checks = {
     'b20_drc_zero_errors_unconnected_parity': all(r['errors'] == 0 and r['unconnected'] == 0 and r['schematic_parity'] == 0 for r in b20.values()),
     'b20_only_reviewed_warnings': all(r['warnings'] == 4 and r['warning_items'] == reviewed and r['by_type'] == {'warning:lib_footprint_mismatch': 4} for r in b20.values()),
     'change_boundary_pass': statuses['change_boundary'] == 'PASS',
-    'cooler_native_pass_with_all_mutations_rejected': statuses['cooler_native'] == 'PASS' and all(r['rejected'] for r in load('cooler-native.json')['negative_controls']),
-    'omitted_layer_rejected_by_native_verifier': statuses['negative_omit_in2_native'] == 'FAIL',
-    'omitted_layer_rejected_by_boundary': statuses['negative_omit_in2_boundary'] == 'FAIL',
+    'cooler_native_pass_with_every_mutation_rejected_for_its_expected_reason': statuses['cooler_native'] == 'PASS' and all(
+        r['rejected'] and r['reason_matches'] for r in load('cooler-native.json')['negative_controls']),
+    'omitted_layer_rejected_by_native_verifier_for_missing_in2': statuses['negative_omit_in2_native'] == 'FAIL'
+        and "copper exclusion missing on ['In2.Cu']" in load('negative-omit-in2-native.json').get('error', ''),
+    'omitted_layer_rejected_by_boundary_on_zone_check': statuses['negative_omit_in2_boundary'] == 'FAIL'
+        and not load('negative-omit-in2-boundary.json')['checks']['zone_definitions_retained_and_four_all_layer_rule_areas_added']
+        and all(load('negative-omit-in2-boundary.json')['checks'][k] for k in ('footprints_unchanged', 'tracks_unchanged', 'only_contract_vias_removed')),
     'b20_mechanics_pass': statuses['b20_mechanics'] == 'PASS',
 }
 p_drc = drc('board-p-drc.json')
@@ -97,7 +104,7 @@ summary = {'schema_version': 1, 'revision': 'PD20-Cooler-A1', 'product': 'PD20',
            'kicad': (out / 'kicad-version.txt').read_text().strip(),
            'stability': stability, 'b20_drc': b20, 'statuses': statuses, 'checks': checks,
            'board_p_r3_drc_separate_baseline': {**p_drc, 'note': 'Unchanged Board P r3; its documented baseline findings are reported separately and are not part of the B20 zero-parity claim.'},
-           'source_sha256': {p: sha(p) for p in ('scripts/pcb/pd20-cooler/b20_cooler.py', 'scripts/pcb/pd20-cooler/apply-pd20-cooler.py',
+           'source_sha256': {p: sha(p) for p in ('scripts/pcb/pd20-cooler/b20_cooler.py', 'scripts/pcb/board-b20/verify-insert-parts.py', 'scripts/pcb/pd20-cooler/apply-pd20-cooler.py',
                                                  'scripts/pcb/pd20-cooler/compare-b20-revisions.py', 'scripts/pcb/pd20-cooler/verify-b20-cooler.py',
                                                  'scripts/pcb/pd20-cooler/run-native-acceptance.sh', 'scripts/pcb/board-b20/finalize_refill.py',
                                                  'scripts/pcb/board-b20/verify-mechanics.py', 'boards/board-b20-draft/cooling/mechanical.json',

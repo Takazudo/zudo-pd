@@ -91,26 +91,36 @@ def validate_mechanics(contract, b20_contract):
         require(tuple(b20_contract['corner_supports']['placements'][m['ref']]) == tuple(m['xy']), f"{m['ref']} differs from the B20 support datum")
     require(pad['incoming_local_thickness_min'] > pad['installed_gap_max'], 'Pad cannot fill the maximum installed gap')
     require(pad['installed_gap_min'] < pad['installed_gap_max'], 'Invalid installed gap window')
-    require(plate['minimum_measured_unpadded_conductor_clearance'] <= stop['height'] - stop['height_tolerance'],
+    heights = stop['selectable_heights']
+    require(stop['height'] in heights, 'Nominal stop is not one of the selectable heights')
+    require(plate['minimum_measured_unpadded_conductor_clearance'] <= min(heights) - stop['height_tolerance'] - stop['creep_allowance'],
             'Stop height leaves less than the minimum unpadded rear clearance')
-    require(stop['height'] + stop['height_tolerance'] <= pad['installed_gap_max'], 'Stop height exceeds the gap window')
+    require(max(heights) + stop['height_tolerance'] <= pad['installed_gap_max'], 'Stop height exceeds the gap window')
     require(stop['bore'] > pcb['hole_diameter'] and stop['od'] <= pcb['keepout_diameter'], 'Stop bore/OD invalid')
     require(plate['mount_hole_diameter'] > pcb['hole_diameter'], 'Plate hole does not pass the M3 screw')
     require(mount['washer_od'] > plate['mount_hole_diameter'] + 2 * plate['maximum_assembly_registration_radial'], 'Washer does not seat around the plate hole')
     stack = pcb['thickness'] + stop['height'] + plate['thickness'] + mount['washer_thickness']
     insertion = mount['screw_length'] - stack
     tip_floor = sup['blind_bore_depth'] - insertion
-    worst_tip = tip_floor - mount['screw_length_tolerance'] - plate['thickness_tolerance'] - .1 * pcb['thickness'] \
-        - stop['height_tolerance'] - mount['washer_thickness_tolerance']
     require(abs(insertion - sup['nominal_insertion']) < 1e-6 and abs(tip_floor - sup['nominal_tip_to_floor']) < 1e-6,
             'Contract screw insertion/tip values disagree with the stack')
-    require(worst_tip > 0, f'Screw can bottom in the {sup["blind_bore_depth"]} mm support bore (worst tip clearance {worst_tip:.3f} mm)')
-    require(insertion >= 3.0, f'Screw insertion {insertion:.2f} mm below 3.0 mm')
+    # Bottoming: longest screw, thinnest stack (thinnest selectable stop, creep), shallowest printed bore.
+    stack_min = (pcb['thickness'] * .9 + min(heights) - stop['height_tolerance'] - stop['creep_allowance']
+                 + plate['thickness'] - plate['thickness_tolerance'] + mount['washer_thickness'] - mount['washer_thickness_tolerance'])
+    worst_tip = sup['blind_bore_depth'] - sup['bore_depth_tolerance'] - (mount['screw_length'] + mount['screw_length_tolerance'] - stack_min)
+    require(worst_tip >= sup['minimum_tip_margin'], f"Screw can bottom in the support bore (worst tip margin {worst_tip:.3f} mm < {sup['minimum_tip_margin']} mm)")
+    # Engagement: shortest screw, thickest stack (thickest selectable stop).
+    stack_max = (pcb['thickness'] * 1.1 + max(heights) + stop['height_tolerance'] + plate['thickness'] + plate['thickness_tolerance']
+                 + mount['washer_thickness'] + mount['washer_thickness_tolerance'])
+    worst_engagement = mount['screw_length'] - mount['screw_length_tolerance'] - stack_max
+    require(worst_engagement >= sup['minimum_engagement'], f"Thread engagement {worst_engagement:.3f} mm below {sup['minimum_engagement']} mm")
     st = contract['installed_stack_mm']
     require(abs(st['plate'][0] - st['b20_rear'] - stop['height']) < 1e-6 and abs(st['plate'][1] - st['plate'][0] - plate['thickness']) < 1e-6,
             'Installed stack heights disagree with stop/plate thickness')
     return {'stack_mm': round(stack, 4), 'nominal_insertion_mm': round(insertion, 4), 'nominal_tip_to_floor_mm': round(tip_floor, 4),
-            'worst_case_tip_to_floor_mm': round(worst_tip, 4)}
+            'worst_case_tip_margin_mm': round(worst_tip, 4), 'worst_case_engagement_mm': round(worst_engagement, 4),
+            'basis': 'tip: L+0.29, thinnest selectable stop -tol -creep, PCB -10 %, plate/washer -tol, bore depth -0.2; '
+                     'engagement: L-0.29, thickest selectable stop +tol, PCB +10 %, plate/washer +tol'}
 
 
 def validate_patches(contract):
@@ -132,40 +142,53 @@ def validate_patches(contract):
 
 
 def self_test(contract, b20_contract, receipt, hashes, exporter_sha):
+    """Each mutation must be rejected by its intended guard: the rejection text must contain the expected reason."""
     cases = []
 
-    def case(name, fn):
+    def case(name, expected, fn):
         try:
             fn()
-            cases.append({'case': name, 'rejected': False})
+            cases.append({'case': name, 'expected_reason': expected, 'rejected': False, 'reason_matches': False})
         except Rejected as error:
-            cases.append({'case': name, 'rejected': True, 'reason': str(error)})
+            cases.append({'case': name, 'expected_reason': expected, 'rejected': True, 'reason': str(error),
+                          'reason_matches': expected in str(error)})
 
-    pd15 = json.loads((ROOT / 'boards/board-b/assembly-preview-p15-a1/verification.json').read_text()) \
-        if (ROOT / 'boards/board-b/assembly-preview-p15-a1/verification.json').is_file() else {**receipt, 'board_b': 'board-b', 'board_p': 'board-p15'}
-    case('wrong-product receipt (PD15 Board B + P15)', lambda: validate_receipt(pd15, hashes, exporter_sha))
+    pd15_path = ROOT / 'boards/board-b/assembly-preview-p15-a1/verification.json'
+    pd15 = json.loads(pd15_path.read_text()) if pd15_path.is_file() else {**receipt, 'board_b': 'board-b', 'board_p': 'board-p15'}
+    case('wrong-product receipt (PD15 Board B + P15)', 'not the PD20 pair', lambda: validate_receipt(pd15, hashes, exporter_sha))
     stale = copy.deepcopy(receipt)
     stale['pcb_sha256'] = {**hashes, 'board-b20-draft': contract['provenance']['baseline_b20_sha256']}
-    case('stale receipt (pre-cooler B20 hash)', lambda: validate_receipt(stale, hashes, exporter_sha))
-    case('receipt from a different exporter', lambda: validate_receipt(receipt, hashes, '0' * 64))
-    for name, path, value in [('stop below unpadded clearance', ('mount', 'custom_stop', 'height'), 0.6),
-                              ('stop above gap window', ('mount', 'custom_stop', 'height'), 1.30),
-                              ('screw bottoms in support bore', ('mount', 'screw_length'), 12),
-                              ('pad thinner than the gap window', ('pad', 'incoming_local_thickness_min'), 1.2),
-                              ('plate hole does not pass M3', ('plate', 'mount_hole_diameter'), 2.9),
-                              ('exclusion omits In2.Cu', ('copper_keepout', 'layers'), ['F.Cu', 'In1.Cu', 'B.Cu'])]:
+    case('stale receipt (pre-cooler B20 hash)', 'hashes are stale', lambda: validate_receipt(stale, hashes, exporter_sha))
+    case('receipt from a different exporter', 'different exporter', lambda: validate_receipt(receipt, hashes, '0' * 64))
+
+    def mutated(path, value, consistent_screw=False):
         bad = copy.deepcopy(contract)
         node = bad
         for key in path[:-1]:
             node = node[key]
         node[path[-1]] = value
-        case(f'invalid mechanics: {name}', lambda bad=bad: validate_mechanics(bad, b20_contract))
+        if consistent_screw:
+            m, p_, sup = bad['mount'], bad['pcb'], bad['mount']['support']
+            stack = p_['thickness'] + m['custom_stop']['height'] + bad['plate']['thickness'] + m['washer_thickness']
+            sup['nominal_insertion'] = m['screw_length'] - stack
+            sup['nominal_tip_to_floor'] = sup['blind_bore_depth'] - sup['nominal_insertion']
+        return bad
+    for name, path, value, expected, consistent in [
+            ('stop below unpadded clearance', ('mount', 'custom_stop', 'selectable_heights'), [0.6, 1.2], 'minimum unpadded rear clearance', False),
+            ('stop above gap window', ('mount', 'custom_stop', 'selectable_heights'), [1.2, 1.30], 'exceeds the gap window', False),
+            ('screw bottoms in support bore', ('mount', 'screw_length'), 12, 'can bottom in the support bore', True),
+            ('screw too short for thread engagement', ('mount', 'screw_length'), 8, 'Thread engagement', True),
+            ('pad thinner than the gap window', ('pad', 'incoming_local_thickness_min'), 1.2, 'cannot fill the maximum installed gap', False),
+            ('plate hole does not pass M3', ('plate', 'mount_hole_diameter'), 2.9, 'does not pass the M3 screw', False),
+            ('exclusion omits In2.Cu', ('copper_keepout', 'layers'), ['F.Cu', 'In1.Cu', 'B.Cu'], 'all four copper layers', False)]:
+        bad = mutated(path, value, consistent)
+        case(f'invalid mechanics: {name}', expected, lambda bad=bad: validate_mechanics(bad, b20_contract))
     moved = copy.deepcopy(contract)
     moved['pad']['patches'][0]['center'] = [37.2, 24.0]
-    case('patch moved over the J5/H3 relief', lambda: validate_patches(moved))
+    case('patch moved over the J5/H3 relief', 'overlaps relief', lambda: validate_patches(moved))
     wrong = copy.deepcopy(contract)
     wrong['product'] = 'PD15'
-    case('PD15-labelled contract', lambda: validate_mechanics(wrong, b20_contract))
+    case('PD15-labelled contract', 'Not the PD20 cooler contract', lambda: validate_mechanics(wrong, b20_contract))
     return cases
 
 
@@ -198,7 +221,7 @@ def main():
         args.output.write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps({'status': 'FAIL', 'input_rejected': str(error)}))
         raise SystemExit(1)
-    controls_ok = all(c['rejected'] for c in controls)
+    controls_ok = all(c['rejected'] and c['reason_matches'] for c in controls)
     if args.self_test_only:
         report = {**base, 'status': 'PASS' if controls_ok else 'FAIL', 'mechanics': mechanics, 'scope': 'input validators only'}
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -354,7 +377,11 @@ def main():
     head_screen = screen(heads, {**cooler, **legs})
     tail_distance = minimum_distance(leaded, plate_only)
     head_distance = minimum_distance({k: v for k, v in heads.items() if k.endswith('rear_head')}, plate_only)
-    min_gap = plate_c['minimum_measured_unpadded_conductor_clearance']
+    # Nominal CAD sits at the nominal stop; a thinner selected stop, stop tolerance/creep and plate flatness can bring
+    # the plate closer, so nominal clearances must exceed the measured criterion by those allowances.
+    allowance = ((stop['height'] - min(stop['selectable_heights'])) + stop['height_tolerance'] + stop['creep_allowance']
+                 + contract['compression_model']['plate_flatness_allowance_mm'])
+    min_gap = plate_c['minimum_measured_unpadded_conductor_clearance'] + allowance
     failures = (cooler_vs_board['failures'] + cooler_internal['failures'] + cooler_vs_supports['failures'] + supports_vs_board['failures']
                 + tail_screen['failures'] + bump_screen['failures'] + head_screen['failures']
                 + [f for r in mount_rows for f in r['rear_stop_envelope']['failures']]
@@ -395,6 +422,9 @@ def main():
         'local_only_step': {'path': str(args.step_output.relative_to(ROOT)) if args.step_output.is_relative_to(ROOT) else str(args.step_output),
                             'sha256': sha(args.step_output), 'bytes': args.step_output.stat().st_size,
                             'storage': 'ignored local-only derivative; never commit or upload'},
+        'clearance_requirement': {'measured_criterion_mm': plate_c['minimum_measured_unpadded_conductor_clearance'],
+                                  'allowance_thinnest_stop_tolerance_creep_plate_flatness_mm': round(allowance, 4),
+                                  'required_nominal_cad_clearance_mm': round(min_gap, 4)},
         'failures': failures,
         'limits': ['Nominal CAD solids; threads, fillets, edge breaks, real tails/solder, hardware tolerance and board bow are not modelled.',
                    'Pads are rigid blocks at the corner stop height; interior compression is the separate calculated sensitivity.',

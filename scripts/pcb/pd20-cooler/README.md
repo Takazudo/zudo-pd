@@ -2,8 +2,11 @@
 
 PD20-only owners for the B20 backside cooler. The canonical contract is
 [`boards/board-b20-draft/cooling/mechanical.json`](../../../boards/board-b20-draft/cooling/mechanical.json). Nothing here
-reads or changes the PD15 cooler (`scripts/pcb/board_b_cooler.py`, `scripts/pcb/pd15-cooler/`) or the shared Board B
-mounting constants.
+reads or changes the PD15 cooler contract or helper (`scripts/pcb/board_b_cooler.py`) or the shared Board B mounting
+constants (`board_b_layout.MOUNTING_HOLES`). Shared code that is reused read-only: the pinned native wrapper
+`scripts/pcb/pd15-cooler/kicad-native.sh`, the B20 finalizer and its fill helpers (`scripts/pcb/board-b20/`), the
+assembly exporter `scripts/pcb/export-assembly-preview.py` and `scripts/schgen/sexp.py`. The CAD generator takes the
+Board P projection from the B20 contract's `pd_stack` transform, not from `board_b_layout.py`.
 
 | File | Role | Runtime |
 | --- | --- | --- |
@@ -14,7 +17,8 @@ mounting constants.
 | `run-native-acceptance.sh` | Replay driver: two applies, `finalize_refill.py` on candidate and baseline, comparator, verifier, omitted-layer negative control, B20 mechanics, Board P r3 DRC, `summary.json` | heavy guard + pinned Docker |
 | `check-cooler-assembly.py` | Complete B20 + Board P r3 + cooler + supports CAD screen; fail-closed input validators with `--self-test-only` | uv, CadQuery 2.6.1 |
 | `cad/` | Deterministic plate/stop CAD, drawings, tables, screens and drawing pack (`--check` byte-compares) | uv, pinned CAD stack |
-| `test_pd20_cooler.py` | Host freshness and binding gate (in `circuit/scripts/run-python-gates.sh`) | host Python |
+| `test_pd20_cooler.py` | Host freshness and binding gate (in `circuit/scripts/run-python-gates.sh`): every native source hash, CAD input/generator/output hash, assembly-check binding and published drawing; no absolute paths in receipts | host Python |
+| `bin/kicad-cli`, `bin/kicad-python` | Executable wrappers for tools that take `--kicad-cli` / `--kicad-python`; they call the pinned native wrapper | bash |
 
 The saved B20 PCB is canonical. Do not replay `scripts/pcb/board-b20/run.sh`, `build-draft.py`, `route.py` or
 `placement-lock.json`; they rebuild older 110 × 85 mm generations.

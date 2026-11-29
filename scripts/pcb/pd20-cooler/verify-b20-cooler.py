@@ -71,24 +71,31 @@ def add_track(board, a, b, layer):
 
 
 def self_test(path):
+    """Each mutation is checked by its intended guard and must fail with the expected reason."""
     h5 = dict(cooler.MOUNTS)['H5']
     removed = cooler.REMOVED_VIAS['vias'][0]['at']
     cases = [
-        ('rule area H4 missing In1.Cu', lambda b: mutate_layer(b, 'H4', p.In1_Cu)),
-        ('rule area H6 missing In2.Cu', lambda b: mutate_layer(b, 'H6', p.In2_Cu)),
-        ('via inside H5 exclusion', lambda b: add_via(b, (h5[0] + 2.0, h5[1] - 1.0))),
-        ('In2.Cu track inside H7 exclusion', lambda b: add_track(b, (2.0, -6.0), (6.0, -6.0), p.In2_Cu)),
-        ('removed GND via restored', lambda b: add_via(b, removed)),
+        ('rule area H4 missing In1.Cu', lambda b: mutate_layer(b, 'H4', p.In1_Cu),
+         lambda b: cooler.verify_rule_areas(b, p), "PD20_COOLER_H4: copper exclusion missing on ['In1.Cu']"),
+        ('rule area H6 missing In2.Cu', lambda b: mutate_layer(b, 'H6', p.In2_Cu),
+         lambda b: cooler.verify_rule_areas(b, p), "PD20_COOLER_H6: copper exclusion missing on ['In2.Cu']"),
+        ('via inside H5 exclusion', lambda b: add_via(b, (h5[0] + 2.0, h5[1] - 1.0)),
+         lambda b: cooler.verify_copper_exclusion(b, p), 'H5: copper inside the'),
+        ('In2.Cu track inside H7 exclusion', lambda b: add_track(b, (2.0, -6.0), (6.0, -6.0), p.In2_Cu),
+         lambda b: cooler.verify_copper_exclusion(b, p), "H7: copper inside the"),
+        ('removed GND via restored (removed-via guard alone)', lambda b: add_via(b, removed),
+         lambda b: cooler.verify_removed_vias(b, p), f'Removed GND via at {removed} is still present'),
     ]
     rows = []
-    for name, mutate in cases:
+    for name, mutate, guard, expected in cases:
         board = p.LoadBoard(str(path))
         mutate(board)
         try:
-            verify(board)
-            rows.append({'case': name, 'rejected': False})
+            guard(board)
+            rows.append({'case': name, 'expected_reason': expected, 'rejected': False, 'reason_matches': False})
         except ValueError as error:
-            rows.append({'case': name, 'rejected': True, 'reason': str(error)[:300]})
+            rows.append({'case': name, 'expected_reason': expected, 'rejected': True, 'reason': str(error)[:300],
+                         'reason_matches': expected in str(error)})
     return rows
 
 
@@ -99,7 +106,7 @@ def main():
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
     report = {'schema_version': 1, 'revision': cooler.CONTRACT['revision'], 'product': cooler.CONTRACT['product'],
-              'pcb': str(args.pcb), 'pcb_sha256': hashlib.sha256(args.pcb.read_bytes()).hexdigest(),
+              'pcb': (str(args.pcb.resolve().relative_to(ROOT)) if args.pcb.resolve().is_relative_to(ROOT) else args.pcb.name), 'pcb_sha256': hashlib.sha256(args.pcb.read_bytes()).hexdigest(),
               'contract_sha256': hashlib.sha256(cooler.CONTRACT_PATH.read_bytes()).hexdigest(),
               'helper_sha256': hashlib.sha256(Path(cooler.__file__).read_bytes()).hexdigest(),
               'verifier_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'tool': 'KiCad ' + p.Version()}
@@ -111,7 +118,7 @@ def main():
         status = 'FAIL'
     if args.self_test:
         report['negative_controls'] = self_test(args.pcb)
-        if not all(row['rejected'] for row in report['negative_controls']):
+        if not all(row['rejected'] and row['reason_matches'] for row in report['negative_controls']):
             status = 'FAIL'
     report['status'] = status
     args.output.parent.mkdir(parents=True, exist_ok=True)

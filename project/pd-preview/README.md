@@ -79,13 +79,13 @@ maintained `manufacturing/pd20-cooler/cad/PD20-plate-A1.stl`, hash-bound and emb
 
 | Group | Source and nominal geometry |
 | --- | --- |
-| Aluminium plate | `PD20-plate-A1.stl` (CAD frame Xcad = X − 0.25, Ycad = 84.75 − Y, +Z face z = 3 contacts the pads and stops), translated by (0.25, −84.75, −5.66); contact face at native z = −2.66 |
-| Thermal pads P1/P3 | 16 × 16 mm on U1 and U3, drawn at the 1.06 mm corner stop gap; the calculated interior gap and PCB bow are not simulated |
-| Corner hardware at H4–H7 | Procedural solids: PD20-CS-A1 PEEK stop (Ø6/Ø3.3 × 1.06) on the rear, ISO 7089 M3 washer (Ø7/Ø3.2 × 0.5) on the plate, ISO 7380 M3 × 10 button head (Ø5.7 × 1.65) with a Ø3 shank threading into the support |
+| Aluminium plate | `PD20-plate-A1.stl` (CAD frame Xcad = X − 0.25, Ycad = 84.75 − Y, +Z face z = 3 contacts the pads and stops), translated by (0.25, −84.75, −5.8); contact face at native z = −2.8 (nominal 1.20 mm stop) |
+| Thermal pads P1/P3 | 14 × 14 mm on U1 and U3, drawn at the nominal 1.20 mm corner stop gap; the calculated interior gap and PCB bow are not simulated |
+| Corner hardware at H4–H7 | Procedural solids: PD20-CS-A1 PEEK stop (Ø6/Ø3.3 × 1.20 nominal; 1.02–1.20 set) on the rear, ISO 7089 M3 washer (Ø7/Ø3.2 × 0.5) on the plate, ISO 7380 M3 × 10 button head (Ø5.7 × 1.65) with a Ø3 shank threading into the support |
 | Corner supports at H4–H7 | `3dp-files/adhesive-leg/spec.json` geometry placed at the B20 corner datums (14 × 14 × 2 base, Ø7 pole, 18 mm seat) |
 
-Installed heights: B20 front/rear 18/19.6, stop and pad 19.6..20.66, plate 20.66..23.66,
-washer 23.66..24.16, screw head 24.16..25.81, shank 14.16..24.16, Board P r3 substrate
+Installed heights (nominal stop): B20 front/rear 18/19.6, stop and pad 19.6..20.8, plate 20.8..23.8,
+washer 23.8..24.3, screw head 24.3..25.95, shank 14.3..24.3, Board P r3 substrate
 5.3..6.9. The products share only the viewer code; their accessory data, contracts and
 plates stay separate, and each page embeds only its own inputs.
 
