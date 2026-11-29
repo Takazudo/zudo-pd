@@ -13,9 +13,12 @@ package describes the earlier two-sided revision. The rest of this section is th
 B20 was then a two-sided assembly with **294 fitted parts** (88 BOM lines, 268 top, 26 bottom). The 26 bottom parts are
 the D2 sequenced fast-discharge network ([D2 layout](verification/pd20-native-d2-layout-20261114/README.md) and its
 [independent review](verification/pd20-native-d2-layout-20261114/review-20261120/README.md)); the D2 firing RC was
-retimed on 2026-11-20 (`dec-b20-d2-firing-threshold-band`). The revision-bound package is
-`releases/pd20-sourcing-review-20261122/` with its [order sheet](releases/pd20-sourcing-review-20261122/ORDER-SHEET.md),
-carrying the 12 substitutions adopted on 2026-11-22; `releases/pd20-prototype-review/` is kept as history. The
+retimed on 2026-11-20 (`dec-b20-d2-firing-threshold-band`). The 2026-11-22 package
+`releases/pd20-sourcing-review-20261122/` with its [order sheet](releases/pd20-sourcing-review-20261122/ORDER-SHEET.md)
+carries the 12 substitutions adopted on 2026-11-22 for that two-sided B20; `releases/pd20-prototype-review/` is kept as
+history. Since 2026-11-28 B20 is front-only, and the current package is
+`releases/pd20-cooler-a1-review-20261130/` ([order sheet](releases/pd20-cooler-a1-review-20261130/ORDER-SHEET.md),
+2026-11-30 JST, front-only PD20-Cooler-A1 B20 `03ca5a24…`). The
 [readiness ledger](prototype-order-readiness.md) records D1–D12 with no remaining pre-order design hold; every open item
 needs an assembled board or a supplier preview. The dated sections below, including the 270 / 274 counts, are
 historical. Every bench row stays NOT RUN.

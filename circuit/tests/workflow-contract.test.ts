@@ -29,11 +29,13 @@ const REQUIRED_PATHS = [
   "footprints/**",
 ] as const;
 const REQUIRED_PYTHON = "3.12";
-const PD20_CURRENT_PACKAGE_DIR = "manufacturing/releases/pd20-sourcing-review-20261122";
+const PD20_CURRENT_PACKAGE_DIR = "manufacturing/releases/pd20-cooler-a1-review-20261130";
 const PD20_CURRENT_PACKAGE = `${PD20_CURRENT_PACKAGE_DIR}/**`;
 const PD20_UPLOAD_FILES = ["board-p", "board-b20-draft"].flatMap((board) =>
   [`${board}-gerbers.zip`, "bom.csv", "cpl.csv"].map((name) => `${PD20_CURRENT_PACKAGE_DIR}/${board}/${name}`),
 );
+const PD20_HISTORICAL_PACKAGE_DIR = "manufacturing/releases/pd20-sourcing-review-20261122";
+const PD20_HISTORICAL_PACKAGE = `${PD20_HISTORICAL_PACKAGE_DIR}/**`;
 const PD20_RETAINED_PACKAGE_DIR = "manufacturing/releases/pd20-prototype-review";
 const PD20_RETAINED_BOARDS = ["board-p", "board-b20-draft"] as const;
 const PD20_RETAINED_CPL = `${PD20_RETAINED_PACKAGE_DIR}/*/cpl.csv`;
@@ -77,8 +79,21 @@ const COMPONENT_GATE_INPUTS: ReadonlyArray<{ readonly pattern: string; readonly 
     samples: ["manufacturing/sim/board-b20-phase33/analyze_refinement.py", "manufacturing/sim/board-b20-phase33/test_run_ladder.py"],
   },
   { pattern: "manufacturing/sim/board-b20-phase7/ac/**", samples: ["manufacturing/sim/board-b20-phase7/ac/m12_full_19_47n.cir"] },
-  // Current PD20 order package: verify-upload-files.py and its refusal tests read these eight files.
-  { pattern: PD20_CURRENT_PACKAGE, samples: [...PD20_UPLOAD_FILES, `${PD20_CURRENT_PACKAGE_DIR}/manifest.json`, `${PD20_CURRENT_PACKAGE_DIR}/SHA256SUMS`] },
+  // Active PD20 order package: verify-upload-files.py, polarity-reference.py and their tests read these files.
+  {
+    pattern: PD20_CURRENT_PACKAGE,
+    samples: [
+      ...PD20_UPLOAD_FILES,
+      `${PD20_CURRENT_PACKAGE_DIR}/manifest.json`,
+      `${PD20_CURRENT_PACKAGE_DIR}/SHA256SUMS`,
+      `${PD20_CURRENT_PACKAGE_DIR}/board-b20-draft/source/board-b20-draft.kicad_pcb`,
+    ],
+  },
+  // 2026-11-22 package: the historical upload-file check reads its manifest, checksums and upload files.
+  {
+    pattern: PD20_HISTORICAL_PACKAGE,
+    samples: [`${PD20_HISTORICAL_PACKAGE_DIR}/manifest.json`, `${PD20_HISTORICAL_PACKAGE_DIR}/board-b20-draft/cpl.csv`],
+  },
   // Retained 2026-11-20 package: test_polarity_reference.py reads only each board's source PCB and CPL.
   { pattern: PD20_RETAINED_CPL, samples: PD20_RETAINED_BOARDS.map((board) => `${PD20_RETAINED_PACKAGE_DIR}/${board}/cpl.csv`) },
   {
@@ -102,6 +117,7 @@ const COMPONENT_GATE_FIXTURES: ReadonlyArray<readonly [string, readonly string[]
   ...PD20_UPLOAD_FILES.map((file): readonly [string, readonly string[]] => [`PD20 upload-file-only ${file}`, [file]]),
   ["PD20 manifest-only", [`${PD20_CURRENT_PACKAGE_DIR}/manifest.json`]],
   ["PD20 SHA256SUMS-only", [`${PD20_CURRENT_PACKAGE_DIR}/SHA256SUMS`]],
+  ["PD20 historical manifest-only", [`${PD20_HISTORICAL_PACKAGE_DIR}/manifest.json`]],
   ...PD20_RETAINED_BOARDS.flatMap((board): Array<readonly [string, readonly string[]]> => [
     [`retained ${board} CPL-only`, [`${PD20_RETAINED_PACKAGE_DIR}/${board}/cpl.csv`]],
     [`retained ${board} source-PCB-only`, [`${PD20_RETAINED_PACKAGE_DIR}/${board}/source/${board}.kicad_pcb`]],

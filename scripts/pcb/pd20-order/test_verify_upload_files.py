@@ -165,18 +165,26 @@ class VerifyUploadFiles(unittest.TestCase):
         self.assertEqual(sha((vuf.DEFAULT_RELEASE / 'manifest.json').read_bytes()), vuf.EXPECTED_MANIFEST_SHA256)
         self.assertNotIn(vuf.EXPECTED_MANIFEST_SHA256, vuf.HISTORICAL_MANIFEST_SHA256.values())
 
-    def test_active_pin_rejects_another_package(self):
-        for name in vuf.HISTORICAL_MANIFEST_SHA256:
-            with self.subTest(release=name), self.assertRaisesRegex(vuf.Refusal, 'not the expected export'):
-                vuf.check(vuf.RELEASES / name, vuf.EXPECTED_MANIFEST_SHA256)
+    # The gate reads only the active and the 2026-11-22 package; the 2026-11-20 package's pin is checked by name only.
+    HISTORICAL = 'pd20-sourcing-review-20261122'
 
-    def test_historical_packages_remain_checkable_against_their_own_pins(self):
+    def test_active_pin_rejects_another_package(self):
+        with self.assertRaisesRegex(vuf.Refusal, 'not the expected export'):
+            vuf.check(vuf.RELEASES / self.HISTORICAL, vuf.EXPECTED_MANIFEST_SHA256)
+
+    def test_historical_package_remains_checkable_against_its_own_pin(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(vuf.main(['--release', str(vuf.RELEASES / self.HISTORICAL)]), 0)
+        self.assertIn('historical pinned manifest 940e805f… matched', out.getvalue())
+        with self.assertRaisesRegex(vuf.Refusal, 'not the expected export'):
+            vuf.check(vuf.RELEASES / self.HISTORICAL, vuf.HISTORICAL_MANIFEST_SHA256['pd20-prototype-review'])
+
+    def test_every_known_release_selects_its_own_pin(self):
+        self.assertEqual(vuf.pinned_manifest(vuf.DEFAULT_RELEASE), ('active', vuf.EXPECTED_MANIFEST_SHA256))
         for name, pin in vuf.HISTORICAL_MANIFEST_SHA256.items():
-            with self.subTest(release=name):
-                out = io.StringIO()
-                with redirect_stdout(out):
-                    self.assertEqual(vuf.main(['--release', str(vuf.RELEASES / name)]), 0)
-                self.assertIn(f'historical pinned manifest {pin[:8]}… matched', out.getvalue())
+            self.assertEqual(vuf.pinned_manifest(vuf.RELEASES / name), ('historical', pin))
+        self.assertEqual(vuf.pinned_manifest(self.pkg.root), (None, None))
 
     def test_unknown_release_is_reported_unpinned(self):
         out = io.StringIO()
