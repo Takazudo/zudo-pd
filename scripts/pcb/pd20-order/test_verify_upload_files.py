@@ -155,9 +155,49 @@ class VerifyUploadFiles(unittest.TestCase):
         with redirect_stdout(out):
             self.assertEqual(vuf.main([]), 0)
         self.assertIn('UPLOAD FILE INTEGRITY: PASS (6/6', out.getvalue())
-        self.assertIn('pinned manifest 940e805f… matched', out.getvalue())
+        self.assertIn(f'active pinned manifest {vuf.EXPECTED_MANIFEST_SHA256[:8]}… matched', out.getvalue())
+        self.assertIn('pd20-cooler-a1-review-20261130', out.getvalue())
+        self.assertNotIn('940e805f', out.getvalue())
         self.assertNotIn('populated-stack.step', out.getvalue())
 
+    def test_default_pin_is_the_active_package_manifest(self):
+        self.assertEqual(vuf.DEFAULT_RELEASE.name, 'pd20-cooler-a1-review-20261130')
+        self.assertEqual(sha((vuf.DEFAULT_RELEASE / 'manifest.json').read_bytes()), vuf.EXPECTED_MANIFEST_SHA256)
+        self.assertNotIn(vuf.EXPECTED_MANIFEST_SHA256, vuf.HISTORICAL_MANIFEST_SHA256.values())
+
+    def test_active_pin_rejects_another_package(self):
+        for name in vuf.HISTORICAL_MANIFEST_SHA256:
+            with self.subTest(release=name), self.assertRaisesRegex(vuf.Refusal, 'not the expected export'):
+                vuf.check(vuf.RELEASES / name, vuf.EXPECTED_MANIFEST_SHA256)
+
+    def test_historical_packages_remain_checkable_against_their_own_pins(self):
+        for name, pin in vuf.HISTORICAL_MANIFEST_SHA256.items():
+            with self.subTest(release=name):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(vuf.main(['--release', str(vuf.RELEASES / name)]), 0)
+                self.assertIn(f'historical pinned manifest {pin[:8]}… matched', out.getvalue())
+
+    def test_unknown_release_is_reported_unpinned(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(vuf.main(['--release', str(self.pkg.write())]), 0)
+        self.assertIn('no pinned manifest for an unknown release', out.getvalue())
+
+    def test_active_package_carries_the_accepted_boards_and_populations(self):
+        manifest = json.loads((vuf.DEFAULT_RELEASE / 'manifest.json').read_text())
+        boards = {r['board']: r for r in manifest['boards']}
+        p, b = boards['board-p'], boards['board-b20-draft']
+        self.assertEqual(p['source_hashes']['boards/board-p/board-p.kicad_pcb'],
+                         '3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f')
+        self.assertEqual(b['source_hashes']['boards/board-b20-draft/board-b20-draft.kicad_pcb'],
+                         '03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5')
+        self.assertEqual((p['fitted_components'], p['bom_lines'], p['assembly_sides'], p['copper_layers']),
+                         (44, 27, {'Top': 22, 'Bottom': 22}, ['F.Cu', 'B.Cu']))
+        self.assertEqual((b['fitted_components'], b['bom_lines'], b['assembly_sides'], b['copper_layers']),
+                         (294, 88, {'Top': 294}, ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu']))
+        self.assertIn('mechanical/selected-support/boards/board-b20-draft/cooling/mechanical.json', manifest['artifact_hashes'])
+        self.assertFalse(any(k.startswith('mechanical/supports/') for k in manifest['artifact_hashes']))
 
 if __name__ == '__main__':
     unittest.main()

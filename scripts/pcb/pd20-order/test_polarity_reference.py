@@ -12,6 +12,7 @@ polref = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(polref)
 P15 = ROOT / 'manufacturing/releases/corner-support-review/board-p15'
 PD20 = ROOT / 'manufacturing/releases/pd20-prototype-review'
+ACTIVE = polref.DEFAULT_RELEASE
 
 
 def rows(release_board, origin):
@@ -37,6 +38,21 @@ class PolarityReference(unittest.TestCase):
         p = rows(PD20 / 'board-p', (0, 0))
         self.assertIn('C3', p)
         self.assertEqual((p['D12']['side'], p['D12']['pad1_net']), ('Bottom', 'DISCH'))
+
+    def test_active_package_is_front_only_b20(self):
+        b20 = rows(ACTIVE / 'board-b20-draft', (0.0, 85.0))
+        self.assertEqual(b20['D3']['pad1_net'], 'C_SW')
+        self.assertEqual((b20['D4']['side'], b20['D4']['pad1_net']), ('Top', 'M12_DG'))
+        self.assertFalse([r for r in b20.values() if r['side'] != 'Top'])
+        p = rows(ACTIVE / 'board-p', (0, 0))
+        self.assertEqual((p['D12']['side'], p['D12']['pad1_net']), ('Bottom', 'DISCH'))
+
+    def test_both_order_helpers_default_to_the_same_package(self):
+        spec = importlib.util.spec_from_file_location('vuf_default', HERE / 'verify-upload-files.py')
+        vuf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vuf)
+        self.assertEqual(polref.DEFAULT_RELEASE.resolve(), vuf.DEFAULT_RELEASE.resolve())
+        self.assertEqual(polref.DEFAULT_RELEASE.name, 'pd20-cooler-a1-review-20261130')
 
 
 if __name__ == '__main__':
