@@ -25,4 +25,32 @@ class ReportSelectionTests(unittest.TestCase):
                 exporter.power_report_files(pair)
 
 
+class MechanicalPacketTests(unittest.TestCase):
+    def test_p15_keeps_hc11_supports_at_the_original_path(self):
+        self.assertEqual(exporter.mechanical_packet(('board-p15','board-b')), {'supports':'boards/board-b/supports'})
+
+    def test_pd20_binds_the_selected_cooler_support_and_labels_hc11_historical(self):
+        packet = exporter.mechanical_packet(('board-p','board-b20-draft'))
+        self.assertNotIn('supports', packet)
+        self.assertEqual(packet['historical-hc11-supports'], 'boards/board-b/supports')
+        selected = {source for target, source in packet.items() if target.startswith('selected-support/')}
+        for required in ('boards/board-b20-draft/cooling/mechanical.json',
+                         'manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf',
+                         'manufacturing/pd20-cooler/cad/PD20-CS-A1.step',
+                         'manufacturing/verification/pd20-cooler-a1-native-20261129/summary.json',
+                         '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.step'):
+            self.assertIn(required, selected)
+        for target, source in packet.items():
+            self.assertTrue((exporter.ROOT/source).exists(), source)
+            if target.startswith('selected-support/'):
+                self.assertEqual(target, 'selected-support/'+source)
+                self.assertNotIn('board-b/supports', source)
+        self.assertIn('NOT the selected PD20 support', exporter.PD20_MECHANICAL_README)
+        self.assertIn('7.0 mm blind bore', exporter.PD20_MECHANICAL_README)
+
+    def test_unreviewed_pairs_refused(self):
+        with self.assertRaisesRegex(ValueError,'No reviewed stack pairing'):
+            exporter.mechanical_packet(('board-p','board-b'))
+
+
 if __name__ == '__main__':unittest.main()

@@ -1,8 +1,8 @@
 # Package notes: Board P r3 (board-p) + Board B 20 V switcher-direct draft (board-b20-draft)
 
 **Draft only. These notes accompany a review export, not an order.** The board-b20-draft PCB is a
-four-layer development board with source-bound native checks. No export of this pair has been uploaded, quoted
-or ordered. Electrical and physical qualification remain incomplete; the pair is a development prototype, not a
+four-layer development board with source-bound native checks, front-only since 2026-11-28 and carrying the
+PD20-Cooler-A1 copper exclusions since 2026-11-29. No export of this pair has been uploaded, quoted or ordered. Electrical and physical qualification remain incomplete; the pair is a development prototype, not a
 release. The frozen P15 package in `corner-support-review/` (board-p15 + Board B) is a separate package.
 
 Links below resolve inside an export of this pair. Repository documents are named by their path in
@@ -19,6 +19,11 @@ Links below resolve inside an export of this pair. Repository documents are name
   B20 is ordered as top-side assembly. H4 / H7 moved to (106, −6) / (4, −6). See repository
   `manufacturing/verification/pd20-b20-upper-edge-20261128/README.md`; the 2026-11-14 two-sided layout
   (`manufacturing/verification/pd20-native-d2-layout-20261114/README.md`) is superseded.
+- **PD20-Cooler-A1 is in the B20 copper (2026-11-29, #336 / #345).** Four all-layer `PD20_COOLER_H4..H7` rule areas
+  surround the unchanged H4–H7 corner holes, and five GND stitching vias were removed; footprints, tracks, nets and
+  outline are unchanged. The canonical contract is repository `boards/board-b20-draft/cooling/mechanical.json`; native
+  receipts are in `manufacturing/verification/pd20-cooler-a1-native-20261129/`. The owner's 2026-11-29 freeze-list
+  disposition (#346) treats pad gap and bow as physical-test checks.
 - **No pre-order design hold remains (2026-11-20).** D1–D12 in repository `manufacturing/prototype-order-readiness.md`
   each have a disposition: D1 and D3 meet OSC E21 / E23 in simulation, D2 is the sequenced fast discharge with its
   firing RC retimed on 2026-11-20, and D4–D12 are adopted corrections or prototype dispositions. Their residuals need an
@@ -52,21 +57,34 @@ Links below resolve inside an export of this pair. Repository documents are name
   comparison has 1.36449 mm³ unintended intersection. Actual header seating and tolerances remain unverified.
   HC11 supports with the populated face toward a flat 11 mm enclosure floor are incompatible with the current
   P back plane and terminal height. The diameter-6 mm support-column screen is a PROJECT assumption; a taller
-  support or deliberate floor clearance was needed; `dec-pd20-stack-support-prototype` installs PD20 front face down
-  on the 18 mm printed adhesive legs at H4–H7, like PD15. Leg printing and fit are unmeasured.
+  support or deliberate floor clearance was needed. The selected PD20 hardware is **PD20-Cooler-A1** (repository
+  `doc/src/content/docs/pd20/cooling.md`): at each of H4–H7 an ISO 7380-1 M3 × 10 screw, an ISO 7089 washer, the
+  plate and a matched PD20-CS-A1 PEEK stop (1.02 / 1.08 / 1.14 / 1.20 mm, selected from the measured W1/W3 gap) clamp
+  B20 to the screw-retained **PD20 corner support** (`3dp-files/pd20-corner-support/`: 18 mm seat, the adhesive-leg body
+  and exact untapped 27-vertex M3 aperture with a **7.0 mm** blind bore). The PD15 adhesive leg's 4.5 mm bore and
+  HC-11 snap supports are not used for PD20. The HC-11 evidence in `mechanical/historical-hc11-supports/` remains only
+  because the assembly preview's diameter-6 mm collar screen reads it. Printing, fit, retention, insulation,
+  compression and temperature are NOT RUN.
 - **Current population.** B20 has 294 fitted components in 88 BOM lines, all on the top side; Board P r3 has 44,
   22 top and 22 bottom. The 2026-11-14 to 2026-11-22 split of 268 top / 26 bottom and the earlier 269 / 270 / 274
   counts are historical.
-- **Quantity is the owner's decision.** Preparing this package does not place an order. `ORDER-SHEET.md` in the
-  release folder prices a labelled two-pair estimate. The settled P15 purchase is separate: exactly two assembled P15
-  modules from the frozen P15 package.
+- **Quantity is undecided and is the owner's decision.** Preparing this package does not place an order or select a
+  quantity. Earlier packages' labelled two-pair estimates are historical comparisons, not a quantity. The settled P15
+  purchase is separate: exactly two assembled P15 modules from the frozen P15 package; no new Board B or Board L.
 - **Sourcing adoption 2026-11-22 JST (#326).** Twelve reviewed substitutions replace earlier codes at 7 Board P r3 and
   25 B20 placements, including INA301A3QDGKTQ1 C179864 for the zero-stock INA301A3IDGKR (U11, U12) and TC0325B330JT5F
   C2989252 for the zero-stock 33 Ω R35. The repository policy is `doc/src/content/docs/decisions/sourcing.mdx` and the
-  dated audit is `doc/src/content/docs/research/parts-sourcing-audit-20261122.mdx`. Stock is an observation, not a
-  reservation: C179864 showed 13 units (spare C2155855, 34). B20 R66 (C861076, 11 units, least-patch 20, loss 6) and
-  Board P D5 (TVS2200DRVR C523793, 2 units, minimum purchase 21) keep their exact parts and need a supply check at the
-  real quantity. Re-check every adopted code before ordering.
+  dated audit is `doc/src/content/docs/research/parts-sourcing-audit-20261122.mdx`.
+- **Outstanding exact-part supply checks (no substitution).** Stock is a dated public observation, not a reservation
+  or a current figure. JLC public stock on 2026-11-22 UTC / 2026-11-27 UTC (repository
+  `manufacturing/verification/supply-observation-20261127/README.md`):
+  - Board P D5 TVS2200DRVR C523793: 2 / 1 (`minPurchaseNum` 21, `leastPatchNumber` 5).
+  - B20 R66 RT0603BRD0710K4L C861076: 11 / 11 (`leastPatchNumber` 20, `lossNumber` 6).
+  - B20 RVU1 RT0603BRD07226KL C861233: 15 / 0 (`minPurchaseNum` 178, `leastPatchNumber` 20, `lossNumber` 8).
+  - B20 U11 / U12 INA301A3QDGKTQ1 C179864: 13 / 10 (two per pair).
+
+  Confirm each exact part at the chosen quantity from a new same-day observation, and re-check every adopted code
+  before ordering. A route that cannot supply the exact part needs a separately evidenced engineering change.
 - **Placement-preview orientation checks.** Before any order, check every polarized part against pad 1 of `cpl.csv`
   in JLC's placement preview. Start with these:
   - D1–D3 Schottky diodes. For D3 (B560C-13-F C85100, SMC), the cathode is pad 1 on C_SW.
@@ -94,6 +112,10 @@ Links below resolve inside an export of this pair. Repository documents are name
 - **[`mechanical/assembly/`](mechanical/assembly/):** the Board P + B20 stack preview from
   `scripts/pcb/board-b20/assembly-preview.py`, with its collision and mechanical reports. Nominal CAD only. The large
   `populated-stack.step` is a local-only file.
+- **[`mechanical/`](mechanical/README.md):** the selected PD20-Cooler-A1 hardware under
+  `mechanical/selected-support/` (cooler contract, drawing pack, plate and PD20-CS-A1 stop CAD and tables, generation
+  and native receipts, and the PD20 corner support) and the historical HC-11 evidence under
+  `mechanical/historical-hc11-supports/`, which is not the selected support.
 - **[`step-datum-verification.json`](step-datum-verification.json):** a model-datum and orientation screen. It is not a
   physical fit proof.
 
