@@ -1,6 +1,6 @@
 {
   "checked_date": "2026-11-29",
-  "source_base": "38ba0b7b6f612c56a013868963fa093c197a045a",
+  "source_base": "287422354f3eb39155b064e4fee37e99f40ff301",
   "source_base_note": "Run on an uncommitted worktree based on source_base; the exact viewer and data are identified by the artifact and source-data hashes.",
   "browser": "Google Chrome for Testing 151.0.7922.34 (Playwright 1.62.1, WSL2)",
   "viewports": [
@@ -634,8 +634,8 @@
       "ok": true,
       "message": "pd15: focused input component projects inside the viewport",
       "detail": {
-        "x": 720.0000000000003,
-        "y": 449.99999999999983
+        "x": 719.9999999999995,
+        "y": 450
       }
     },
     {
@@ -691,10 +691,10 @@
       "ok": true,
       "message": "pd15: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7592653585980532,
-        "right": 0.8015217551818329,
-        "bottom": -0.3488051041603145,
-        "top": 0.3612039590357522
+        "left": -0.7592653585956753,
+        "right": 0.8015217551806426,
+        "bottom": -0.34880510416079896,
+        "top": 0.3612039590370115
       }
     },
     {
@@ -723,10 +723,10 @@
       "ok": true,
       "message": "pd15: focused mobile L1 fits above the detail card",
       "detail": {
-        "left": -0.46419697801353593,
-        "right": 0.4711593806902481,
-        "bottom": 0.18236251955539176,
-        "top": 0.6261721898227467
+        "left": -0.46419697801380616,
+        "right": 0.471159380689905,
+        "bottom": 0.18236251955550703,
+        "top": 0.6261721898226864
       }
     },
     {
@@ -734,12 +734,12 @@
       "message": "pd15: model-less H1 focus keeps a finite, useful camera distance",
       "detail": {
         "bounds": {
-          "left": -0.4974789242162923,
-          "right": 0.4801265053366966,
-          "bottom": 0.16577906795014583,
-          "top": 0.6314798427053379
+          "left": -0.49747892421647494,
+          "right": 0.48012650533663864,
+          "bottom": 0.16577906795018252,
+          "top": 0.6314798427053234
         },
-        "distance": 26.400000000000002
+        "distance": 26.400000000000006
       }
     },
     {
@@ -2170,10 +2170,10 @@
       "detail": [
         0.24999999999997868,
         -84.75000000000001,
-        -5.660000000000012,
+        -5.800000000000012,
         109.75,
         9.750000000000014,
-        -2.6599999999999886
+        -2.799999999999989
       ]
     },
     {
@@ -2263,12 +2263,12 @@
         "h7": {
           "x": 1151.6651510396541,
           "y": 143.11287243907663,
-          "depth": 0.5573597875987333
+          "depth": 0.5576893956712908
         },
         "h4": {
           "x": 463.6988165702054,
           "y": 143.11287243907654,
-          "depth": 0.5573597875987333
+          "depth": 0.5576893956712908
         }
       }
     },
@@ -2282,7 +2282,7 @@
           67
         ],
         "transparentPlate": [
-          128.24,
+          128.2,
           142.2,
           110.12
         ]
@@ -2332,9 +2332,9 @@
       "ok": true,
       "message": "pd20: exploded mode separates pads, stops, plate, washers and screws along Z",
       "detail": {
-        "pad": 24.640000028610224,
-        "plate": 35.359999999999985,
-        "screw": 49.3599998474121
+        "pad": 24.639999976158137,
+        "plate": 35.499999999999986,
+        "screw": 49.50000019073485
       }
     },
     {
@@ -2646,10 +2646,10 @@
       "ok": true,
       "message": "pd20: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7571831614990494,
-        "right": 0.8016821569104178,
-        "bottom": -0.3734935822024871,
-        "top": 0.38168465940990715
+        "left": -0.7577026779276868,
+        "right": 0.8020568644512016,
+        "bottom": -0.3736511399050591,
+        "top": 0.38192456671130126
       }
     },
     {
@@ -3125,7 +3125,7 @@
         ],
         "distance": 160,
         "depthBits": 24,
-        "near": 38.445000014305116,
+        "near": 38.41000004768372,
         "far": 1800,
         "width": 2000,
         "height": 1520,
@@ -3137,9 +3137,9 @@
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 2058780,
-        "unmaskedMismatches": 280,
+        "unmaskedMismatches": 272,
         "geometryEdgeSamples": 24046,
-        "geometryEdgeMismatches": 280,
+        "geometryEdgeMismatches": 272,
         "minimum": 64,
         "limit": 10182,
         "ok": true
@@ -3160,21 +3160,21 @@
         ],
         "distance": 350,
         "depthBits": 24,
-        "near": 73.33947741650816,
+        "near": 73.31401868692666,
         "far": 1800,
         "width": 2000,
         "height": 1520,
-        "samples": 301756,
-        "mismatches": 778,
-        "ratio": 0.0025782420233566193,
+        "samples": 301721,
+        "mismatches": 767,
+        "ratio": 0.0025420835805263805,
         "componentMeshes": 0,
         "probeStyle": "flat-colour copper fragment coverage",
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 316386,
-        "unmaskedMismatches": 1452,
-        "geometryEdgeSamples": 14630,
-        "geometryEdgeMismatches": 674,
+        "unmaskedMismatches": 1445,
+        "geometryEdgeSamples": 14665,
+        "geometryEdgeMismatches": 678,
         "minimum": 64,
         "limit": 1517,
         "ok": true
@@ -3195,7 +3195,7 @@
         ],
         "distance": 350,
         "depthBits": 24,
-        "near": 72.91801502558235,
+        "near": 72.9138449468376,
         "far": 1800,
         "width": 2000,
         "height": 1520,
@@ -3207,9 +3207,9 @@
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 53645,
-        "unmaskedMismatches": 1685,
+        "unmaskedMismatches": 1687,
         "geometryEdgeSamples": 11664,
-        "geometryEdgeMismatches": 1589,
+        "geometryEdgeMismatches": 1591,
         "minimum": 64,
         "limit": 218,
         "ok": true
@@ -3230,21 +3230,21 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 135.0244912439256,
+        "near": 134.99367549159243,
         "far": 1800,
         "width": 2000,
         "height": 1520,
-        "samples": 124875,
-        "mismatches": 544,
-        "ratio": 0.004356356356356356,
+        "samples": 124876,
+        "mismatches": 523,
+        "ratio": 0.004188154649412217,
         "componentMeshes": 0,
         "probeStyle": "flat-colour copper fragment coverage",
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 138108,
-        "unmaskedMismatches": 1471,
-        "geometryEdgeSamples": 13233,
-        "geometryEdgeMismatches": 927,
+        "unmaskedMismatches": 1445,
+        "geometryEdgeSamples": 13232,
+        "geometryEdgeMismatches": 922,
         "minimum": 64,
         "limit": 633,
         "ok": true
@@ -3265,21 +3265,21 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 130.41801502558238,
+        "near": 130.41384494683763,
         "far": 1800,
         "width": 2000,
         "height": 1520,
-        "samples": 11679,
+        "samples": 11681,
         "mismatches": 46,
-        "ratio": 0.003938693381282644,
+        "ratio": 0.003938019005222155,
         "componentMeshes": 0,
         "probeStyle": "flat-colour copper fragment coverage",
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 18962,
-        "unmaskedMismatches": 1118,
-        "geometryEdgeSamples": 7283,
-        "geometryEdgeMismatches": 1072,
+        "unmaskedMismatches": 1119,
+        "geometryEdgeSamples": 7281,
+        "geometryEdgeMismatches": 1073,
         "minimum": 64,
         "limit": 67,
         "ok": true
@@ -3300,7 +3300,7 @@
         ],
         "distance": 160,
         "depthBits": 24,
-        "near": 38.445000014305116,
+        "near": 38.41000004768372,
         "far": 1800,
         "width": 2000,
         "height": 1520,
@@ -3335,7 +3335,7 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 135.0244912439256,
+        "near": 134.99367549159243,
         "far": 1800,
         "width": 2000,
         "height": 1520,
@@ -3405,11 +3405,11 @@
         ],
         "distance": 80,
         "depthBits": 24,
-        "near": 15.272500014305109,
+        "near": 15.23750004768371,
         "far": 1800,
         "width": 2800,
         "height": 2000,
-        "samples": 1427416,
+        "samples": 1427415,
         "mismatches": 0,
         "ratio": 0,
         "componentMeshes": 0,
@@ -3418,7 +3418,7 @@
         "flatCopper": true,
         "unmaskedSamples": 1439891,
         "unmaskedMismatches": 154,
-        "geometryEdgeSamples": 12475,
+        "geometryEdgeSamples": 12476,
         "geometryEdgeMismatches": 154,
         "minimum": 64,
         "limit": 7146,
@@ -3440,7 +3440,7 @@
         ],
         "distance": 350,
         "depthBits": 24,
-        "near": 66.46743235649302,
+        "near": 66.44197362691152,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -3475,21 +3475,21 @@
         ],
         "distance": 350,
         "depthBits": 24,
-        "near": 71.4230403698726,
+        "near": 71.41887029112785,
         "far": 1800,
         "width": 2800,
         "height": 2000,
-        "samples": 5884,
+        "samples": 5885,
         "mismatches": 21,
-        "ratio": 0.003569000679809653,
+        "ratio": 0.00356839422259983,
         "componentMeshes": 0,
         "probeStyle": "flat-colour copper fragment coverage",
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 8816,
-        "unmaskedMismatches": 404,
-        "geometryEdgeSamples": 2932,
-        "geometryEdgeMismatches": 383,
+        "unmaskedMismatches": 405,
+        "geometryEdgeSamples": 2931,
+        "geometryEdgeMismatches": 384,
         "minimum": 64,
         "limit": 38,
         "ok": true
@@ -3510,20 +3510,20 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 132.9686383776553,
+        "near": 132.93782262532216,
         "far": 1800,
         "width": 2800,
         "height": 2000,
-        "samples": 20524,
+        "samples": 20521,
         "mismatches": 41,
-        "ratio": 0.00199766127460534,
+        "ratio": 0.001997953316115199,
         "componentMeshes": 0,
         "probeStyle": "flat-colour copper fragment coverage",
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 23357,
         "unmaskedMismatches": 218,
-        "geometryEdgeSamples": 2833,
+        "geometryEdgeSamples": 2836,
         "geometryEdgeMismatches": 177,
         "minimum": 64,
         "limit": 111,
@@ -3545,7 +3545,7 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 128.92304036987258,
+        "near": 128.91887029112786,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -3557,9 +3557,9 @@
         "capMask": true,
         "flatCopper": true,
         "unmaskedSamples": 3128,
-        "unmaskedMismatches": 275,
+        "unmaskedMismatches": 274,
         "geometryEdgeSamples": 1669,
-        "geometryEdgeMismatches": 268,
+        "geometryEdgeMismatches": 267,
         "minimum": 64,
         "limit": 16,
         "ok": true
@@ -3580,7 +3580,7 @@
         ],
         "distance": 80,
         "depthBits": 24,
-        "near": 15.272500014305109,
+        "near": 15.23750004768371,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -3615,7 +3615,7 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 132.9686383776553,
+        "near": 132.93782262532216,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -3650,18 +3650,18 @@
         ],
         "distance": 80,
         "depthBits": 24,
-        "near": 15.272500014305109,
+        "near": 15.23750004768371,
         "far": 1800,
         "width": 2800,
         "height": 2000,
-        "samples": 318942,
+        "samples": 318857,
         "mismatches": 0,
         "ratio": 0,
         "componentMeshes": 216,
         "probeStyle": "production materials",
         "capMask": false,
         "flatCopper": false,
-        "unmaskedSamples": 318942,
+        "unmaskedSamples": 318857,
         "unmaskedMismatches": 0,
         "geometryEdgeSamples": 0,
         "geometryEdgeMismatches": 0,
@@ -3685,7 +3685,7 @@
         ],
         "distance": 220,
         "depthBits": 24,
-        "near": 38.923040369872545,
+        "near": 38.9188702911278,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -3720,7 +3720,7 @@
         ],
         "distance": 580,
         "depthBits": 24,
-        "near": 132.9686383776553,
+        "near": 132.93782262532216,
         "far": 1800,
         "width": 2800,
         "height": 2000,
@@ -4145,14 +4145,14 @@
       "note": "Recorded for the pre-fix #335 viewer; not re-run here."
     }
   },
-  "source_data_sha256": "f1de51c46a4089bb6635ec7e9596d595486b4f32829efc24cd56aa0a247500a0",
+  "source_data_sha256": "4c5ab7a51b80e85634a96cb79b17c88627827fe06ef5288cf5be1fedebcbb233",
   "artifacts": {
     "pd15-3d.html": "afc4032eb585bdd5d0a16c944417f962fea145fb591039a80a2878befbd0c395",
     "pd15-assembled.png": "de7ecda878bc31e9261b3c14da2c19c4d23f934399788985955069d60297715a",
     "pd15-exploded.png": "316062cbc22e42ab1f07f3a37613fac45ff18ff3e0eefac5260d005cfa091c39",
-    "pd20-3d.html": "9286a3fbd2166ae462adbc28432a6509d3a6fdd640fb4e4a5254872b46d101b6",
-    "pd20-assembled.png": "c398e06617165b4e9e48ee162490d2b485f501f59a4ad5176eec9161acb7eb4e",
-    "pd20-exploded.png": "2a688bd64df54aa231c72ca654699098889f77f657990b24d2c64ee05141ac1f"
+    "pd20-3d.html": "add140c422eb64bcadd3c0cfa71f667bce020771fe77102ed4c9d5945318a992",
+    "pd20-assembled.png": "6c1c01f3c6df502e95c2ea8cc59dcba51df04cb95ece0168972574c6a580eb6a",
+    "pd20-exploded.png": "f7c7b640085c235e28e7bb14f8eaa95bad1602487d7f48ad064b97dab29c68c1"
   },
   "scope": "Browser rendering and interaction checks, including actual fitted-model bounds against retained native CAD reports and installed PD15-Cooler-A1 accessory geometry against the cooler contract; no new native CAD run or physical qualification. The complete suite ran on the final viewer HTML bytes listed here."
 }
