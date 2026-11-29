@@ -90,6 +90,9 @@ fi
 step "B20 desk load cases bound to the PD20 contract; reports fresh"
 python3 -m unittest discover -s scripts/pcb/board-b20 -p 'test_*.py'
 
+step "PD20-Cooler-A1 contract, native receipts, CAD outputs and published drawings bind the current B20 (stdlib; not native acceptance)"
+python3 -m unittest discover -s scripts/pcb/pd20-cooler -p 'test_*.py'
+
 step "B20 phase33 analysis input and threshold regressions (synthetic; not simulation qualification)"
 python3 -m unittest discover -s manufacturing/sim/board-b20-phase33 -p 'test_*.py'
 
