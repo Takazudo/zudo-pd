@@ -12,6 +12,7 @@ pcbnew module as an argument so importing this file never starts KiCad.
 """
 import json
 import math
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -75,6 +76,8 @@ def add_rule_areas(board, p, layers=None):
         raise ValueError('PD20 cooler rule areas already present: ' + ', '.join(sorted(clash)))
     for ref, (x, y) in MOUNTS:
         zone = p.ZONE(board)
+        # Stable identity so two fresh applies save byte-identical boards (KiCad orders zones by UUID).
+        zone.m_Uuid.Clone(p.KIID(str(uuid.uuid5(uuid.NAMESPACE_URL, 'zudo-pd/pd20-cooler-a1/' + rule_area_name(ref)))))
         zone.SetIsRuleArea(True)
         zone.SetZoneName(rule_area_name(ref))
         lset = p.LSET()

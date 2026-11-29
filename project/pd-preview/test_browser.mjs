@@ -146,6 +146,8 @@ async function xrayRegressionChecks(page, id) {
   const [mainBoard, inputBoard] = state.boards.map((board) => board.id);
   await page.locator('[data-mode="assembled"]').click();
   await page.locator(`input[data-board="${inputBoard}"]`).uncheck();
+  // PD20's L1 sits over the P1 pad and plate; hide the plate so the probe pixel has the same dark background as PD15.
+  if (id === 'pd20') await page.locator('[data-plate="hidden"]').click();
   await page.locator('[data-view="front"]').click();
   await stableCamera(page);
   const point = await page.evaluate(({ board }) => window.__preview.projectPart(board, 'L1'), { board: mainBoard });
@@ -168,6 +170,7 @@ async function xrayRegressionChecks(page, id) {
     && row.transparent === row.base.transparent && row.depthWrite === row.base.depthWrite && row.opaqueDefine === !row.base.transparent),
   `${id}: leaving X-ray restores each WRL material's own opacity, transparency and program`, { opaque, restored, rows: restoredPrograms.slice(0, 3) });
   check(opaquePrograms.every((row) => row.opaqueDefine === !row.base.transparent), `${id}: opaque L1 programs keep the OPAQUE define before X-ray`);
+  if (id === 'pd20') await page.locator('[data-plate="opaque"]').click();
   await page.locator(`input[data-board="${inputBoard}"]`).check();
 
   await page.locator('[data-mode="xray"]').click();
@@ -408,7 +411,7 @@ async function pd20CoolerChecks(page) {
   const listed = await page.locator('#accessory-list li').evaluateAll((items) => items.map((item) => [item.dataset.accessory, Number(item.dataset.count), item.textContent]));
   check(await page.locator('#cooler-section').isVisible() && listed.length === 6
     && listed.some(([kind, , text]) => kind === 'pad' && /1\.06 mm/.test(text) && /not simulated/.test(text) && /U2 has no pad/.test(text))
-    && (await page.locator('#cooler-revision').innerText()) === 'PD20-Cooler-A1' && /H4\/H5\/H6\/H7|H7\/H4\/H5\/H6/.test(await page.locator('#labels-toggle-text').innerText()),
+    && (await page.locator('#cooler-revision').textContent()) === 'PD20-Cooler-A1' && /H7\/H4\/H5\/H6 and pad labels/.test(await page.locator('#labels-toggle-text').textContent()),
   'pd20: accessory list names the six PD20 groups, the stop gap and the U2 exclusion', listed.map(([kind, count]) => `${kind}:${count}`));
   check(/not fitted electrical parts/.test(await page.locator('#accessory-note').innerText()) && !/PD15|H8|PEEK screw/.test(await page.locator('#accessory-note').innerText()),
     'pd20: accessories are labelled separately and carry no PD15 wording');
