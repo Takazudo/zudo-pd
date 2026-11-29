@@ -42,6 +42,9 @@ VARIANTS = [
 COOLER = 'boards/board-b/cooling/mechanical.json'
 LEG_SPEC = '3dp-files/adhesive-leg/spec.json'
 PLATE_STL = 'manufacturing/pd15-cooler/cad/PD15-plate-A1.stl'
+PD20_COOLER = 'boards/board-b20-draft/cooling/mechanical.json'
+PD20_PLATE_STL = 'manufacturing/pd20-cooler/cad/PD20-plate-A1.stl'
+PD20_SUPPORT_SPEC = '3dp-files/pd20-corner-support/spec.json'
 NUMBER = r'[-+]?(?:\d*\.\d+|\d+)(?:[Ee][+-]?\d+)?'
 
 
@@ -329,6 +332,89 @@ def cooler_accessories(read_input, board_b):
     }
 
 
+def pd20_cooler_accessories(read_input, b20):
+    """PD20-Cooler-A1 accessories in native B20 coordinates (front z=0, rear z=-thickness, X=Xpcb, Y=-Ypcb).
+
+    Read only from the PD20 contract and its own plate STL; no PD15 cooler input is used.
+    The corner screws are shared with the printed supports, so supports stand at the contract mounts.
+    """
+    cooler = json.loads(read_input(PD20_COOLER).read_text(encoding='utf-8'))
+    leg = json.loads(read_input(PD20_SUPPORT_SPEC).read_text(encoding='utf-8'))
+    if leg.get('product') != 'PD20':
+        raise ValueError('PD20 corner support spec is not the PD20 support')
+    plate_bytes = read_input(PD20_PLATE_STL).read_bytes()
+    pcb, plate, pad, mount, stack = cooler['pcb'], cooler['plate'], cooler['pad'], cooler['mount'], cooler['installed_stack_mm']
+    if cooler['revision'] != 'PD20-Cooler-A1' or cooler['product'] != 'PD20':
+        raise ValueError('Unexpected PD20 cooler contract revision or product')
+    if cooler['scope']['board_b20'] != BOARD_SPECS[2][2]:
+        raise ValueError('PD20 cooler contract no longer names the current B20')
+    seat = cooler['installation_assumptions']['support_seat_height']
+    if (seat != leg['seat_height_mm'] or cooler['installation_assumptions']['component_face'] != 'DOWN'
+            or cooler['installation_assumptions']['rear_face'] != 'UP'):
+        raise ValueError('PD20 installed support seat or face orientation changed; review the display transform')
+    if abs(pcb['thickness'] - b20['declaredThickness']) > 1e-9:
+        raise ValueError('PD20 cooler PCB thickness differs from the B20 source thickness')
+    rear = -pcb['thickness']
+    stop = mount['custom_stop']
+    contact = rear - stop['height']
+    plate_low = contact - plate['thickness']
+    washer_low = plate_low - mount['washer_thickness']
+    head_low = washer_low - mount['screw_head_height']
+    if num(contact) != stack['native_plate_contact_face_z']:
+        raise ValueError('PD20 contract plate contact face disagrees with the stop height')
+    if not (stop['height'] + stop['height_tolerance'] <= pad['installed_gap_max']
+            and stop['height'] - stop['height_tolerance'] >= plate['minimum_measured_unpadded_conductor_clearance']):
+        raise ValueError('PD20 stop height is inconsistent with the contract gap window and clearance')
+    native = {'pad': [contact, rear], 'stop': [contact, rear], 'plate': [plate_low, contact], 'washer': [washer_low, plate_low],
+              'screw_head': [head_low, washer_low], 'screw_shaft': [washer_low, washer_low + mount['screw_length']], 'leg': [0, seat]}
+    native = {key: [num(a), num(b)] for key, (a, b) in native.items()}
+    expected = {'stop_and_pad_gap': native['pad'], 'plate': native['plate'], 'washer': native['washer'],
+                'screw_head': native['screw_head'], 'screw_shaft': native['screw_shaft']}
+    for key, value in expected.items():
+        if installed_range(value, seat) != [num(v) for v in stack[key]]:
+            raise ValueError(f'Derived installed PD20 {key} range disagrees with the cooler contract')
+    if installed_range([0, rear], seat) != [stack['b20_front'], stack['b20_rear']]:
+        raise ValueError('B20 installed faces disagree with the PD20 cooler contract')
+    vertices, triangles = read_binary_stl(plate_bytes)
+    width, height = plate['bounds'][2] - plate['bounds'][0], plate['bounds'][3] - plate['bounds'][1]
+    cad_bounds = points_bounds(vertices)
+    if max(abs(a - b) for a, b in zip(cad_bounds, [0, 0, 0, width, height, plate['thickness']])) > 1e-4:
+        raise ValueError(f'PD20 plate STL bounds {cad_bounds} differ from the contract plate profile')
+    translation = [num(plate['bounds'][0]), num(-plate['bounds'][3]), num(plate_low)]
+    return {
+        'product': 'PD20', 'revision': cooler['revision'], 'contract': PD20_COOLER, 'contractSha256': sha256(ROOT / PD20_COOLER),
+        'status': 'Nominal simplified mechanical accessories; not electrical components, fit, insulation or thermal proof.',
+        'installed': {'description': 'Rx(180 deg) about X, then +Z seat height; B20 component face down, rear plate up.',
+                      'rotationXDegrees': 180, 'translationZ': seat, 'boardBFront': stack['b20_front'],
+                      'boardBRear': stack['b20_rear'], 'inputSubstrate': stack['board_p_substrate']},
+        'nativeZ': native,
+        'plate': {'path': PD20_PLATE_STL, 'sha256': sha256(ROOT / PD20_PLATE_STL), 'material': plate['material'],
+                  'electricalState': plate['electrical_state'], 'finish': plate['finish'], 'thickness': plate['thickness'],
+                  'profileBounds': plate['bounds'], 'cadBounds': [num(v) for v in cad_bounds],
+                  'cadFrame': f"Xcad=X-{fmt(plate['bounds'][0])}, Ycad={fmt(plate['bounds'][3])}-Y; +Z face z=3 contacts the PCB-facing pads and stops",
+                  'nativeTranslation': translation, 'contactFaceZ': num(contact), 'mesh': packed_mesh(vertices, triangles)},
+        'pads': [{'id': p['id'], 'device': p['device'].split()[0], 'net': p['net'], 'center': p['center'], 'size': pad['cut_size'],
+                  'shownThickness': num(stop['height']), 'freeThickness': pad['nominal_thickness']} for p in pad['patches']],
+        'padProduct': f"{pad['manufacturer']} {pad['product']}",
+        'padNote': f"Shown at the {stop['height']:.2f} mm corner stop gap; {fmt(pad['nominal_thickness'])} mm free thickness. Compression is not simulated.",
+        'noPadDevices': {'U2': pad['no_patch']['U2']},
+        'mounts': [{'ref': m['ref'], 'x': m['xy'][0], 'y': m['xy'][1], 'role': m['role']} for m in cooler['mounts']],
+        'hardware': {
+            'screw': {'part': mount['screw'].split(' (')[0], 'headDiameter': mount['screw_head_diameter'], 'headHeight': mount['screw_head_height'],
+                      'shankDiameter': pcb['hole_diameter'], 'length': mount['screw_length']},
+            'washer': {'part': mount['washer'], 'od': mount['washer_od'], 'bore': mount['washer_id'], 'thickness': mount['washer_thickness']},
+            'stop': {'part': stop['part'], 'od': stop['od'], 'bore': stop['bore'], 'height': stop['height'], 'material': stop['material']},
+        },
+        'legs': {'source': PD20_SUPPORT_SPEC, 'sha256': sha256(ROOT / PD20_SUPPORT_SPEC), 'boreDepth': leg['screw_bore']['total_blind_depth_mm'], 'name': leg['name'], 'seatHeight': leg['seat_height_mm'],
+                 'base': [leg['base']['width_mm'], leg['base']['depth_mm'], leg['base']['thickness_mm']],
+                 'baseCornerRadius': leg['base']['corner_radius_mm'], 'poleDiameter': leg['pole']['diameter_mm'],
+                 'positions': [{'ref': m['ref'], 'x': m['xy'][0], 'y': m['xy'][1]} for m in sorted(cooler['mounts'], key=lambda m: m['ref'])]},
+        'limits': ['Accessory geometry is nominal and simplified from the PD20 cooler contract; it is not a fit, insulation, retention or thermal proof.',
+                   'Thermal pads are drawn at the corner stop gap; the calculated interior gap and PCB bow are not simulated.',
+                   'The corner supports are the PD20 printed support (7.0 mm blind M3 bore) at B20 H4-H7; print, grip and fit are unmeasured.'],
+    }
+
+
 def extract():
     inputs = {}
     def read_input(relative):
@@ -415,7 +501,7 @@ def extract():
                                      'translation': [-.5, -12, 11.1] if is_input else [0, 0, 0]},
                        'footprints': footprints, 'copper': copper_svg(board, bounds), 'holes': holes,
                        'counts': board.counts, 'nativeReceipt': RECEIPTS[variant]})
-    accessories = {'pd15': cooler_accessories(read_input, boards[0])}
+    accessories = {'pd15': cooler_accessories(read_input, boards[0]), 'pd20': pd20_cooler_accessories(read_input, boards[2])}
     shared = {'project/pd-preview/extract.py', 'project/pd-preview/kicad_pcb.py', INVENTORY, CONTRACT}
     for variant in VARIANTS:
         # The footer size is read from this board's own outline bounds; it must be a non-input board of the pair.
@@ -429,8 +515,10 @@ def extract():
             if board['id'] in variant['boardIds']:
                 paths.update({board['path'], board['nativeReceipt']})
                 paths.update(models[m['key']]['path'] for f in board['footprints'] for m in f['models'])
-        if variant['id'] in accessories:
+        if variant['id'] == 'pd15':
             paths.update({COOLER, LEG_SPEC, PLATE_STL})
+        elif variant['id'] == 'pd20':
+            paths.update({PD20_COOLER, PD20_SUPPORT_SPEC, PD20_PLATE_STL})
         variant_inputs[variant['id']] = sorted(paths)
     if set().union(*map(set, variant_inputs.values())) != set(inputs):
         raise ValueError('Per-variant input lists do not cover exactly the extracted inputs')
@@ -438,7 +526,7 @@ def extract():
             'inputs': dict(sorted(inputs.items())), 'variantInputs': variant_inputs, 'variants': VARIANTS, 'boards': boards,
             'models': dict(sorted(models.items())), 'accessories': accessories,
             'limits': ['Browser assembly review of current design sources; not received hardware or manufacturing output.',
-                       'Component CAD remains illustrative. Wiring and the source/cable are not included; PD20 supports and screws are not shown.',
+                       'Component CAD remains illustrative. Wiring and the source/cable are not included; Board P stack spacers and screws are not shown.',
                        'Nominal 11.1 mm front-plane spacing does not establish physical fit, clearance or electrical qualification.']}
 
 

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Executable kicad-python wrapper for tools that take --kicad-python: pinned KiCad 10.0.6 python3 through
+# scripts/pcb/pd15-cooler/kicad-native.sh (which holds /tmp/kicad-native.lock). Paths must be inside the checkout.
+exec "$(cd "$(dirname "$0")/../../pd15-cooler" && pwd)/kicad-native.sh" python3 "$@"

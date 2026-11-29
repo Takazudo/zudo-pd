@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
+  "question": "Where can the front-face hardware of any through-board cooler fastener sit on the saved B20?",
+  "method": "Candidate hole centres on a 0.5 mm grid at least 4.0 mm inside the outline; distance to the union of every footprint F.CrtYd polygon and the BOARD_P_R3_C3_KEEPOUT area (Board P r3 C3 hangs there, 11.1 mm above).",
+  "envelopes_mm": {
+    "minimum_m2_pan_head_plus_placement": 4.0,
+    "pd15_a1_front_hardware_envelope": 6.0
+  },
+  "obstacles": 309,
+  "free_regions_minimum_envelope": [
+    {
+      "cells": 17,
+      "bounds_mm": [
+        9.5,
+        -6.0,
+        13.0,
+        -5.0
+      ],
+      "nearest_corner_support_mm": 5.5,
+      "best_centre_mm": [
+        9.5,
+        -6.0
+      ],
+      "best_centre_copper_in_keepout": [
+        "track F.Cu GND",
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 1222,
+      "bounds_mm": [
+        56.0,
+        -6.0,
+        106.0,
+        8.5
+      ],
+      "nearest_corner_support_mm": 5.5,
+      "best_centre_mm": [
+        75.5,
+        -5.5
+      ],
+      "best_centre_copper_in_keepout": [],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 6,
+      "bounds_mm": [
+        24.5,
+        -2.0,
+        24.5,
+        0.5
+      ],
+      "nearest_corner_support_mm": 20.886599,
+      "best_centre_mm": [
+        24.5,
+        -1.0
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad R82.1",
+        "pad R82.2",
+        "track B.Cu SEQ_RG",
+        "track F.Cu GND",
+        "via GND",
+        "via SEQ_RG"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 200,
+      "bounds_mm": [
+        4.0,
+        -1.5,
+        10.0,
+        11.5
+      ],
+      "nearest_corner_support_mm": 5.5,
+      "best_centre_mm": [
+        4.0,
+        -0.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 161,
+      "bounds_mm": [
+        20.0,
+        13.5,
+        27.5,
+        22.5
+      ],
+      "nearest_corner_support_mm": 25.612497,
+      "best_centre_mm": [
+        22.0,
+        15.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "track B.Cu P5_SUP",
+        "track F.Cu VIN"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 3,
+      "bounds_mm": [
+        102.0,
+        14.5,
+        103.0,
+        14.5
+      ],
+      "nearest_corner_support_mm": 20.718349,
+      "best_centre_mm": [
+        103.0,
+        14.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad R22.1",
+        "pad R22.2",
+        "pad R25.1",
+        "pad R25.2",
+        "pad RVX1.1",
+        "track B.Cu REF25",
+        "track B.Cu S12N_X",
+        "track B.Cu SV5",
+        "track F.Cu M12_SH",
+        "track F.Cu REF25",
+        "track F.Cu S12N_X",
+        "track F.Cu S12N_Y",
+        "track F.Cu S12N_Z",
+        "via GND",
+        "via REF25",
+        "via S12N_X"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 4,
+      "bounds_mm": [
+        87.0,
+        16.5,
+        87.0,
+        18.0
+      ],
+      "nearest_corner_support_mm": 29.449109,
+      "best_centre_mm": [
+        87.0,
+        16.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad CBO2.1",
+        "pad R7.1",
+        "pad R8.2",
+        "track B.Cu EN_N",
+        "track B.Cu MABS_N",
+        "track B.Cu REF25",
+        "track F.Cu GND",
+        "track F.Cu P5_RAW",
+        "track In2.Cu FAULT_N",
+        "track In2.Cu MABS_N",
+        "via GND",
+        "via MABS_N"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 2,
+      "bounds_mm": [
+        9.0,
+        17.5,
+        9.0,
+        18.0
+      ],
+      "nearest_corner_support_mm": 24.026028,
+      "best_centre_mm": [
+        9.0,
+        17.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad C37.1",
+        "pad RF3.2",
+        "pad RP1.1",
+        "track F.Cu GND",
+        "track F.Cu P5_SUP",
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 11,
+      "bounds_mm": [
+        36.5,
+        35.0,
+        40.0,
+        35.5
+      ],
+      "nearest_corner_support_mm": 52.711479,
+      "best_centre_mm": [
+        36.5,
+        35.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad Q50.1",
+        "track B.Cu EN_N",
+        "track B.Cu P12_OUT",
+        "track B.Cu REF25",
+        "track F.Cu EN_N",
+        "track F.Cu M12_OUT",
+        "track F.Cu PDOK",
+        "track In2.Cu EN_E",
+        "track In2.Cu EN_HOX",
+        "track In2.Cu PDOK",
+        "via EN_N",
+        "via PDOK"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 1,
+      "bounds_mm": [
+        101.0,
+        65.0,
+        101.0,
+        65.0
+      ],
+      "nearest_corner_support_mm": 16.763055,
+      "best_centre_mm": [
+        101.0,
+        65.0
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad C42.1",
+        "pad Q63.3",
+        "pad R60.1",
+        "pad U8.5",
+        "pad U8.6",
+        "track B.Cu CLPM12_O",
+        "track B.Cu DIS_C",
+        "track B.Cu REF125",
+        "track B.Cu UVN_DIV",
+        "track F.Cu CLPM12_O",
+        "track F.Cu DIS_C",
+        "track F.Cu DIS_P",
+        "track F.Cu GND",
+        "track F.Cu UVN_DIV",
+        "track In2.Cu FAULT_N",
+        "track In2.Cu OVN_DIV",
+        "track In2.Cu RAMP_M12",
+        "track In2.Cu SV12N",
+        "track In2.Cu UVN_DIV",
+        "via CLPM12_O",
+        "via GND",
+        "via UVN_DIV"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 146,
+      "bounds_mm": [
+        95.5,
+        65.5,
+        103.0,
+        74.0
+      ],
+      "nearest_corner_support_mm": 7.615773,
+      "best_centre_mm": [
+        100.5,
+        70.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "track B.Cu REF125",
+        "track B.Cu SV12N",
+        "track B.Cu UVN_DIV",
+        "track F.Cu DIS_P",
+        "track F.Cu GND",
+        "track F.Cu M12_OUT",
+        "track In2.Cu EN_N",
+        "track In2.Cu SV12N",
+        "via GND",
+        "via SV12N"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 19,
+      "bounds_mm": [
+        58.0,
+        76.0,
+        60.5,
+        77.5
+      ],
+      "nearest_corner_support_mm": 45.675486,
+      "best_centre_mm": [
+        58.0,
+        76.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad R51.1",
+        "track B.Cu CV",
+        "track B.Cu DIS_P",
+        "track B.Cu M12_OUT",
+        "track F.Cu GND",
+        "track F.Cu P12_OUT",
+        "track F.Cu P5_OUT",
+        "track In2.Cu CV",
+        "track In2.Cu DIS_P",
+        "track In2.Cu FAULT_N",
+        "track In2.Cu OV12_CMP",
+        "via CV",
+        "via DIS_P",
+        "via FAULT_N",
+        "via GND",
+        "via M12_OFFX"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 12,
+      "bounds_mm": [
+        64.5,
+        78.5,
+        65.0,
+        81.0
+      ],
+      "nearest_corner_support_mm": 41.0,
+      "best_centre_mm": [
+        64.5,
+        81.0
+      ],
+      "best_centre_copper_in_keepout": [
+        "pad Q42.1",
+        "pad Q42.2",
+        "track B.Cu DIS_P",
+        "track B.Cu P5_OUT",
+        "track B.Cu SV12N",
+        "track B.Cu UVN_DIV",
+        "track F.Cu GND",
+        "track F.Cu OV12_CMP",
+        "track F.Cu P5_OUT",
+        "track In2.Cu EN_N",
+        "track In2.Cu OVN_CMP",
+        "via DIS_C",
+        "via GND",
+        "via P5_OUT"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    }
+  ],
+  "free_regions_pd15_envelope": [
+    {
+      "cells": 798,
+      "bounds_mm": [
+        57.0,
+        -6.0,
+        100.0,
+        1.0
+      ],
+      "nearest_corner_support_mm": 6.5,
+      "best_centre_mm": [
+        75.5,
+        -5.5
+      ],
+      "best_centre_copper_in_keepout": [],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 80,
+      "bounds_mm": [
+        4.0,
+        0.5,
+        8.5,
+        9.5
+      ],
+      "nearest_corner_support_mm": 6.5,
+      "best_centre_mm": [
+        4.0,
+        0.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 46,
+      "bounds_mm": [
+        104.5,
+        0.5,
+        106.0,
+        7.5
+      ],
+      "nearest_corner_support_mm": 6.5,
+      "best_centre_mm": [
+        104.5,
+        0.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": true
+    },
+    {
+      "cells": 1,
+      "bounds_mm": [
+        9.0,
+        10.5,
+        9.0,
+        10.5
+      ],
+      "nearest_corner_support_mm": 17.24094,
+      "best_centre_mm": [
+        9.0,
+        10.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": true,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 52,
+      "bounds_mm": [
+        21.0,
+        14.5,
+        26.0,
+        21.0
+      ],
+      "nearest_corner_support_mm": 27.018512,
+      "best_centre_mm": [
+        22.5,
+        15.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "track B.Cu P5_SUP",
+        "track F.Cu VIN",
+        "via GND"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": false
+    },
+    {
+      "cells": 44,
+      "bounds_mm": [
+        96.5,
+        67.0,
+        101.5,
+        72.0
+      ],
+      "nearest_corner_support_mm": 10.062306,
+      "best_centre_mm": [
+        100.5,
+        71.5
+      ],
+      "best_centre_copper_in_keepout": [
+        "track B.Cu REF125",
+        "track B.Cu SV12N",
+        "track B.Cu UVN_DIV",
+        "track F.Cu GND",
+        "track F.Cu M12_OUT",
+        "track F.Cu REF25",
+        "track In2.Cu EN_N",
+        "track In2.Cu SV12N",
+        "via GND",
+        "via SV12N"
+      ],
+      "best_centre_needs_only_gnd_stitch_removal": false,
+      "within_15mm_of_a_corner_support": true
+    }
+  ],
+  "copper_rule": "Copper inside a Ø7 mm circle on any layer (tracks, vias, non-NPTH pads; pours excluded because they refill).",
+  "interpretation": "Every region whose best centre needs no more than GND stitching-via removal lies within 15 mm of a corner support. Every interior region intersects component pads or signal/power copper (for example J5, VIN, protection, discharge and sensing nets) inside the exclusion, so a dedicated interior mount would need a reroute or placement change outside a bounded cooler edit. PD20-Cooler-A1 therefore shares the four corner supports.",
+  "interior_regions_feasible_with_stitch_removal_only": []
+}

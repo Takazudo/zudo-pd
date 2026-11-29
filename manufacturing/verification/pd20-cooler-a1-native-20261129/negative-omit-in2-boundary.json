@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "product": "PD20",
+  "baseline": {
+    "path": "tmp/b20-pre-cooler.kicad_pcb",
+    "sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a"
+  },
+  "candidate": {
+    "path": "tmp/pd20-native3/negative/omit-in2.kicad_pcb",
+    "sha256": "6b728797fb348e140609a9aec853a3a19dd52ab0ed4cd5ac3d6e2d74d5d6ef5a"
+  },
+  "contract_sha256": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+  "footprints": {
+    "baseline": 308,
+    "candidate": 308,
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "nets": {
+    "added": [],
+    "removed": []
+  },
+  "track_items": {
+    "baseline": 3582,
+    "candidate": 3582,
+    "removed": 0,
+    "added": 0
+  },
+  "vias": {
+    "baseline": 845,
+    "candidate": 840,
+    "removed": [
+      [
+        [
+          1.5,
+          79.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          1.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          7.5,
+          79.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          7.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ],
+      [
+        [
+          103.5,
+          82.5
+        ],
+        "0.8",
+        "0.3",
+        "GND"
+      ]
+    ],
+    "added": []
+  },
+  "zones": {
+    "baseline_definitions_retained": true,
+    "added": [
+      {
+        "name": "PD20_COOLER_H7",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
+      },
+      {
+        "name": "PD20_COOLER_H5",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
+      },
+      {
+        "name": "PD20_COOLER_H6",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
+      },
+      {
+        "name": "PD20_COOLER_H4",
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "keepout": {
+          "tracks": "not_allowed",
+          "vias": "not_allowed",
+          "pads": "allowed",
+          "copperpour": "not_allowed",
+          "footprints": "allowed"
+        },
+        "vertices": 128,
+        "polygon_matches_contract": true,
+        "minimum_inscribed_radius_mm": 3.500945
+      }
+    ],
+    "removed": 0
+  },
+  "filled_copper": {
+    "reach_mm": 6.5,
+    "boundary_tolerance_mm": 0.01,
+    "rule": "Every changed fill vertex (fracture slits removed) lies within reach_mm of a mount centre, or on the other revision's fill boundary within boundary_tolerance_mm (vertex screen; DRC and the connectivity report cover islands and unconnected items).",
+    "changed_vertices": 0,
+    "per_zone_layer": {},
+    "worst_far_vertex_deviation_mm": 0.0,
+    "reviewed_fill_changes": [
+      {
+        "mount": "H6",
+        "zone": "GND_F",
+        "layer": "F.Cu",
+        "lost_off_boundary_vertices": 0,
+        "new_boundary_vertices_inside_former_fill": 0,
+        "gained_copper_vertices": 0,
+        "expected": {
+          "kind": "island removal only",
+          "max_lost_off_boundary_vertices": 260,
+          "gained_copper_vertices_allowed": 0,
+          "basis": "Measured on the adopted refill: 224 removed off-boundary vertices and 7 new boundary vertices, all inside the former fill (the pour edge moved inward)."
+        },
+        "within_bound": true
+      }
+    ],
+    "reviewed_fill_change_vertices_beyond_reach": {},
+    "outside_reach_and_off_boundary": [],
+    "outside_reach_and_off_boundary_count": 0
+  },
+  "checks": {
+    "footprints_unchanged": true,
+    "nets_unchanged": true,
+    "tracks_unchanged": true,
+    "only_contract_vias_removed": true,
+    "zone_definitions_retained_and_four_all_layer_rule_areas_added": false,
+    "graphics_text_outline_unchanged": true,
+    "setup_stackup_layers_unchanged": true,
+    "fill_changes_local_to_mounts": true,
+    "reviewed_fill_changes_within_bound": true
+  },
+  "status": "FAIL"
+}

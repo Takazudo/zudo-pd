@@ -1,12 +1,12 @@
 {
   "scope": "Owned serialized reload/refill finalization; two fresh pinned Docker CLI processes, no heuristic rerouting.",
-  "input_sha256": "4520df7442631266073bf803daccce78c04a36175e58ac187c2c36404cdb8899",
-  "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
+  "input_sha256": "fb6b3a0d78a8cd29db45fa10b581e13156a481c49b97e89a0cf1a1434821b12a",
+  "pcb_sha256": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
   "project_sha256": "7457763da2c2e125bca274d22133e2b0ba30f06864d020d50c2a2d9d662eedab",
   "byte_identical_second_refill": true,
   "nonfill_geometry_unchanged": true,
   "native_ids_unchanged": true,
-  "native_identity_count": 11091,
+  "native_identity_count": 11090,
   "image": "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
   "commands": [
     [
@@ -20,9 +20,9 @@
       "--user",
       "0",
       "-v",
-      "/home/user/zudo-pd:/home/user/zudo-pd",
+      "${REPO}:${REPO}",
       "-w",
-      "/home/user/zudo-pd",
+      "${REPO}",
       "--entrypoint",
       "/bin/bash",
       "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
@@ -38,8 +38,8 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/user/zudo-pd/tmp/b20-finalize-sede0z6r/drc-1.json",
-      "/home/user/zudo-pd/tmp/b20-finalize-sede0z6r/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-os68ogvm/drc-1.json",
+      "${REPO}/tmp/b20-finalize-os68ogvm/board-b20-draft.kicad_pcb"
     ],
     [
       "docker",
@@ -52,9 +52,9 @@
       "--user",
       "0",
       "-v",
-      "/home/user/zudo-pd:/home/user/zudo-pd",
+      "${REPO}:${REPO}",
       "-w",
-      "/home/user/zudo-pd",
+      "${REPO}",
       "--entrypoint",
       "/bin/bash",
       "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
@@ -70,11 +70,11 @@
       "json",
       "--severity-all",
       "-o",
-      "/home/user/zudo-pd/tmp/b20-finalize-sede0z6r/drc-2.json",
-      "/home/user/zudo-pd/tmp/b20-finalize-sede0z6r/board-b20-draft.kicad_pcb"
+      "${REPO}/tmp/b20-finalize-os68ogvm/drc-2.json",
+      "${REPO}/tmp/b20-finalize-os68ogvm/board-b20-draft.kicad_pcb"
     ]
   ],
-  "diagnostics": "tmp/b20-finalize-sede0z6r",
+  "diagnostics": "tmp/b20-finalize-os68ogvm",
   "source_hashes": {
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify_staged_geometry.py": "b31e443d2c91171010018d389fbe6a652090eeaff73ff9b9122a2351bc936631",

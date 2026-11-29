@@ -1,0 +1,146 @@
+10:01:43: Debug: Adding duplicate image handler for 'PNG file'
+10:01:43: Debug: Adding duplicate image handler for 'JPEG file'
+10:01:43: Debug: Adding duplicate image handler for 'TIFF file'
+10:01:43: Debug: Adding duplicate image handler for 'GIF file'
+10:01:43: Debug: Adding duplicate image handler for 'PNM file'
+10:01:43: Debug: Adding duplicate image handler for 'PCX file'
+10:01:43: Debug: Adding duplicate image handler for 'IFF file'
+10:01:43: Debug: Adding duplicate image handler for 'Windows icon file'
+10:01:43: Debug: Adding duplicate image handler for 'Windows cursor file'
+10:01:43: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+10:01:43: Debug: Adding duplicate image handler for 'TGA file'
+10:01:43: Debug: Adding duplicate image handler for 'XPM file'
+{
+  "schema_version": 1,
+  "revision": "PD20-Cooler-A1",
+  "product": "PD20",
+  "tool": "KiCad 10.0.6 pcbnew",
+  "negative_control": {
+    "omitted_layer": "In2.Cu",
+    "adoptable": false
+  },
+  "baseline_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
+  "output_sha256": "6b728797fb348e140609a9aec853a3a19dd52ab0ed4cd5ac3d6e2d74d5d6ef5a",
+  "contract_sha256": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+  "helper_sha256": "cbf31bd0cc70c0844f81bef27b48e2026bf45470b4d4faa9e9532705590d6cc1",
+  "removed_vias": [
+    {
+      "at_mm": [
+        1.5,
+        79.5
+      ],
+      "net": "GND",
+      "size_mm": 0.8,
+      "drill_mm": 0.3,
+      "baseline_uuid": "820068b5-7cd4-52e0-bd3f-5f975ce5894a",
+      "mount": "H5"
+    },
+    {
+      "at_mm": [
+        1.5,
+        82.5
+      ],
+      "net": "GND",
+      "size_mm": 0.8,
+      "drill_mm": 0.3,
+      "baseline_uuid": "335b036a-325f-5716-beef-e1ac54275302",
+      "mount": "H5"
+    },
+    {
+      "at_mm": [
+        7.5,
+        79.5
+      ],
+      "net": "GND",
+      "size_mm": 0.8,
+      "drill_mm": 0.3,
+      "baseline_uuid": "6bfc0568-0a39-51f9-abec-dc5093a02e9d",
+      "mount": "H5"
+    },
+    {
+      "at_mm": [
+        7.5,
+        82.5
+      ],
+      "net": "GND",
+      "size_mm": 0.8,
+      "drill_mm": 0.3,
+      "baseline_uuid": "2e536bbc-ce54-55dc-8a3a-fd661a52fe2d",
+      "mount": "H5"
+    },
+    {
+      "at_mm": [
+        103.5,
+        82.5
+      ],
+      "net": "GND",
+      "size_mm": 0.8,
+      "drill_mm": 0.3,
+      "baseline_uuid": "9d4d75be-2b63-57ab-81e5-22ec9892bf3a",
+      "mount": "H6"
+    }
+  ],
+  "added_rule_areas": [
+    {
+      "name": "PD20_COOLER_H7",
+      "center_mm": [
+        4,
+        -6
+      ],
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "name": "PD20_COOLER_H4",
+      "center_mm": [
+        106,
+        -6
+      ],
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "name": "PD20_COOLER_H5",
+      "center_mm": [
+        4,
+        81
+      ],
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "B.Cu"
+      ]
+    },
+    {
+      "name": "PD20_COOLER_H6",
+      "center_mm": [
+        106,
+        81
+      ],
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "B.Cu"
+      ]
+    }
+  ],
+  "counts_before": {
+    "footprints": 308,
+    "tracks": 3582,
+    "vias": 845,
+    "zones": 8
+  },
+  "counts_after": {
+    "footprints": 308,
+    "tracks": 3582,
+    "vias": 840,
+    "zones": 12
+  },
+  "state": "UNREFILLED native save; refill, DRC/parity and verification follow separately"
+}
