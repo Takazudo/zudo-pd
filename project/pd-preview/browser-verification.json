@@ -1,7 +1,7 @@
 {
   "checked_date": "2026-11-29",
-  "source_base": "287422354f3eb39155b064e4fee37e99f40ff301",
-  "source_base_note": "Run on an uncommitted worktree based on source_base; the exact viewer and data are identified by the artifact and source-data hashes.",
+  "source_base": "0dc37f7c55cc4102afa431ff046908282bf07e32",
+  "source_base_note": "Run on the committed source_base.",
   "browser": "Google Chrome for Testing 151.0.7922.34 (Playwright 1.62.1, WSL2)",
   "viewports": [
     {
@@ -634,8 +634,8 @@
       "ok": true,
       "message": "pd15: focused input component projects inside the viewport",
       "detail": {
-        "x": 719.9999999999995,
-        "y": 450
+        "x": 720.0000000000003,
+        "y": 449.99999999999983
       }
     },
     {
@@ -691,10 +691,10 @@
       "ok": true,
       "message": "pd15: full mobile assembly fits between header, controls and footer",
       "detail": {
-        "left": -0.7592653585956753,
-        "right": 0.8015217551806426,
-        "bottom": -0.34880510416079896,
-        "top": 0.3612039590370115
+        "left": -0.7592653585980532,
+        "right": 0.8015217551818329,
+        "bottom": -0.3488051041603145,
+        "top": 0.3612039590357522
       }
     },
     {
@@ -723,10 +723,10 @@
       "ok": true,
       "message": "pd15: focused mobile L1 fits above the detail card",
       "detail": {
-        "left": -0.46419697801380616,
-        "right": 0.471159380689905,
-        "bottom": 0.18236251955550703,
-        "top": 0.6261721898226864
+        "left": -0.46419697801353593,
+        "right": 0.4711593806902481,
+        "bottom": 0.18236251955539176,
+        "top": 0.6261721898227467
       }
     },
     {
@@ -734,12 +734,12 @@
       "message": "pd15: model-less H1 focus keeps a finite, useful camera distance",
       "detail": {
         "bounds": {
-          "left": -0.49747892421647494,
-          "right": 0.48012650533663864,
-          "bottom": 0.16577906795018252,
-          "top": 0.6314798427053234
+          "left": -0.4974789242162923,
+          "right": 0.4801265053366966,
+          "bottom": 0.16577906795014583,
+          "top": 0.6314798427053379
         },
-        "distance": 26.400000000000006
+        "distance": 26.400000000000002
       }
     },
     {
@@ -4145,12 +4145,12 @@
       "note": "Recorded for the pre-fix #335 viewer; not re-run here."
     }
   },
-  "source_data_sha256": "4c5ab7a51b80e85634a96cb79b17c88627827fe06ef5288cf5be1fedebcbb233",
+  "source_data_sha256": "50a41e663b7a07501313fb44d3c7d0c1f05325c3bdb33eb477942de799a3cbaa",
   "artifacts": {
-    "pd15-3d.html": "afc4032eb585bdd5d0a16c944417f962fea145fb591039a80a2878befbd0c395",
+    "pd15-3d.html": "75bd537ab5535311a4e1bbbd1273bc85210901997dee6368ac2b03f2e96be9a2",
     "pd15-assembled.png": "de7ecda878bc31e9261b3c14da2c19c4d23f934399788985955069d60297715a",
     "pd15-exploded.png": "316062cbc22e42ab1f07f3a37613fac45ff18ff3e0eefac5260d005cfa091c39",
-    "pd20-3d.html": "add140c422eb64bcadd3c0cfa71f667bce020771fe77102ed4c9d5945318a992",
+    "pd20-3d.html": "1b00cb861427260e231e9e7d4eac5558e41744713e0a92b916752a1b14869eb7",
     "pd20-assembled.png": "6c1c01f3c6df502e95c2ea8cc59dcba51df04cb95ece0168972574c6a580eb6a",
     "pd20-exploded.png": "f7c7b640085c235e28e7bb14f8eaa95bad1602487d7f48ad064b97dab29c68c1"
   },
