@@ -12,6 +12,8 @@ B(y-0.5,x+12) transform, the cross-board collision screen and the corner-support
 generator and the Board B mechanical verifiers stay unchanged because their hashes bind the 15 V package's stack proof.
 B20 differences:
 - the mechanical check is scripts/pcb/board-b20/verify-mechanics.py (B20 net names, rail labels and the implemented pogo row);
+- the stack, corner-support and terminal screens read boards/board-b20-draft/mechanical.json, the B20 contract for the
+  2026-11-28 upper-edge extension (110 x 95 mm, H4/H7 at y = -6); the PD15 Board B contract is not used for B20 geometry;
 - the B20 stackup (JLC7628 layer values from the draft page) sums to 1.59 mm against the declared 1.6 mm board, so the
   B20 core uses a local copy of native_parts that takes the thickness from the PCB instead of the fixed 1.6 mm;
 - B20 has no bulk C5. The reviewed C5 envelope (11.2 x 11.2 x 11.0 mm at the contract center) is still screened as a
@@ -146,13 +148,14 @@ def main():
     require(not output.exists(), 'Choose a new preview output directory; never overwrite an existing review')
     b_tree, p_tree = load(b_pcb), load(p_pcb)
     source_hashes = {B_NAME: sha(b_pcb), p_name: sha(p_pcb)}
-    contract_path = ROOT / 'boards/board-b/mechanical.json'
+    contract_path = ROOT / 'boards/board-b20-draft/mechanical.json'
     contract = json.loads(contract_path.read_text())
     contract_hash, helpers_hash = sha(contract_path), sha(HELPERS)
     verification_sources = {str(path.relative_to(ROOT)): sha(path) for path in
                             [Path(__file__).resolve(), VERIFIER, SUPPLEMENT, SUPPLEMENT_DATA, ROOT / 'scripts/pcb/verify-compact-mechanics.py',
                              ROOT / 'scripts/pcb/board_b_layout.py', ROOT / 'scripts/pcb/check-model-bodies.py',
                              ROOT / 'scripts/schgen/board_b20_spec.py', ROOT / 'boards/board-p/mechanical.json',
+                             ROOT / 'boards/board-b/mechanical.json',
                              ROOT / 'boards/board-b/supports/hc11-evidence.json',
                              ROOT / '.claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json']}
     require(contract['terminal_blocks']['maximum_tail_projection_mm'] == 4.7, 'Unreviewed terminal tail envelope')

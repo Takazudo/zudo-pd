@@ -37,9 +37,10 @@ SPEC_MODULES = {'board-b20-draft': 'board_b20_spec'}
 # records (manufacturing/power-budget.json, boards/board-b/assembly-preview/, PCB in git at 6cb02c8) but is not exported.
 PAIRS = {
     ('board-p15', 'board-b'): {'budget': 'power-budget-p15.json', 'layout': 'power-layout.json', 'notes': 'package-notes-p15.md',
-                               'preview': 'boards/board-b/assembly-preview-p15-a1'},
+                               'preview': 'boards/board-b/assembly-preview-p15-a1', 'contract': 'boards/board-b/mechanical.json'},
     ('board-p', 'board-b20-draft'): {'budget': 'power-budget-b20.json', 'layout': 'power-layout-b20.json',
-                                     'notes': 'package-notes-b20.md', 'preview': 'boards/board-b20-draft/assembly-preview'},
+                                     'notes': 'package-notes-b20.md', 'preview': 'boards/board-b20-draft/assembly-preview',
+                                     'contract': 'boards/board-b20-draft/mechanical.json'},
 }
 POWER_BUDGETS = {p: pair['budget'] for (p, _), pair in PAIRS.items()}
 ORDER_NOTES = {p: pair['notes'] for (p, _), pair in PAIRS.items()}
@@ -219,7 +220,7 @@ def check_assembly_freshness(board_p='board-p', board_b='board-b'):
     require(report.get('c5_envelope_clearance',{}).get('status')=='PASS','Maximum C5 envelope check is required')
     require(report.get('project_support_collar_clearance',{}).get('status')=='PASS','Project corner-support clearance check is required')
     require(report.get('generator_sha256')==digest(ROOT/'scripts/pcb/export-assembly-preview.py'),'Assembly preview generator changed')
-    require(report.get('mechanical_spec_sha256')==digest(ROOT/'boards/board-b/mechanical.json'),'Assembly mechanical specification changed')
+    require(report.get('mechanical_spec_sha256')==digest(ROOT/PAIRS[(board_p,board_b)]['contract']),'Assembly mechanical specification changed')
     require(set(report.get('pcb_sha256',{}))=={board_p,board_b},'Assembly preview binds other boards')
     for name in (board_p,board_b):
         require(report.get('pcb_sha256',{}).get(name)==digest(pcb_path(name)),'Assembly PCB changed: '+name)

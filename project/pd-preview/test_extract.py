@@ -25,7 +25,7 @@ class PreviewGeometryTests(unittest.TestCase):
         self.assertEqual({v['id']: v['boardIds'] for v in self.data['variants']}, {
             'pd15': ['board-b', 'board-p15'], 'pd20': ['board-b20-draft', 'board-p']})
         expected = {'board-b': (75, 0), 'board-p15': (23, 0),
-                    'board-b20-draft': (294, 26), 'board-p': (44, 22)}
+                    'board-b20-draft': (294, 0), 'board-p': (44, 22)}  # B20 front-only since #337
         for bid, (total, rear) in expected.items():
             fitted = [f for f in self.boards[bid]['footprints'] if f['models'] and not f['dnp']]
             self.assertEqual(len(fitted), total, bid)

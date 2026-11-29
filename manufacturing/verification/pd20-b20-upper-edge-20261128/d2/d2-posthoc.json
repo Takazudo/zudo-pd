@@ -1,0 +1,512 @@
+{
+ "set": "posthoc",
+ "reading": "PASS (SIM)",
+ "decks": 8,
+ "complete": 8,
+ "not_complete": [],
+ "failing": [],
+ "failing_rows": {},
+ "smallest_abs_m12_while_p12_present": [
+  "C1-hlrl-phnlfl-zmz-pl-ne-par",
+  0.7055441548224675
+ ],
+ "largest_abs_m12_once_p12_absent": [
+  "C1-hhrl-ceil-mzp-pe-nl-par",
+  5.574347785573187
+ ],
+ "earliest_discharge_onset_ms": 0.028851,
+ "slowest_level_ms": 1.049701,
+ "largest_peak_discharge_current_a": {
+  "+12": 15.46878380640298,
+  "-12": 6.77835614122748,
+  "+5": 7.026209854236939
+ },
+ "largest_resistor_energy_j": {
+  "+12": 0.008022419472922522,
+  "-12": 0.011318930618116492,
+  "+5": 0.0011399593670189353
+ },
+ "cases": {
+  "C1-hlrh-phnlfl-zmz-pl-ne-par": {
+   "cand": "C1",
+   "combo": "hlrh",
+   "bank": "phnlfl",
+   "loads": "zmz",
+   "edge": "pl-ne",
+   "vth": {
+    "12": 2.7,
+    "5": 2.7,
+    "n": 1.5
+   },
+   "dis": 4.1,
+   "vals": {
+    "rdg": 4024.0199999999995,
+    "cdg": 2.8615000000000002e-08,
+    "r61": 4653.0,
+    "r62": 47547.49999999999,
+    "cdgn": 6.445e-08
+   },
+   "deck_sha256": "b8401dccec52bf4bbfbe2b35457255466ee66c9699349f897c8ad2a3b89c3291",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.028851,
+   "level_reached_ms": {
+    "+12": 0.415694,
+    "+5": 0.274994,
+    "-12": 0.448694
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 5.60502568274738,
+    "+5": 1.797708124905093,
+    "-12": 4.948307514360225
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.001445763949661782,
+    "+5": 6.142386619705363e-05,
+    "-12": 0.0008632110969667342
+   },
+   "min_abs_m12_while_p12_present": 0.7071826891215497,
+   "max_abs_m12_once_p12_absent": 0.703703034395674,
+   "onset_by_rail_ms": {
+    "+12": 0.147165,
+    "+5": 0.156165,
+    "-12": 0.028851
+   }
+  },
+  "C1-hlrl-phnlfl-zmz-pl-ne-par": {
+   "cand": "C1",
+   "combo": "hlrl",
+   "bank": "phnlfl",
+   "loads": "zmz",
+   "edge": "pl-ne",
+   "vth": {
+    "12": 2.7,
+    "5": 2.7,
+    "n": 1.5
+   },
+   "dis": 4.1,
+   "vals": {
+    "rdg": 4024.0199999999995,
+    "cdg": 2.8615000000000002e-08,
+    "r61": 4653.0,
+    "r62": 47547.49999999999,
+    "cdgn": 6.445e-08
+   },
+   "deck_sha256": "62c95c4e166c659243ac4b9877b5f9e63fd478508c12de4a9fd552de35d7b7bf",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.028851,
+   "level_reached_ms": {
+    "+12": 0.416128,
+    "+5": 0.275751,
+    "-12": 0.448128
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 5.605018104050923,
+    "+5": 1.797859621242601,
+    "-12": 4.948307857611814
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.0014457632028150107,
+    "+5": 6.142379159565815e-05,
+    "-12": 0.0008627914603821141
+   },
+   "min_abs_m12_while_p12_present": 0.7055441548224675,
+   "max_abs_m12_once_p12_absent": 0.7020685710177793,
+   "onset_by_rail_ms": {
+    "+12": 0.147927,
+    "+5": 0.155927,
+    "-12": 0.028851
+   }
+  },
+  "C1-hhrh-phnlfl-zmz-pl-ne-par": {
+   "cand": "C1",
+   "combo": "hhrh",
+   "bank": "phnlfl",
+   "loads": "zmz",
+   "edge": "pl-ne",
+   "vth": {
+    "12": 2.7,
+    "5": 2.7,
+    "n": 1.5
+   },
+   "dis": 4.1,
+   "vals": {
+    "rdg": 4024.0199999999995,
+    "cdg": 2.8615000000000002e-08,
+    "r61": 4653.0,
+    "r62": 47547.49999999999,
+    "cdgn": 6.445e-08
+   },
+   "deck_sha256": "4648f3372623759141a6f4087285a1ec7896291331ac6d43f2c8b5017aafe658",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.028851,
+   "level_reached_ms": {
+    "+12": 0.415275,
+    "+5": 0.274938,
+    "-12": 0.523275
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 5.605034493286779,
+    "+5": 1.797619077563375,
+    "-12": 4.948647273197846
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.0014457639880526576,
+    "+5": 6.142379614853726e-05,
+    "-12": 0.0005969373605897943
+   },
+   "min_abs_m12_while_p12_present": 1.035129626293269,
+   "max_abs_m12_once_p12_absent": 1.030046505936184,
+   "onset_by_rail_ms": {
+    "+12": 0.147117,
+    "+5": 0.156117,
+    "-12": 0.028851
+   }
+  },
+  "C1-hlrh-phnlfh-zmm-pl-ne-par": {
+   "cand": "C1",
+   "combo": "hlrh",
+   "bank": "phnlfh",
+   "loads": "zmm",
+   "edge": "pl-ne",
+   "vth": {
+    "12": 2.7,
+    "5": 2.7,
+    "n": 1.5
+   },
+   "dis": 4.1,
+   "vals": {
+    "rdg": 4024.0199999999995,
+    "cdg": 2.8615000000000002e-08,
+    "r61": 4653.0,
+    "r62": 47547.49999999999,
+    "cdgn": 6.445e-08
+   },
+   "deck_sha256": "dc3843bfce8212a806a9bff64476f54e2b5ec6b296ec9f6ca5c8a7fe81a82fe6",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.02887,
+   "level_reached_ms": {
+    "+12": 0.415875,
+    "+5": 0.260161,
+    "-12": 0.448875
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 5.604973390702123,
+    "+5": 1.214985125298536,
+    "-12": 4.948181933046772
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.0014457647324079034,
+    "+5": 2.4524343735426933e-05,
+    "-12": 0.000863211032492664
+   },
+   "min_abs_m12_while_p12_present": 0.7066096734884237,
+   "max_abs_m12_once_p12_absent": 0.7031328277479648,
+   "onset_by_rail_ms": {
+    "+12": 0.147161,
+    "+5": 0.160161,
+    "-12": 0.02887
+   }
+  },
+  "C1-hhrl-plnhfh-mzm-pe-nl-par": {
+   "cand": "C1",
+   "combo": "hhrl",
+   "bank": "plnhfh",
+   "loads": "mzm",
+   "edge": "pe-nl",
+   "vth": {
+    "12": 1.5,
+    "5": 1.5,
+    "n": 2.7
+   },
+   "dis": 4.65,
+   "vals": {
+    "rdg": 4015.98,
+    "cdg": 2.5649999999999998e-08,
+    "r61": 4747.0,
+    "r62": 47452.5,
+    "cdgn": 7.3815e-08
+   },
+   "deck_sha256": "7590b7aeef2b31eb3129a752ad13c8e8d6eb50432c5d5e50016aa4da3e7c69a7",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.049724,
+   "level_reached_ms": {
+    "+12": 0.141749,
+    "+5": 0.108027,
+    "-12": 0.337078
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 7.943945033911667,
+    "+5": 3.8294216529438,
+    "-12": 6.271726873112796
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.0007201235252640325,
+    "+5": 0.00012093138884898926,
+    "-12": 0.003084936259360267
+   },
+   "min_abs_m12_while_p12_present": 5.587109671074203,
+   "max_abs_m12_once_p12_absent": 5.524476338419902,
+   "onset_by_rail_ms": {
+    "+12": 0.049724,
+    "+5": 0.052724,
+    "-12": 0.058569
+   }
+  },
+  "C1-hhrl-ceil-mzp-pe-nl-par": {
+   "cand": "C1",
+   "combo": "hhrl",
+   "bank": "ceil",
+   "loads": "mzp",
+   "edge": "pe-nl",
+   "vth": {
+    "12": 1.5,
+    "5": 1.5,
+    "n": 2.7
+   },
+   "dis": 4.65,
+   "vals": {
+    "rdg": 4015.98,
+    "cdg": 2.5649999999999998e-08,
+    "r61": 4747.0,
+    "r62": 47452.5,
+    "cdgn": 7.3815e-08
+   },
+   "deck_sha256": "08e6be531431b66dae6defbdb9856082356d22ae28393335a7c438c201852502",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.048765,
+   "level_reached_ms": {
+    "+12": 0.36967,
+    "+5": 0.216171,
+    "-12": 1.049701
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 15.46878380640298,
+    "+5": 7.026209854236939,
+    "-12": 6.77835614122748
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.008022419472922522,
+    "+5": 0.0011399593670189353,
+    "-12": 0.011318930618116492
+   },
+   "min_abs_m12_while_p12_present": 5.593731108153335,
+   "max_abs_m12_once_p12_absent": 5.574347785573187,
+   "onset_by_rail_ms": {
+    "+12": 0.048765,
+    "+5": 0.051765,
+    "-12": 0.058607
+   }
+  },
+  "C1-hhrh-plnhfl-mzz-pe-nl-par": {
+   "cand": "C1",
+   "combo": "hhrh",
+   "bank": "plnhfl",
+   "loads": "mzz",
+   "edge": "pe-nl",
+   "vth": {
+    "12": 1.5,
+    "5": 1.5,
+    "n": 2.7
+   },
+   "dis": 4.65,
+   "vals": {
+    "rdg": 4015.98,
+    "cdg": 2.5649999999999998e-08,
+    "r61": 4747.0,
+    "r62": 47452.5,
+    "cdgn": 7.3815e-08
+   },
+   "deck_sha256": "68aaaad9bcac5db58aeebfdf8eb9cc20b13a61a6ee873d242b0fb1bd665d6f54",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.049734,
+   "level_reached_ms": {
+    "+12": 0.141908,
+    "+5": 0.103908,
+    "-12": 0.335908
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 7.935145994538985,
+    "+5": 4.270775567265687,
+    "-12": 6.271727347559732
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.0007201035475632543,
+    "+5": 0.00013163277160405855,
+    "-12": 0.003107401344392922
+   },
+   "min_abs_m12_while_p12_present": 5.417242558135651,
+   "max_abs_m12_once_p12_absent": 5.356168688277847,
+   "onset_by_rail_ms": {
+    "+12": 0.049734,
+    "+5": 0.051734,
+    "-12": 0.058579
+   }
+  },
+  "C1-hlrl-plnhfh-mzm-pe-nl-par": {
+   "cand": "C1",
+   "combo": "hlrl",
+   "bank": "plnhfh",
+   "loads": "mzm",
+   "edge": "pe-nl",
+   "vth": {
+    "12": 1.5,
+    "5": 1.5,
+    "n": 2.7
+   },
+   "dis": 4.65,
+   "vals": {
+    "rdg": 4015.98,
+    "cdg": 2.5649999999999998e-08,
+    "r61": 4747.0,
+    "r62": 47452.5,
+    "cdgn": 7.3815e-08
+   },
+   "deck_sha256": "14b41cbbdd6cc9eada8f067bd7b1d6b113ccfc934d9379f5d2295a51c0b48b82",
+   "status": "COMPLETE",
+   "rows": {
+    "disconnect_before_discharge": true,
+    "disconnect_skew": true,
+    "discharge_level_within_100ms": true,
+    "rvee": true,
+    "direct_hazard": true
+   },
+   "pass": true,
+   "disconnect_ms": {
+    "+12": 0.0,
+    "+5": 0.0,
+    "-12": 0.0
+   },
+   "discharge_onset_ms": 0.049676,
+   "level_reached_ms": {
+    "+12": 0.141975,
+    "+5": 0.107975,
+    "-12": 0.334975
+   },
+   "first_rvee_ms": null,
+   "first_hazard_ms": null,
+   "peak_discharge_current_a": {
+    "+12": 7.943895418175461,
+    "+5": 3.82942914215996,
+    "-12": 6.271478253701479
+   },
+   "discharge_resistor_energy_j": {
+    "+12": 0.000720125849064487,
+    "+5": 0.00012093174818503931,
+    "-12": 0.0031070264066702454
+   },
+   "min_abs_m12_while_p12_present": 5.409302881734154,
+   "max_abs_m12_once_p12_absent": 5.348314220179446,
+   "onset_by_rail_ms": {
+    "+12": 0.049676,
+    "+5": 0.052676,
+    "-12": 0.058522
+   }
+  }
+ },
+ "resistance_corners_source": "d2-resistance-corners.json"
+}

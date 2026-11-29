@@ -4,19 +4,19 @@
   "draft": true,
   "status": "PASS",
   "status_scope": "PASS means only that the listed geometry gates hold on the current saved PCB: routing is complete, every hot-loop branch and high-current path is routed, and the pours are filled. It is not a current-capacity, loop-inductance, EMI or thermal pass. DRAFT desk screen of an unvalidated draft board. Nothing is measured; values come from routed geometry and datasheet-maximum desk models and do not establish ratings, temperatures or qualification.",
-  "pcb_sha256": "b4de1f6bae5221cd898990edcac0e2899062aa2fcbdc9eed8d0faa80687b53be",
+  "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
   "source_generator": "scripts/pcb/board-b20/power-report.py",
   "source_generator_sha256": "66b53ed60ce23794219c51996af71deddf69fb1eadac5eeca680b7b8800c4001",
   "source_reports_sha256": {
-    "boards/board-b20-draft/routing-report.json": "b003e40e553562eee20fcc2565045435f921b6cf2585d93d5bf829b8c02c9fe7",
-    "boards/board-b20-draft/loop-check.json": "0334b7fd79a0da48b59f53c5571ebd4de3144ccee3cea720772b5e7c57be28f5",
-    "boards/board-b20-draft/current-check.json": "f29a706d0b45c8d5f058fe3452323315ccff3df5a6d7aa53f0a9ed1471188686",
-    "boards/board-b20-draft/thermal-check.json": "e44e3583524d2b5fd3ea9faaeb1ce13ebd429927074c87221ee9e65fa516f747"
+    "boards/board-b20-draft/routing-report.json": "f9ae7e0e89e44147908a1f44307710c098b8435e65dc137a910dd8bf1c2c10fd",
+    "boards/board-b20-draft/loop-check.json": "6410262608e232b11dbfdfc2ad76143071844e4bfe2868025b3aabbb26e39231",
+    "boards/board-b20-draft/current-check.json": "63d5055c81aba9da8cb0f12eb18fdcb9995ae7174bd7d827434406e27b98c7f8",
+    "boards/board-b20-draft/thermal-check.json": "ed33a94df6d725e8452505ac5931912a5e31380f88b28bec9159f9524a30bf5e"
   },
   "native_input_binding": {
     "path": "boards/board-b20-draft/report-input-receipt.json",
-    "sha256": "a25112d41c2135e343d7f743fcbe5c8ae93c0ec2b3a932b7c4453fcb23de57fc",
-    "pcb_sha256": "b4de1f6bae5221cd898990edcac0e2899062aa2fcbdc9eed8d0faa80687b53be",
+    "sha256": "b7aca53b4f922885d51a067cd56440aac0fe3f60c0e9ce133fcec46b5c9b0711",
+    "pcb_sha256": "239e7912c190941e1044dda1eb573bb39755a09a2ef81f972611d7b1662baa1a",
     "scope": "Native input and calculation freshness only; not current, thermal or electrical qualification"
   },
   "checks": {
@@ -691,9 +691,9 @@
     }
   ],
   "ground_filled_zone_areas_mm2": {
-    "B.Cu": 5763.288,
-    "F.Cu": 4681.49,
-    "In1.Cu": 8301.027
+    "B.Cu": 7003.738,
+    "F.Cu": 5475.527,
+    "In1.Cu": 9364.71
   },
   "open": [
     "Inverter hot-loop inductance and pickup (OPEN, desk only).",

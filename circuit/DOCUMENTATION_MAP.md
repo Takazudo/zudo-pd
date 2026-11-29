@@ -54,6 +54,11 @@ curate current recommendations instead of blanket CategoryNav. Historical pages 
 - Current source receipt lock: `boards/board-b20-draft/assembly-preview/README.md` has a stale “no top-edge pogo row” sentence
   but is source-hash-locked by its `verification.json`. Retain it as receipt-associated source, do not re-pin; current disposition
   is `manufacturing/pd20-status.md`, current design `architecture/pd20.md`.
+- B20 mechanical contract (2026-11-28, #337): `boards/board-b20-draft/mechanical.json` owns the B20 outline (110 × 95 mm,
+  y = −10 to 85), H4–H7, sockets and the P1/TP3–TP5 row, and the B20 mechanics/assembly/thermal checks read it.
+  `boards/board-b/mechanical.json` and `scripts/pcb/board_b_layout.py` stay the PD15 Board B owners. `architecture/pd20.md`
+  owns the design summary and `project/current-state.md` the dated evidence; `dec-b20-upper-edge-front-only` supersedes
+  `dec-b20-d2-back-side-layout` for B20.
 - Other board/support/assembly/printed-leg READMEs bound by source manifests remain revision-specific; nominal CAD does not
   become current hardware qualification. The documentation does not replay, regenerate or replace these artifacts.
 - Executable specs/generators remain unchanged. Historical docstrings in `board_p_spec.py`, `board_p15_spec.py` and related
