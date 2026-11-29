@@ -30,7 +30,9 @@ class PreviewGeometryTests(unittest.TestCase):
             self.assertEqual((x1 - x0, y1 - y0), (width, height), bid)
         # Footer text is produced from bounds at run time; the shell carries no literal size.
         shell = (extract.ROOT / 'project/pd-preview/shell.html').read_text(encoding='utf-8')
-        self.assertNotRegex(shell, r'\d+ × \d+ mm</strong> conversion board')
+        foot = re.search(r'<div class="panel-foot">(.*?)</div>', shell, re.S).group(1)
+        self.assertIn('<strong id="panel-foot-size">—</strong>', foot)
+        self.assertNotRegex(foot, r'\d+(?:\.\d+)?\s*[×x]\s*\d+')
 
     def test_variant_identity_and_double_sided_population(self):
         self.assertEqual({v['id']: v['boardIds'] for v in self.data['variants']}, {

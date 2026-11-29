@@ -903,7 +903,7 @@ function populateInformation() {
   const conversion = DATA.boards.find((board) => board.id === variant.conversionBoardId);
   if (!conversion) throw new Error(`Missing conversion board ${variant.conversionBoardId}`);
   const [cx0, cy0, cx1, cy1] = conversion.bounds;
-  htmlText($('#panel-foot-size'), `${cx1 - cx0} × ${cy1 - cy0} mm`);
+  htmlText($('#panel-foot-size'), `${+(cx1 - cx0).toFixed(3)} × ${+(cy1 - cy0).toFixed(3)} mm`);
   if (INSTALLED) {
     htmlText($('[data-view="front"]'), 'Front');
     htmlText($('[data-view="back"]'), 'Rear');

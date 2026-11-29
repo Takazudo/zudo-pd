@@ -389,7 +389,9 @@ async function desktopChecks(page, id, expectedParts, expectedBottom, requests, 
   check(await page.locator(`a[data-variant="${id}"]`).getAttribute('aria-current') === 'page', `${id}: current product link identified`);
   {
     // Footer size must come from the product's own conversion-board outline in the source projection.
-    const data = JSON.parse(fs.readFileSync(path.join(here, 'view-data.json'), 'utf8'));
+    // Compare against the data embedded in the page under test, and require it to match the current source projection.
+    const data = await page.evaluate(() => JSON.parse(document.querySelector('#preview-data').textContent));
+    const projection = JSON.parse(fs.readFileSync(path.join(here, 'view-data.json'), 'utf8'));
     const variant = data.variants.find((v) => v.id === id);
     const source = data.boards.find((board) => board.id === variant.conversionBoardId);
     const [x0, y0, x1, y1] = source.bounds;
@@ -398,9 +400,9 @@ async function desktopChecks(page, id, expectedParts, expectedBottom, requests, 
     const footer = page.locator('#panel-foot-size');
     const shown = (await footer.innerText()).trim();
     check(variant.conversionBoardId === expectedBoard && source.path === `boards/${expectedBoard}/${expectedBoard}.kicad_pcb`
-      && data.inputs[source.path] === source.sha256,
+      && data.inputs[source.path] === source.sha256 && projection.inputs[source.path] === source.sha256,
       `${id}: footer reads the ${expectedBoard} conversion board`, { conversionBoardId: variant.conversionBoardId, path: source.path });
-    check(await footer.isVisible() && shown === `${x1 - x0} × ${y1 - y0} mm` && shown === expectedText,
+    check(await footer.isVisible() && shown === `${+(x1 - x0).toFixed(3)} × ${+(y1 - y0).toFixed(3)} mm` && shown === expectedText,
       `${id}: visible footer shows ${expectedText} from the source outline bounds`, { shown, bounds: source.bounds });
     check(/conversion board/.test(await page.locator('.panel-foot').innerText()), `${id}: footer keeps its conversion-board wording`);
   }

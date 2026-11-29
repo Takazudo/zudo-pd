@@ -420,7 +420,7 @@ def extract():
     for variant in VARIANTS:
         # The footer size is read from this board's own outline bounds; it must be a non-input board of the pair.
         main = [b for b in boards if b['id'] == variant['conversionBoardId']]
-        if variant['conversionBoardId'] not in variant['boardIds'] or len(main) != 1 or any(main[0]['transform']['translation']):
+        if variant['conversionBoardId'] not in variant['boardIds'] or len(main) != 1 or any(main[0]['transform']['translation']) or main[0]['transform']['rotationDegrees']:
             raise ValueError(f"Variant {variant['id']} conversion board is not its untransformed main board")
     variant_inputs = {}
     for variant in VARIANTS:
