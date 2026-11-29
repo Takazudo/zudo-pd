@@ -72,6 +72,10 @@ step "PD20 upload-file integrity (six upload files vs SHA256SUMS + manifest; not
 python3 scripts/pcb/pd20-order/verify-upload-files.py
 python3 -m unittest discover -s scripts/pcb/pd20-order -p 'test_*.py'
 
+step "Board B saved netclass policy matches its generator (#341; host-only, no pcbnew)"
+python3 scripts/pcb/configure-board-b.py --check
+python3 -m unittest discover -s scripts/pcb -p 'test_board_b_netclasses.py'
+
 step "PD15 supply-capability screen reproduces power-budget.json and its committed report is fresh"
 python3 -m unittest discover -s scripts/pcb -p 'test_supply_capability.py'
 step "Board P r3 draft native-evidence coverage and freshness negative controls (host-only)"
