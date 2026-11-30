@@ -127,6 +127,22 @@ SV5 (53.6 → 50.3 mm) and the long TRK12 chain (31.2 → 31.4 mm) are within th
 strongly: VIN 30.7 → 91.7 mm, FAULT_N 23.4 → 86.1 mm, P5_SUP 10.4 → 69.7 mm. Seven chains were not reached. Keeping
 TRK5 in place makes the trunk 136 mm; keeping TRK5, SV5 and TRK12 leaves no trunk route.
 
+**Moving J6 alone toward the −12 V stage (OSC DS-258) has no site (`layout-review/j6-site-scan.json`).** DS-255 was
+withdrawn. Every J6 centre from x = 14 to 72 on y = −4 was screened against the saved placement. No position can be
+cleared by moving at most four discharge-cell passives or SOT-23 parts by at most 3 mm: from x = 14 to 49 the strip
+holds the −12 V discharge resistors (2512), Q55, CSO3 and the sequencing parts, and from x = 50 the courtyard
+reaches the P1 / TP3–TP5 pogo pads. Nothing was moved, routed or built.
+
+| Best three J6 centres | Parts in the way | Not movable under the rule | Largest clearing move | Route estimate if it were cleared |
+| --- | --- | --- | --- | --- |
+| x = 23.0 | CSO3, R76, R82 | CSO3 (5.5 mm), R76 (2512, 6.0 mm) | 6.0 mm | none: the J6.2 pad position is blocked on B.Cu |
+| x = 14.0 | C19, C23, CSO3 | all three (4.3–4.4 mm; not discharge-cell parts) | 4.4 mm | 1.2 mm, 69.7 mm, one two-via layer change: 36.8 mΩ, 58.9 mV at 1.6 A, 4.9 °C at 2.0 A; four chains displaced |
+| x = 45.5 | nine parts | Q13, Q9, Q55, RXN3 (4.6–7.1 mm) | 7.1 mm | none: the J6.2 pad position is blocked on B.Cu |
+
+The clearing moves are optimistic: they are not checked against the neighbouring parts. The x = 14.0 estimate is
+above the 35 mΩ target and under the 40 mΩ ceiling; its four displaced chains (P12_OUT, P5_OUT, EN_N, ARM_GND) were
+not re-routed. The J6 → PE-J67 wire length is not recorded because J6 has no position.
+
 **+12 V and +5 V whole paths are better than the saved board.** Q2.9 → J7.2: 68.4 mm, 34.0 mΩ, 57.8 mV becomes
 50.4 mm, 25.4 mΩ, 43.1 mV at 1.7 A; narrowest width 1.0 mm on outer layers (4.6 °C at 1.7 A, 7.4 °C at 2.1 A); its
 two-via group rates 2.6 / 4.3 °C against 1.1 / 1.7 °C for the saved three-via group. Q4.9 → J7.1: 80.1 mΩ becomes
