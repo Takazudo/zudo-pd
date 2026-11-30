@@ -80,6 +80,8 @@ def astar(job):
     soft_w, keep, soft_cost = job.get('rip_max_w', 0), set(job.get('rip_keep', [])), job.get('rip_cost', 0)
     group, max_changes, via_cost = job.get('via_group', False), job.get('max_changes', 99), job.get('via_cost', 300)
     th, ts = obstacles(net, w / 2, soft_w, keep); vh, vs = obstacles(net, VIA_R, soft_w, keep)
+    for bx in job.get('avoid_boxes', []):   # keep-clear rectangles for this job on every layer (switching hot loops)
+        for l in LAYERS: mark_rect(th[l], *bx, w / 2 + MARGIN); mark_rect(vh[l], *bx, VIA_R + MARGIN)
     via_hard = vh['F.Cu'] | vh['In1.Cu'] | vh['In2.Cu'] | vh['B.Cu']; via_soft = vs['F.Cu'] | vs['In1.Cu'] | vs['In2.Cu'] | vs['B.Cu']
     gi, gj = idx(job['goal']); goal_layers = job.get('goal_layers', layers)
     own = {idx(v['c']) for v in g['vias'] if v['net'] == net} | {idx(it['c']) for it in routed if it['net'] == net and it['k'] == 'v'}
@@ -222,6 +224,10 @@ while queue:
     if not path:
         print('NO ROUTE', job['net'], job.get('reroute_of', ''), flush=True); report.append({'net': job['net'], 'failed': True, 'reroute_of': job.get('reroute_of')}); continue
     items = to_items(job, path, pair_dir)
+    if job.get('probe'):   # diagnostic only: print the corners and what would be displaced, then stop
+        cs = [path[0]] + [b for a, b, c in zip(path, path[1:], path[2:]) if (b[0] - a[0], b[1] - a[1], b[2]) != (c[0] - b[0], c[1] - b[1], c[2])] + [path[-1]]
+        print('PROBE', job['w'], round(sum(math.dist(i['a'], i['b']) for i in items if i['k'] == 't'), 1), [(pos(c[0], c[1]), c[2]) for c in cs],
+              [j['reroute_of'] for j in rip_for(job, items)] if job.get('rip_max_w') else [], flush=True); sys.exit(0)
     if job.get('rip_max_w'): queue = rip_for(job, items) + queue
     routed += items
     segs = [i for i in items if i['k'] == 't' and not i.get('bar')]

@@ -92,6 +92,27 @@ copper, 9.65 mm long) entered through a single 0.3 mm via at (58.7, 33.65), then
 - The branch figures recorded earlier (15.7 mΩ, 25.1 mV) left this feed out. The −12 V branch needs a new route from
   the real trunk (the three-via group at (58.2, 48.0) on B.Cu) before adoption. Not done here.
 
+**A new −12 V route was searched and the targets are NOT met (`layout-review/m12-route-search.json`).** Request:
+from the trunk at the three-via group (58.2, 48.0) to J6.2, outer copper at least 1.5 mm, two vias per layer change,
+whole path no worse than 30.9 mΩ / 49.4 mV at 1.6 A, at most 10 °C at 2.0 A, clear of the three hot loops. The
+candidate PCB was not changed.
+
+| Search (best of each kind) | New copper | Layer changes | Chains displaced | Whole path Q6.9 → J6.2 | Target |
+| --- | --- | --- | --- | --- | --- |
+| **Best: 1.5 mm, B.Cu, from beside the via group** | 99.6 mm | 0 | 18 | **34.1 mΩ, 54.5 mV**, 3.4 °C at 2.0 A | 30.9 mΩ, 49.4 mV: missed by 10 % |
+| 1.2 mm to the upper strip, then 3.0 mm strip (assumed) | 72.7 + 36.6 mm | 1 | 3 | 44.1 mΩ, 70.5 mV | missed |
+| 1.0 mm to the upper strip, then 3.0 mm strip (assumed) | 71.5 + 36.6 mm | 1 | 4 | 49.4 mΩ, 79.1 mV | missed |
+| 1.0 mm to J6.2 | 98.1 mm | 3 | 4 | 57.7 mΩ, 92.3 mV | missed |
+
+- The straight distance from the via group to J6.2 is 67 mm, which would give about 23.5 mΩ. No 1.5 mm corridor
+  runs that way: every 1.5 mm route found goes round the right-hand side of the board. Removing the hot-loop
+  keep-clear boxes, routing before the +12 V branch, or a cheaper rip-up did not shorten it.
+- The best route meets the rise, via and hot-loop targets but not the resistance, and it displaces 18 low-current
+  chains (among them SV5, TRK12, TRK5, VIN, EN_N, EN_E, RAMP_P5, FAULT_N, M12_G). Their re-routes were not completed
+  or checked.
+- Whole-path figures are estimates from the search lengths. A grid search is not a proof that no route exists. An
+  interactive hand route, a part move near Q6 or a terminal position nearer the −12 V stage were not tried.
+
 **+12 V and +5 V whole paths are better than the saved board.** Q2.9 → J7.2: 68.4 mm, 34.0 mΩ, 57.8 mV becomes
 50.4 mm, 25.4 mΩ, 43.1 mV at 1.7 A; narrowest width 1.0 mm on outer layers (4.6 °C at 1.7 A, 7.4 °C at 2.1 A); its
 two-via group rates 2.6 / 4.3 °C against 1.1 / 1.7 °C for the saved three-via group. Q4.9 → J7.1: 80.1 mΩ becomes
@@ -162,7 +183,7 @@ Adoption is a later bounded task. The saved PCB hash is bound by about twenty re
 | Loop, current, thermal, power and routing reports; D2 corners and decks | NOT RUN: they bind the saved PCB |
 | Assembly preview, STEP datums, 3D preview data | NOT RUN: they bind the saved PCB; the local-only STEP derivatives were not checked for presence |
 | C8465 owner bundle routing evidence, component validation for the new routing | NOT RUN: it describes the saved board |
-| New −12 V route from the load trunk to J6.2 | NOT RUN: blocking finding of the layout review; a new routing step |
+| New −12 V route from the load trunk to J6.2 | SEARCHED, targets NOT met (best 34.1 mΩ against 30.9 mΩ, 18 chains displaced); no route was applied. Still blocks adoption |
 | Power-layout and power-budget reports (`power-report.py`: polygon connectivity, ground stitches) | NOT RUN: the program reads and writes the saved board's files only |
 | Noise coupled from the +5 V stage into the +12 V branch and P5_PRE; any field solve | NOT RUN; needs a bench measurement |
 | Physical fit, wiring, screwdriver access, insulation, any measurement | NOT RUN |
