@@ -286,7 +286,52 @@
       "W1",
       "W3",
       "W5"
-    ]
+    ],
+    "fixing_options": {
+      "host_board_standoff": "Screw-down standoff between B20 and a host board (3dp-files/pd20-standoff-screw-down). Kept for hosts that carry PD20 on a board. The stack and length rule above describe it.",
+      "case_floor": {
+        "state": "OPTION, NOT RUN. Added parts in 3dp-files/pd20-case-floor-fixing; nothing is printed, fitted or measured.",
+        "use": "PD20 fixed to the enclosure floor at H4-H7; no host board carries it. The enclosure and the floor spacer set the pad compression and the position of the USB opening.",
+        "floor_spacer_height_mm": 3.2,
+        "floor_spacer_height_basis": "equals the compressed working pad; a different pad needs a different spacer",
+        "stack_above_floor_inner_face_mm": {
+          "floor_spacer_and_pad": 3.2,
+          "plate": 3.0,
+          "stop_and_inner_pad_gap_nominal": 1.2,
+          "b20": 1.6,
+          "b20_component_face": 9.0,
+          "retaining_cap_top": 19.0,
+          "tallest_component_face_item_on_record": 23.2
+        },
+        "screw_length_rule": "Length under head = floor thickness + insulating flange under the head + 9.0 + insertion",
+        "screw_insertion_range_mm": [
+          3.0,
+          6.5
+        ],
+        "corner_head_stack_between_plate_and_floor_mm": 0.0,
+        "retaining_cap_load": "Unlike the standoff mode, the case pad's force is carried by this thread in sustained tension: about 12.5 N per corner at the typical pad modulus and 25 N at twice that (manufacturing/pd20-case-coupled/case-pad-load-case.json, CALCULATED). Pull-out and creep of an untapped printed bore under sustained tension are NOT RUN.",
+        "floating_requirements": [
+          "The floor spacer is an insulator and the case pad is an insulator; the plate touches the floor through nothing else.",
+          "The screw must not join a metal floor to the plate. Either an insulating screw is used, or a metal screw is isolated from the floor by an insulating shoulder bushing through the floor hole and under its head. The plate hole (3.4 mm) and an M3 screw can touch, so isolating the screw from the plate instead is not possible without changing the cooler contract.",
+          "No screw head or washer stands between the plate and the floor in this mode, so the 2.15 mm head stack of the standoff mode is absent.",
+          "Enclosure side walls stay at least 0.75 mm (the cooler contract's clearance criterion) from the plate edge or are insulated. The plate edge is 0.25 mm inside the B20 outline; at the USB edge the receptacle opening is 0.5 mm outside the outline, so a wall face at the opening is 0.75 mm from the plate, with no margin (nominal).",
+          "Whether the enclosure is grounded and whether the plate is deliberately bonded to it remain host decisions. PD20 assumes neither."
+        ],
+        "plate_edge_to_wall_at_usb_opening_mm": 0.75,
+        "plate_edge_to_wall_margin_mm": 0.0,
+        "plate_edge_note": "A wall whose inner face is at the receptacle opening is this far from the plate edge (nominal). The margin over the cooler clearance criterion is the second figure.",
+        "host_decisions": [
+          "floor thickness, hole diameter and counterbore",
+          "insulating screw or shoulder bushing",
+          "spacer material",
+          "USB opening",
+          "whether the enclosure is grounded"
+        ],
+        "hosts": {
+          "zudo-osc-hole-field": "Uses this option by owner decision DS-251 of that project. The screw-down standoff host value stays unset."
+        }
+      }
+    }
   },
   "not_changed": "No PCB, schematic, BOM, cooler contract or existing printed part is changed by this record.",
   "inputs_sha256": {
@@ -296,6 +341,7 @@
     "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
     "3dp-files/pd20-corner-support-flush/spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be",
     "3dp-files/pd20-standoff-screw-down/spec.json": "7bb0a03ce642843c204585b51432422482277a83c56553ae78597b13e9750244",
+    "3dp-files/pd20-case-floor-fixing/spec.json": "1f5786c913a8e45d3dafe518bef74e0cb109b75e9dec8f8eebb60e5e69e048b9",
     ".claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json": "48e16e6fe43f39ff39cb6a44304730b03bd2eeee9c0b0dbe1c396072130d0cfc",
     ".claude/skills/component-xfcn-board-headers/facts.json": "db3908ca0199931a2d9b3f1f156fff2b76ec48c360a9ca7e16a8227b1ce48ed1"
   }

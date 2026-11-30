@@ -30,6 +30,7 @@ INPUTS = {
     'support_centred': '3dp-files/pd20-corner-support/spec.json',
     'support_flush': '3dp-files/pd20-corner-support-flush/spec.json',
     'standoff': '3dp-files/pd20-standoff-screw-down/spec.json',
+    'floor_fixing': '3dp-files/pd20-case-floor-fixing/spec.json',
     'terminal_facts': '.claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json',
     'header_facts': '.claude/skills/component-xfcn-board-headers/facts.json',
 }
@@ -193,6 +194,41 @@ def compute(data):
     web = length['minimum_solid_web_mm']
     standoff_min = r3(centred['screw_bore']['total_blind_depth_mm'] + standoff['host_end']['blind_bore_depth_mm'] + web)
     require(length['reference_length_mm'] >= standoff_min, 'Reference standoff is shorter than its two bores and web')
+    # Case-floor fixing: the screw comes from the enclosure floor through spacer, plate, stop and B20 into a cap.
+    floor = data['floor_fixing']
+    spacer = floor['floor_spacer']
+    require(spacer['height_mm'] == pad_compressed, 'Floor spacer height differs from the compressed working pad')
+    require(spacer['bore_diameter_mm'] == plate_c['mount_hole_diameter'] and spacer['outer_diameter_mm'] == mount['washer_od'],
+            'Floor spacer no longer matches the plate hole or washer seat')
+    cap = floor['retaining_cap']
+    require(cap['length_mm'] <= terminal_max, 'Retaining cap is taller than the tallest component-face item on record')
+    floor_fixed = r3(spacer['height_mm'] + plate_c['thickness'] + mount['custom_stop']['height'] + thickness)
+    insertion = [mount['support']['minimum_engagement'],
+                 r3(centred['screw_bore']['total_blind_depth_mm'] - mount['support']['bore_depth_tolerance'] - mount['support']['minimum_tip_margin'])]
+    wall_gap = r3(plate[0] - opening_x)
+    floor_block = {
+        'state': 'OPTION, NOT RUN. Added parts in 3dp-files/pd20-case-floor-fixing; nothing is printed, fitted or measured.',
+        'use': 'PD20 fixed to the enclosure floor at H4-H7; no host board carries it. The enclosure and the floor spacer set '
+               'the pad compression and the position of the USB opening.',
+        'floor_spacer_height_mm': spacer['height_mm'],
+        'floor_spacer_height_basis': 'equals the compressed working pad; a different pad needs a different spacer',
+        'stack_above_floor_inner_face_mm': {'floor_spacer_and_pad': spacer['height_mm'], 'plate': plate_c['thickness'],
+                                            'stop_and_inner_pad_gap_nominal': mount['custom_stop']['height'], 'b20': thickness,
+                                            'b20_component_face': floor_fixed, 'retaining_cap_top': r3(floor_fixed + cap['length_mm']),
+                                            'tallest_component_face_item_on_record': r3(floor_fixed + terminal_max)},
+        'screw_length_rule': f'Length under head = floor thickness + insulating flange under the head + {floor_fixed} + insertion',
+        'screw_insertion_range_mm': insertion,
+        'corner_head_stack_between_plate_and_floor_mm': 0.0,
+        'retaining_cap_load': cap['load'],
+        'floating_requirements': floor['floating_requirements'],
+        'plate_edge_to_wall_at_usb_opening_mm': wall_gap,
+        'plate_edge_to_wall_margin_mm': r3(wall_gap - air),
+        'plate_edge_note': 'A wall whose inner face is at the receptacle opening is this far from the plate edge (nominal). '
+                           'The margin over the cooler clearance criterion is the second figure.',
+        'host_decisions': ['floor thickness, hole diameter and counterbore', 'insulating screw or shoulder bushing', 'spacer material',
+                           'USB opening', 'whether the enclosure is grounded'],
+        'hosts': {'zudo-osc-hole-field': 'Uses this option by owner decision DS-251 of that project. The screw-down standoff host value stays unset.'},
+    }
     hosts = {}
     for host, entry in sorted(length['host_values'].items()):
         value = entry['length_mm']
@@ -241,6 +277,11 @@ def compute(data):
             'note': 'These stand in the plate\'s through reliefs. A pad laid over a relief can reach them.',
         },
         'gap_witness_holes_covered': sorted(w['id'] for w in plate_c['gap_witness_holes']),
+        'fixing_options': {
+            'host_board_standoff': 'Screw-down standoff between B20 and a host board (3dp-files/pd20-standoff-screw-down). Kept for hosts '
+                                   'that carry PD20 on a board. The stack and length rule above describe it.',
+            'case_floor': floor_block,
+        },
     }
     return {
         'schema_version': 1,

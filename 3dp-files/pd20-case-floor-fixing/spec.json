@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "name": "PD20 case-floor fixing",
+  "product": "PD20",
+  "units": "mm",
+  "status": "Added parts for fixing PD20 to an enclosure floor in the case-coupled cooling mode: a floor spacer and a retaining cap per corner. CAD only; print, M3 grip, creep under clamp load, insulation, strength under USB plug forces and fit are NOT RUN. The screw-down standoff (host-board fixing) and the centred and flush-base corner supports are unchanged and stay available.",
+  "derived_from": {
+    "spec": "3dp-files/pd20-corner-support/spec.json",
+    "sha256": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "unchanged": "pole diameter and the untapped 27-vertex M3 aperture profile with its 7.0 mm blind bore, used in the retaining cap",
+    "changed": "no adhesive base and no seat-height column; the screw enters from the enclosure floor through the cooler stack"
+  },
+  "stack_from_floor_inner_face": [
+    "floor spacer (this part) around the screw, with the compressed case pad beside it",
+    "cooling plate, 3.0 mm",
+    "PEEK stop, 1.20 mm nominal",
+    "B20, 1.6 mm",
+    "retaining cap (this part) on B20's component face"
+  ],
+  "floor_spacer": {
+    "role": "Hard stop between the enclosure floor and the plate's outer face at each corner. Its height is the compressed thickness of the case pad, so the enclosure and this part set the pad compression, not screw torque.",
+    "height_mm": 3.2,
+    "height_basis": "The working case pad: 4.0 mm free at 20 % compression (ASSUMED, boards/board-b20-draft/mount-envelope.json). The height is a parameter; a different pad needs a different spacer.",
+    "outer_diameter_mm": 7.0,
+    "outer_diameter_basis": "The plate's corner seat is used today by a 7.0 mm washer; the spacer takes its place and stays inside it.",
+    "bore_diameter_mm": 3.4,
+    "bore_basis": "The plate's mount hole diameter (cooler contract)",
+    "material_requirement": "Electrical insulator that does not creep under the clamp load at the plate temperature. The printed part is a reference shape; a machined part in the stop material is an equivalent to consider. Not selected."
+  },
+  "retaining_cap": {
+    "role": "Takes the screw thread on B20's component face, in place of the corner support or standoff column.",
+    "length_mm": 10.0,
+    "blind_bore_depth_mm": "from the centred support spec (7.0 mm)",
+    "minimum_closed_end_mm": 3.0,
+    "note": "It stands 10 mm above the component face, less than the 14.2 mm terminal maximum. The 7 mm column stays 0.5 mm inside the board outline at every corner hole.",
+    "load": "Unlike the standoff mode, the case pad's force is carried by this thread in sustained tension: about 12.5 N per corner at the typical pad modulus and 25 N at twice that (manufacturing/pd20-case-coupled/case-pad-load-case.json, CALCULATED). Pull-out and creep of an untapped printed bore under sustained tension are NOT RUN."
+  },
+  "screw": {
+    "path": "From outside the enclosure floor: floor, floor spacer, plate hole, PEEK stop, B20 corner hole, into the retaining cap",
+    "fixed_stack_mm": "floor spacer height + plate 3.0 + stop 1.20 + B20 1.6 (9.0 for the 3.2 mm spacer)",
+    "length_rule": "Length under head = floor thickness + whatever insulating washer or bushing flange is under the head + fixed stack + insertion. Insertion 3.0 to 6.5 mm (the corner support's minimum engagement and tip margin in a 7.0 mm bore).",
+    "example_assumed": "2.0 mm floor and a 1.0 mm bushing flange (both ASSUMED, host values): M3 x 16 gives 4.0 mm insertion",
+    "host_holes": "Four holes in the enclosure floor on the B20 corner pattern H4-H7 (102 x 87 mm rectangle in B20's frame). The host owns their diameter, counterbore and sealing."
+  },
+  "floating_requirements": [
+    "The floor spacer is an insulator and the case pad is an insulator; the plate touches the floor through nothing else.",
+    "The screw must not join a metal floor to the plate. Either an insulating screw is used, or a metal screw is isolated from the floor by an insulating shoulder bushing through the floor hole and under its head. The plate hole (3.4 mm) and an M3 screw can touch, so isolating the screw from the plate instead is not possible without changing the cooler contract.",
+    "No screw head or washer stands between the plate and the floor in this mode, so the 2.15 mm head stack of the standoff mode is absent.",
+    "Enclosure side walls stay at least 0.75 mm (the cooler contract's clearance criterion) from the plate edge or are insulated. The plate edge is 0.25 mm inside the B20 outline; at the USB edge the receptacle opening is 0.5 mm outside the outline, so a wall face at the opening is 0.75 mm from the plate, with no margin (nominal).",
+    "Whether the enclosure is grounded and whether the plate is deliberately bonded to it remain host decisions. PD20 assumes neither."
+  ],
+  "assembly": {
+    "quantity": "4 floor spacers and 4 retaining caps",
+    "corner_holes": "H4, H5, H6, H7 (boards/board-b20-draft/mechanical.json)",
+    "order": "The inner pad gaps at W1 / W3 are measured first with the A1 corner hardware. The A1 screws and washers are then replaced corner by corner by the floor screws; the stops stay."
+  },
+  "print": {
+    "orientation": "Both parts upright; the retaining cap with its closed end on the bed, bore opening upward as tested by the user",
+    "supports": "None"
+  }
+}

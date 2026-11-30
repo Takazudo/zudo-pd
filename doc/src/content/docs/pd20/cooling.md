@@ -456,6 +456,38 @@ upper estimate for a given modulus. The plate is a solid rectangle on point supp
 depth tolerance, pad creep and standoff creep are not included. Replay with
 `uv run scripts/pcb/pd20-case-coupled/case_pad_load.py --check`.
 
+### Fixing to the enclosure floor
+
+PD20 can be fixed in two ways in this mode. The [screw-down standoff](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/pd20-standoff-screw-down)
+above carries it on a host board and stays the option for such hosts. The
+[case-floor fixing](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/pd20-case-floor-fixing) carries it on the
+enclosure floor, with no board involved; the OSC Hole Field uses it (that project's DS-251). Both are options, NOT RUN.
+
+At each corner hole a screw enters from outside the floor and passes a **floor spacer**, the plate hole, the PEEK stop
+and B20, then threads into a **retaining cap** on the component face.
+
+| Item | Figure | Basis |
+| --- | --- | --- |
+| Floor spacer | Ø7.0 × 3.2 mm, Ø3.4 bore | Height equals the compressed working pad, so the spacer and the enclosure set the compression, not torque. It takes the washer's seat on the plate |
+| Retaining cap | Ø7.0 × 10 mm, the exact 27-vertex aperture, 7.0 mm blind | Same bore evidence as the corner support |
+| B20 component face above the floor | 9.0 mm | 3.2 + 3.0 + 1.20 + 1.6 |
+| Tallest item above the floor | 23.2 mm | 9.0 + the 14.2 mm terminal maximum; the cap top is at 19.0 mm |
+| Screw length under head | Floor thickness + insulating flange + 9.0 + 3.0…6.5 mm insertion | Example with a 2.0 mm floor and a 1.0 mm flange (both ASSUMED): M3 × 16 |
+
+Requirements for the plate to stay floating over a metal floor:
+
+- The spacer and the pad are insulators, and nothing else joins plate and floor.
+- The screw must not join floor and plate: an insulating screw, or a metal screw with an insulating shoulder bushing
+  through the floor hole and under its head. An M3 screw can touch the 3.4 mm plate hole, so the screw cannot be
+  isolated from the plate without changing the cooler contract.
+- Side walls keep 0.75 mm from the plate edge or are insulated. A wall face at the receptacle opening is 0.75 mm from
+  the plate edge, nominal, with **no margin**.
+- No head or washer stands between plate and floor, so the 2.15 mm head stack of the standoff mode is absent.
+
+The pad force now loads the cap's thread in sustained tension, about 12.5 N per corner at the typical pad modulus and
+25 N at 2× (calculated above). Pull-out and creep of the untapped printed bore, creep of the spacer, insulation and fit
+are NOT RUN. The floor holes, the screw or bushing, the spacer material and the USB opening are host decisions.
+
 ### Host decisions
 
 - An opening in the host wall for the USB-C receptacle. Its centre is at B20 (−0.5, 25.5) in plan; Board P r3's
