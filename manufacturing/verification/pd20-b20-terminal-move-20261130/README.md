@@ -113,6 +113,20 @@ candidate PCB was not changed.
 - Whole-path figures are estimates from the search lengths. A grid search is not a proof that no route exists. An
   interactive hand route, a part move near Q6 or a terminal position nearer the −12 V stage were not tried.
 
+**Building that best route with all 18 chains re-routed (OSC DS-255) was attempted and stopped
+(`layout-review/m12-ds255-attempt.json`).** Nothing was built and no DRC was run. The trunk itself is within the
+35 mΩ limit (34.1 mΩ estimated), but three displaced chains fail the condition:
+
+| Chain | Before | Best after | Limit |
+| --- | --- | --- | --- |
+| TRK5, one segment | 6.6 mm | 20.5 mm | 16.6 mm |
+| TRK12, one segment | 6.0 mm | 126.9 mm | 16.0 mm |
+| EN_E, one segment | | no route: its end lies inside the trunk's clearance | |
+
+SV5 (53.6 → 50.3 mm) and the long TRK12 chain (31.2 → 31.4 mm) are within their limits. Chains without a limit grew
+strongly: VIN 30.7 → 91.7 mm, FAULT_N 23.4 → 86.1 mm, P5_SUP 10.4 → 69.7 mm. Seven chains were not reached. Keeping
+TRK5 in place makes the trunk 136 mm; keeping TRK5, SV5 and TRK12 leaves no trunk route.
+
 **+12 V and +5 V whole paths are better than the saved board.** Q2.9 → J7.2: 68.4 mm, 34.0 mΩ, 57.8 mV becomes
 50.4 mm, 25.4 mΩ, 43.1 mV at 1.7 A; narrowest width 1.0 mm on outer layers (4.6 °C at 1.7 A, 7.4 °C at 2.1 A); its
 two-via group rates 2.6 / 4.3 °C against 1.1 / 1.7 °C for the saved three-via group. Q4.9 → J7.1: 80.1 mΩ becomes

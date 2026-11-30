@@ -1,0 +1,307 @@
+{
+ "schema_version": 1,
+ "status": "ATTEMPT STOPPED, NOTHING BUILT. No candidate PCB was changed, no DRC was run on this route. CALCULATED lengths from the grid search.",
+ "request": "OSC decision DS-255: build the 1.5 mm B.Cu -12 V route round the right-hand side (whole path at most 35 mohm / 56 mV at 1.6 A) and re-route all 18 displaced chains; SV5, TRK5 and TRK12 may grow by 25 % or 10 mm, whichever is larger; no chain in a hot-loop keep-clear box.",
+ "result": "CONDITION NOT MET. Three chains fail: TRK5 and the short TRK12 chain exceed their length limit, and one EN_E chain has no route because its end lies inside the clearance of the new trunk.",
+ "trunk": {
+  "width_mm": 1.5,
+  "length_mm": 99.59,
+  "layer": "B.Cu",
+  "layer_changes": 0,
+  "whole_path_mohm_estimated": 34.1,
+  "drop_mV_at_1p6A_estimated": 54.5,
+  "within_35_mohm": true,
+  "widening_to_2_mm": "NOT RUN: the pass runs after all chains are re-routed"
+ },
+ "run_1": {
+  "order": "TRK5, SV5, TRK12 first, then the order found",
+  "chains": [
+   {
+    "chain": "TRK5 B.Cu chain of 1",
+    "ends_mm": [
+     [
+      75.0,
+      50.0
+     ],
+     [
+      75.2,
+      56.6
+     ]
+    ],
+    "length_before_mm": 6.603,
+    "length_after_mm": 20.471,
+    "growth_mm": 13.868,
+    "vias_added": 1,
+    "by_layer_mm": {
+     "F.Cu": 10.753,
+     "In2.Cu": 0,
+     "B.Cu": 9.718
+    },
+    "length_limit_mm": 16.603,
+    "within_limit": false
+   },
+   {
+    "chain": "SV5 B.Cu chain of 27",
+    "ends_mm": [
+     [
+      76.8,
+      3.4
+     ],
+     [
+      103.8,
+      32.9
+     ]
+    ],
+    "length_before_mm": 53.626,
+    "length_after_mm": 50.261,
+    "growth_mm": -3.365,
+    "vias_added": 2,
+    "by_layer_mm": {
+     "F.Cu": 5.121,
+     "In2.Cu": 24.33,
+     "B.Cu": 20.81
+    },
+    "length_limit_mm": 67.032,
+    "within_limit": true
+   },
+   {
+    "chain": "TRK12 B.Cu chain of 37",
+    "ends_mm": [
+     [
+      74.3,
+      57.1
+     ],
+     [
+      88.4,
+      49.9
+     ]
+    ],
+    "length_before_mm": 31.202,
+    "length_after_mm": 31.388,
+    "growth_mm": 0.186,
+    "vias_added": 1,
+    "by_layer_mm": {
+     "F.Cu": 0,
+     "In2.Cu": 19.484,
+     "B.Cu": 11.904
+    },
+    "length_limit_mm": 41.202,
+    "within_limit": true
+   },
+   {
+    "chain": "TRK12 B.Cu chain of 1",
+    "ends_mm": [
+     [
+      86.0,
+      48.0
+     ],
+     [
+      80.0,
+      47.7
+     ]
+    ],
+    "length_before_mm": 6.007,
+    "length_after_mm": 126.863,
+    "growth_mm": 120.856,
+    "vias_added": 5,
+    "by_layer_mm": {
+     "F.Cu": 6.07,
+     "In2.Cu": 60.405,
+     "B.Cu": 60.389
+    },
+    "length_limit_mm": 16.007,
+    "within_limit": false
+   },
+   {
+    "chain": "VIN B.Cu chain of 7",
+    "ends_mm": [
+     [
+      92.0,
+      71.5
+     ],
+     [
+      77.7,
+      45.2
+     ]
+    ],
+    "length_before_mm": 30.679,
+    "length_after_mm": 91.744,
+    "growth_mm": 61.065,
+    "vias_added": 6,
+    "by_layer_mm": {
+     "F.Cu": 22.518,
+     "In2.Cu": 31.933,
+     "B.Cu": 37.292
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   },
+   {
+    "chain": "EN_N B.Cu chain of 12",
+    "ends_mm": [
+     [
+      94.4,
+      40.3
+     ],
+     [
+      97.9,
+      11.0
+     ]
+    ],
+    "length_before_mm": 32.207,
+    "length_after_mm": 31.91,
+    "growth_mm": -0.297,
+    "vias_added": 1,
+    "by_layer_mm": {
+     "F.Cu": 0,
+     "In2.Cu": 14.697,
+     "B.Cu": 17.212
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   },
+   {
+    "chain": "RAMP_RST B.Cu chain of 3",
+    "ends_mm": [
+     [
+      70.6,
+      47.9
+     ],
+     [
+      75.5,
+      62.9
+     ]
+    ],
+    "length_before_mm": 15.793,
+    "length_after_mm": 37.501,
+    "growth_mm": 21.708,
+    "vias_added": 1,
+    "by_layer_mm": {
+     "F.Cu": 6.273,
+     "In2.Cu": 20.492,
+     "B.Cu": 10.736
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   },
+   {
+    "chain": "P5_SUP B.Cu chain of 6",
+    "ends_mm": [
+     [
+      93.4,
+      45.3
+     ],
+     [
+      85.4,
+      40.6
+     ]
+    ],
+    "length_before_mm": 10.386,
+    "length_after_mm": 69.724,
+    "growth_mm": 59.338,
+    "vias_added": 5,
+    "by_layer_mm": {
+     "F.Cu": 0,
+     "In2.Cu": 27.976,
+     "B.Cu": 41.748
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   },
+   {
+    "chain": "M12_G B.Cu chain of 5",
+    "ends_mm": [
+     [
+      66.7,
+      44.8
+     ],
+     [
+      66.099999,
+      49.8
+     ]
+    ],
+    "length_before_mm": 5.835,
+    "length_after_mm": 11.681,
+    "growth_mm": 5.846,
+    "vias_added": 0,
+    "by_layer_mm": {
+     "F.Cu": 0,
+     "In2.Cu": 4.431,
+     "B.Cu": 7.25
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   },
+   {
+    "chain": "FAULT_N B.Cu chain of 4",
+    "ends_mm": [
+     [
+      94.5,
+      54.5
+     ],
+     [
+      79.7,
+      36.9
+     ]
+    ],
+    "length_before_mm": 23.426,
+    "length_after_mm": 86.105,
+    "growth_mm": 62.679,
+    "vias_added": 7,
+    "by_layer_mm": {
+     "F.Cu": 4.307,
+     "In2.Cu": 35.792,
+     "B.Cu": 46.006
+    },
+    "length_limit_mm": null,
+    "within_limit": null
+   }
+  ],
+  "stopped_at": "EN_E B.Cu chain of 1: goal blocked",
+  "not_reached": [
+   "EN_E B.Cu chain of 13",
+   "P5_SH B.Cu chain of 1",
+   "MABS B.Cu chain of 5",
+   "RAMP_P5 B.Cu chain of 7",
+   "RAMP_P5 B.Cu chain of 2",
+   "LVL12 B.Cu chain of 1",
+   "P5_DRV B.Cu chain of 1"
+  ]
+ },
+ "run_2": {
+  "order": "shortest chain first, ends of waiting chains protected",
+  "stopped_at": "EN_E B.Cu chain of 1: goal blocked, as the first chain tried",
+  "meaning": "The end of this one-segment EN_E chain is nearer the 1.5 mm trunk than the clearance allows on every tried layer, so the trunk as searched cannot stand beside it."
+ },
+ "failing_chains": [
+  {
+   "chain": "TRK5 B.Cu chain of 1",
+   "before_mm": 6.603,
+   "best_after_mm": 20.471,
+   "limit_mm": 16.603,
+   "note": "Same 20.471 mm when re-routed first and with a low via cost. Keeping TRK5 in place makes the trunk 136.3 mm (about 46 mohm)."
+  },
+  {
+   "chain": "TRK12 B.Cu chain of 1",
+   "before_mm": 6.007,
+   "best_after_mm": 126.863,
+   "limit_mm": 16.007,
+   "note": "Re-routed after the long TRK12 chain; no earlier position was tried successfully."
+  },
+  {
+   "chain": "EN_E B.Cu chain of 1",
+   "before_mm": null,
+   "best_after_mm": null,
+   "limit_mm": null,
+   "note": "NO ROUTE in both runs."
+  }
+ ],
+ "other_long_results_run_1": "VIN 30.7 to 91.7 mm with 6 vias, FAULT_N 23.4 to 86.1 mm with 7 vias, P5_SUP 10.4 to 69.7 mm with 5 vias, RAMP_RST 15.8 to 37.5 mm. No limit was set for these.",
+ "kept_in_place": [
+  "REF25",
+  "SV12"
+ ],
+ "with_trk5_sv5_trk12_all_kept": "NO ROUTE for the trunk",
+ "tool": "tooling/route2-ds255-attempt.py with tooling/plan-ds255-attempt.json (run 2 settings; run 1 used reroute_first and reroute_via_cost {TRK5: 20} without reroute_shortest_first and without the chain-end protection). This variant is not the tool of the committed candidate.",
+ "tool_sha256": "6fc4419fd55493819ea566f131ce4f593515f747b9a2a98677ff8a9b8476d518"
+}
