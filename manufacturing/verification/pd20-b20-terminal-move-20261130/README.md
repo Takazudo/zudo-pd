@@ -143,6 +143,11 @@ The clearing moves are optimistic: they are not checked against the neighbouring
 above the 35 mΩ target and under the 40 mΩ ceiling; its four displaced chains (P12_OUT, P5_OUT, EN_N, ARM_GND) were
 not re-routed. The J6 → PE-J67 wire length is not recorded because J6 has no position.
 
+**The −12 V feed is now to be routed in the KiCad GUI (OSC DS-261).** The package is
+[`boards/board-b20-m12-hand-route-candidate/`](../../../boards/board-b20-m12-hand-route-candidate/README.md): this
+candidate with J6.2 unrouted, a guide drawing on User.1, a brief and an operator script. No route has been made, and its
+search has no complete plan inside the TRK12, EN_E and TRK5 limits.
+
 **The one bounded attempt with J6 at (14.0, −4.0) stopped at the part screen (OSC DS-259,
 `layout-review/j6-x14-part-screen.json`).** Nothing was moved or routed.
 
