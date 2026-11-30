@@ -18,6 +18,22 @@ step that has not started.
 
 </Note>
 
+## Follow-up of the same day: P2, P3 and P4 are implemented; P1 and the cooler stay proposed
+
+Later on 2026-11-30 the parts that do not depend on the cooling-plate decision were implemented. The rest of this
+page is kept as written, except where it says otherwise.
+
+| Item | State after the follow-up |
+| --- | --- |
+| P2, flush-base support | **Implemented as CAD**: `3dp-files/pd20-corner-support-flush/`, an added part. Generator output reproduces byte-for-byte; print and fit NOT RUN |
+| P3, envelope | **Met.** The OSC corrected its bound to 112 × 97 mm (`pd20-requirements-run2.json` in `zudo-osc-hole-field`, SHA-256 `6fe60edb…f990`, read in the OSC working tree). The flush-mounted envelope is 110.5 × 95 mm. The bound is now checked by `scripts/pcb/pd20-mount/mount_envelope.py` |
+| P4, rear height | **Recorded**: stated maximum 6.6 mm in `boards/board-b20-draft/mount-envelope.json`. `mechanical.json` was left unchanged because the current package and receipts bind its hash |
+| P1, J6 / J7 move | Still a proposal. J6 / J7 remain on the USB edge |
+| Cooling plate | Unchanged, a separate option that is not adopted here. The rear record covers the board with and without it |
+| Electrical design | Unchanged: no PCB, schematic, BOM or contract edit |
+
+[PD20 architecture](../architecture/pd20.md#mounting-envelope-and-rear-height) owns the implemented figures.
+
 ## Inputs
 
 | Input | Identity |
@@ -54,9 +70,9 @@ In this page "upper edge" means y = −10, which is the edge P1 calls "the y = 0
 | # | Requirement | Proposal | State |
 | --- | --- | --- | --- |
 | P1 | J6 / J7 leave the USB edge for the y or the x = 110 edge | **Upper edge (y = −10)**, in the free right-hand part of the extension strip, wire entries toward −y | Proposed; routing NOT RUN |
-| P2 | Nothing stands further out than the receptacle opening | **Flush-base corner support**, a variant of the PD20 corner support. Board and holes unchanged. Opening is 0.5 mm proud (nominal) | Proposed; CAD NOT RUN |
-| P3 | Envelope ≤ 118 × 93 mm | **NOT MET at current main.** The board alone is 110 × 95 mm. The flush support brings the envelope to 110.5 × 95 mm, 2 mm over in y | Owner decision needed |
-| P4 | Stated maximum rear height | **6.35 mm nominal** above the B20 rear surface at the four corner screw heads with the cooler; the plate top is at 4.20 mm. Proposed recorded maximum 6.6 mm | Derived from the cooler contract; unmeasured |
+| P2 | Nothing stands further out than the receptacle opening | **Flush-base corner support**, a variant of the PD20 corner support. Board and holes unchanged. Opening is 0.5 mm proud (nominal) | Implemented as CAD in the follow-up; print and fit NOT RUN |
+| P3 | Envelope ≤ 118 × 93 mm as first written; corrected to ≤ 112 × 97 mm | The first bound cannot be met: the board alone is 110 × 95 mm. The flush support gives 110.5 × 95 mm, inside the corrected bound | Met after the correction |
+| P4 | Stated maximum rear height | **6.35 mm nominal** above the B20 rear surface at the four corner screw heads with the cooler; the plate top is at 4.20 mm. Stated maximum 6.6 mm | Recorded in the follow-up; unmeasured |
 | P5 | J10 / J11 may stay | **Both stay**, unchanged | No change |
 
 ## P1: the upper edge is chosen because the site is empty
@@ -196,7 +212,7 @@ opening is 2.5 mm behind them.
 - **Clearances to check in CAD:** the base top is 16 mm below the component face. The tallest part under any base is
   the J6 terminal (14.2 mm drawing maximum) under the H4 base, 1.8 mm nominal. The pole clearances are unchanged
   (0.275 mm at H5 / Q52).
-- **Weak points:** the pole stands 0.5 mm from two base edges, so the R2 root fillet is cut away there. A USB plug
+- **Weak points:** the pole stands 0.5 mm from two base edges, so the R2 root fillet is clipped there. A USB plug
   pushes the board along +x; the supports resist that in adhesive shear, and Board P takes the load through J5 and
   its H1–H3 hardware, whose spacers are not selected. None of this is analysed or tested.
 
@@ -240,7 +256,7 @@ For the OSC, by its own figures: 28.4 mm is available under JL, so 2.45 mm remai
 over the plate, not the 8.8 mm its brief assumed for a bare rear. The cooler's thermal screen assumes at least 20 mm of
 free air above the plate (`installation_assumptions.upper_free_air_clearance`); that does not hold under JL.
 
-## P3: the envelope limit is not met by today's B20
+## P3: the first envelope limit could not be met; the corrected one is
 
 | Envelope | Size (mm) | Against 118 × 93 |
 | --- | --- | --- |
@@ -253,8 +269,11 @@ panel y = 103 and today's base at 106. The stated limit at the wall is y ≤ 96.
 10 mm strip therefore lies in the area the OSC kept for K and its link L03, and the proposed terminals put their wire
 entries on that edge. Flush supports give back 3 mm on each side but cannot remove the strip.
 
-Within PD20 the only way back to 85 mm is to undo the front-only decision of 2026-11-28, which is not proposed. This is
-an owner decision between the two projects.
+Within PD20 the only way back to 85 mm is to undo the front-only decision of 2026-11-28, which is not proposed.
+
+**Resolved on the OSC side.** The requirement was corrected to an envelope of at most 112 × 97 mm, set in a cut-out
+that reaches panel y = 105. The flush-mounted envelope of 110.5 × 95 mm keeps that bound with 1.5 mm and 2.0 mm to
+spare. The centred support (116 × 101 mm) does not, so a wall mount inside that bound needs the flush-base part.
 
 ## What each change triggers in zudo-pd
 
@@ -297,8 +316,8 @@ Board P r3, PD15 Board B, P15 and the PD15 cooler are not touched by any step.
 
 ## Open questions for the owner
 
-1. **P3.** B20 has been 110 × 95 mm since 2026-11-28 and the OSC cut-out was sized for 85 mm. Does the OSC cut-out
-   grow by about 10 mm toward K (plus wire room on that edge), or is the B20 outline reopened?
+1. **P3.** Answered in the follow-up: the OSC cut-out grew and the bound is now 112 × 97 mm. Wire room beyond the
+   upper edge still depends on question 3.
 2. **Cooler in the OSC.** The plate and its screw heads take 6.35 mm of the 8.8 mm the OSC counted on, and the plate
    was screened for 20 mm of free air. Is the plate fitted in the OSC, left out there, or coupled to the case instead?
 3. **Edge.** Is the upper-edge site accepted, with the terminals beside the +5 V stage until noise is measured, and
