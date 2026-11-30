@@ -80,6 +80,37 @@ class CasePadStripsLoadCase(unittest.TestCase):
         self.assertEqual(checks['inner_pad_force_within_limit'],
                          checks['maximum_inner_pad_total_force_N'] <= checks['inner_pad_total_force_limit_N'])
 
+    def test_the_pass_criterion_is_the_recorded_acceptance_floor(self):
+        checks = self.doc['checks']
+        envelope = json.loads((ROOT / 'boards/board-b20-draft/mount-envelope.json').read_text())
+        rule = envelope['case_coupled_mode']['inner_gap_acceptance']
+        self.assertEqual((checks['acceptance_floor_mm'], checks['acceptance_maximum_mm']),
+                         (rule['measured_gap_floor_mm'], rule['measured_gap_maximum_mm']))
+        self.assertEqual(checks['acceptance_maximum_mm'], self.contract['pad']['installed_gap_max'])
+        kit = self.doc['selection_rules'][f"headroom_rule_with_{checks['kit_stop_mm']}"]
+        self.assertEqual(kit['stop_set_mm'], rule['kit_stop_set_mm'])
+        self.assertEqual(kit['accepted_measured_gap_mm'], [checks['acceptance_floor_mm'], checks['acceptance_maximum_mm']])
+        self.assertEqual(checks['accepted_with_the_kit_stop_set'], [kit['with_a_stop'], kit['combinations']])
+        self.assertEqual(checks['failing_at_2x_among_the_accepted'], kit['failing_at_2x'])
+        self.assertEqual(checks['passes'], checks['acceptance_floor_is_the_swept_rule'] and kit['failing_at_2x'] == 0 and kit['with_a_stop'] > 0)
+        # the standalone window and stop set are not changed by the case-coupled rule
+        self.assertNotIn(checks['kit_stop_mm'], self.contract['mount']['custom_stop']['selectable_heights'])
+        self.assertIn('stays a standalone PD20', ' '.join(rule['failure_path']))
+        self.assertIn('No shimming', rule['not_allowed'])
+
+    def test_the_kit_stop_record_is_bound(self):
+        kit_dir = ROOT / 'manufacturing/pd20-case-coupled/kit'
+        kit = json.loads((kit_dir / 'kit.json').read_text())
+        for key, path in kit['input_paths'].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), kit['inputs_sha256'][key], path)
+        for name, digest in kit['outputs_sha256'].items():
+            self.assertEqual(hashlib.sha256((kit_dir / name).read_bytes()).hexdigest(), digest, name)
+        stop = self.contract['mount']['custom_stop']
+        self.assertEqual((kit['od_mm'], kit['bore_mm'], kit['material']), (stop['od'], stop['bore'], stop['material']))
+        self.assertEqual(kit['height_mm'], self.doc['checks']['kit_stop_mm'])
+        self.assertEqual(kit['cad_check']['bounding_box_mm'], [stop['od'], stop['od'], kit['height_mm']])
+        self.assertTrue(kit['status'].startswith('CAD ONLY'))
+
     def test_the_open_item_stays_open(self):
         self.assertEqual(self.doc['open_items'][0]['id'], 'PD20-CASE-PAD-GAP')
         self.assertTrue(self.doc['open_items'][0]['status'].startswith('OPEN'))

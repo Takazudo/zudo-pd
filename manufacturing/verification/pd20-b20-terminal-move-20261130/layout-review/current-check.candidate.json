@@ -1,0 +1,1613 @@
+{
+ "_comment": "Phase 30 desk current/width check of the B20 high-current paths on the JLC7628 4-layer stackup (nothing measured).",
+ "copper_mm": {
+  "F": 0.035,
+  "B": 0.035,
+  "In2": 0.0175
+ },
+ "vin_v": 19.0,
+ "load_cases": {
+  "continuous": {
+   "loads_a": {
+    "+12": 1.7,
+    "-12": 1.6,
+    "+5": 0.3
+   },
+   "source": "manufacturing/pd20-status.md, fixed decision \"OSC current contract\": continuous 1.7 / 1.6 / 0.3 A, all rails at once",
+   "evidence": "CONTRACT",
+   "model_limit": "Steady-state desk evaluation at the continuous contract current.",
+   "derived_currents_a": {
+    "rail_a": {
+     "+12": 1.7,
+     "-12": 1.6,
+     "+5": 0.3
+    },
+    "inductor_a": {
+     "+12": 1.7,
+     "-12": 2.691,
+     "+5": 0.3
+    },
+    "inductor_rms_a": {
+     "+12": 1.738,
+     "-12": 2.724,
+     "+5": 0.38
+    },
+    "stage_input_a": {
+     "+12": 1.159,
+     "-12": 1.176,
+     "+5": 0.09
+    },
+    "vin_total_a": 2.441
+   }
+  },
+  "transient_20ms": {
+   "loads_a": {
+    "+12": 2.0,
+    "-12": 1.9,
+    "+5": 0.4
+   },
+   "source": "manufacturing/pd20-status.md, fixed decision \"OSC current contract\": 20 ms transient 2.0 / 1.9 / 0.4 A",
+   "evidence": "CONTRACT",
+   "model_limit": "Steady-state desk evaluation held at the 20 ms transient current. It is not a transient model: a 20 ms event is far shorter than the board and part thermal time constants, so the copper and junction temperatures shown overstate one event; no hold-up, slope or limiter timing is covered.",
+   "derived_currents_a": {
+    "rail_a": {
+     "+12": 2.0,
+     "-12": 1.9,
+     "+5": 0.4
+    },
+    "inductor_a": {
+     "+12": 2.0,
+     "-12": 3.198,
+     "+5": 0.4
+    },
+    "inductor_rms_a": {
+     "+12": 2.033,
+     "-12": 3.226,
+     "+5": 0.463
+    },
+    "stage_input_a": {
+     "+12": 1.373,
+     "-12": 1.411,
+     "+5": 0.12
+    },
+    "vin_total_a": 2.92
+   }
+  },
+  "let_through_max": {
+   "loads_a": {
+    "+12": 2.1,
+    "-12": 2.0,
+    "+5": 0.5
+   },
+   "source": "manufacturing/pd20-status.md, fixed decision \"OSC current contract\": let-through maximum 2.1 / 2.0 / 0.5 A including tolerance",
+   "evidence": "CONTRACT",
+   "model_limit": "Steady-state desk evaluation held at the let-through maximum (the case earlier records call the limiter maximum). The limiter trips; it does not regulate current, so this level is a bound, not an operating point. Let-through is not simulated or measured.",
+   "derived_currents_a": {
+    "rail_a": {
+     "+12": 2.1,
+     "-12": 2.0,
+     "+5": 0.5
+    },
+    "inductor_a": {
+     "+12": 2.1,
+     "-12": 3.367,
+     "+5": 0.5
+    },
+    "inductor_rms_a": {
+     "+12": 2.131,
+     "-12": 3.394,
+     "+5": 0.552
+    },
+    "stage_input_a": {
+     "+12": 1.445,
+     "-12": 1.491,
+     "+5": 0.15
+    },
+    "vin_total_a": 3.102
+   }
+  },
+  "legacy_pd15_budget": {
+   "loads_a": {
+    "+12": 1.2,
+    "-12": 0.8,
+    "+5": 0.5
+   },
+   "source": "LEGACY: the PD15 Board B output budget (CLAUDE.md), which phase 30-33 B20 reports mislabelled \"rated\". It is not a PD20 contract case and not a B20 rating",
+   "evidence": "LEGACY_COMPARISON_ONLY",
+   "model_limit": "Kept only so earlier phase records can be compared; no PD20 acceptance reads it.",
+   "derived_currents_a": {
+    "rail_a": {
+     "+12": 1.2,
+     "-12": 0.8,
+     "+5": 0.5
+    },
+    "inductor_a": {
+     "+12": 1.2,
+     "-12": 1.343,
+     "+5": 0.5
+    },
+    "inductor_rms_a": {
+     "+12": 1.254,
+     "-12": 1.409,
+     "+5": 0.552
+    },
+    "stage_input_a": {
+     "+12": 0.809,
+     "-12": 0.572,
+     "+5": 0.15
+    },
+    "vin_total_a": 1.548
+   }
+  }
+ },
+ "contract_cases": [
+  "continuous",
+  "transient_20ms",
+  "let_through_max"
+ ],
+ "worst_rise_k": {
+  "continuous": {
+   "paths_max_rise_k": 6.7,
+   "stage_cells_max_rise_k": 10.0,
+   "via_max_rise_k": 11.1
+  },
+  "transient_20ms": {
+   "paths_max_rise_k": 9.9,
+   "stage_cells_max_rise_k": 14.6,
+   "via_max_rise_k": 16.4
+  },
+  "let_through_max": {
+   "paths_max_rise_k": 11.2,
+   "stage_cells_max_rise_k": 16.4,
+   "via_max_rise_k": 18.5
+  },
+  "legacy_pd15_budget": {
+   "paths_max_rise_k": 2.1,
+   "stage_cells_max_rise_k": 2.2,
+   "via_max_rise_k": 2.3
+  }
+ },
+ "model_limit": "IPC-2221 steady-state rise of the narrowest segment; desk only. No case is a transient or measured temperature.",
+ "paths": [
+  {
+   "net": "VIN",
+   "from": "J5.1",
+   "to": "C1.1",
+   "trunk_width_mm": 1.5,
+   "current_a": {
+    "continuous": 2.441,
+    "transient_20ms": 2.92,
+    "let_through_max": 3.102,
+    "legacy_pd15_budget": 1.548
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 27.09,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 27.09,
+   "rise_k": {
+    "continuous": 5.4,
+    "transient_20ms": 8.1,
+    "let_through_max": 9.3,
+    "legacy_pd15_budget": 1.9
+   }
+  },
+  {
+   "net": "VIN",
+   "from": "C1.1",
+   "to": "C3.1",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.159,
+    "transient_20ms": 1.373,
+    "let_through_max": 1.445,
+    "legacy_pd15_budget": 0.809
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 28.92,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 28.92,
+   "rise_k": {
+    "continuous": 1.9,
+    "transient_20ms": 2.8,
+    "let_through_max": 3.2,
+    "legacy_pd15_budget": 0.9
+   }
+  },
+  {
+   "net": "VIN",
+   "from": "C1.1",
+   "to": "C7.1",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.09,
+    "transient_20ms": 0.12,
+    "let_through_max": 0.15,
+    "legacy_pd15_budget": 0.15
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 29.0,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 57.86,
+   "rise_k": {
+    "continuous": 0.0,
+    "transient_20ms": 0.0,
+    "let_through_max": 0.0,
+    "legacy_pd15_budget": 0.0
+   }
+  },
+  {
+   "net": "VIN",
+   "from": "C1.1",
+   "to": "CCIN1.1",
+   "trunk_width_mm": 1.5,
+   "current_a": {
+    "continuous": 1.176,
+    "transient_20ms": 1.411,
+    "let_through_max": 1.491,
+    "legacy_pd15_budget": 0.572
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 35.62,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 35.62,
+   "rise_k": {
+    "continuous": 1.0,
+    "transient_20ms": 1.5,
+    "let_through_max": 1.8,
+    "legacy_pd15_budget": 0.2
+   }
+  },
+  {
+   "net": "P12_RAW",
+   "from": "L1.2",
+   "to": "L2.1",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 18.73,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 18.73,
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P5_RAW",
+   "from": "L3.2",
+   "to": "L4.1",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 19.15,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 19.15,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "M12_RAW",
+   "from": "D3.2",
+   "to": "L6.1",
+   "trunk_width_mm": 1.5,
+   "current_a": {
+    "continuous": 2.691,
+    "transient_20ms": 3.198,
+    "let_through_max": 3.367,
+    "legacy_pd15_budget": 1.343
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 17.63,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 17.63,
+   "via_transitions": [
+    {
+     "at": [
+      30.5,
+      44.0
+     ],
+     "vias": 4
+    },
+    {
+     "at": [
+      30.5,
+      57.4
+     ],
+     "vias": 3
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 3.0,
+    "transient_20ms": 4.4,
+    "let_through_max": 5.0,
+    "legacy_pd15_budget": 0.6
+   },
+   "rise_k": {
+    "continuous": 6.7,
+    "transient_20ms": 9.9,
+    "let_through_max": 11.2,
+    "legacy_pd15_budget": 1.4
+   }
+  },
+  {
+   "net": "P12_PRE",
+   "from": "L2.2",
+   "to": "RSH1.1",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 3.8,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 3.8,
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P5_PRE",
+   "from": "L4.2",
+   "to": "RSH2.1",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 4.7,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 4.7,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "M12_PRE",
+   "from": "L6.2",
+   "to": "RSH3.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 26.03,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 26.03,
+   "via_transitions": [
+    {
+     "at": [
+      43.5,
+      63.5
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      55.7,
+      57.4
+     ],
+     "vias": 3
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 2.3,
+    "transient_20ms": 3.4,
+    "let_through_max": 3.8,
+    "legacy_pd15_budget": 0.5
+   },
+   "rise_k": {
+    "continuous": 4.0,
+    "transient_20ms": 5.9,
+    "let_through_max": 6.7,
+    "legacy_pd15_budget": 0.8
+   }
+  },
+  {
+   "net": "P12_SH",
+   "from": "RSH1.2",
+   "to": "Q1.9",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 9.17,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 9.17,
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P5_SH",
+   "from": "RSH2.2",
+   "to": "Q3.9",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 3.24,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 3.24,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "M12_SH",
+   "from": "RSH3.1",
+   "to": "Q5.9",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 14.57,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 14.57,
+   "rise_k": {
+    "continuous": 4.0,
+    "transient_20ms": 5.9,
+    "let_through_max": 6.7,
+    "legacy_pd15_budget": 0.8
+   }
+  },
+  {
+   "net": "P12_CS",
+   "from": "Q1.2",
+   "to": "Q2.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 5.64,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 5.64,
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P5_CS",
+   "from": "Q3.2",
+   "to": "Q4.2",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 3.49,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 3.49,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "M12_CS",
+   "from": "Q5.2",
+   "to": "Q6.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 6.06,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 6.06,
+   "via_transitions": [
+    {
+     "at": [
+      55.6,
+      46.2
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      56.8,
+      48.2
+     ],
+     "vias": 3
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 2.3,
+    "transient_20ms": 3.4,
+    "let_through_max": 3.8,
+    "legacy_pd15_budget": 0.5
+   },
+   "rise_k": {
+    "continuous": 4.0,
+    "transient_20ms": 5.9,
+    "let_through_max": 6.7,
+    "legacy_pd15_budget": 0.8
+   }
+  },
+  {
+   "net": "P12_OUT",
+   "from": "Q2.9",
+   "to": "J7.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 50.43,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 50.43,
+   "via_transitions": [
+    {
+     "at": [
+      68.8,
+      24.7
+     ],
+     "vias": 2
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 2.6,
+    "transient_20ms": 3.8,
+    "let_through_max": 4.3,
+    "legacy_pd15_budget": 1.2
+   },
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P12_OUT",
+   "from": "J7.2",
+   "to": "J10.9",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 152.56,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 153.52,
+   "via_transitions": [
+    {
+     "at": [
+      7.0,
+      57.86
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      64.3,
+      31.0
+     ],
+     "vias": 3
+    },
+    {
+     "at": [
+      68.8,
+      24.7
+     ],
+     "vias": 2
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 2.6,
+    "transient_20ms": 3.8,
+    "let_through_max": 4.3,
+    "legacy_pd15_budget": 1.2
+   },
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P12_OUT",
+   "from": "J10.10",
+   "to": "J11.10",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1,
+    "legacy_pd15_budget": 1.2
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 41.46,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 41.46,
+   "rise_k": {
+    "continuous": 4.6,
+    "transient_20ms": 6.7,
+    "let_through_max": 7.4,
+    "legacy_pd15_budget": 2.1
+   }
+  },
+  {
+   "net": "P5_OUT",
+   "from": "Q4.9",
+   "to": "J7.1",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 58.35,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 58.35,
+   "via_transitions": [
+    {
+     "at": [
+      91.0,
+      34.6
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      92.2,
+      15.3
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      96.3,
+      19.2
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      96.6,
+      21.0
+     ],
+     "vias": 1
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.5,
+    "let_through_max": 0.8,
+    "legacy_pd15_budget": 0.8
+   },
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "P5_OUT",
+   "from": "J7.1",
+   "to": "J10.11",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 190.33,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 191.53,
+   "via_transitions": [
+    {
+     "at": [
+      7.0,
+      62.94
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      37.5,
+      52.1
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      91.0,
+      34.6
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      92.2,
+      15.3
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      96.3,
+      19.2
+     ],
+     "vias": 1
+    },
+    {
+     "at": [
+      96.6,
+      21.0
+     ],
+     "vias": 1
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.5,
+    "let_through_max": 0.8,
+    "legacy_pd15_budget": 0.8
+   },
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "P5_OUT",
+   "from": "J10.12",
+   "to": "J11.12",
+   "trunk_width_mm": 0.6,
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   },
+   "narrowest_mm": 0.6,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 40.92,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 40.92,
+   "via_transitions": [
+    {
+     "at": [
+      63.4,
+      77.5
+     ],
+     "vias": 1
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.5,
+    "let_through_max": 0.8,
+    "legacy_pd15_budget": 0.8
+   },
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.7,
+    "legacy_pd15_budget": 0.7
+   }
+  },
+  {
+   "net": "M12_OUT",
+   "from": "Q6.9",
+   "to": "J6.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "B"
+   ],
+   "narrow_length_mm": 0.83,
+   "path_layers": [
+    "B",
+    "F",
+    "In2"
+   ],
+   "path_length_mm": 121.73,
+   "via_transitions": [
+    {
+     "at": [
+      51.85,
+      26.85
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      58.2,
+      48.0
+     ],
+     "vias": 3
+    },
+    {
+     "at": [
+      58.7,
+      33.65
+     ],
+     "vias": 1
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 11.1,
+    "transient_20ms": 16.4,
+    "let_through_max": 18.5,
+    "legacy_pd15_budget": 2.3
+   },
+   "rise_k": {
+    "continuous": 5.8,
+    "transient_20ms": 8.6,
+    "let_through_max": 9.6,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "net": "M12_OUT",
+   "from": "J6.2",
+   "to": "J10.1",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "B"
+   ],
+   "narrow_length_mm": 0.83,
+   "path_layers": [
+    "B",
+    "F",
+    "In2"
+   ],
+   "path_length_mm": 213.58,
+   "via_transitions": [
+    {
+     "at": [
+      7.0,
+      44.86
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      30.1,
+      35.1
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      38.7,
+      65.5
+     ],
+     "vias": 3
+    },
+    {
+     "at": [
+      51.6,
+      39.6
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      51.85,
+      26.85
+     ],
+     "vias": 2
+    },
+    {
+     "at": [
+      58.7,
+      33.65
+     ],
+     "vias": 1
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 11.1,
+    "transient_20ms": 16.4,
+    "let_through_max": 18.5,
+    "legacy_pd15_budget": 2.3
+   },
+   "rise_k": {
+    "continuous": 5.8,
+    "transient_20ms": 8.6,
+    "let_through_max": 9.6,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "net": "M12_OUT",
+   "from": "J10.2",
+   "to": "J11.2",
+   "trunk_width_mm": 1.0,
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0,
+    "legacy_pd15_budget": 0.8
+   },
+   "narrowest_mm": 1.0,
+   "layers": [
+    "B",
+    "F"
+   ],
+   "narrow_length_mm": 40.68,
+   "path_layers": [
+    "B",
+    "F"
+   ],
+   "path_length_mm": 40.68,
+   "via_transitions": [
+    {
+     "at": [
+      66.3,
+      75.4
+     ],
+     "vias": 3
+    }
+   ],
+   "via_rise_k": {
+    "continuous": 0.9,
+    "transient_20ms": 1.4,
+    "let_through_max": 1.5,
+    "legacy_pd15_budget": 0.2
+   },
+   "rise_k": {
+    "continuous": 4.0,
+    "transient_20ms": 5.9,
+    "let_through_max": 6.7,
+    "legacy_pd15_budget": 0.8
+   }
+  }
+ ],
+ "stage_cells": [
+  {
+   "stage": "+12",
+   "branch": "SW pin to diode",
+   "net": "A_SW",
+   "from": "U1.8",
+   "to": "D1.1",
+   "current_bound_a": {
+    "continuous": 1.738,
+    "transient_20ms": 2.033,
+    "let_through_max": 2.131,
+    "legacy_pd15_budget": 1.254
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 3.19,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 3.19,
+   "rise_k": {
+    "continuous": 2.5,
+    "transient_20ms": 3.5,
+    "let_through_max": 3.9,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "stage": "+12",
+   "branch": "diode to inductor",
+   "net": "A_SW",
+   "from": "D1.1",
+   "to": "L1.1",
+   "current_bound_a": {
+    "continuous": 1.738,
+    "transient_20ms": 2.033,
+    "let_through_max": 2.131,
+    "legacy_pd15_budget": 1.254
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 2.2,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 2.2,
+   "rise_k": {
+    "continuous": 2.5,
+    "transient_20ms": 3.5,
+    "let_through_max": 3.9,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "stage": "+12",
+   "branch": "diode return to CIN",
+   "net": "GND",
+   "from": "D1.2",
+   "to": "C3.2",
+   "current_bound_a": {
+    "continuous": 1.738,
+    "transient_20ms": 2.033,
+    "let_through_max": 2.131,
+    "legacy_pd15_budget": 1.254
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 1.87,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 1.87,
+   "rise_k": {
+    "continuous": 2.5,
+    "transient_20ms": 3.5,
+    "let_through_max": 3.9,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "stage": "+12",
+   "branch": "CIN return to IC pad",
+   "net": "GND",
+   "from": "C3.2",
+   "to": "U1.9",
+   "current_bound_a": {
+    "continuous": 1.738,
+    "transient_20ms": 2.033,
+    "let_through_max": 2.131,
+    "legacy_pd15_budget": 1.254
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 2.62,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 2.62,
+   "rise_k": {
+    "continuous": 2.5,
+    "transient_20ms": 3.5,
+    "let_through_max": 3.9,
+    "legacy_pd15_budget": 1.2
+   }
+  },
+  {
+   "stage": "+12",
+   "branch": "CIN to VIN pin",
+   "net": "VIN",
+   "from": "C3.1",
+   "to": "U1.2",
+   "current_bound_a": {
+    "continuous": 1.738,
+    "transient_20ms": 2.033,
+    "let_through_max": 2.131,
+    "legacy_pd15_budget": 1.254
+   },
+   "narrowest_mm": 1.2,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 4.19,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 4.19,
+   "rise_k": {
+    "continuous": 3.6,
+    "transient_20ms": 5.1,
+    "let_through_max": 5.7,
+    "legacy_pd15_budget": 1.7
+   }
+  },
+  {
+   "stage": "+5",
+   "branch": "SW pin to diode",
+   "net": "B_SW",
+   "from": "U2.8",
+   "to": "D2.1",
+   "current_bound_a": {
+    "continuous": 0.38,
+    "transient_20ms": 0.463,
+    "let_through_max": 0.552,
+    "legacy_pd15_budget": 0.552
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 2.75,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 2.75,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.3,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   }
+  },
+  {
+   "stage": "+5",
+   "branch": "diode to inductor",
+   "net": "B_SW",
+   "from": "D2.1",
+   "to": "L3.1",
+   "current_bound_a": {
+    "continuous": 0.38,
+    "transient_20ms": 0.463,
+    "let_through_max": 0.552,
+    "legacy_pd15_budget": 0.552
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 1.4,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 1.4,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.3,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   }
+  },
+  {
+   "stage": "+5",
+   "branch": "diode return to CIN",
+   "net": "GND",
+   "from": "D2.2",
+   "to": "C7.2",
+   "current_bound_a": {
+    "continuous": 0.38,
+    "transient_20ms": 0.463,
+    "let_through_max": 0.552,
+    "legacy_pd15_budget": 0.552
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 1.7,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 1.7,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.3,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   }
+  },
+  {
+   "stage": "+5",
+   "branch": "CIN return to IC pad",
+   "net": "GND",
+   "from": "C7.2",
+   "to": "U2.9",
+   "current_bound_a": {
+    "continuous": 0.38,
+    "transient_20ms": 0.463,
+    "let_through_max": 0.552,
+    "legacy_pd15_budget": 0.552
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 1.55,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 1.55,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.3,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   }
+  },
+  {
+   "stage": "+5",
+   "branch": "CIN to VIN pin",
+   "net": "VIN",
+   "from": "C7.1",
+   "to": "U2.2",
+   "current_bound_a": {
+    "continuous": 0.38,
+    "transient_20ms": 0.463,
+    "let_through_max": 0.552,
+    "legacy_pd15_budget": 0.552
+   },
+   "narrowest_mm": 0.8,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 4.11,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 4.11,
+   "rise_k": {
+    "continuous": 0.2,
+    "transient_20ms": 0.3,
+    "let_through_max": 0.5,
+    "legacy_pd15_budget": 0.5
+   }
+  },
+  {
+   "stage": "-12",
+   "branch": "SW pin to diode",
+   "net": "C_SW",
+   "from": "U3.8",
+   "to": "D3.1",
+   "current_bound_a": {
+    "continuous": 2.724,
+    "transient_20ms": 3.226,
+    "let_through_max": 3.394,
+    "legacy_pd15_budget": 1.409
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 5.38,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 5.38,
+   "rise_k": {
+    "continuous": 6.9,
+    "transient_20ms": 10.1,
+    "let_through_max": 11.4,
+    "legacy_pd15_budget": 1.5
+   }
+  },
+  {
+   "stage": "-12",
+   "branch": "diode to inductor",
+   "net": "C_SW",
+   "from": "D3.1",
+   "to": "L5.1",
+   "current_bound_a": {
+    "continuous": 2.724,
+    "transient_20ms": 3.226,
+    "let_through_max": 3.394,
+    "legacy_pd15_budget": 1.409
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 2.3,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 2.3,
+   "rise_k": {
+    "continuous": 6.9,
+    "transient_20ms": 10.1,
+    "let_through_max": 11.4,
+    "legacy_pd15_budget": 1.5
+   }
+  },
+  {
+   "stage": "-12",
+   "branch": "diode return to CIN",
+   "net": "M12_RAW",
+   "from": "D3.2",
+   "to": "CCIN1.2",
+   "current_bound_a": {
+    "continuous": 2.724,
+    "transient_20ms": 3.226,
+    "let_through_max": 3.394,
+    "legacy_pd15_budget": 1.409
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 1.96,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 1.96,
+   "rise_k": {
+    "continuous": 6.9,
+    "transient_20ms": 10.1,
+    "let_through_max": 11.4,
+    "legacy_pd15_budget": 1.5
+   }
+  },
+  {
+   "stage": "-12",
+   "branch": "CIN return to IC pad",
+   "net": "M12_RAW",
+   "from": "CCIN1.2",
+   "to": "U3.9",
+   "current_bound_a": {
+    "continuous": 2.724,
+    "transient_20ms": 3.226,
+    "let_through_max": 3.394,
+    "legacy_pd15_budget": 1.409
+   },
+   "narrowest_mm": 1.5,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 2.62,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 2.62,
+   "rise_k": {
+    "continuous": 6.9,
+    "transient_20ms": 10.1,
+    "let_through_max": 11.4,
+    "legacy_pd15_budget": 1.5
+   }
+  },
+  {
+   "stage": "-12",
+   "branch": "CIN to VIN pin",
+   "net": "VIN",
+   "from": "CCIN1.1",
+   "to": "U3.2",
+   "current_bound_a": {
+    "continuous": 2.724,
+    "transient_20ms": 3.226,
+    "let_through_max": 3.394,
+    "legacy_pd15_budget": 1.409
+   },
+   "narrowest_mm": 1.2,
+   "layers": [
+    "F"
+   ],
+   "narrow_length_mm": 4.19,
+   "path_layers": [
+    "F"
+   ],
+   "path_length_mm": 4.19,
+   "rise_k": {
+    "continuous": 10.0,
+    "transient_20ms": 14.6,
+    "let_through_max": 16.4,
+    "legacy_pd15_budget": 2.2
+   }
+  }
+ ],
+ "input_binding": {
+  "schema": 1,
+  "producer": "scripts/pcb/board-b20/current-check.py",
+  "producer_sha256": "71db6143e4c064af6610fe2844d13227a77c11a2de508bcb18f162bdc7b13c1d",
+  "dependencies_sha256": {
+   "scripts/pcb/board-b20/load_cases.py": "c8496508919dc09b8a05283f17d0589f18eee843bc0a8ae1eab8578ba22d6e52",
+   "scripts/pcb/board-b20/report_provenance.py": "75d12621c282eba42a0a1a6b707c0cdfd969d5b7afec4903d121c3135b4a50e4",
+   "scripts/schgen/board_b20_spec.py": "4c36a095238d285ce5e1789223a9b8dd16cd648a3eecd485b7be8be70ddb4c31",
+   "scripts/schgen/sexp.py": "ba08b45d7c9bab16242687f0826bd252207ce5973a326202cbfd7063e940c920"
+  },
+  "inputs_sha256": {
+   "geom": "83a4346606f1eacf4a0fa9e5b19a91b4bd734ebd187ed67089b1b7a225ef2fde",
+   "routes": "972cdc01672a64b1db4c5c93857f911669035462aa6876d5632aabe61ad218dc"
+  },
+  "settings": {}
+ }
+}

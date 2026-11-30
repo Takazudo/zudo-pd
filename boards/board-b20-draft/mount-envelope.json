@@ -287,6 +287,29 @@
       "W3",
       "W5"
     ],
+    "inner_gap_acceptance": {
+      "state": "WORKING RULE (OSC Hole Field decision DS-253, 2026-11-30). Set from a calculated tolerance sweep, not a yield forecast; no gap has been measured.",
+      "applies_to": "Case-coupled mode only. Standalone PD20 keeps the cooler contract window 1.12 to 1.28 mm unchanged.",
+      "measured_gap_floor_mm": 1.17,
+      "measured_gap_maximum_mm": 1.28,
+      "measurement": "Both W1 and W3, plate downward, before the case pad is fitted.",
+      "basis": "1.12 mm window minimum + 0.042 mm calculated reduction at twice the typical pad modulus (case-pad-strips-load-case.json) + 0.008 mm ASSUMED rounding.",
+      "kit_stop_set_mm": [
+        1.02,
+        1.08,
+        1.14,
+        1.17,
+        1.2
+      ],
+      "kit_part": "One added 1.17 mm matched stop set for the case-coupled kit (manufacturing/pd20-case-coupled/kit/). The cooler contract stop set is not changed.",
+      "failure_path": [
+        "Reseat once and measure again.",
+        "Retry the stops of the kit set and measure again.",
+        "If either gap still fails, the board stays a standalone PD20."
+      ],
+      "not_allowed": "No shimming, bending or re-flattening of the board or the plate.",
+      "if_the_osc_prototype_unit_fails": "Back to the design authority. Stated fallback: 10 to 15 % case-pad compression and a recomputed floor."
+    },
     "fixing_options": {
       "host_board_standoff": "Screw-down standoff between B20 and a host board (3dp-files/pd20-standoff-screw-down). Kept for hosts that carry PD20 on a board. The stack and length rule above describe it.",
       "case_floor": {

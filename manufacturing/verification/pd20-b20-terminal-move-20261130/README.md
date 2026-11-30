@@ -64,10 +64,65 @@ rule for the B20 labels and the short P1 legend.
 | +5 V | 60.6 mm to J7.1 | 0.6 mm | 3, single vias | 53.1 mΩ | 15.9 mV at 0.3 A | 0.7 °C at 0.5 A |
 | −12 V | 47.8 mm on B.Cu to J6.2 | 1.5 mm | 0 | 15.7 mΩ | 25.1 mV at 1.6 A | 3.4 °C at 2.0 A |
 
-- DS-252 accepts these two branches as they are.
+- DS-252 accepted these two branches on the branch figures above. **The −12 V row covers the new branch only and is
+  superseded by the layout review below, which finds its feed not fit for load current.**
 - The old trunks stay and still feed J10, J11 and the discharge cells. At each old rail pad two vias and short 1.5 mm
   bars replace the plated terminal hole that joined F.Cu and B.Cu.
 - Figures are for the new branches only. Loop, current, thermal and D2 discharge reports were not re-derived.
+
+## Layout review of the candidate copper (DS-253) — one finding blocks adoption
+
+Records are in `layout-review/`. Everything is a desk screen on the candidate PCB `2efec5f2…`; nothing is measured and
+no saved report is replaced.
+
+**Blocking: the −12 V feed to J6.2 is discharge-cell copper, not a load trunk.** The new 1.5 mm branch starts at the
+−12 V discharge cell in the upper strip. The only copper from Q6 to that cell is a 1.0 mm track on In2.Cu (17.5 µm
+copper, 9.65 mm long) entered through a single 0.3 mm via at (58.7, 33.65), then 0.83 mm of 0.8 mm track.
+
+| Q6.9 → J6.2, whole path (`rail-path-review.json`) | Saved board | Candidate |
+| --- | --- | --- |
+| Length | 59.6 mm | 121.7 mm |
+| Calculated resistance, drop at 1.6 A | 30.9 mΩ, 49.4 mV | 52.5 mΩ, 84.0 mV |
+| Worst segment rise, IPC-2221, at 1.6 A / 2.0 A | 4.0 / 6.7 °C (1.0 mm outer) | **60.7 / 100.9 °C (1.0 mm on In2.Cu)** |
+| Weakest layer change, rise at 1.6 A / 2.0 A | 2 vias, 2.3 / 3.8 °C | **1 via, 11.1 / 18.5 °C** |
+
+- `current-check.candidate.json` reports the single via (worst via rise 3.0 → 11.1 °C continuous) but rates the path
+  by its narrowest width only (0.8 mm on B.Cu, 5.8 °C). It does not rate the inner-layer section;
+  `tooling/review_rails.py` does, with the same functions and constants.
+- The branch figures recorded earlier (15.7 mΩ, 25.1 mV) left this feed out. The −12 V branch needs a new route from
+  the real trunk (the three-via group at (58.2, 48.0) on B.Cu) before adoption. Not done here.
+
+**+12 V and +5 V whole paths are better than the saved board.** Q2.9 → J7.2: 68.4 mm, 34.0 mΩ, 57.8 mV becomes
+50.4 mm, 25.4 mΩ, 43.1 mV at 1.7 A; narrowest width 1.0 mm on outer layers (4.6 °C at 1.7 A, 7.4 °C at 2.1 A); its
+two-via group rates 2.6 / 4.3 °C against 1.1 / 1.7 °C for the saved three-via group. Q4.9 → J7.1: 80.1 mΩ becomes
+52.5 mΩ, through four single-via layer changes at 0.3 A. The J10 / J11 feeds change by under 3 mΩ.
+
+**No inner plane is cut (`layout-review.json`).**
+
+- In2.Cu carries no zone on B20. It is a routing layer (88 nets already use it), so the In2.Cu sections of P5_SUP,
+  EN_E and P5_PRE cut no plane.
+- The In1.Cu GND plane stays one piece. It loses 29 mm² in 12 places: the antipads of the moved terminal pins and of
+  the new vias. None is inside a switching cell; the longest is 2.5 mm. No new track is on In1.Cu. In1.Cu cover under
+  the three hot loops is unchanged (95 %, 96 %, 81 %).
+- No new via is inside a switching cell.
+
+**Two new runs pass under the +5 V buck (stage B), below the unbroken In1.Cu plane.** For review, not blocking:
+
+- P5_PRE runs 9.2 mm on In2.Cu under the stage B hot loop (U2, C7, D2), 5.0 mm in plan from the nearest switch-node
+  copper.
+- The +12 V output branch runs 9.9 mm on B.Cu under the same loop. Along its corridor the B.Cu GND pour is opened
+  (146 mm² in one region; B.Cu pour pieces 41 → 43). The B.Cu pour is not the loop's reference plane; In1.Cu is.
+- M12_DG, EN_E and P5_SUP stay clear of every hot loop (nearest 1.9 mm in plan, EN_E to stage B).
+- Coupling of stage B switching noise into the +12 V output and into P5_PRE is not established by geometry. It needs
+  a bench measurement.
+
+**Re-derived reports (candidate outputs).** `report-input-receipt.candidate.json` (3,654 tracks, 856 vias),
+`loop-check.candidate.json` (results identical to the saved report: hot loops and sense pairs untouched),
+`current-check.candidate.json` (differences only on the three output rails, as above) and
+`thermal-check.candidate.json` (results identical; its model has no track loss). The same pipeline run on the saved
+PCB reproduces the committed receipt byte-for-byte. In the candidate current check the rows "J7.x → J10" and
+"J6.2 → J10.1" describe a path through the terminal that load current no longer takes: J10 / J11 are fed from the
+old trunks. `rail-path-review.json` gives the FET-to-header paths instead.
 
 ## Cooling plate
 
@@ -107,7 +162,9 @@ Adoption is a later bounded task. The saved PCB hash is bound by about twenty re
 | Loop, current, thermal, power and routing reports; D2 corners and decks | NOT RUN: they bind the saved PCB |
 | Assembly preview, STEP datums, 3D preview data | NOT RUN: they bind the saved PCB; the local-only STEP derivatives were not checked for presence |
 | C8465 owner bundle routing evidence, component validation for the new routing | NOT RUN: it describes the saved board |
-| Layout review of the +12 V branch and of the four displaced nets, including their In2.Cu sections | NOT RUN |
+| New −12 V route from the load trunk to J6.2 | NOT RUN: blocking finding of the layout review; a new routing step |
+| Power-layout and power-budget reports (`power-report.py`: polygon connectivity, ground stitches) | NOT RUN: the program reads and writes the saved board's files only |
+| Noise coupled from the +5 V stage into the +12 V branch and P5_PRE; any field solve | NOT RUN; needs a bench measurement |
 | Physical fit, wiring, screwdriver access, insulation, any measurement | NOT RUN |
 
 ## Replay
@@ -132,6 +189,23 @@ bash scripts/pcb/pd15-cooler/kicad-native.sh python3 scripts/pcb/board-b20/verif
   --contract manufacturing/verification/pd20-b20-terminal-move-20261130/mechanical.candidate.json \
   --output tmp/b20t/mechanical-check.candidate.json
 rm scripts/pcb/board-b20/verify-mechanics-candidate.py
+```
+
+Layout review (candidate reports go to `tmp/b20t/reports/`):
+
+```sh
+D=scripts/pcb/board-b20; C=tmp/b20t/final/board-b20-draft.kicad_pcb; O=tmp/b20t/reports; mkdir -p $O
+bash scripts/pcb/pd15-cooler/kicad-native.sh python3 $D/dump-geom.py $C > $O/geom.json
+bash scripts/pcb/pd15-cooler/kicad-native.sh python3 $D/read-routed-copper.py $C \
+  boards/board-b20-draft/report-input-receipt.json $O/geom.json $O/routes.json $O/report-input-receipt.json
+python3 $D/loop-check.py $O/geom.json $O/routes.json $O/loop-check.json
+python3 $D/current-check.py $O/geom.json $O/routes.json $O/current-check.json
+python3 $D/thermal-check.py $O/thermal-check.json $C
+python3 tmp/b20t/review_rails.py $O/geom.json $O/routes.json $O/rail-path-review.json
+bash tmp/b20t/k.sh py tmp/b20t/dump_fill.py tmp/b20t/base-git.kicad_pcb $O/fill-base-git.json
+bash tmp/b20t/k.sh py tmp/b20t/dump_fill.py $C $O/fill-board-b20-draft.json
+uv run tmp/b20t/review_planes.py tmp/b20t/base-git.dump.json tmp/b20t/board-b20-draft.dump.json \
+  $O/fill-base-git.json $O/fill-board-b20-draft.json $O/geom.json $O/layout-review.json
 ```
 
 `tooling/route2.py` is a 0.1 mm grid search on F.Cu, In2.Cu and B.Cu with the 0.20 mm clearance, a 0.05 mm margin,

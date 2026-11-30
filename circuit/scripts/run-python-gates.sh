@@ -101,7 +101,7 @@ step "PD20 mount envelope, rear height and case-coupled stack record is current;
 python3 scripts/pcb/pd20-mount/mount_envelope.py --check
 python3 -m unittest discover -s scripts/pcb/pd20-mount -p 'test_*.py'
 
-step "PD20 case-pad load cases (whole plate and two strips) bind their inputs and their summaries follow from their rows (stdlib; the calculations replay with uv run case_pad_load.py --check and case_pad_strips.py --check; not a measurement)"
+step "PD20 case-pad load cases (whole plate and two strips) bind their inputs and their summaries follow from their rows (stdlib; the calculations replay with uv run case_pad_load.py --check and case_pad_strips.py --check; the case-coupled kit stop record is bound and replays with kit_stop.py --check; not a measurement)"
 python3 -m unittest discover -s scripts/pcb/pd20-case-coupled -p 'test_*.py'
 
 step "B20 phase33 analysis input and threshold regressions (synthetic; not simulation qualification)"

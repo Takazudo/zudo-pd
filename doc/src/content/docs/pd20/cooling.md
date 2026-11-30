@@ -473,22 +473,38 @@ measured with the plate downward, before the case pad is fitted, which is the in
 
 | Stop selection | Combinations with a stop | Below the window at 2× and 20 % | Worst margin to 1.12 mm |
 | --- | --- | --- | --- |
-| A1 selection unchanged, measured plate down | 268 / 288 | 10 | −0.030 mm |
-| Case-coupled selection: both measured gaps at least 1.17 mm | 245 / 288 | 0 | +0.012 mm |
-| The same with one added 1.17 mm stop | 252 / 288 | 0 | +0.012 mm |
+| Standalone selection unchanged, measured plate down | 268 / 288 | 10 | −0.030 mm |
+| Case-coupled floor of 1.17 mm, contract stop set | 245 / 288 | 0 | +0.012 mm |
+| **Case-coupled floor of 1.17 mm with the 1.17 mm kit stop (the pass criterion)** | 252 / 288 | 0 | +0.012 mm |
 
 - **The reduction is inside both limits.** 0.021 mm at the typical modulus and 0.042 mm at 2×.
-- **The unchanged A1 selection does not pass at 2×.** Ten combinations it accepts are measured within 0.042 mm of the
-  1.12 mm minimum, so the load takes them below it. No stop thickness helps: the stop moves both patches together.
-- **A measured-gap floor of 1.17 mm passes every combination it accepts**, at the cost of accepting 23 fewer. One
-  added 1.17 mm stop returns 7 of them; added 1.05 mm or 1.11 mm stops return none. 16 of the 268 still lose their
-  stop.
+- **The standalone selection alone would not pass at 2×.** Ten combinations it accepts are measured within 0.042 mm
+  of the 1.12 mm minimum, so the load takes them below it. A stop moves both patches together and cannot fix that.
 - The plate stays 1.029 mm from B20 (criterion 0.75 mm) and the inner pad force is at most 5.90 N (limit 8 N).
 
-PD20-CASE-PAD-GAP stays open, narrowed to the acceptance rule and the optional 1.17 mm stop, which are choices for the
-design authority. The thermal cost of covering only part of the plate is **not established**. Pad creep, floor
-flatness and stiffness are not included. Replay with
-`uv run scripts/pcb/pd20-case-coupled/case_pad_strips.py --check`.
+#### Case-coupled acceptance (working rule, OSC DS-253)
+
+Recorded in `boards/board-b20-draft/mount-envelope.json`, `case_coupled_mode.inner_gap_acceptance`.
+
+| Item | Rule |
+| --- | --- |
+| Applies to | Case-coupled mode only. Standalone PD20 keeps the 1.12–1.28 mm window and the A1 procedure unchanged |
+| Measurement | W1 and W3, plate downward, before the case pad is fitted |
+| Accepted | Both gaps at least **1.17 mm** and at most 1.28 mm |
+| Basis | 1.12 mm + 0.042 mm calculated reduction at 2× modulus + 0.008 mm ASSUMED rounding |
+| Kit stop set | 1.02, 1.08, 1.14, **1.17** and 1.20 mm. The 1.17 mm matched set is a case-coupled kit part, `manufacturing/pd20-case-coupled/kit/PD20-CS-A1-117.step` (CAD only); the cooler contract stop set is unchanged |
+| If a gap fails | Reseat once and measure again; retry the stops of the kit set; if it still fails, the board stays a standalone PD20 |
+| Not allowed | Shimming, bending or re-flattening the board or the plate |
+
+- With this rule the sweep accepts 252 of 288 combinations and none fails at 2×. Sixteen combinations that the
+  standalone selection accepts are not accepted. This is a tolerance sweep, not a yield forecast.
+- The kit stop's ±0.02 mm height tolerance is larger than the 0.012 mm calculated margin. Acceptance is by the
+  measured gaps, not by the stop height.
+
+PD20-CASE-PAD-GAP stays open until a gap is measured. The thermal cost of covering only part of the plate is **not
+established**. Pad creep, floor flatness and stiffness are not included. Replay with
+`uv run scripts/pcb/pd20-case-coupled/case_pad_strips.py --check` and
+`uv run scripts/pcb/pd20-case-coupled/kit_stop.py --check`.
 
 ### Fixing to the enclosure floor
 

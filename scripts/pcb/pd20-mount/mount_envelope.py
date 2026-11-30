@@ -45,6 +45,11 @@ REAR_MAX_ROUNDING_MM = 0.1
 # part and an enclosure are chosen by the host: free thickness and compression of the plate-to-enclosure pad.
 CASE_PAD_FREE_THICKNESS_MM = 4.0
 CASE_PAD_COMPRESSION = 0.20
+# Case-coupled acceptance of the inner pad gap (OSC Hole Field decision DS-253, 2026-11-30). The floor applies to the
+# case-coupled mode only; the standalone window stays the cooler contract's. Basis: window minimum 1.12 mm, plus the
+# 0.042 mm gap reduction calculated for the two-strip case pad at twice the typical modulus, plus 0.008 mm ASSUMED rounding.
+CASE_COUPLED_GAP_FLOOR_MM = 1.17
+CASE_COUPLED_KIT_STOP_MM = 1.17
 
 
 class EnvelopeError(Exception):
@@ -168,6 +173,7 @@ def compute(data):
     require(header_tail, 'J5 tail length not found in fact-c2832269-dimensions')
     tail_tol = 0.2
     stack, mount, plate_c = cooler['installed_stack_mm'], cooler['mount'], cooler['plate']
+    pad_c = cooler['pad']
     rear = stack['b20_rear']
     require(stack['b20_front'] == seat and r3(rear - seat) == thickness, 'Cooler stack and support seat disagree')
     head_nominal = r3(stack['screw_head'][1] - rear)
@@ -277,6 +283,24 @@ def compute(data):
             'note': 'These stand in the plate\'s through reliefs. A pad laid over a relief can reach them.',
         },
         'gap_witness_holes_covered': sorted(w['id'] for w in plate_c['gap_witness_holes']),
+        'inner_gap_acceptance': {
+            'state': 'WORKING RULE (OSC Hole Field decision DS-253, 2026-11-30). Set from a calculated tolerance sweep, not a '
+                     'yield forecast; no gap has been measured.',
+            'applies_to': 'Case-coupled mode only. Standalone PD20 keeps the cooler contract window '
+                          f"{pad_c['installed_gap_min']} to {pad_c['installed_gap_max']} mm unchanged.",
+            'measured_gap_floor_mm': CASE_COUPLED_GAP_FLOOR_MM, 'measured_gap_maximum_mm': pad_c['installed_gap_max'],
+            'measurement': 'Both W1 and W3, plate downward, before the case pad is fitted.',
+            'basis': f"{pad_c['installed_gap_min']} mm window minimum + 0.042 mm calculated reduction at twice the typical "
+                     'pad modulus (case-pad-strips-load-case.json) + 0.008 mm ASSUMED rounding.',
+            'kit_stop_set_mm': sorted(set(mount['custom_stop']['selectable_heights']) | {CASE_COUPLED_KIT_STOP_MM}),
+            'kit_part': f'One added {CASE_COUPLED_KIT_STOP_MM} mm matched stop set for the case-coupled kit '
+                        '(manufacturing/pd20-case-coupled/kit/). The cooler contract stop set is not changed.',
+            'failure_path': ['Reseat once and measure again.', 'Retry the stops of the kit set and measure again.',
+                             'If either gap still fails, the board stays a standalone PD20.'],
+            'not_allowed': 'No shimming, bending or re-flattening of the board or the plate.',
+            'if_the_osc_prototype_unit_fails': 'Back to the design authority. Stated fallback: 10 to 15 % case-pad '
+                                               'compression and a recomputed floor.',
+        },
         'fixing_options': {
             'host_board_standoff': 'Screw-down standoff between B20 and a host board (3dp-files/pd20-standoff-screw-down). Kept for hosts '
                                    'that carry PD20 on a board. The stack and length rule above describe it.',

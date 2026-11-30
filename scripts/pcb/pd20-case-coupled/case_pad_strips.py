@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / 'scripts/pcb/pd20-mount'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from case_pad_load import CASE_PAD_MODULUS_FACTORS, PLATE_STIFFNESS_FACTORS, EPS, plate_shim, probe_points, solve  # noqa: E402
 from cooler_common import Contract  # noqa: E402
-from mount_envelope import CASE_PAD_FREE_THICKNESS_MM  # noqa: E402
+from mount_envelope import CASE_COUPLED_GAP_FLOOR_MM, CASE_COUPLED_KIT_STOP_MM, CASE_PAD_FREE_THICKNESS_MM  # noqa: E402
 from screens import _ritz, r6  # noqa: E402
 
 OUT = ROOT / 'manufacturing/pd20-case-coupled/case-pad-strips-load-case.json'
@@ -103,13 +103,12 @@ def build(contract):
         unit = [_ritz(shim, E, [(c, 1.0)]) for c in centers]; uni = _ritz(shim, E, loads)
         plates[pf] = {'C': np.array([[unit[j](*centers[i]) for j in range(n)] for i in range(n)]), 'q': np.array([uni(*c) for c in centers]),
                       'unit_probe': np.array([[u(*q) for q in probe] for u in unit]), 'q_probe': np.array([uni(*q) for q in probe])}
-    headroom = REDUCTION_LIMIT_MM[2.0]
     rules = {'a1_rule': {'stops': list(s['selectable_heights']), 'accept_min': lo_w,
                          'text': 'A1 selection unchanged: thickest stop whose measured gaps do not exceed the window; accepted when both gaps are in the window'},
-             'headroom_rule': {'stops': list(s['selectable_heights']), 'accept_min': r6(lo_w + headroom),
-                               'text': f'Case-coupled selection: as A1, but both measured gaps must be at least {lo_w + headroom:.2f} mm, which keeps the 2x reduction limit in hand'}}
+             'headroom_rule': {'stops': list(s['selectable_heights']), 'accept_min': CASE_COUPLED_GAP_FLOOR_MM,
+                               'text': f'Case-coupled selection: as A1, but both measured gaps must be at least {CASE_COUPLED_GAP_FLOOR_MM:.2f} mm (acceptance floor, DS-253)'}}
     for extra in INTERMEDIATE_STOPS:
-        rules[f'headroom_rule_with_{extra:.2f}'] = {'stops': sorted(set(s['selectable_heights']) | {extra}), 'accept_min': r6(lo_w + headroom),
+        rules[f'headroom_rule_with_{extra:.2f}'] = {'stops': sorted(set(s['selectable_heights']) | {extra}), 'accept_min': CASE_COUPLED_GAP_FLOOR_MM,
                                                     'text': f'The case-coupled selection with one added {extra:.2f} mm stop'}
     summary = {name: {'rule': rule['text'], 'stop_set_mm': rule['stops'], 'accepted_measured_gap_mm': [rule['accept_min'], hi_w], 'combinations': 0, 'with_a_stop': 0,
                       'failing_at_2x': 0, 'worst_margin_to_window_minimum_at_2x_mm': None, 'worst_margin_to_window_maximum_mm': None,
@@ -167,11 +166,25 @@ def build(contract):
                                 cases.append(row)
     for sm in summary.values():
         sm['passes_at_2x_for_every_combination_with_a_stop'] = sm['failing_at_2x'] == 0
+    # Pass criterion (DS-253): the case-coupled acceptance floor with the kit stop set. It must be one of the swept rules.
+    floor_ok = abs(rules['headroom_rule']['accept_min'] - CASE_COUPLED_GAP_FLOOR_MM) < EPS
+    kit = summary[f'headroom_rule_with_{CASE_COUPLED_KIT_STOP_MM:.2f}']
+    without_kit_stop = summary['headroom_rule']
     a1 = summary['a1_rule']
     reductions = {'typical_modulus_20_percent': a1['largest_reduction_mm']['1.0'], 'twice_modulus_20_percent': a1['largest_reduction_mm']['2.0']}
     best_extra = max(INTERMEDIATE_STOPS, key=lambda e: (summary[f'headroom_rule_with_{e:.2f}']['with_a_stop'], -e))
     gained = summary[f'headroom_rule_with_{best_extra:.2f}']['with_a_stop'] - summary['headroom_rule']['with_a_stop']
     checks = {
+        'pass_criterion': f'Case-coupled acceptance floor (DS-253): W1 and W3 measured plate-down before the case pad are at least {CASE_COUPLED_GAP_FLOOR_MM} mm '
+                          f'and at most {hi_w} mm; every combination accepted with the kit stop set then stays at or above {lo_w} mm at 2x modulus and 20 %.',
+        'acceptance_floor_mm': CASE_COUPLED_GAP_FLOOR_MM, 'acceptance_maximum_mm': hi_w, 'kit_stop_mm': CASE_COUPLED_KIT_STOP_MM,
+        'acceptance_floor_is_the_swept_rule': floor_ok,
+        'accepted_with_the_kit_stop_set': [kit['with_a_stop'], kit['combinations']],
+        'accepted_without_the_kit_stop': [without_kit_stop['with_a_stop'], without_kit_stop['combinations']],
+        'failing_at_2x_among_the_accepted': kit['failing_at_2x'],
+        'worst_margin_to_window_minimum_at_2x_mm': kit['worst_margin_to_window_minimum_at_2x_mm'],
+        'passes': floor_ok and kit['failing_at_2x'] == 0 and kit['with_a_stop'] > 0,
+        'combinations_the_standalone_selection_accepts_that_the_floor_does_not': a1['with_a_stop'] - kit['with_a_stop'],
         'gap_window_mm': [lo_w, hi_w],
         'strip_area_mm2': r6(total), 'strip_area_limit_mm2': STRIP_AREA_LIMIT_MM2, 'strip_area_within_limit': total <= STRIP_AREA_LIMIT_MM2,
         'gap_reduction_mm': reductions, 'gap_reduction_limits_mm': {'typical_modulus': REDUCTION_LIMIT_MM[1.0], 'twice_modulus': REDUCTION_LIMIT_MM[2.0]},
@@ -190,18 +203,17 @@ def build(contract):
     }
     checks['plate_stays_clear_of_the_board'] = checks['minimum_plate_to_board_separation_mm'] >= criterion
     checks['inner_pad_force_within_limit'] = checks['maximum_inner_pad_total_force_N'] <= checks['inner_pad_total_force_limit_N']
-    open_items = []
-    if not checks['a1_selection_passes_at_2x']:
-        open_items.append({'id': 'PD20-CASE-PAD-GAP', 'status': 'OPEN, narrowed',
-                           'detail': f"With the unchanged A1 selection {a1['failing_at_2x']} of {a1['with_a_stop']} combinations that have a stop end below the window at 2x "
-                                     f"modulus and 20 % (worst {a1['worst_margin_to_window_minimum_at_2x_mm']:.3f} mm): their measured gap already sits within the load's "
-                                     "reduction of the window minimum, and no stop thickness moves the two patches apart. The case-coupled selection with headroom passes "
-                                     "every combination it accepts, at the cost of accepting fewer."})
+    open_items = [{'id': 'PD20-CASE-PAD-GAP', 'status': 'OPEN until measured; calculation criterion ' + ('met' if checks['passes'] else 'NOT met'),
+                   'detail': f"The floor of {CASE_COUPLED_GAP_FLOOR_MM} mm with the kit stop set accepts {kit['with_a_stop']} of {kit['combinations']} swept combinations and "
+                             f"none of them ends below the window at 2x modulus and 20 % (worst margin {kit['worst_margin_to_window_minimum_at_2x_mm']:.3f} mm). "
+                             f"The unchanged standalone selection would accept {a1['with_a_stop']}, of which {a1['failing_at_2x']} end below the window under the case pad. "
+                             'This is a tolerance sweep, not a yield forecast. A board that fails the floor after one reseat and a retry of the stops stays standalone; '
+                             'no shimming, bending or re-flattening.'}]
     return {
         'schema_version': 1, 'revision': contract.revision, 'mode': 'case-coupled only (OPTION, NOT RUN)',
         'status': 'CALCULATED SENSITIVITY, NOT MEASUREMENT', 'label': 'CALCULATED SENSITIVITY, NOT MEASUREMENT',
         'scope': 'Second case-pad load case: two strips over the inner patches instead of a whole-plate pad. No A1 file, contract value or drawing is changed.',
-        'limits_source': 'Working limits of OSC Hole Field decision DS-252 (4): strips of at most 2,900 mm2 in total, 10 to 20 % compression, W1 / W3 measured '
+        'limits_source': 'Pass criterion: the acceptance floor of OSC Hole Field decision DS-253 (a), recorded in mount-envelope.json. Working limits of DS-252 (4): strips of at most 2,900 mm2 in total, 10 to 20 % compression, W1 / W3 measured '
                          'plate-down before the case pad, reduction at most 0.025 mm typical and 0.050 mm at 2x modulus, one intermediate stop if needed. ASSUMED limits.',
         'inputs_sha256': {key: sha256(ROOT / path) for key, path in INPUTS.items()}, 'input_paths': INPUTS,
         'method': 'As case_pad_load.py (two Kirchhoff plates on H4-H7, two inner patch springs, A1 solver unchanged), with the case-pad pressure applied only over '

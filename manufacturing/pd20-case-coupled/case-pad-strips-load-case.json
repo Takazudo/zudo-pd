@@ -5,15 +5,15 @@
  "status": "CALCULATED SENSITIVITY, NOT MEASUREMENT",
  "label": "CALCULATED SENSITIVITY, NOT MEASUREMENT",
  "scope": "Second case-pad load case: two strips over the inner patches instead of a whole-plate pad. No A1 file, contract value or drawing is changed.",
- "limits_source": "Working limits of OSC Hole Field decision DS-252 (4): strips of at most 2,900 mm2 in total, 10 to 20 % compression, W1 / W3 measured plate-down before the case pad, reduction at most 0.025 mm typical and 0.050 mm at 2x modulus, one intermediate stop if needed. ASSUMED limits.",
+ "limits_source": "Pass criterion: the acceptance floor of OSC Hole Field decision DS-253 (a), recorded in mount-envelope.json. Working limits of DS-252 (4): strips of at most 2,900 mm2 in total, 10 to 20 % compression, W1 / W3 measured plate-down before the case pad, reduction at most 0.025 mm typical and 0.050 mm at 2x modulus, one intermediate stop if needed. ASSUMED limits.",
  "inputs_sha256": {
   "cooler_contract": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
-  "whole_plate_load_case": "381ebd37dfcea82301d9480fa4ee9a7c1158be668f4de482959ec260d377ffcf",
+  "whole_plate_load_case": "950a6bceffa9dc45725065023067972699ccc319e9ac1eb7997436b8b46d8e38",
   "whole_plate_program": "c42dfe0bc7afb072a9d3d6012d9b2e4c2e5b2d3171fa95564b90771937000c4a",
   "a1_solver": "882898836aa9c07d91a9cbd331407aff311d8d3f136dfc61cb628c171e759043",
   "a1_contract_reader": "a02d21c983ad2a37df43628af5d77d6b4130c2139ff6472fc6d1215ca4504b93",
-  "case_pad_figures": "f32122d5134da4afd06c37f5b305256a61d2b8079c2b76a99099639ca1fc2139",
-  "this_program": "955c03b6cfcf61af857f8f660c2e300cf9ff6670a3587b0b8a7137d814bcd37f"
+  "case_pad_figures": "58b78c049dd562c1d83a5f9a2e4e23d4e576a7c016b82f3fd938bacb65929b09",
+  "this_program": "b19bac3eed419d2d175586fc8edb34b1ee7c2b3d04d85d372bb75ada8aef9a69"
  },
  "input_paths": {
   "cooler_contract": "boards/board-b20-draft/cooling/mechanical.json",
@@ -75,6 +75,23 @@
   "2.0x_at_20_percent": 23.034
  },
  "checks": {
+  "pass_criterion": "Case-coupled acceptance floor (DS-253): W1 and W3 measured plate-down before the case pad are at least 1.17 mm and at most 1.28 mm; every combination accepted with the kit stop set then stays at or above 1.12 mm at 2x modulus and 20 %.",
+  "acceptance_floor_mm": 1.17,
+  "acceptance_maximum_mm": 1.28,
+  "kit_stop_mm": 1.17,
+  "acceptance_floor_is_the_swept_rule": true,
+  "accepted_with_the_kit_stop_set": [
+   252,
+   288
+  ],
+  "accepted_without_the_kit_stop": [
+   245,
+   288
+  ],
+  "failing_at_2x_among_the_accepted": 0,
+  "worst_margin_to_window_minimum_at_2x_mm": 0.011726,
+  "passes": true,
+  "combinations_the_standalone_selection_accepts_that_the_floor_does_not": 16,
   "gap_window_mm": [
    1.12,
    1.28
@@ -141,7 +158,7 @@
    "passes_at_2x_for_every_combination_with_a_stop": false
   },
   "headroom_rule": {
-   "rule": "Case-coupled selection: as A1, but both measured gaps must be at least 1.17 mm, which keeps the 2x reduction limit in hand",
+   "rule": "Case-coupled selection: as A1, but both measured gaps must be at least 1.17 mm (acceptance floor, DS-253)",
    "stop_set_mm": [
     1.02,
     1.08,
@@ -251,8 +268,8 @@
  "open_items": [
   {
    "id": "PD20-CASE-PAD-GAP",
-   "status": "OPEN, narrowed",
-   "detail": "With the unchanged A1 selection 10 of 268 combinations that have a stop end below the window at 2x modulus and 20 % (worst -0.030 mm): their measured gap already sits within the load's reduction of the window minimum, and no stop thickness moves the two patches apart. The case-coupled selection with headroom passes every combination it accepts, at the cost of accepting fewer."
+   "status": "OPEN until measured; calculation criterion met",
+   "detail": "The floor of 1.17 mm with the kit stop set accepts 252 of 288 swept combinations and none of them ends below the window at 2x modulus and 20 % (worst margin 0.012 mm). The unchanged standalone selection would accept 268, of which 10 end below the window under the case pad. This is a tolerance sweep, not a yield forecast. A board that fails the floor after one reseat and a retry of the stops stays standalone; no shimming, bending or re-flattening."
   }
  ],
  "not_evaluated": [
