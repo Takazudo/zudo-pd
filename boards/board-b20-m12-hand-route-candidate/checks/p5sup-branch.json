@@ -1,0 +1,92 @@
+{
+ "schema_version": 1,
+ "status": "CALCULATED desk check (DS-267). Nominal copper; not measured.",
+ "segment_replaced": "P5_SUP B.Cu 0.2 mm (46.3, 30.1) - (37.6, 30.0), 8.70 mm, replaced by a 34.2 mm path over five vias",
+ "what_the_branch_feeds": {
+  "how": "tooling/branch_pads.py: pinned pcbnew connectivity of the start board with that one segment taken out; pads that lose their connection to L7 pad 2 (the U14 supervisory buck output)",
+  "pads_behind_the_segment": [
+   "C35.1",
+   "Q24.1",
+   "Q24.2",
+   "Q24.3",
+   "Q34.1",
+   "Q34.2",
+   "Q34.3",
+   "R73.1",
+   "U10.2",
+   "U11.1",
+   "U12.1",
+   "U15.8",
+   "U16.8",
+   "U4.8",
+   "U5.8",
+   "U6.8",
+   "U7.8",
+   "U8.8"
+  ],
+  "parts": "supply pins of U4, U5, U6, U7, U8, U15, U16 (OPA2187 dual), U10 (REF5025), U11, U12 (INA301A3-Q1); the sources of Q24 and Q34; R73 (10 k to EN_N); bypass C35"
+ },
+ "dc_load_mA": {
+  "quiescent_maximum_over_temperature": {
+   "OPA2187 (U4, U5, U6, U7, U8, U15, U16: 14 amplifiers)": 2.1,
+   "REF5025 (U10)": 1.2,
+   "INA301A3-Q1 (U11, U12)": 1.4
+  },
+  "R73_10k_at_4.98V_when_EN_N_is_low": 0.5,
+  "stated_total": 5.2,
+  "not_summed": "currents through Q24 into M12_OFFX and Q34 into EN_EX, op-amp output source currents and the REF25 load of U10. The allowance below covers them.",
+  "sources": [
+   {
+    "part": "OPA2187",
+    "fact": "IQ per amplifier 150 uA maximum, IO = 0, TA -40 to 125 C",
+    "locator": "SBOS807E, Electrical Characteristics tables 6.7 and 6.8, POWER SUPPLY row IQ",
+    "source_id": "src-c2863562-primary",
+    "sha256": "62bd7b52851715978aa52511ad946b1d725850b4d2e8672a901627ed65585c32",
+    "stored": "circuit-dev-resources texas-instruments/opa2187/opa2187-datasheet-sbos807e.pdf"
+   },
+   {
+    "part": "REF5025",
+    "fact": "quiescent current 1.2 mA maximum, -40 to 125 C (1 mA maximum at 25 C)",
+    "locator": "SBOS410O, 6.5 Electrical Characteristics, POWER SUPPLY",
+    "source_id": "src-c11341-primary",
+    "sha256": "33b13191ad54693f9a4f52e226b354757ad092d2cec6b2c31dba2fecb710d0c6",
+    "stored": "circuit-dev-resources texas-instruments/ref50/ref50-ref50e-datasheet-sbos410o.pdf"
+   },
+   {
+    "part": "INA301A3-Q1",
+    "fact": "IQ 700 uA maximum, TA -40 to 125 C",
+    "locator": "SBOS786B, 6.5 Electrical Characteristics, POWER SUPPLY row IQ",
+    "source_id": "src-c179864-primary",
+    "sha256": "8e975f2c8547955b75f4a0a54412a5fdde9f5c5f28443aea182fd3404cf2deda",
+    "stored": "circuit-dev-resources texas-instruments/ina301-q1/ina301-q1-datasheet-sbos786b.pdf"
+   }
+  ],
+  "evidence_note": "The three datasheets are the primary sources already registered in the owner bundles (hashes match). These quiescent-current rows were read for this check and are NOT added as facts to the bundles."
+ },
+ "added_resistance_mohm": {
+  "new_track": 104.8,
+  "removed_track": 21.4,
+  "five_vias_at_1.17_mohm": 5.8,
+  "added_total": 89.3,
+  "basis": "rho 1.72e-8 ohm m, 0.2 mm wide, 35 um outer / 17.5 um In2.Cu copper; 1.17 mohm per via as in review_rails.py"
+ },
+ "added_drop_mV": {
+  "at_stated_total": 0.46,
+  "limit": 5.0,
+  "load_that_would_reach_the_limit_mA": 56.0,
+  "verdict": "met"
+ },
+ "L2_pad_1": {
+  "net": "P12_RAW",
+  "is_switch_node": false,
+  "basis": "scripts/schgen/board_b20_spec.py buck(): the buck inductor is two(L{n}, n_SW, raw) and the filter inductor is two(L{n}F, raw, pre); raw also carries the two 10 uF output capacitors C{n}O1 / C{n}O2. scripts/pcb/board-b20/build-draft.py names L2 as lf (filter inductor) of stage A. On the board L1 is A_SW - P12_RAW and L2 is P12_RAW - P12_PRE. The switch node of stage A is A_SW on L1 pad 1."
+ },
+ "via_beside_J5": {
+  "via": [
+   38.5,
+   19.9
+  ],
+  "result": "kept; no free position",
+  "file": "checks/p5sup-via-scan.json"
+ }
+}

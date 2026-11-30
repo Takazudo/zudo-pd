@@ -1,8 +1,9 @@
 {
- "schema_version": 3,
- "status": "DS-263 PLAN THAT PASSES ON PAPER, FOR AN OPERATOR. CALCULATED, and checked by the pinned DRC on a check board; nothing here is applied to the package board, which is delivered with J6.2 unrouted. Not a GUI result and not a measurement. Coordinates are KiCad board coordinates in mm (X right, Y down).",
- "decision": "OSC DS-263 (trunk may use In2.Cu at least 3.0 mm wide in at most two sections, four or more 0.8 / 0.3 mm vias per layer change; relaxed limits for TRK5, EN_E, TRK12, RAMP_P5; all limits ASSUMED)",
- "package_board_sha256": "c1046e0c38dd11f9b4b8a0320b9cebbe15ba4291a4b0a647ac65c16af5b3cebf",
+ "schema_version": 4,
+ "status": "CANDIDATE ROUTE (OSC DS-267), APPLIED BY SCRIPT. board-b20-draft.kicad_pcb in this folder carries it; cu-start-unrouted.kicad_pcb is the same board before the route. Unvalidated draft: CALCULATED and DRC-checked, not measured, not adopted. Coordinates are KiCad board coordinates in mm (X right, Y down).",
+ "decision": "OSC DS-263 (limits, all ASSUMED) and DS-267 (plan accepted as the candidate route, with changes)",
+ "candidate_board_sha256": "938f48d6f7b27b18f0bcb02474743495232a497f688c5d751398c232265f1f61",
+ "cu_start_board_sha256": "c1046e0c38dd11f9b4b8a0320b9cebbe15ba4291a4b0a647ac65c16af5b3cebf",
  "via": "0.8 / 0.3 mm, through",
  "trunk": {
   "net": "M12_OUT",
@@ -274,7 +275,8 @@
     "stub_layers": [
      "F.Cu",
      "B.Cu"
-    ]
+    ],
+    "note": "DS-267: one try to move the group 2.0 mm or more from the C_SW pad of L5 found no position (tooling/g3_scan.py, paper-check/g3-scan.json); the group stays. Its openings are 2.13, 2.26, 1.23 and 1.42 mm from the pad."
    }
   ],
   "totals": {
@@ -282,8 +284,61 @@
    "track_length_before_mm": 362.49,
    "sections_mm": 122.23,
    "stubs_mm": 15.36,
-   "track_length_after_mm": 500.08,
+   "old_branch_removed_mm": 11.08,
+   "track_length_after_mm": 489.0,
    "new_vias": 12
+  },
+  "old_branch_removed": {
+   "net": "M12_OUT",
+   "width_mm": 1.0,
+   "delete_vias": [],
+   "new_vias": [],
+   "paths": [],
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      58.2,
+      48.0
+     ],
+     "b": [
+      58.1,
+      46.2
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.1,
+      46.2
+     ],
+     "b": [
+      58.0,
+      46.0
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.0,
+      46.0
+     ],
+     "b": [
+      51.6,
+      39.6
+     ],
+     "w": 1.0
+    }
+   ],
+   "starts_at": "-",
+   "ends_at": "-",
+   "note": "old parallel branch removed (DS-267); nothing is drawn for it",
+   "track_length_before_mm": 362.49,
+   "track_length_after_mm": 351.41,
+   "added_mm": -11.08,
+   "via_count_change": 0
   },
   "in2_width_note": "The stack-up in the board file is 35 um outer and 17.5 um inner copper. At 3.0 mm an In2.Cu track rises 16.5 C at 2.0 A (IPC-2221 inner, the constants of scripts/pcb/board-b20/current-check.py); 4.07 mm is needed for 10 C. 4.2 mm gives 9.5 C."
  },
@@ -808,9 +863,8 @@
   "GND": null,
   "M12_DG": null
  },
- "paper_check": {
-  "check_board": "the package board with this plan applied by tooling/apply_plan.py (pinned pcbnew) and refilled twice byte-identically; not stored. SHA-256 56415b6672d9a51e52eb202aa6cbcdb2c84718ec385be033b7d3db8afda6f2ba",
-  "drc_plan_applied": {
+ "checks_on_the_candidate_board": {
+  "refill_and_drc": {
    "errors": 0,
    "warnings": 4,
    "warning_types": [
@@ -818,32 +872,47 @@
    ],
    "unconnected": 0,
    "schematic_parity": 0,
-   "file": "paper-check/drc-plan-applied.json"
+   "two_refills_byte_identical": true,
+   "nonfill_geometry_unchanged": true,
+   "how": "scripts/pcb/board-b20/finalize_refill.py with the project files of this folder (pinned KiCad 10.0.6)",
+   "files": [
+    "drc-candidate.json",
+    "checks/finalize-receipt.json"
+   ]
+  },
+  "change_boundary": {
+   "nets_changed": [
+    "EN_N",
+    "FAULT_N",
+    "M12_OUT",
+    "P5_SUP",
+    "PDOK"
+   ],
+   "footprints_moved": 0,
+   "file": "checks/change-boundary.json"
   },
   "whole_path_Q6_9_to_J6_2": {
-   "new_copper_alone": {
-    "resistance_mohm": 37.3,
-    "drop_mV_at_1p6A": 59.8,
-    "path_length_mm": 122.59,
-    "file": "paper-check/rail-path-review.new-branch-only.json",
-    "how": "review_rails.py with the existing 1.0 mm B.Cu trunk segment (58.0, 46.0)-(51.6, 39.6) left out of its input, so that the walk takes the new copper"
-   },
-   "tool_path_as_built": {
-    "resistance_mohm": 40.2,
-    "drop_mV_at_1p6A": 64.4,
-    "file": "paper-check/rail-path-review.json",
-    "note": "review_rails.py walks one widest path. With both branches present it takes the existing 1.0 mm trunk (B.Cu 11.07 mm, two vias at (51.6, 39.6), F.Cu 10.07 mm), which meets the new F.Cu section near (42.5, 38.2). That branch is in parallel with the new B.Cu section S4; it is not the only path."
-   },
-   "both_branches_in_parallel_estimated": {
-    "resistance_mohm": 34.1,
-    "drop_mV_at_1p6A": 54.6,
-    "how": "hand calculation from the two reports: shared part 29.7 mohm, branches 10.5 and 7.6 mohm in parallel"
-   },
+   "resistance_mohm": 37.8,
+   "drop_mV_at_1p6A": 60.6,
+   "path_length_mm": 124.41,
+   "file": "checks/rail-path-review.json",
    "limits": {
     "target_mohm": 35,
     "ceiling_mohm": 40,
     "ceiling_mV_at_1p6A": 64
-   }
+   },
+   "target_35_mohm": "MISSED (recorded in DS-267)",
+   "ceiling": "met",
+   "note": "The old 1.0 mm B.Cu branch is removed, so there is one path. DS-267 expected 37.3 mohm / 59.8 mV, the earlier figure for the new copper alone. That walk entered S4 through the 1.8 mm stub of the old branch at (58.1, 46.2), which is now removed with it. The walk now enters at the via (59.4, 48.0): 1.8 mm more path."
+  },
+  "whole_path_Q6_9_to_J10_1": {
+   "resistance_mohm": 57.0,
+   "drop_mV_at_1p6A": 91.2,
+   "before_on_the_J6_J7_candidate": {
+    "resistance_mohm": 59.4,
+    "drop_mV": 95.0
+   },
+   "note": "J10 / J11 are now fed through S4 and G3 instead of the old branch."
   },
   "worst_segment_rise_C_at_2A": {
    "value": 9.5,
@@ -851,20 +920,14 @@
    "by_segment": [
     {
      "layer": "B",
-     "width_mm": 1.0,
-     "length_mm": 1.8,
-     "rise_C_at_2A": 6.7
-    },
-    {
-     "layer": "B",
      "width_mm": 1.5,
-     "length_mm": 62.51,
+     "length_mm": 64.93,
      "rise_C_at_2A": 3.4
     },
     {
      "layer": "F",
      "width_mm": 1.0,
-     "length_mm": 0.9,
+     "length_mm": 2.1,
      "rise_C_at_2A": 6.7
     },
     {
@@ -907,7 +970,7 @@
     },
     {
      "at": [
-      58.2,
+      59.4,
       48.0
      ],
      "vias": 3,
@@ -915,7 +978,60 @@
     }
    ]
   },
-  "in1_ground_plane": {
+  "loop_current_thermal": {
+   "exit_codes": [
+    0,
+    0,
+    0
+   ],
+   "loop_check": "stages and sense pairs equal to the J6 / J7 candidate",
+   "thermal_check": "load and contract cases equal to the J6 / J7 candidate (its model has no track loss)",
+   "current_check": "M12_OUT Q6.9 - J6.2: narrowest 1.0 mm (2.1 mm long), 6.7 C at 2.0 A, via groups 1.5 C; on the J6 / J7 candidate this row was 0.8 mm, 9.6 C and 18.5 C at its vias",
+   "files": [
+    "checks/loop-check.json",
+    "checks/current-check.json",
+    "checks/thermal-check.json",
+    "checks/report-input-receipt.json"
+   ]
+  },
+  "layout_review": {
+   "findings": [],
+   "in1_gnd_pieces": [
+    1,
+    1
+   ],
+   "in1_gnd_area_mm2": [
+    9211.168,
+    9186.094
+   ],
+   "longest_lost_region_mm": 2.415,
+   "new_tracks_on_In1": 0,
+   "in1_cover_of_hot_loops_before_after": {
+    "A (+12 V buck)": [
+     0.949,
+     0.949
+    ],
+    "B (+5 V buck)": [
+     0.964,
+     0.964
+    ],
+    "C (-12 V inverter)": [
+     0.814,
+     0.814
+    ]
+   },
+   "new_copper_inside_a_hot_loop": "none",
+   "new_copper_inside_a_stage_cell": {
+    "M12_OUT": {
+     "C (-12 V inverter)": {
+      "F.Cu": 0.0,
+      "B.Cu": 5.696
+     }
+    }
+   },
+   "file": "checks/layout-review.json"
+  },
+  "in1_openings": {
    "in1_gnd_pieces": {
     "before": 1,
     "after": 1
@@ -1082,10 +1198,63 @@
     }
    ],
    "longest_opening_mm": 4.64,
-   "file": "paper-check/in1-plane-check.json"
+   "file": "checks/in1-plane-check.json"
   },
-  "hot_loop_boxes": "no new track or via inside the three boxes (hard obstacles in the search)",
-  "parts_moved": 0,
+  "in1_openings_under_the_trunk_vs_switch_pads": {
+   "openings": 6,
+   "within_2mm_of_a_switch_pad": [
+    {
+     "at": [
+      43.0,
+      39.0
+     ],
+     "size_mm": [
+      2.2,
+      2.2
+     ],
+     "area_mm2": 4.29,
+     "nearest_switch_pad": "L5.1 C_SW",
+     "distance_mm": 1.18,
+     "within_2mm": true
+    }
+   ],
+   "file": "checks/trunk-plane-cover.json",
+   "note": "Only the G3 opening is within 2.0 mm of a switch pad (1.18 mm from L5 pad 1, C_SW, by the saved fill). The one try to move G3 found no position (checks/g3-scan.json); G3 stays (DS-267 item 1)."
+  },
+  "g3_move_try": {
+   "node_opening_to_L5_C_SW_pad_mm": 2.13,
+   "sets_of_three_at_0p9_pitch": 0,
+   "whole_group_moved_back_along_S3": {
+    "nodes_tested": 67,
+    "groups_found": 0,
+    "first": null
+   },
+   "present_openings_to_pad_mm": [
+    2.13,
+    2.26,
+    1.23,
+    1.42
+   ],
+   "result": "no position; G3 kept",
+   "file": "checks/g3-scan.json"
+  },
+  "p5sup": {
+   "stated_load_mA": 5.2,
+   "added_resistance_mohm": 89.3,
+   "added_drop_mV": 0.46,
+   "limit_mV": 5.0,
+   "load_at_the_limit_mA": 56.0,
+   "L2_pad_1_is_switch_node": false,
+   "via_beside_J5": {
+    "spots_separate_from_J5": 94,
+    "reachable": 0,
+    "result": "no free position; via kept, its opening joins the J5 pad 1 / pad 2 opening (3.0 x 4.6 mm)"
+   },
+   "files": [
+    "checks/p5sup-branch.json",
+    "checks/p5sup-via-scan.json"
+   ]
+  },
   "distance_to_switch_nodes_and_inductors": {
    "M12_OUT": {
     "same_layer_mm": 1.08,
@@ -1154,18 +1323,17 @@
      "mm": 1.98
     }
    ],
-   "file": "paper-check/switch-node-distance.json",
-   "note": "OPEN FOR REVIEW. In plan, B.Cu section S2 passes 0.2 mm from the SUP_SW pad of L7 (F.Cu) and B.Cu section S4 passes under L5, the inverter inductor (F.Cu), 1.15 mm in plan from its C_SW pad; via group G3 is 1.08 mm from that pad on F.Cu. The In1.Cu ground plane lies between B.Cu and both inductors. All of it is outside the three hot-loop boxes. P5_SUP runs 1.0 mm from the P12_RAW pad of L2 on F.Cu. DS-263 sets a 3.0 mm rule for TRK5, EN_E, TRK12 and RAMP_P5 only; none of those is touched."
+   "file": "checks/switch-node-distance.json",
+   "note": "Recorded compromise (DS-267 item 1): S4 on B.Cu passes under L5, S2 on B.Cu passes 0.2 mm in plan from the SUP_SW pad of L7, G3 is 1.08 mm from the C_SW pad of L5 on F.Cu."
   },
   "not_run": [
-   "the GUI route itself",
-   "any measurement",
-   "coupling of inductor field or switch-node noise into the -12 V output",
-   "loop, current and thermal reports were re-run on the check board as desk checks only (exit 0; loop stages and sense pairs equal to the J6 / J7 candidate); they are not acceptance"
+   "any measurement; bench ripple at J6 stays open (DS-267)",
+   "the GUI reproduction (CU-PROMPT.md)",
+   "coupling of inductor field or switch-node noise into the -12 V output"
   ]
  },
  "search_record": {
-  "method": "tooling/search/trunk2.py (trunk), hops2.py (hops with all other copper fixed), tidy.py (edit list); then tooling/build_plan.py (the plan on the 0.1 mm grid as an operator draws it), apply_plan.py and the pinned DRC, review_rails.py, plane_check.py, near_sw.py",
+  "method": "tooling/search/trunk2.py (trunk), hops2.py (hops with all other copper fixed), tidy.py (edit list); then tooling/build_plan.py, apply_plan.py and finalize_refill.py",
   "variants": [
    {
     "case": "In2.Cu 3.0 mm, centre of the board",
@@ -1184,7 +1352,7 @@
     "result": "crosses TRK12, TRK5, EN_E and RAMP_P5 as in the DS-261 search"
    },
    {
-    "case": "west of the +12 V buck, one In2.Cu section along the upper edge (this plan)",
+    "case": "west of the +12 V buck, one In2.Cu section along the upper edge (this route)",
     "result": "passes; kept only 1.0 mm (not 1.5 mm) from switch-node copper on its own layer"
    }
   ]

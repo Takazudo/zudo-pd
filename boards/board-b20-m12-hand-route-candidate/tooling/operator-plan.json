@@ -1,5 +1,5 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
  "units": "mm, KiCad board coordinates (X right, Y down)",
  "via": "0.8 / 0.3 mm, through",
  "trunk": {
@@ -272,7 +272,8 @@
     "stub_layers": [
      "F.Cu",
      "B.Cu"
-    ]
+    ],
+    "note": "DS-267: one try to move the group 2.0 mm or more from the C_SW pad of L5 found no position (tooling/g3_scan.py, paper-check/g3-scan.json); the group stays. Its openings are 2.13, 2.26, 1.23 and 1.42 mm from the pad."
    }
   ],
   "totals": {
@@ -280,8 +281,61 @@
    "track_length_before_mm": 362.49,
    "sections_mm": 122.23,
    "stubs_mm": 15.36,
-   "track_length_after_mm": 500.08,
+   "old_branch_removed_mm": 11.08,
+   "track_length_after_mm": 489.0,
    "new_vias": 12
+  },
+  "old_branch_removed": {
+   "net": "M12_OUT",
+   "width_mm": 1.0,
+   "delete_vias": [],
+   "new_vias": [],
+   "paths": [],
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      58.2,
+      48.0
+     ],
+     "b": [
+      58.1,
+      46.2
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.1,
+      46.2
+     ],
+     "b": [
+      58.0,
+      46.0
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.0,
+      46.0
+     ],
+     "b": [
+      51.6,
+      39.6
+     ],
+     "w": 1.0
+    }
+   ],
+   "starts_at": "-",
+   "ends_at": "-",
+   "note": "old parallel branch removed (DS-267); nothing is drawn for it",
+   "track_length_before_mm": 362.49,
+   "track_length_after_mm": 351.41,
+   "added_mm": -11.08,
+   "via_count_change": 0
   }
  },
  "nets": [

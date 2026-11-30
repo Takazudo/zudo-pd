@@ -1,5 +1,5 @@
-"""Apply a DS-263 plan (trunk + hops) to a copy of the package board for a paper check with the pinned DRC. usage: apply_plan.py IN.kicad_pcb hops.json OUT.kicad_pcb
-The result is a check board only; the delivered package board stays unrouted."""
+"""Apply the plan (trunk, re-drawn nets, removals) to the unrouted start board. usage: apply_plan.py START.kicad_pcb plan.json OUT.kicad_pcb [--strip-guide]
+--strip-guide removes the User.1 group M12_HAND_ROUTE_GUIDE and its items, for the stored candidate board. Zones are refilled afterwards by the pinned kicad-cli."""
 import json, sys, pcbnew as p
 b = p.LoadBoard(sys.argv[1]); H = json.load(open(sys.argv[2])); mm = p.FromMM; V = lambda q: p.VECTOR2I(mm(q[0]), mm(q[1]))
 R = lambda v: round(p.ToMM(v), 3)
@@ -27,4 +27,10 @@ for i in H['trunk']:
     if i['k'] == 't': track('M12_OUT', i['l'], i['w'], i['a'], i['b']); n['tracks'] += 1
     else:
         for v in i['vias']: via('M12_OUT', v); n['vias'] += 1
+if '--strip-guide' in sys.argv:
+    for g in list(b.Groups()):
+        if g.GetName() == 'M12_HAND_ROUTE_GUIDE':
+            items = [i for i in g.GetItems()]
+            for i in items: g.RemoveItem(i); b.Remove(i)
+            b.Remove(g); n['guide_items_removed'] = len(items)
 b.Save(sys.argv[3]); print(n)

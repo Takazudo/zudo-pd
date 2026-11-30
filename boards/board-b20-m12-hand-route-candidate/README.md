@@ -1,28 +1,25 @@
-# B20 −12 V hand-route package (CANDIDATE, 2026-11-30, OSC DS-263)
+# B20 −12 V route candidate (CANDIDATE, 2026-11-30, OSC DS-267)
 
-**Status: CANDIDATE, NOT THE SAVED B20.** This folder is a working copy for routing one net. The saved board stays
-`boards/board-b20-draft/` and is not changed. This board is an unvalidated draft; nothing here is electrical, thermal,
-supplier or order acceptance, and nothing is ordered. **No route has been made in the GUI.** The plan below passed a
-script check on a copy; that is a paper result.
+**Status: CANDIDATE, NOT THE SAVED B20.** The saved board stays `boards/board-b20-draft/` and is not changed. This board
+is an unvalidated draft; nothing here is electrical, thermal, supplier or order acceptance, and nothing is ordered.
+The route was applied **by script**, not in the GUI. Every figure below is calculated or a DRC result; nothing is measured.
 
-## What the board is
+## The two boards in this folder
 
-- The J6 / J7 move candidate (`manufacturing/verification/pd20-b20-terminal-move-20261130/`): J7 at (81.0, −4.0) with its
-  +12 V and +5 V routes, J6 at (94.0, −4.0).
-- The candidate's −12 V strip branch from the discharge cell to J6.2 is removed (two B.Cu tracks). **J6.2 is unrouted.**
-- A reference drawing of the plan on layer **User.1**, 74 items in one group named `M12_HAND_ROUTE_GUIDE`. Select the group
-  and delete it to remove the drawing. User.1 is not a copper or DRC layer.
-- PCB SHA-256 as delivered: `c1046e0c38dd11f9b4b8a0320b9cebbe15ba4291a4b0a647ac65c16af5b3cebf`.
-- The project file differs from the saved one only by its predefined sizes: track widths 0.2, 0.25, 1.5 and **4.2 mm**,
-  and the via 0.8 / 0.3 mm. No setup dialog is needed. Design rules are unchanged.
-- **3.0 mm is not in the list on purpose.** DS-263 allows an In2.Cu track from 3.0 mm. The stack-up in the board file is
-  35 µm outer and 17.5 µm inner copper; at 3.0 mm an In2.Cu track rises 16.5 °C at 2.0 A, which breaks the 10 °C limit.
-  4.07 mm is needed; the plan uses 4.2 mm (9.5 °C).
+| File | What it is | SHA-256 |
+| --- | --- | --- |
+| `board-b20-draft.kicad_pcb` | **The candidate board.** The J6 / J7 move candidate with the −12 V feed to J6.2 routed (DS-267) | `938f48d6f7b27b18f0bcb02474743495232a497f688c5d751398c232265f1f61` |
+| `cu-start-unrouted.kicad_pcb` | **The unrouted start board**, for the optional GUI reproduction only. J6.2 is unrouted; a guide drawing of the route is on User.1 (74 items, group `M12_HAND_ROUTE_GUIDE`) | `c1046e0c38dd11f9b4b8a0320b9cebbe15ba4291a4b0a647ac65c16af5b3cebf` |
 
-The ratsnest line from J6.2 goes to RMA1 pad 1 at (97.2, 18.3), the nearest −12 V copper. **Do not route there:** RMA1 is
-a sense resistor on a 0.2 mm track. The route ends on the trunk via at (59.4, 48.0) beside Q6; the guide marks it.
+- Each board has its own project: `board-b20-draft.kicad_pro` / `.kicad_sch` and `cu-start-unrouted.kicad_pro` /
+  `.kicad_sch`. The two `.kicad_pro` files are identical and so are the two `.kicad_sch` files; they are copies under
+  the name KiCad needs.
+- The candidate board is the start board with the plan applied (`tooling/apply_plan.py`), the guide drawing removed,
+  and zones refilled twice by the pinned KiCad 10.0.6 (`scripts/pcb/board-b20/finalize_refill.py`).
+- The project file differs from the saved one only by its predefined sizes: track widths 0.2, 0.25, 1.5 and 4.2 mm and
+  the via 0.8 / 0.3 mm. Design rules are unchanged. 3.0 mm is not listed: on In2.Cu (17.5 µm) it rises 16.5 °C at 2.0 A.
 
-## The plan (DS-263 script re-search)
+## The route
 
 From J6 pad 2 to the existing M12_OUT via at (59.4, 48.0), one of the three trunk vias beside Q6:
 
@@ -36,113 +33,105 @@ From J6 pad 2 to the existing M12_OUT via at (59.4, 48.0), one of the three trun
 | G3 | F.Cu ↔ B.Cu | four vias | | (42.5 – 43.4, 38.5 – 39.4) |
 | S4 | B.Cu | 1.5 mm | 22.1 mm | (42.5, 38.5) → (59.4, 48.0) |
 
-There is one In2.Cu section (DS-263 allows two) and no In1.Cu copper. Existing In2.Cu copper stays, ARM_GND included.
+- **The old 1.0 mm B.Cu branch is removed** (three segments, 11.1 mm, from the Q6 via group to the via group at
+  (51.6, 39.6)). It closed a loop in parallel with S4. What stays: the F.Cu trunk west of G3, which feeds J10 and J11,
+  and its 9 mm piece from G3 to (51.6, 39.6), now a stub to the discharge cell. J10 and J11 are now fed through S4 and G3.
+- Four thin nets are re-drawn. TRK5, TRK12, EN_E, RAMP_P5, SV5, REF25, SV12, VIN and M12_DG are not touched.
 
-Four thin nets are in the way and are re-drawn. TRK5, TRK12, EN_E, RAMP_P5, SV5, REF25, SV12, VIN and M12_DG are **not
-touched**.
+| Net | Track length before → after (mm) | Added | Vias new / removed |
+| --- | --- | --- | --- |
+| EN_N | 310.93 → 315.25 | +4.3 mm | 3 / 1 |
+| FAULT_N | 308.63 → 317.60 | +9.0 mm | 1 / 1 |
+| PDOK | 109.73 → 115.99 | +6.3 mm | 2 / 0 |
+| P5_SUP | 355.68 → 381.20 | +25.5 mm | 5 / 0 |
 
-| Net | Track length before → after (mm) | Added | Vias new / removed | Note |
-| --- | --- | --- | --- | --- |
-| EN_N | 310.93 → 315.25 | +4.3 mm | 3 / 1 | |
-| FAULT_N | 308.63 → 317.60 | +9.0 mm | 1 / 1 | |
-| PDOK | 109.73 → 115.99 | +6.3 mm | 2 / 0 | |
-| P5_SUP | 355.68 → 381.20 | **+25.5 mm** | **5 / 0** | over the "15 mm or two vias" reporting line of the earlier rule; a 0.2 mm branch, about 80 mΩ more track resistance (calculated, vias not counted) |
+Every point is in `waypoints.json`.
 
-Every point is in `waypoints.json` and in `CU-PROMPT.md`.
+## Returned-board checks on the candidate board (`checks/`)
 
-## Paper check of the plan (`paper-check/`)
-
-The plan was applied to a copy of the package board by `tooling/apply_plan.py`, refilled twice (byte-identical) and
-checked with the pinned KiCad 10.0.6. The copy is not stored (SHA-256 `56415b66…f2ba`).
-
-| Check | Result | Limit (DS-263, ASSUMED) |
+| Check | Result | Limit (DS-263 / DS-267, ASSUMED) |
 | --- | --- | --- |
-| DRC, zones refilled, parity on | 0 errors, the same 4 warnings, 0 unconnected, 0 parity | no new finding |
-| Whole path Q6.9 → J6.2, new copper alone | **37.3 mΩ, 59.8 mV** at 1.6 A, 122.6 mm | ceiling 40 mΩ / 64 mV: met. Target 35 mΩ: **not met** |
-| Same, as the review tool walks the finished board | 40.2 mΩ, 64.4 mV | see below |
-| Both branches in parallel (hand estimate) | about 34.1 mΩ, 54.6 mV | |
-| Worst rise at 2.0 A | **9.5 °C** (S1, In2.Cu 4.2 mm); 1.5 mm outer 3.4 °C; via groups 0.8 °C | 10 °C: met |
-| Layer changes | three, each through four 0.8 / 0.3 mm vias | four or more: met |
-| Hot-loop boxes | nothing inside | met |
-| In1.Cu ground plane | stays one piece, 9211.2 → 9186.1 mm²; no track on In1.Cu | no slot: met, see below |
-| Parts moved | none | met |
-| TRK5, TRK12, EN_E, RAMP_P5 | unchanged | met |
+| Two refills, DRC, parity (`drc-candidate.json`, `checks/finalize-receipt.json`) | byte-identical second refill; 0 errors, 4 warnings (`lib_footprint_mismatch` J6, J7, J10, J11, as on the saved board), 0 unconnected, 0 parity | no new finding: met |
+| Change boundary (`checks/change-boundary.json`) | only M12_OUT, EN_N, FAULT_N, PDOK, P5_SUP differ from the start board; no part moved; 12 zones | met |
+| Whole path Q6.9 → J6.2 (`checks/rail-path-review.json`) | **37.8 mΩ, 60.6 mV** at 1.6 A, 124.4 mm, one path | ceiling 40 mΩ / 64 mV: met. **Target 35 mΩ: missed** (recorded in DS-267) |
+| Whole path Q6.9 → J10.1 | 57.0 mΩ, 91.2 mV (59.4 mΩ, 95.0 mV before) | none set |
+| Worst rise at 2.0 A | 9.5 °C (S1, In2.Cu 4.2 mm); 6.7 °C on 2.1 mm of existing 1.0 mm F.Cu at Q6; 1.5 mm sections 3.4 °C; via groups 0.8 – 1.5 °C | 10 °C: met |
+| Loop check (`checks/loop-check.json`) | exit 0; stages and sense pairs equal to the J6 / J7 candidate | |
+| Current check (`checks/current-check.json`) | exit 0; the Q6.9 → J6.2 row goes from 0.8 mm narrowest, 9.6 °C and 18.5 °C at its vias, to 1.0 mm, 6.7 °C and 1.5 °C (2.0 A) | |
+| Thermal check (`checks/thermal-check.json`) | exit 0; cases equal to the J6 / J7 candidate (its model has no track loss) | |
+| Layout review (`checks/layout-review.json`) | no finding; In1.Cu GND one piece, 9211.2 → 9186.1 mm², longest lost region 2.4 mm; no track on In1.Cu; In1.Cu cover of the three hot loops unchanged (95 %, 96 %, 81 %); nothing new inside a hot-loop box | no slot: met |
 
-- **The 40.2 mΩ figure is not the resistance of the connection.** `review_rails.py` walks one widest path. On the
-  finished board it takes the existing 1.0 mm trunk branch (B.Cu 11.1 mm, two vias, F.Cu 10.1 mm), which meets the new
-  F.Cu section near (42.5, 38.2) and lies in parallel with S4. The 37.3 mΩ figure is the same tool with that one old
-  segment left out of its input.
-- **In1.Cu openings.** Each via group opens about 2.1 × 2.1 mm. One P5_SUP via at (38.5, 19.9) stands beside existing
-  through-hole pads of J5; with them the opening is 3.0 × 4.6 mm. The openings are rebuilt from pad and via sizes,
-  because the saved fill has no hole list.
+- **The path figure is 37.8 mΩ / 60.6 mV, not the 37.3 mΩ / 59.8 mV that DS-267 names.** The earlier figure was the review
+  tool walking the new copper with one old segment left out. That walk entered S4 through the 1.8 mm stub of the old
+  branch at (58.1, 46.2). The stub is part of the loop and is removed with it. The walk now enters S4 at the via
+  (59.4, 48.0), 1.8 mm further.
+- The layout review places 5.7 mm of S4 on B.Cu inside the hull of the −12 V inverter stage (the part under L5). It is
+  outside the hot-loop box.
 
-## Open for review: the route passes two inductors (`paper-check/switch-node-distance.json`)
+## DS-267 items
 
-DS-263 limits the trunk by the three hot-loop boxes only, and it keeps to them. Outside the boxes:
+**1. G3 stays where it is; no other opening under the trunk is near a switch pad.**
 
-- **S4 on B.Cu passes under L5**, the inductor of the −12 V inverter (on F.Cu), 1.15 mm in plan from its C_SW pad.
-  Via group G3 is 1.08 mm from that pad on F.Cu.
-- **S2 on B.Cu passes 0.2 mm in plan from the SUP_SW pad of L7** (on F.Cu).
-- The In1.Cu ground plane lies between B.Cu and both inductors.
-- P5_SUP runs 1.0 mm from the P12_RAW pad of L2 on F.Cu.
-- The search kept 1.0 mm from switch-node copper on the same layer; at 1.5 mm it found no route.
+- One try to move G3 (`tooling/g3_scan.py`, `checks/g3-scan.json`): with the first via kept at (42.5, 38.5) there is one
+  free cluster for a second via and no set of three; the whole group moved back along S3 has no position (67 places
+  tested). Moved 0.9 mm up, the group shorts to REF25 (R29 pad 1), EN_E on In2.Cu and P12_OUT on B.Cu.
+- G3's four openings are 2.13, 2.26, 1.23 and 1.42 mm from the C_SW pad of L5 (0.6 mm opening radius). By the saved fill
+  the joined opening is 1.18 mm from the pad.
+- Under the trunk there are six In1.Cu openings (`checks/trunk-plane-cover.json`). Only G3's is within 2.0 mm of a
+  switch pad. The next nearest is 6.6 mm (G1 to D1 pad 1, A_SW). There is none under S2 beside L7.
+- Recorded compromise, unchanged: S4 on B.Cu passes under L5; S2 on B.Cu passes 0.2 mm in plan from the SUP_SW pad of
+  L7; the In1.Cu plane lies between.
 
-Coupling into the −12 V output is not established by geometry. It needs a decision or a bench measurement. NOT RUN.
+**2. P5_SUP: added drop 0.46 mV at the stated load; L2 pad 1 is the filtered side; the via beside J5 stays.**
 
-## What else the search tried
+- The re-drawn 0.2 mm segment feeds the supply pins of U4, U5, U6, U7, U8, U15, U16 (OPA2187), U10 (REF5025), U11, U12
+  (INA301A3-Q1), the sources of Q24 and Q34, R73 and C35 (`tooling/branch_pads.py`, pinned pcbnew connectivity).
+- Stated DC load **5.2 mA**: maximum quiescent currents over temperature (14 amplifiers × 150 µA, 1.2 mA, 2 × 700 µA)
+  plus 0.5 mA in R73. Not summed: currents through Q24 and Q34, op-amp output currents and the REF25 load.
+- Added resistance 89.3 mΩ (83.5 mΩ track, 5.8 mΩ for five vias). **Added drop 0.46 mV.** It reaches 5 mV at 56 mA.
+- The quiescent currents were read from the three TI datasheets already registered in the owner bundles (hashes
+  match; now stored in `circuit-dev-resources`). They are not added as facts to the bundles.
+- **L2 pad 1 (P12_RAW) is not the switch node.** In `scripts/schgen/board_b20_spec.py`, `buck()` puts the buck inductor
+  between `A_SW` and `P12_RAW`, the two 10 µF output capacitors on `P12_RAW`, and the filter inductor between `P12_RAW`
+  and `P12_PRE`. On the board L1 is A_SW – P12_RAW and L2 is P12_RAW – P12_PRE (`build-draft.py` names L2 as the filter
+  inductor). The 3.0 mm rule does not apply to P5_SUP.
+- One try to move the via at (38.5, 19.9) (`tooling/via_scan.py`, `checks/p5sup-via-scan.json`): 94 via positions near
+  J5 are clear of copper with an opening separate from the J5 holes; none can be reached from both sides. The via
+  stays. Its opening joins that of J5 pads 1 and 2 (3.0 × 4.6 mm with the pads). Accepted and recorded.
 
-| Case | Result |
-| --- | --- |
-| In2.Cu 3.0 mm through the centre | 86 mm, crosses no limited net; 16.5 °C at 2.0 A: fails |
-| In2.Cu 4.2 mm through the centre, two sections | passes DRC, but runs over the discharge-cell feed (1.0 mm In2.Cu behind one via at (58.7, 33.65)) and puts load current through it: rejected |
-| Same, feed kept apart | no route |
-| B.Cu / F.Cu only, 1.5 mm | crosses TRK12, TRK5, EN_E and RAMP_P5, as in the DS-261 search |
-| West of the +12 V buck, one In2.Cu section along the upper edge | **this plan** |
+**3. Old branch removed**: see "The route" and the path figure above.
 
-All of it is CALCULATED on a 0.1 mm grid. "No route" is a search result, not a proof.
+**4. Candidate board stored and checked**: see the two tables above.
 
-## How the route is meant to be done
+**5. `CU-PROMPT.md` is an optional reproduction, NOT RUN.** It starts from `cu-start-unrouted.kicad_pro` and lists the same
+edits (17 deletions, the four thin nets, 19 trunk steps). No GUI session exists here. Its key presses are KiCad
+default hotkeys written from memory and are not tried.
 
-`CU-PROMPT.md` is the step-by-step script for a computer-use agent in the KiCad GUI: delete 12 thin-net segments and two
-vias, re-draw the four thin nets, draw the four sections and three via groups, refill, DRC. A layer is selected only
-while no track is being drawn; a via is placed with the V key at the end of a piece. The script uses a 0.1 mm grid and
-"Walk around" mode, because nothing may be pushed. **The script has not been run in a GUI** (NOT RUN: no GUI
-session exists here). Its key presses are KiCad default hotkeys written from memory and are not tried.
+## Open
+
+- **Bench ripple at J6** (DS-267): NOT RUN. Coupling from L5 and L7 into the −12 V output is not established by geometry.
+- The 35 mΩ target is missed.
+- Every limit above is ASSUMED. Nothing is adopted; `boards/board-b20-draft/`, its contracts and bound records are unchanged.
 
 ## Design rules in use
 
-The rules are in `board-b20-draft.kicad_pro` (there is no `.kicad_dru` file): clearance 0.20 mm, copper to edge 0.30 mm,
-hole clearance 0.25 mm, hole to hole 0.25 mm, minimum track 0.20 mm, via 0.80 / 0.30 mm. Do not change them.
+The rules are in the `.kicad_pro` (there is no `.kicad_dru` file): clearance 0.20 mm, copper to edge 0.30 mm, hole
+clearance 0.25 mm, hole to hole 0.25 mm, minimum track 0.20 mm, via 0.80 / 0.30 mm.
 
-## DRC as delivered (`drc-as-delivered.json`, pinned KiCad 10.0.6, zones refilled, schematic parity on)
+## DRC of the start board (`drc-cu-start.json`)
 
-| Item | Count | Detail |
-| --- | --- | --- |
-| Errors | 0 | |
-| Warnings | 4 | `lib_footprint_mismatch` on J6, J7, J10, J11 (reviewed, silk only; present on the saved board too) |
-| Unconnected | 1 | RMA1 pad 1 ↔ J6 pad 2, net M12_OUT: the route to be made |
-| Schematic parity | 0 | |
-
-A second refill leaves the board byte-identical. The copper equals the J6 / J7 candidate less the two strip tracks.
-
-## Handing back
-
-Save the board in place (same file name, this folder) and tell us. Do not rename, do not export. If the folder was
-downloaded, send back `board-b20-draft.kicad_pcb` only.
-
-Agents then run, on the returned board: two byte-identical refills with DRC and schematic parity through the pinned
-KiCad image (`scripts/pcb/board-b20/finalize_refill.py`); a change-boundary comparison against this delivered board
-(only M12_OUT, EN_N, FAULT_N, PDOK and P5_SUP may differ; no part moves); the loop, current and thermal checks and the
-whole-path rail review; and the layout review of planes, hot loops and the control nets. Until those pass the board
-stays a candidate.
+0 errors, the same 4 warnings, 1 unconnected (RMA1 pad 1 ↔ J6 pad 2, M12_OUT: the route), 0 parity. Its copper equals the
+J6 / J7 candidate less the two strip tracks.
 
 ## Files
 
 | File | Use |
 | --- | --- |
-| `board-b20-draft.kicad_pro`, `.kicad_pcb`, `.kicad_sch`, `fp-lib-table`, `sym-lib-table` | Open the `.kicad_pro` in KiCad 10.0.6. Library paths are relative to the repository (`../../`); in a copy outside the repository the footprint-library check reports missing libraries instead of the four warnings |
-| `CU-PROMPT.md` | Step-by-step operator script for a computer-use agent |
-| `waypoints.json` | The plan (sections, via groups, per-net deletions and paths), the paper-check figures and the search record |
-| `drc-as-delivered.json` | DRC report of the delivered board |
-| `paper-check/` | DRC of the copy with the plan applied, the two rail reviews, the In1.Cu check, the switch-node distances |
-| `tooling/` | `make_package.py` + `guide.json` (this board), `build_plan.py` → `operator-plan.json` and `plan.json`, `apply_plan.py`, `drc-check.sh`, `plane_check.py`, `near_sw.py`, `dump_geometry.py`; `search/` holds the trunk and hop searches with their configuration and raw results. `review_rails.py` and `dump_fill.py` are in `manufacturing/verification/pd20-b20-terminal-move-20261130/tooling/` |
+| `board-b20-draft.kicad_pro`, `.kicad_pcb`, `.kicad_sch` | The candidate board. Open the `.kicad_pro` in KiCad 10.0.6 |
+| `cu-start-unrouted.kicad_pro`, `.kicad_pcb`, `.kicad_sch` | The unrouted start board for the optional GUI reproduction |
+| `fp-lib-table`, `sym-lib-table` | Library paths, relative to the repository (`../../`). In a copy outside the repository the footprint-library check reports missing libraries instead of the four warnings |
+| `drc-candidate.json`, `drc-cu-start.json` | DRC reports of the two boards |
+| `waypoints.json` | The route (sections, via groups, per-net deletions and paths), the check figures and the search record |
+| `checks/` | Finalize receipt, change boundary, rail-path review, loop / current / thermal reports with their input receipt, layout review, In1.Cu checks, switch-node distances, the G3 and P5_SUP tries, the P5_SUP branch load |
+| `CU-PROMPT.md` | Optional GUI reproduction, NOT RUN |
+| `tooling/` | `make_package.py` + `guide.json` (start board), `build_plan.py` → `operator-plan.json` and `plan.json`, `apply_plan.py`, `change_boundary.py`, `plane_check.py`, `trunk_plane_cover.py`, `near_sw.py`, `g3_scan.py`, `via_scan.py`, `branch_pads.py`, `drc-check.sh`, `dump_geometry.py`; `search/` holds the trunk and hop searches with their configuration and raw results. `review_rails.py`, `review_planes.py`, `dump_t.py` and `dump_fill.py` are in `manufacturing/verification/pd20-b20-terminal-move-20261130/tooling/` |

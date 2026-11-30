@@ -1,5 +1,10 @@
 # Operator script: route the B20 −12 V feed in KiCad 10 (CU-PROMPT)
 
+**OPTIONAL REPRODUCTION. NOT RUN.** The route in this script is already applied by script: `board-b20-draft.kicad_pcb` in
+this folder is the candidate board (OSC DS-267). This script only reproduces the same route by hand in the GUI, starting
+from `cu-start-unrouted.kicad_pcb`. Nobody has run it. Its key presses are KiCad default hotkeys written from memory
+and are not tried. Nothing depends on it.
+
 You operate the KiCad 10.0.6 PCB editor through its GUI. Follow this script in order. Edit nothing it does not name.
 
 ## Read this first
@@ -8,6 +13,7 @@ You operate the KiCad 10.0.6 PCB editor through its GUI. Follow this script in o
 - It has four sections on three layers: **S1** on In2.Cu, 4.2 mm wide; **S2** on B.Cu, **S3** on F.Cu, **S4** on B.Cu, each 1.5 mm
   wide. Between two sections there is a group of **four vias** (G1, G2, G3).
 - Four thin nets are in the way and are re-drawn first: **EN_N, FAULT_N, PDOK, P5_SUP**.
+- Three segments of the old 1.0 mm M12_OUT branch on B.Cu are deleted, because they would lie in parallel with S4.
 - Every point is given. This plan was applied by script to a copy of this board and passed DRC. You do not design
   anything. If the board does not accept a listed step, you stop. **A clean stop with an exact report is a correct
   result.**
@@ -15,11 +21,13 @@ You operate the KiCad 10.0.6 PCB editor through its GUI. Follow this script in o
 
 ## Rules that always apply
 
-1. Work only in the folder `boards/board-b20-m12-hand-route-candidate/`. Never open or save `boards/board-b20-draft/`.
+1. Work only in the folder `boards/board-b20-m12-hand-route-candidate/`, and only on the project `cu-start-unrouted`.
+   Never open or save `board-b20-draft.kicad_pro` in this folder (the candidate board) or anything in
+   `boards/board-b20-draft/`.
 2. Do not move, rotate, delete or edit any footprint, zone, text or drawing. Do not open Board Setup. Do not change
    design rules, net classes, layers or the schematic.
-3. Touch only net M12_OUT (new copper only; delete none of its existing copper) and the nets EN_N, FAULT_N, PDOK and
-   P5_SUP, and of those only the items listed in section 5.
+3. Touch only net M12_OUT (new copper, and the three old segments D15 to D17 of section 5.1) and the nets EN_N,
+   FAULT_N, PDOK and P5_SUP, and of those only the items listed in section 5.
 4. Use only the track widths 0.2, 1.5 and 4.2 mm and the via 0.8 / 0.3 mm. All are in the toolbar lists already.
 5. No track or via inside a KEEP CLEAR rectangle on User.1.
 6. Never draw on In1.Cu. It is the ground plane.
@@ -31,8 +39,8 @@ You operate the KiCad 10.0.6 PCB editor through its GUI. Follow this script in o
 
 ## 1. Open the project
 
-1. Start KiCad 10.0.6. File → Open Project → `boards/board-b20-m12-hand-route-candidate/board-b20-draft.kicad_pro`.
-   Check that the path shown contains `m12-hand-route-candidate`. If not, stop.
+1. Start KiCad 10.0.6. File → Open Project → `boards/board-b20-m12-hand-route-candidate/cu-start-unrouted.kicad_pro`.
+   Check that the title bar shows `cu-start-unrouted`. If not, stop.
 2. Open the PCB Editor.
 3. If KiCad offers to update, rescue or migrate footprints, symbols or libraries, answer No / Skip / Cancel.
 4. Open the project from inside the repository checkout if you can. The footprint libraries are at `../../` relative
@@ -73,7 +81,7 @@ shown, subtract the "Via Length" column). If a "now" value differs by more than 
 
 | Net | Track length now (mm) | Expected at the end (mm) |
 | --- | --- | --- |
-| M12_OUT | 362.49 | 500.08 |
+| M12_OUT | 362.49 | 489.00 |
 | EN_N | 310.93 | 315.25 |
 | FAULT_N | 308.63 | 317.60 |
 | PDOK | 109.73 | 115.99 |
@@ -116,7 +124,8 @@ F.Cu – B.Cu. If not: Ctrl+Z, and repeat the step.
 
 ## 5. Re-draw the four thin nets
 
-First delete everything listed for all four nets. Then draw. All four are 0.2 mm wide.
+First delete everything listed. Then draw. The four thin nets are 0.2 mm wide. D15 to D17 are the old 1.0 mm M12_OUT
+branch; nothing is drawn for it.
 
 ### 5.1 Delete
 
@@ -140,6 +149,9 @@ item of the row. Delete nothing else.
 | D12 | FAULT_N | **via** | – | (44.7, 28.2) | – | (44.7, 28.2) (choose the via, not a track) |
 | D13 | PDOK | track | B.Cu | (48.6, 14.8) | (37.8, 25.6) | (43.2, 20.2) |
 | D14 | P5_SUP | track | B.Cu | (46.3, 30.1) | (37.6, 30.0) | (41.95, 30.05) |
+| D15 | M12_OUT (1.0 mm) | track | B.Cu | (58.2, 48.0) | (58.1, 46.2) | (58.15, 47.1) |
+| D16 | M12_OUT (1.0 mm) | track | B.Cu | (58.1, 46.2) | (58.0, 46.0) | (58.05, 46.1) |
+| D17 | M12_OUT (1.0 mm) | track | B.Cu | (58.0, 46.0) | (51.6, 39.6) | (54.8, 42.8) |
 
 After this, new ratsnest lines appear for the four nets. That is expected.
 
@@ -271,11 +283,11 @@ Report, whether you saved or stopped:
 
 ## Checklist
 
-- [ ] Project opened from the `m12-hand-route-candidate` folder
+- [ ] Project `cu-start-unrouted` opened from the `m12-hand-route-candidate` folder
 - [ ] Grid 0.1 mm, router mode Walk around, via 0.8 / 0.3 mm, "use existing track width" off
 - [ ] User.1 visible and untouched
 - [ ] DRC before: 0 errors, 4 warnings, 1 unconnected, 0 parity
-- [ ] Section 5.1: exactly the listed tracks and vias deleted
+- [ ] Section 5.1: exactly the listed tracks and vias deleted (D1 to D17)
 - [ ] Section 5.2: EN_N, FAULT_N, PDOK, P5_SUP joined again, new vias checked
 - [ ] S1 on In2.Cu at 4.2 mm; S2, S3, S4 at 1.5 mm on B.Cu, F.Cu, B.Cu
 - [ ] G1, G2, G3: four vias each, joined, checked

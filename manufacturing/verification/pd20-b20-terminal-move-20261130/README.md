@@ -143,11 +143,11 @@ The clearing moves are optimistic: they are not checked against the neighbouring
 above the 35 mΩ target and under the 40 mΩ ceiling; its four displaced chains (P12_OUT, P5_OUT, EN_N, ARM_GND) were
 not re-routed. The J6 → PE-J67 wire length is not recorded because J6 has no position.
 
-**The −12 V feed is to be routed in the KiCad GUI (OSC DS-261, re-searched under DS-263).** The package is
+**The −12 V feed now has a script-applied candidate route (OSC DS-263, DS-267).** It is in
 [`boards/board-b20-m12-hand-route-candidate/`](../../../boards/board-b20-m12-hand-route-candidate/README.md): this
-candidate with J6.2 unrouted, a guide drawing on User.1, a brief and an operator script. No route has been made in the
-GUI. The DS-263 re-search has a plan that passes on paper (37.3 mΩ on the new copper, 9.5 °C at 2.0 A, DRC clean on a
-copy); its README lists the figures and the open review point at L5 and L7.
+candidate with J6.2 routed (37.8 mΩ / 60.6 mV at 1.6 A, 9.5 °C at 2.0 A, DRC and parity clean), the unrouted start
+board, the returned-board checks and an optional GUI script that has not been run. Its README lists the figures, the
+recorded compromise at L5 and L7 and the open bench ripple check at J6.
 
 **The one bounded attempt with J6 at (14.0, −4.0) stopped at the part screen (OSC DS-259,
 `layout-review/j6-x14-part-screen.json`).** Nothing was moved or routed.

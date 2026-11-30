@@ -13,7 +13,8 @@ VG = [  # node = the via that the sections meet at; stubs = 1.5 mm tracks from t
  {'id': 'G1', 'between': ['S1', 'S2'], 'node': [50.8, -1.8], 'vias': [[50.8, -1.8], [51.7, -1.8], [50.8, -2.7], [51.7, -2.7]], 'stub_layers': ['B.Cu'],
   'note': 'On In2.Cu the 4.2 mm track itself covers all four vias; no In2.Cu stubs.'},
  {'id': 'G2', 'between': ['S2', 'S3'], 'node': [41.6, 30.6], 'vias': [[41.6, 30.6], [40.7, 30.6], [41.6, 31.5], [40.7, 31.5]], 'stub_layers': ['B.Cu', 'F.Cu']},
- {'id': 'G3', 'between': ['S3', 'S4'], 'node': [42.5, 38.5], 'vias': [[42.5, 38.5], [43.4, 38.5], [42.5, 39.4], [43.4, 39.4]], 'stub_layers': ['F.Cu', 'B.Cu']}]
+ {'id': 'G3', 'between': ['S3', 'S4'], 'node': [42.5, 38.5], 'vias': [[42.5, 38.5], [43.4, 38.5], [42.5, 39.4], [43.4, 39.4]], 'stub_layers': ['F.Cu', 'B.Cu'],
+  'note': 'DS-267: one try to move the group 2.0 mm or more from the C_SW pad of L5 found no position (tooling/g3_scan.py, paper-check/g3-scan.json); the group stays. Its openings are 2.13, 2.26, 1.23 and 1.42 mm from the pad.'}]
 F, B, I = 'F.Cu', 'B.Cu', 'In2.Cu'
 N = [  # a path is a list of [x, y, layer of the piece that arrives at this point]; a layer change is at a via
  {'net': 'EN_N', 'width_mm': 0.2,
@@ -34,6 +35,12 @@ N = [  # a path is a list of [x, y, layer of the piece that arrives at this poin
   'delete_segments': [{'l': B, 'a': [46.3, 30.1], 'b': [37.6, 30.0]}], 'delete_vias': [], 'new_vias': [[47.4, 25.0], [42.2, 18.7], [38.5, 16.5], [38.5, 19.9], [38.7, 30.0]],
   'paths': [[[46.3, 30.1, F], [47.4, 29.0, F], [47.4, 25.0, F], [43.9, 21.5, I], [43.9, 20.4, I], [42.2, 18.7, I], [41.7, 18.7, F], [39.5, 16.5, F], [38.5, 16.5, F], [38.5, 19.9, B], [38.5, 21.9, F], [38.3, 22.1, F], [38.3, 25.3, F], [39.6, 26.6, F], [39.6, 29.1, F], [38.7, 30.0, F], [37.6, 30.0, B]]],
   'starts_at': 'the P5_SUP via at (46.3, 30.1)', 'ends_at': 'the end of the B.Cu track (37.6, 30.0) - (30.4, 30.0)'}]
+# DS-267: the old 1.0 mm B.Cu trunk branch from the Q6 via group to the via group at (51.6, 39.6) closed a loop in parallel with S4. It is removed.
+# The F.Cu trunk west of G3 (the J10 / J11 feed) and its piece from G3 to (51.6, 39.6) (now a stub to the discharge cell) stay.
+OLD = {'net': 'M12_OUT', 'width_mm': 1.0, 'delete_vias': [], 'new_vias': [], 'paths': [],
+       'delete_segments': [{'l': B, 'a': [58.2, 48.0], 'b': [58.1, 46.2]}, {'l': B, 'a': [58.1, 46.2], 'b': [58.0, 46.0]}, {'l': B, 'a': [58.0, 46.0], 'b': [51.6, 39.6]}],
+       'starts_at': '-', 'ends_at': '-', 'note': 'old parallel branch removed (DS-267); nothing is drawn for it'}
+N.append(OLD)
 K = lambda q: (round(q[0], 3), round(q[1], 3))
 have_via = {(v['n'], K(v['at'])) for v in G['vias']}; trk = {(t['n'], t['l'], frozenset((K(t['a']), K(t['b'])))): t for t in G['tracks']}
 netlen = lambda n: sum(math.dist(t['a'], t['b']) for t in G['tracks'] if t['n'] == n)
@@ -61,7 +68,9 @@ for n in N:
     plan['nets'].append({'net': n['net'], 'delete': n['delete_segments'], 'delete_vias': n['delete_vias'], 'draw': draw, 'new_vias': n['new_vias']})
 stub = sum(math.dist(g['node'], v) for g in VG for l in g['stub_layers'] for v in g['vias'] if v != g['node'])
 m = {'net': 'M12_OUT', 'track_length_before_mm': round(netlen('M12_OUT'), 2), 'sections_mm': round(sum(s['length_mm'] for s in S), 2), 'stubs_mm': round(stub, 2)}
-m['track_length_after_mm'] = round(m['track_length_before_mm'] + m['sections_mm'] + m['stubs_mm'], 2); m['new_vias'] = 12
-json.dump({'schema_version': 1, 'units': 'mm, KiCad board coordinates (X right, Y down)', 'via': '0.8 / 0.3 mm, through', 'trunk': {'net': 'M12_OUT', 'sections': S, 'via_groups': VG, 'totals': m}, 'nets': N}, open(out + '/operator-plan.json', 'w'), indent=1)
+m['old_branch_removed_mm'] = round(sum(math.dist(d['a'], d['b']) for d in OLD['delete_segments']), 2)
+m['track_length_after_mm'] = round(m['track_length_before_mm'] + m['sections_mm'] + m['stubs_mm'] - m['old_branch_removed_mm'], 2); m['new_vias'] = 12
+N.remove(OLD)
+json.dump({'schema_version': 2, 'units': 'mm, KiCad board coordinates (X right, Y down)', 'via': '0.8 / 0.3 mm, through', 'trunk': {'net': 'M12_OUT', 'sections': S, 'via_groups': VG, 'totals': m, 'old_branch_removed': OLD}, 'nets': N}, open(out + '/operator-plan.json', 'w'), indent=1)
 json.dump(plan, open(out + '/plan.json', 'w'), indent=1)
 print(m); [print(n['net'], n['track_length_before_mm'], n['track_length_after_mm'], n['added_mm'], n['via_count_change']) for n in N]
