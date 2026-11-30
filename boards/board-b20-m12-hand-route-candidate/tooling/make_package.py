@@ -1,7 +1,7 @@
 """Make the -12 V hand-route package board from the J6 / J7 candidate (pinned pcbnew). usage: make_package.py CANDIDATE.kicad_pcb OUT.kicad_pcb guide.json
 
-Removes only the candidate's -12 V strip branch to J6.2, so that J6.2 is left unrouted, and adds a reference drawing on
-User.1 in one group named M12_HAND_ROUTE_GUIDE. Nothing else is edited; zones are refilled afterwards by the pinned kicad-cli.
+Removes only the candidate's -12 V strip branch to J6.2, so that J6.2 is left unrouted, and adds a reference drawing of
+the DS-263 plan (trunk sections, via groups, hop marks, keep-clear boxes) on User.1 in one group named M12_HAND_ROUTE_GUIDE. Nothing else is edited; zones are refilled afterwards by the pinned kicad-cli.
 """
 import json, sys, pcbnew as p
 b = p.LoadBoard(sys.argv[1]); g = json.load(open(sys.argv[3])); mm = p.FromMM
@@ -21,16 +21,19 @@ def text(q, t, size=1.0):
     x = p.PCB_TEXT(b); x.SetText(t); x.SetLayer(L); x.SetPosition(V(q)); x.SetTextSize(p.VECTOR2I(mm(size), mm(size))); x.SetTextThickness(mm(size * 0.15)); add(x)
 def circle(q, r):
     s = p.PCB_SHAPE(b); s.SetShape(p.SHAPE_T_CIRCLE); s.SetLayer(L); s.SetCenter(V(q)); s.SetEnd(V([q[0] + r, q[1]])); s.SetWidth(mm(0.12)); add(s)
-for a, c in zip(g['corners'], g['corners'][1:]): line(a, c, 0.3)             # searched 1.5 mm corridor, centre line
-line(*g['straight'], 0.1)                                                     # straight reference
-text([g['corners'][0][0] - 1, g['corners'][0][1] + 2.2], 'ROUTE END: -12 V stub (59.4, 48.0) at the via group')
-text([96.54, -8.3], 'ROUTE BEGIN: J6 pad 2')
-text([99.5, 30.0], 'searched 1.5 mm corridor (centre line), 99.6 mm')
+for n_, s_ in enumerate(g['sections'], 1):   # DS-263 plan: centre line of each trunk section, labelled with its layer and width
+    for a, c in zip(s_['points'], s_['points'][1:]): line(a, c, 0.3)
+    m = s_['points'][len(s_['points']) // 2]; text([m[0] + 1.5, m[1] - 1.5], 'S%d %s %.1f mm' % (n_, s_['layer'], s_['width_mm']), 1.0)
+for n_, v_ in enumerate(g['via_groups'], 1):
+    for q in v_['vias']: circle(q, 0.4)
+    text([v_['at'][0] + 2.2, v_['at'][1] + 1.6], 'G%d 4 vias' % n_, 0.9)
+text([96.54, -9.0], 'ROUTE BEGIN: J6 pad 2')
+e_ = g['sections'][-1]['points'][-1]; text([e_[0] + 4.5, e_[1] + 2.0], 'ROUTE END: via (59.4, 48.0)')
 for name, bx in g['boxes'].items():
     for a, c in (((bx[0], bx[1]), (bx[2], bx[1])), ((bx[2], bx[1]), (bx[2], bx[3])), ((bx[2], bx[3]), (bx[0], bx[3])), ((bx[0], bx[3]), (bx[0], bx[1]))): line(a, c, 0.2)
     text([(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2], 'KEEP CLEAR\n' + name, 0.9)
 for net, m_ in sorted(g['marks'].items()):
     circle(m_['at'], 0.7); text([m_['at'][0] + 1.0, m_['at'][1] - 1.0], net, 0.7)
 b.Save(sys.argv[2])
-json.dump({'removed_tracks': removed, 'guide_items': len(grp.GetItems()), 'guide_layer': 'User.1', 'guide_group': 'M12_HAND_ROUTE_GUIDE'}, open(sys.argv[2] + '.log.json', 'w'), indent=1)
+json.dump({'removed_tracks': removed, 'guide_items': len(list(grp.GetItems())), 'guide_layer': 'User.1', 'guide_group': 'M12_HAND_ROUTE_GUIDE'}, open(sys.argv[2] + '.log.json', 'w'), indent=1)
 print('removed', len(removed), 'guide items', len(grp.GetItems()))
