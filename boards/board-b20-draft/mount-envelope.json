@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "product": "PD20 (Board P r3 + B20)",
+  "status": "NOMINAL RECORD. Arithmetic on retained contracts, specs and drawing facts. Nothing is printed, fitted or measured; physical fit and retention are NOT RUN.",
+  "frame": "B20 PCB front view, mm: x 0..110 left to right, y -10..85 top to bottom. The USB edge is x = 0.",
+  "board_outline_b20_mm": [
+    0.0,
+    -10.0,
+    110.0,
+    85.0
+  ],
+  "receptacle": {
+    "opening_x_b20_mm": -0.5,
+    "centre_y_b20_mm": 25.506,
+    "board_p_span_y_b20_mm": [
+      12.0,
+      39.0
+    ],
+    "basis": "Board P r3's y = 0 edge through the mating transform P(x,y) -> B(y-0.5,x+12)",
+    "limit": "The opening is taken at Board P's edge. Whether the receptacle shell stands beyond that edge is not in boards/board-p/mechanical.json, so the true margin may be larger; it is unmeasured."
+  },
+  "plan_envelope": {
+    "envelope_bound_mm": [
+      112.0,
+      97.0
+    ],
+    "envelope_bound_basis": "Upper bound for the flush-base mount including the receptacle. A product limit; the standalone board does not have to shrink to it and the centred mount is not held to it.",
+    "cooling_plate_bounds_b20_mm": [
+      0.25,
+      -9.75,
+      109.75,
+      84.75
+    ],
+    "cooling_plate_note": "Optional part; it lies inside the outline, so it changes no envelope figure.",
+    "variants": [
+      {
+        "support": "centred (3dp-files/pd20-corner-support)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            99.0,
+            -13.0,
+            113.0,
+            1.0
+          ],
+          "H5": [
+            -3.0,
+            74.0,
+            11.0,
+            88.0
+          ],
+          "H6": [
+            99.0,
+            74.0,
+            113.0,
+            88.0
+          ],
+          "H7": [
+            -3.0,
+            -13.0,
+            11.0,
+            1.0
+          ]
+        },
+        "bases_within_outline": false,
+        "envelope_without_receptacle_b20_mm": [
+          -3.0,
+          -13.0,
+          113.0,
+          88.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -3.0,
+          -13.0,
+          113.0,
+          88.0
+        ],
+        "envelope_size_mm": [
+          116.0,
+          101.0
+        ],
+        "receptacle_beyond_everything_else_mm": -2.5,
+        "receptacle_is_outermost_on_usb_edge": false,
+        "within_envelope_bound": false,
+        "margin_to_envelope_bound_mm": [
+          -4.0,
+          -4.0
+        ]
+      },
+      {
+        "support": "flush base (3dp-files/pd20-corner-support-flush)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            96.0,
+            -10.0,
+            110.0,
+            4.0
+          ],
+          "H5": [
+            0.0,
+            71.0,
+            14.0,
+            85.0
+          ],
+          "H6": [
+            96.0,
+            71.0,
+            110.0,
+            85.0
+          ],
+          "H7": [
+            0.0,
+            -10.0,
+            14.0,
+            4.0
+          ]
+        },
+        "bases_within_outline": true,
+        "envelope_without_receptacle_b20_mm": [
+          0.0,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -0.5,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_size_mm": [
+          110.5,
+          95.0
+        ],
+        "receptacle_beyond_everything_else_mm": 0.5,
+        "receptacle_is_outermost_on_usb_edge": true,
+        "within_envelope_bound": true,
+        "margin_to_envelope_bound_mm": [
+          1.5,
+          2.0
+        ]
+      }
+    ]
+  },
+  "front_side_heights_below_component_face_mm": {
+    "support_seat": 18.0,
+    "support_base_top": 16.0,
+    "terminal_drawing_maximum": 14.2,
+    "clearance_terminal_to_mounting_surface": 3.8,
+    "clearance_terminal_to_support_base_top": 1.8,
+    "board_p_substrate": [
+      11.1,
+      12.7
+    ],
+    "note": "A flush base lies under the board. No per-part height table exists for the parts under each base; the tallest B20 part on record is the C8465 terminal, which is not under a base at its current position."
+  },
+  "rear_face_heights_above_rear_surface_mm": {
+    "stated_maximum": 6.6,
+    "stated_maximum_above_support_adhesive_face": 26.2,
+    "stated_maximum_scope": "Holds for the bare board and for the optional PD20-Cooler-A1 stack. A build without the plate must use support screws whose heads stay under it.",
+    "bare_board": {
+      "j6_j7_tails_nominal": 2.9,
+      "j6_j7_tails_maximum": 3.1,
+      "j6_j7_basis": "C8465 drawing tail maximum 4.7 mm below the seating plane, nominal 1.6 mm board",
+      "j5_tails_nominal": 1.6,
+      "not_on_record": [
+        "J10 / J11 tail length",
+        "support screw head for a build without the plate",
+        "solder fillet heights"
+      ]
+    },
+    "with_optional_cooling_plate": {
+      "state": "PROPOSED DESIGN for the next B20 revision. Native KiCad and CAD acceptance are recorded separately in the selected receipts; fabrication review, physical fit, insulation, compression, retention and thermal qualification remain open.",
+      "plate_top_nominal": 4.2,
+      "screw_head_top_nominal": 6.35,
+      "screw_head_top_with_recorded_tolerances": 6.52,
+      "where": "Screw heads at H4-H7 only; the plate covers the board inside [0.25, -9.75, 109.75, 84.75]",
+      "tolerance_note": "Stop, plate and washer tolerances from the cooler contract; the ISO 7380-1 head height has no retained source or tolerance."
+    }
+  },
+  "not_changed": "No PCB, schematic, BOM, cooler contract or existing printed part is changed by this record.",
+  "inputs_sha256": {
+    "boards/board-b20-draft/mechanical.json": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
+    "boards/board-p/mechanical.json": "fc629fef7fd540e0d8d2aa53486538d140b95269bf8a801ba9a3f3e31d5926e7",
+    "boards/board-b20-draft/cooling/mechanical.json": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+    "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/pd20-corner-support-flush/spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be",
+    ".claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json": "48e16e6fe43f39ff39cb6a44304730b03bd2eeee9c0b0dbe1c396072130d0cfc",
+    ".claude/skills/component-xfcn-board-headers/facts.json": "db3908ca0199931a2d9b3f1f156fff2b76ec48c360a9ca7e16a8227b1ce48ed1"
+  }
+}
