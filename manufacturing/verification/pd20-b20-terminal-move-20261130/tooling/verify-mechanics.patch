@@ -1,0 +1,79 @@
+--- scripts/pcb/board-b20/verify-mechanics.py	2026-11-30 00:23:03.559989034 +0000
++++ scripts/pcb/board-b20/verify-mechanics-candidate.py	2026-11-30 04:37:44.536568357 +0000
+@@ -73,7 +73,11 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('pcb', nargs='?', type=Path, default=ROOT / 'boards/board-b20-draft/board-b20-draft.kicad_pcb')
+     parser.add_argument('--output', type=Path)
++    parser.add_argument('--contract', type=Path, help='B20 mechanical contract to check against (default: the saved contract)')
+     args = parser.parse_args()
++    global CONTRACT
++    if args.contract:
++        CONTRACT = args.contract.resolve()
+     board = p.LoadBoard(str(args.pcb))
+     fps = {}
+     for fp in board.GetFootprints():
+@@ -170,14 +174,18 @@
+         rows = []
+         for ref, nets in TERMINAL_NETS.items():
+             fp = fps[ref]
+-            require(fp.GetLayer() == p.F_Cu and abs(fp.GetOrientationDegrees() % 360 - 90) < .001, ref + ': rotation')
++            angle = terminal['orientation_deg']
++            require(angle in (0, 90) and fp.GetLayer() == p.F_Cu and abs(fp.GetOrientationDegrees() % 360 - angle) < .001, ref + ': rotation')
++            # The wire entry is the footprint's local -y face; the contract must state where that face points.
++            require(terminal['local_entry_direction'] == [0, -1]
++                    and terminal['entry_direction_pcb'] == ([-1, 0] if angle == 90 else [0, -1]), ref + ': wire-entry direction differs from the contract')
+             require(fp.GetFPIDAsString() == terminal['footprint'] and fp.GetFieldText('LCSC') == terminal['lcsc'],
+                     ref + ': footprint or C8465 identity')
+             fx, fy = xy(fp)
+             require(near([fx, fy], positions[ref]['center_mm'], .01), ref + ': origin differs from the contract')
+             for number, q in {q.GetNumber(): q for q in fp.Pads()}.items():
+                 lx, ly = terminal['pad_centers_local_mm'][number]
+-                require(near(xy(q), [fx + ly, fy - lx], .01) and q.GetNetname() == nets[number]
++                require(near(xy(q), [fx + ly, fy - lx] if angle == 90 else [fx + lx, fy + ly], .01) and q.GetNetname() == nets[number]
+                         and q.GetAttribute() == p.PAD_ATTRIB_PTH, f'{ref}.{number}: position, net or plating')
+             rows.append({'reference': ref, 'origin_mm': [fx, fy], 'pins': nets})
+         return rows
+@@ -196,6 +204,32 @@
+ 
+     def rail_labels():
+         contract = json.loads(CONTRACT.read_text())['terminal_blocks']['rail_labels']
++        if contract.get('owner') == 'b20':
++            # Deliberate rule change (OSC decision DS-252 (3)): once J6 / J7 leave the Board B positions, B20 owns its
++            # rail labels. Every label is then held to the B20 contract, and each must stand nearest its own pin.
++            require(set(contract) == {'owner', 'front_labels', 'back_labels', 'front_mirrored', 'back_mirrored'}
++                    and contract['front_mirrored'] is False and contract['back_mirrored'] is True, 'unreviewed B20 rail-label contract')
++            rows, pins = [], {}
++            for text, (ref, pin) in compact.RAIL_LABEL_PINS.items():
++                pad = next(q for q in fps[ref].Pads() if q.GetNumber() == pin)
++                require(pad.GetNetname() == TERMINAL_NETS[ref][pin], f'{text}: {ref}.{pin} carries {pad.GetNetname()}')
++                pins[text] = xy(pad)
++            for side, layer in (('front', p.F_SilkS), ('back', p.B_SilkS)):
++                require(set(contract[side + '_labels']) == set(pins), f'{side}: label set')
++                for text, want in contract[side + '_labels'].items():
++                    found = [v for v in board.GetDrawings() if isinstance(v, p.PCB_TEXT) and v.GetLayer() == layer and v.GetText() == text]
++                    require(len(found) == 1, f'{side} {text}: expected exactly one board text label')
++                    label = found[0]
++                    require(near(xy(label), want['center_mm'], .01) and label.IsMirrored() == contract[side + '_mirrored']
++                            and abs(label.GetTextAngle().AsDegrees() % 360 - want['rotation_deg']) < .001
++                            and all(abs(p.ToMM(v) - want['size_mm']) < .001 for v in (label.GetTextSize().x, label.GetTextSize().y))
++                            and abs(p.ToMM(label.GetTextThickness()) - want['thickness_mm']) < .001 and label.IsBold() == want['bold'],
++                            f'{side} {text}: position, mirror, orientation, size or stroke differs from the contract')
++                    nearest = min(pins, key=lambda k: abs(pins[k][0] - xy(label)[0]))
++                    require(nearest == text, f'{side} {text}: stands nearest the {nearest} pin')
++                    rows.append({'side': side, 'text': text, 'pin': '.'.join(compact.RAIL_LABEL_PINS[text]), 'net': TERMINAL_NETS[compact.RAIL_LABEL_PINS[text][0]][compact.RAIL_LABEL_PINS[text][1]],
++                                 'center_mm': xy(label), 'mirrored': label.IsMirrored()})
++            return rows
+         require(contract == json.loads((ROOT / 'boards/board-b/mechanical.json').read_text())['terminal_blocks']['rail_labels'],
+                 'B20 rail-label contract must equal the reviewed Board B contract')
+         require(contract == {'back_labels': compact.BACK_RAIL_LABELS, 'back_rotation_deg': 0, 'back_mirrored': True,
+@@ -266,7 +300,9 @@
+                     and not text.IsMirrored() and abs(text.GetTextAngle().AsDegrees())<.001,
+                     'P1 ordinal location, size or orientation changed')
+         legends = [text for text in board.GetDrawings() if isinstance(text,p.PCB_TEXT)
+-                   and text.GetText() == 'P1 LEFT>RIGHT: NC PDOK GND NC' and text.GetLayer()==p.F_SilkS]
++                   and text.GetText() == row['role_legend']['text'] and text.GetLayer()==p.F_SilkS]
++        # Deliberate rule change (OSC decision DS-252 (3)): the short legend is accepted beside the long one.
++        require(row['role_legend']['text'] in ('P1 LEFT>RIGHT: NC PDOK GND NC', 'P1 L>R: NC PDOK GND NC'), 'unreviewed P1 role legend text')
+         require(len(legends)==1, 'P1 must have one explicit left-to-right role legend')
+         legend=legends[0]
+         require(near(xy(legend), row['role_legend']['center_mm'], .01)

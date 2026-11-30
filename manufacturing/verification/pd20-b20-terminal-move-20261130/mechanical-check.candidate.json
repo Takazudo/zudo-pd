@@ -1,0 +1,278 @@
+{
+  "board": "board-b20-draft",
+  "contract": "tmp/b20t/mechanical.candidate.json",
+  "size_mm": [
+    110,
+    95
+  ],
+  "component_count": 298,
+  "schematic_pad_identity": "PASS",
+  "outline_mm": [
+    0,
+    -10,
+    110,
+    85
+  ],
+  "pd_mating": [
+    {
+      "pin": 1,
+      "board_p_net": "VBUS_OUT",
+      "center_mm": [
+        37.2,
+        18.55
+      ],
+      "board_b20_net": "VIN"
+    },
+    {
+      "pin": 2,
+      "board_p_net": "VBUS_OUT",
+      "center_mm": [
+        37.2,
+        21.09
+      ],
+      "board_b20_net": "VIN"
+    },
+    {
+      "pin": 3,
+      "board_p_net": "ATT",
+      "center_mm": [
+        37.2,
+        23.63
+      ],
+      "board_b20_net": "unconnected-(J5-Pad3)"
+    },
+    {
+      "pin": 4,
+      "board_p_net": "PDOK",
+      "center_mm": [
+        37.2,
+        26.17
+      ],
+      "board_b20_net": "PDOK"
+    },
+    {
+      "pin": 5,
+      "board_p_net": "GND",
+      "center_mm": [
+        37.2,
+        28.71
+      ],
+      "board_b20_net": "GND"
+    },
+    {
+      "pin": 6,
+      "board_p_net": "GND",
+      "center_mm": [
+        37.2,
+        31.25
+      ],
+      "board_b20_net": "GND"
+    }
+  ],
+  "corner_supports": {
+    "H4": [
+      106,
+      -6
+    ],
+    "H5": [
+      4,
+      81
+    ],
+    "H6": [
+      106,
+      81
+    ],
+    "H7": [
+      4,
+      -6
+    ]
+  },
+  "terminal_blocks": [
+    {
+      "reference": "J6",
+      "origin_mm": [
+        94.0,
+        -4.0
+      ],
+      "pins": {
+        "1": "GND",
+        "2": "M12_OUT"
+      }
+    },
+    {
+      "reference": "J7",
+      "origin_mm": [
+        81.0,
+        -4.0
+      ],
+      "pins": {
+        "1": "P5_OUT",
+        "2": "P12_OUT"
+      }
+    }
+  ],
+  "eurorack_pin_contract": "PASS",
+  "pogo_row": [
+    {
+      "pad": "P1.1",
+      "center_mm": [
+        56.19,
+        -8.199999
+      ],
+      "net": null
+    },
+    {
+      "pad": "P1.2",
+      "center_mm": [
+        58.73,
+        -8.199999
+      ],
+      "net": "PDOK"
+    },
+    {
+      "pad": "P1.3",
+      "center_mm": [
+        61.27,
+        -8.199999
+      ],
+      "net": "GND"
+    },
+    {
+      "pad": "P1.4",
+      "center_mm": [
+        63.81,
+        -8.199999
+      ],
+      "net": null
+    },
+    {
+      "pad": "TP3.1",
+      "center_mm": [
+        66.349999,
+        -8.199999
+      ],
+      "net": "P12_PRE"
+    },
+    {
+      "pad": "TP4.1",
+      "center_mm": [
+        68.89,
+        -8.199999
+      ],
+      "net": "P5_PRE"
+    },
+    {
+      "pad": "TP5.1",
+      "center_mm": [
+        71.43,
+        -8.199999
+      ],
+      "net": "M12_PRE"
+    }
+  ],
+  "rail_labels": [
+    {
+      "side": "front",
+      "text": "+12V",
+      "pin": "J7.2",
+      "net": "P12_OUT",
+      "center_mm": [
+        84.5,
+        1.6
+      ],
+      "mirrored": false
+    },
+    {
+      "side": "front",
+      "text": "+5V",
+      "pin": "J7.1",
+      "net": "P5_OUT",
+      "center_mm": [
+        80.5,
+        1.6
+      ],
+      "mirrored": false
+    },
+    {
+      "side": "front",
+      "text": "-12V",
+      "pin": "J6.2",
+      "net": "M12_OUT",
+      "center_mm": [
+        96.54,
+        1.6
+      ],
+      "mirrored": false
+    },
+    {
+      "side": "front",
+      "text": "GND",
+      "pin": "J6.1",
+      "net": "GND",
+      "center_mm": [
+        91.46,
+        1.6
+      ],
+      "mirrored": false
+    },
+    {
+      "side": "back",
+      "text": "+12V",
+      "pin": "J7.2",
+      "net": "P12_OUT",
+      "center_mm": [
+        83.54,
+        1.0
+      ],
+      "mirrored": true
+    },
+    {
+      "side": "back",
+      "text": "+5V",
+      "pin": "J7.1",
+      "net": "P5_OUT",
+      "center_mm": [
+        78.46,
+        1.0
+      ],
+      "mirrored": true
+    },
+    {
+      "side": "back",
+      "text": "-12V",
+      "pin": "J6.2",
+      "net": "M12_OUT",
+      "center_mm": [
+        96.54,
+        1.0
+      ],
+      "mirrored": true
+    },
+    {
+      "side": "back",
+      "text": "GND",
+      "pin": "J6.1",
+      "net": "GND",
+      "center_mm": [
+        91.46,
+        1.0
+      ],
+      "mirrored": true
+    }
+  ],
+  "front_only_population": {
+    "fitted": 298,
+    "front": 298,
+    "rear": 0,
+    "bom_placements": 294,
+    "bom_excluded_bare_pads": [
+      "P1",
+      "TP3",
+      "TP4",
+      "TP5"
+    ]
+  },
+  "physical_stack_and_cable_fit": "NOT MEASURED",
+  "errors": [],
+  "status": "PASS"
+}

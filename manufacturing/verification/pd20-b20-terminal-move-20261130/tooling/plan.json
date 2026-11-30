@@ -15,17 +15,17 @@
   {
    "ref": "J7",
    "at": [
-    83.0,
+    81.0,
     -4.0,
     0
    ],
    "pads": {
     "1": [
-     80.46,
+     78.46,
      -4.0
     ],
     "2": [
-     85.54,
+     83.54,
      -4.0
     ]
    }
@@ -33,23 +33,63 @@
   {
    "ref": "J6",
    "at": [
-    96.0,
+    94.0,
     -4.0,
     0
    ],
    "pads": {
     "1": [
-     93.46,
+     91.46,
      -4.0
     ],
     "2": [
-     98.54,
+     96.54,
      -4.0
     ]
    }
   }
  ],
  "jobs": [
+  {
+   "net": "P12_OUT",
+   "w": 1.0,
+   "sources": [],
+   "goal": [
+    83.54,
+    -4.0
+   ],
+   "source_tracks": [
+    {
+     "l": "B.Cu",
+     "min_w": 1.0,
+     "box": [
+      58,
+      27,
+      68,
+      33
+     ]
+    },
+    {
+     "l": "F.Cu",
+     "min_w": 1.0,
+     "box": [
+      58,
+      27,
+      68,
+      33
+     ]
+    }
+   ],
+   "via_cost": 300,
+   "via_group": true,
+   "max_changes": 3,
+   "rip_max_w": 0.25,
+   "rip_cost": 6,
+   "rip_keep": [
+    "REF25",
+    "SV12"
+   ]
+  },
   {
    "net": "M12_OUT",
    "w": 1.5,
@@ -61,7 +101,7 @@
     ]
    ],
    "goal": [
-    98.54,
+    96.54,
     -4.0
    ],
    "layers": [
@@ -69,44 +109,11 @@
    ]
   },
   {
-   "net": "P12_OUT",
-   "w": 0.6,
-   "sources": [],
-   "goal": [
-    85.54,
-    -4.0
-   ],
-   "source_tracks": [
-    {
-     "l": "B.Cu",
-     "min_w": 1.0,
-     "box": [
-      0,
-      -10,
-      110,
-      85
-     ]
-    },
-    {
-     "l": "F.Cu",
-     "min_w": 1.0,
-     "box": [
-      0,
-      -10,
-      110,
-      85
-     ]
-    }
-   ],
-   "widen_to": 1.0,
-   "via_cost": 400
-  },
-  {
    "net": "P5_OUT",
    "w": 0.6,
    "sources": [],
    "goal": [
-    80.46,
+    78.46,
     -4.0
    ],
    "source_tracks": [
@@ -134,41 +141,40 @@
    "via_cost": 400
   }
  ],
- "soft_gnd_via_cost": 150,
  "texts": {
   "front": {
    "+5V": [
-    80.46,
+    80.5,
     1.6
    ],
    "+12V": [
-    85.54,
+    84.5,
     1.6
    ],
    "GND": [
-    93.46,
+    91.46,
     1.6
    ],
    "-12V": [
-    97.7,
+    96.54,
     1.6
    ]
   },
   "back": {
    "+5V": [
-    80.46,
+    78.46,
     1.0
    ],
    "+12V": [
-    85.54,
+    83.54,
     1.0
    ],
    "GND": [
-    93.46,
+    91.46,
     1.0
    ],
    "-12V": [
-    98.54,
+    96.54,
     1.0
    ]
   },
@@ -176,8 +182,8 @@
    "old": "P1 LEFT>RIGHT: NC PDOK GND NC",
    "new": "P1 L>R: NC PDOK GND NC",
    "at": [
-    65.1,
-    -1.5
+    64.1,
+    -0.75
    ]
   }
  },
@@ -441,5 +447,19 @@
    "maximum": 0.5
   },
   "source": "boards/board-b20-draft/thermal-check.json contract cases: continuous 1.7 / 1.6 / 0.3 A, let-through maxima 2.1 / 2.0 / 0.5 A"
+ },
+ "p12_targets": {
+  "source": "OSC decision DS-252 (1): 1.0 mm, via groups of at least two, at most three layer changes, at most 25 mohm added, 45 mV at 1.7 A, 10 C at 2.1 A",
+  "width_mm": 1.0,
+  "vias_per_change": 2,
+  "layer_changes": 3,
+  "resistance_mohm": 25,
+  "drop_mV": 45,
+  "rise_C": 10
+ },
+ "relief": {
+  "h4_side_clearance_mm": 2.0,
+  "web_minimum_mm": 2.0,
+  "source": "OSC decision DS-252 (2)"
  }
 }

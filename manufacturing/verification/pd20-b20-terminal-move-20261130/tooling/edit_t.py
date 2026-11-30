@@ -27,11 +27,17 @@ for d in b.GetDrawings():
         d.SetText(plan['texts']['legend']['new']); d.SetPosition(V(*plan['texts']['legend']['at'])); log['texts'].append(['legend', d.GetText()])
 assert all(len(seen[s]) == 4 for s in seen) and len(log['texts']) == 9, log['texts']
 tracks = list(b.GetTracks())
+near = lambda a, c: abs(a[0] - c[0]) < 0.002 and abs(a[1] - c[1]) < 0.002
+for r in routes.get('ripped', []):
+    hit = [t for t in tracks if t.Type() == p.PCB_TRACE_T and t.GetNetname() == r['net'] and t.GetLayerName() == r['l']
+           and near(P2(t.GetStart()), r['a']) and near(P2(t.GetEnd()), r['b'])]
+    assert len(hit) == 1, r; tracks.remove(hit[0]); b.Delete(hit[0]); log['removed'] = log.get('removed', 0) + 1
 for c in routes.get('removed_gnd_vias', []):
     hit = [t for t in tracks if t.Type() == p.PCB_VIA_T and t.GetNetname() == 'GND' and P2(t.GetPosition()) == (round(c[0], 4), round(c[1], 4))]
     assert len(hit) == 1, c; b.Delete(hit[0])
 for k, it in enumerate(routes['items']):
     n = b.FindNet(it['net']); assert n is not None
+    it = {k_: v for k_, v in it.items() if k_ != 'bar'}
     if it['k'] == 't':
         t = p.PCB_TRACK(b); t.SetStart(V(*it['a'])); t.SetEnd(V(*it['b'])); t.SetWidth(p.FromMM(it['w'])); t.SetLayer(b.GetLayerID(it['l']))
     else:

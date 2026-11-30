@@ -1,12 +1,12 @@
 {
   "scope": "Owned serialized reload/refill finalization; two fresh pinned Docker CLI processes, no heuristic rerouting.",
-  "input_sha256": "6ddbe6b3fe8a01ef0d4ea553328d2acc8aa64a036a1a3d9dd86d219af5b01e75",
-  "pcb_sha256": "1864cbcddf22e69e2115da37dd936b3971e8d44b8b23a42e72da4f4596860159",
+  "input_sha256": "76b8306bf0246e0197c860e8a1593618ff4fd8206bec84185ea0500783db7c19",
+  "pcb_sha256": "2efec5f268d46a2af7aabdd5530c899671dc7a3037e2b5f3dd9c3cdef73cbb8f",
   "project_sha256": "7457763da2c2e125bca274d22133e2b0ba30f06864d020d50c2a2d9d662eedab",
   "byte_identical_second_refill": true,
   "nonfill_geometry_unchanged": true,
   "native_ids_unchanged": true,
-  "native_identity_count": 11171,
+  "native_identity_count": 11178,
   "image": "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
   "commands": [
     [
@@ -38,8 +38,8 @@
       "json",
       "--severity-all",
       "-o",
-      "<repo>/tmp/b20-finalize-dsly_co6/drc-1.json",
-      "<repo>/tmp/b20-finalize-dsly_co6/board-b20-draft.kicad_pcb"
+      "<repo>/tmp/b20-finalize-id_s6_cn/drc-1.json",
+      "<repo>/tmp/b20-finalize-id_s6_cn/board-b20-draft.kicad_pcb"
     ],
     [
       "docker",
@@ -70,11 +70,11 @@
       "json",
       "--severity-all",
       "-o",
-      "<repo>/tmp/b20-finalize-dsly_co6/drc-2.json",
-      "<repo>/tmp/b20-finalize-dsly_co6/board-b20-draft.kicad_pcb"
+      "<repo>/tmp/b20-finalize-id_s6_cn/drc-2.json",
+      "<repo>/tmp/b20-finalize-id_s6_cn/board-b20-draft.kicad_pcb"
     ]
   ],
-  "diagnostics": "tmp/b20-finalize-dsly_co6",
+  "diagnostics": "tmp/b20-finalize-id_s6_cn",
   "source_hashes": {
     "scripts/pcb/board-b20/finalize_refill.py": "49dac87d6540315cded616ff5e5fd3f5c3b6fe74bf3d12440e7c955bc657e0f4",
     "scripts/pcb/board-b20/verify_staged_geometry.py": "b31e443d2c91171010018d389fbe6a652090eeaff73ff9b9122a2351bc936631",

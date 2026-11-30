@@ -456,6 +456,40 @@ upper estimate for a given modulus. The plate is a solid rectangle on point supp
 depth tolerance, pad creep and standoff creep are not included. Replay with
 `uv run scripts/pcb/pd20-case-coupled/case_pad_load.py --check`.
 
+### Inner gap under a two-strip case pad (CALCULATED, not measured)
+
+`manufacturing/pd20-case-coupled/case-pad-strips-load-case.json` is a second load case, for the case-coupled mode only.
+It follows the working limits of OSC decision DS-252 and changes no A1 file. The free-air mode keeps the A1 procedure.
+
+ASSUMED: two 4.0 mm strips over the inner patches, P1 strip x 41…75, y −7…24 and P3 strip x 12…52, y 36…62 in B20
+coordinates, 2,094 mm² in total (limit 2,900 mm²); compression 10–20 %; modulus 27.5 kPa swept 0.5–2×. W1 / W3 are
+measured with the plate downward, before the case pad is fitted, which is the installed attitude on an enclosure floor.
+
+| Case-pad modulus, compression | Force on the plate (N) | Largest gap reduction (mm) | Limit (mm) |
+| --- | --- | --- | --- |
+| Typical, 10 % | 5.8 | 0.010 | |
+| Typical, 20 % | 11.5 | 0.021 | 0.025 |
+| 2×, 20 % | 23.0 | 0.042 | 0.050 |
+
+| Stop selection | Combinations with a stop | Below the window at 2× and 20 % | Worst margin to 1.12 mm |
+| --- | --- | --- | --- |
+| A1 selection unchanged, measured plate down | 268 / 288 | 10 | −0.030 mm |
+| Case-coupled selection: both measured gaps at least 1.17 mm | 245 / 288 | 0 | +0.012 mm |
+| The same with one added 1.17 mm stop | 252 / 288 | 0 | +0.012 mm |
+
+- **The reduction is inside both limits.** 0.021 mm at the typical modulus and 0.042 mm at 2×.
+- **The unchanged A1 selection does not pass at 2×.** Ten combinations it accepts are measured within 0.042 mm of the
+  1.12 mm minimum, so the load takes them below it. No stop thickness helps: the stop moves both patches together.
+- **A measured-gap floor of 1.17 mm passes every combination it accepts**, at the cost of accepting 23 fewer. One
+  added 1.17 mm stop returns 7 of them; added 1.05 mm or 1.11 mm stops return none. 16 of the 268 still lose their
+  stop.
+- The plate stays 1.029 mm from B20 (criterion 0.75 mm) and the inner pad force is at most 5.90 N (limit 8 N).
+
+PD20-CASE-PAD-GAP stays open, narrowed to the acceptance rule and the optional 1.17 mm stop, which are choices for the
+design authority. The thermal cost of covering only part of the plate is **not established**. Pad creep, floor
+flatness and stiffness are not included. Replay with
+`uv run scripts/pcb/pd20-case-coupled/case_pad_strips.py --check`.
+
 ### Fixing to the enclosure floor
 
 PD20 can be fixed in two ways in this mode. The [screw-down standoff](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/pd20-standoff-screw-down)

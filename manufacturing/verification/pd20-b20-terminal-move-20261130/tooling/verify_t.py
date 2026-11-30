@@ -41,8 +41,12 @@ bv, cv = {key(t): t for t in base['vias']}, {key(t): t for t in cand['vias']}
 removed = [t for u, t in bt.items() if u not in ct] + [t for u, t in bv.items() if u not in cv]
 kept_changed = [u for u in bt if u in ct and bt[u] != ct[u]] + [u for u in bv if u in cv and bv[u] != cv[u]]
 added_t = [t for u, t in ct.items() if u not in bt]; added_v = [t for u, t in cv.items() if u not in bv]
-require(not removed and not kept_changed, f'existing copper removed or changed: {len(removed)} / {len(kept_changed)}')
-require({t[0] for t in added_t + added_v} <= set(RAILS), 'copper added on another net')
+rip = routes.get('ripped', [])
+rip_nets = sorted({r['net'] for r in rip})
+rip_keys = {(r['net'], r['l'], round(r['a'][0], 3), round(r['a'][1], 3), round(r['b'][0], 3), round(r['b'][1], 3)) for r in rip}
+removed_keys = {(t[0], t[1], round(t[2], 3), round(t[3], 3), round(t[4], 3), round(t[5], 3)) for t in removed if len(t) == 8}
+require(not kept_changed and len(removed) == len(rip) and removed_keys == rip_keys, f'existing copper removed or changed beyond the displaced chains: {len(removed)} / {len(kept_changed)}')
+require({t[0] for t in added_t + added_v} <= set(RAILS) | set(rip_nets), 'copper added on another net')
 require(base['zones'] == cand['zones'] and base['edge'] == cand['edge'], 'zone outlines (cooler exclusions included) or the board outline changed')
 # texts
 bx = {t['uuid']: t for t in base['texts']}; cx = {t['uuid']: t for t in cand['texts']}
@@ -66,21 +70,34 @@ require(all(len(v) == 4 for v in labels.values()), 'not all eight rail labels mo
 RHO, T_CU, VIA_MOHM = 1.72e-8, 35e-6, 1.17
 current = plan['load_A']
 trunks = {}
-joint_n = len(plan.get('extra_items', []))
-route_items = routes['items'][:len(routes['items']) - joint_n]
+route_items = routes['items'][:routes['route_item_count']]
 for net in RAILS:
-    segs = [i for i in route_items if i['net'] == net and i['k'] == 't']; vias = [i for i in route_items if i['net'] == net and i['k'] == 'v']
+    segs = [i for i in route_items if i['net'] == net and i['k'] == 't' and not i.get('bar')]; vias = [i for i in route_items if i['net'] == net and i['k'] == 'v']
     by_w = {}
     for s in segs: by_w[s['w']] = by_w.get(s['w'], 0) + math.dist(s['a'], s['b'])
-    r = sum(RHO * (l * 1e-3) / (w * 1e-3 * T_CU) for w, l in by_w.items()) * 1e3 + VIA_MOHM * len(vias)
+    rep = next(x for x in routes['report'] if x['net'] == net and not x.get('reroute_of'))
+    per_change = len(vias) // rep['layer_changes'] if rep['layer_changes'] else 0
+    r = sum(RHO * (l * 1e-3) / (w * 1e-3 * T_CU) for w, l in by_w.items()) * 1e3 + (VIA_MOHM / per_change * rep['layer_changes'] if per_change else 0)
     wmin = min(by_w); area_mil2 = (wmin / 0.0254) * (35e-3 / 0.0254)
     rise = lambda amp: round((amp / (0.048 * area_mil2 ** 0.725)) ** (1 / 0.44), 1)
     trunks[net] = {'from': 'existing same-net trunk copper' , 'to': next(f'{r_}.{n}' for r_, t in terminals.items() for n, q in t['pins'].items() if q['net'] == net),
-                   'length_mm': round(sum(by_w.values()), 3), 'length_by_width_mm': {str(w): round(l, 3) for w, l in sorted(by_w.items())}, 'vias_in_series': len(vias),
+                   'length_mm': round(sum(by_w.values()), 3), 'length_by_width_mm': {str(w): round(l, 3) for w, l in sorted(by_w.items())}, 'layer_changes': rep['layer_changes'], 'vias_per_layer_change': per_change,
                    'layers_mm': {l: round(sum(math.dist(s['a'], s['b']) for s in segs if s['l'] == l), 3) for l in ('F.Cu', 'B.Cu')},
                    'added_resistance_mohm_calculated': round(r, 1), 'continuous_A': current[net]['continuous'], 'maximum_A': current[net]['maximum'],
                    'added_drop_mV_at_continuous': round(r * current[net]['continuous'], 1),
                    'ipc2221_external_rise_C_narrowest_width': {'width_mm': wmin, 'at_continuous': rise(current[net]['continuous']), 'at_maximum': rise(current[net]['maximum'])}}
+t12 = plan['p12_targets']; p12 = trunks['P12_OUT']
+target = {'source': t12['source'], 'checks': {
+    'width_mm_min': [min(float(w) for w in p12['length_by_width_mm']), t12['width_mm'], min(float(w) for w in p12['length_by_width_mm']) >= t12['width_mm']],
+    'vias_per_layer_change_min': [p12['vias_per_layer_change'], t12['vias_per_change'], p12['layer_changes'] == 0 or p12['vias_per_layer_change'] >= t12['vias_per_change']],
+    'layer_changes_max': [p12['layer_changes'], t12['layer_changes'], p12['layer_changes'] <= t12['layer_changes']],
+    'added_resistance_mohm_max': [p12['added_resistance_mohm_calculated'], t12['resistance_mohm'], p12['added_resistance_mohm_calculated'] <= t12['resistance_mohm']],
+    'drop_mV_at_1p7A_max': [p12['added_drop_mV_at_continuous'], t12['drop_mV'], p12['added_drop_mV_at_continuous'] <= t12['drop_mV']],
+    'rise_C_at_2p1A_max': [p12['ipc2221_external_rise_C_narrowest_width']['at_maximum'], t12['rise_C'], p12['ipc2221_external_rise_C_narrowest_width']['at_maximum'] <= t12['rise_C']]}}
+target['met'] = all(v[2] for v in target['checks'].values())
+require(target['met'], '+12 V branch misses a target')
+displaced = [{'net': x['net'], 'what': x['reroute_of'], 'new_length_mm': x['length_mm'], 'width_mm': x['width'], 'vias': x['vias'], 'by_layer_mm': x['by_layer']}
+             for x in routes['report'] if x.get('reroute_of')]
 joints = [{'net': n, 'at_mm': c, 'vias': 2, 'purpose': 'replaces the plated terminal hole that joined F.Cu and B.Cu copper at the old pad'}
           for n, c in (('P12_OUT', [7, 58.46]), ('P5_OUT', [7, 63.54]), ('M12_OUT', [7, 45.46]))]
 # cooler: the tails need a relief the A1 plate does not have
@@ -91,22 +108,24 @@ def in_relief(pt, r):
     b = r['bounds']; return b[0] <= pt[0] <= b[2] and b[1] <= pt[1] <= b[3]
 covered = [any(in_relief(pt, r) for r in cooler['plate']['through_reliefs']) for pt in tails]
 pad_r, clr = 1.0, 2.0
-need = [round(min(p[0] for p in tails) - pad_r - clr, 2), round(min(p[1] for p in tails) - pad_r - clr, 2), round(max(p[0] for p in tails) + pad_r + clr, 2), round(max(p[1] for p in tails) + pad_r + clr, 2)]
+clr_h4 = plan['relief']['h4_side_clearance_mm']
+need = [round(min(p[0] for p in tails) - pad_r - clr, 2), round(min(p[1] for p in tails) - pad_r - clr, 2), round(max(p[0] for p in tails) + pad_r + clr_h4, 2), round(max(p[1] for p in tails) + pad_r + clr, 2)]
 pb = cooler['plate']['bounds']; h4c = next(m['xy'] for m in cooler['mounts'] if m['ref'] == 'H4')
 washer_r = cooler['mount']['washer_od'] / 2
 plate = {'a1_plate_fits_this_candidate': all(covered), 'tails_inside_an_a1_relief': covered,
          'relief_needed_bounds_mm': need, 'relief_rule': 'tail pad (2.0 mm) plus the 2.0 mm connector relief clearance the A1 geometric screen uses',
-         'plate_web_to_upper_edge_mm': round(need[1] - pb[1], 2), 'plate_web_to_h4_washer_mm': round(h4c[0] - washer_r - need[2], 2),
+         'h4_side_clearance_mm': clr_h4, 'web_to_h4_washer_minimum_mm': plan['relief']['web_minimum_mm'], 'plate_web_to_upper_edge_mm': round(need[1] - pb[1], 2), 'plate_web_to_h4_washer_mm': round(h4c[0] - washer_r - need[2], 2),
          'r1_after_the_move': 'R1 no longer needs to cover J6 / J7; H1 / H2 access still needs it',
          'state': 'NOT CHANGED. The cooler contract, its CAD, drawings, receipts and package still describe the plate for the terminals on the USB edge.'}
+require(round(h4c[0] - washer_r - need[2], 2) >= plan['relief']['web_minimum_mm'] and clr_h4 >= 1.0, 'plate web to the H4 washer is under its minimum')
 out = {'schema_version': 1, 'status': 'CANDIDATE, NOT ADOPTED. Draft layout; unvalidated.',
        'inputs_sha256': {a: hashlib.sha256(open(a, 'rb').read()).hexdigest() for a in sys.argv[1:5]},
        'result': 'PASS' if not fail else 'FAIL', 'failures': fail, 'outline_mm': [x0, y0, x1, y1],
        'terminals': terminals, 'pin_order_from_the_wire_side_left_to_right': [q['label'] for q in sorted((q for t in terminals.values() for q in t['pins'].values()), key=lambda q: -q['at_mm'][0])],
        'rail_labels': labels, 'p1_legend': legend,
-       'footprints_changed': changed, 'copper': {'removed': 0, 'changed': 0, 'tracks_added': len(added_t), 'vias_added': len(added_v), 'nets': sorted({t[0] for t in added_t + added_v}),
+       'footprints_changed': changed, 'copper': {'removed': len(removed), 'removed_are_exactly_the_displaced_chains': removed_keys == rip_keys, 'changed': 0, 'tracks_added': len(added_t), 'vias_added': len(added_v), 'nets': sorted({t[0] for t in added_t + added_v}),
                                                  'gnd_vias_removed': len(routes.get('removed_gnd_vias', []))},
        'zones_and_outline_unchanged': base['zones'] == cand['zones'] and base['edge'] == cand['edge'],
-       'new_trunks': trunks, 'old_pad_joints': joints, 'cooling_plate': plate,
+       'p12_targets': target, 'displaced_low_current_nets': displaced, 'new_trunks': trunks, 'old_pad_joints': joints, 'cooling_plate': plate,
        'calculation_basis': 'rho 1.72e-8 ohm m at 20 C, 35 um copper, 1.17 mohm per 0.3 mm via barrel (25 um plating, 1.6 mm); IPC-2221 external-layer rise. CALCULATED, not measured.'}
 json.dump(out, open(sys.argv[5], 'w'), indent=1); print(out['result'], fail)
