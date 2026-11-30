@@ -212,6 +212,12 @@ def compute(data):
         },
         'corner_screw_heads_above_plate_outer_face_mm': head_stack,
         'compressed_pad_minimum_mm': pad_compressed_min,
+        'working_pad_clears_corner_screw_heads': {
+            'state': 'WORKING FIGURE (kept 2026-11-30): 4.0 mm free, 3.2 mm compressed. ASSUMED until a pad part is chosen.',
+            'compressed_thickness_mm': pad_compressed, 'required_minimum_mm': pad_compressed_min,
+            'margin_mm': r3(pad_compressed - pad_compressed_min), 'holds': pad_compressed >= pad_compressed_min,
+            'consequence': 'No relief pockets in the enclosure wall are assumed.',
+        },
         'compressed_pad_minimum_basis': f'washer and head {head_stack} mm plus the cooler contract clearance {air} mm, so that '
                                         'the heads, which touch the plate, do not reach a flat enclosure wall. A thinner pad '
                                         'needs relief pockets in the wall or insulated heads.',

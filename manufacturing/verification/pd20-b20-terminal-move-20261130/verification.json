@@ -1,0 +1,355 @@
+{
+ "schema_version": 1,
+ "status": "CANDIDATE, NOT ADOPTED. Draft layout; unvalidated.",
+ "inputs_sha256": {
+  "tmp/b20t/base-git.dump.json": "c4aac949fc58c09695f33327f89d27cbe3648f5b7a3950129b28d3bff24ed70f",
+  "tmp/b20t/board-b20-draft.dump.json": "8985afc65c117e8ad7d18adb4c39d1d2a4fd6b0dc978449ef8c84c5705c25ba0",
+  "tmp/b20t/plan.json": "7f90cbaae3d63056c442abdafa4f4a0d5c8b4096f50ef24b838d5cdd3fef0621",
+  "tmp/b20t/a.routes.json": "9fdde7879c6297f06256a796d8e1bb6a339942038cd2545975977a0dcc0472fc"
+ },
+ "result": "PASS",
+ "failures": [],
+ "outline_mm": [
+  0.0,
+  -10.0,
+  110.0,
+  85.0
+ ],
+ "terminals": {
+  "J6": {
+   "center_mm": [
+    96.0,
+    -4.0
+   ],
+   "rotation_deg": 0.0,
+   "was": [
+    7.0,
+    48.0,
+    90.0
+   ],
+   "courtyard_mm": [
+    89.925,
+    -9.895,
+    101.475,
+    0.895
+   ],
+   "wire_entry": "-y (upper edge, y = -10)",
+   "courtyard_to_upper_edge_mm": 0.105,
+   "courtyard_to_usb_edge_mm": 89.925,
+   "pins": {
+    "1": {
+     "net": "GND",
+     "label": "GND",
+     "at_mm": [
+      93.46,
+      -4.0
+     ]
+    },
+    "2": {
+     "net": "M12_OUT",
+     "label": "-12V",
+     "at_mm": [
+      98.54,
+      -4.0
+     ]
+    }
+   },
+   "courtyard_to_h4_exclusion_mm": 1.023
+  },
+  "J7": {
+   "center_mm": [
+    83.0,
+    -4.0
+   ],
+   "rotation_deg": 0.0,
+   "was": [
+    7.0,
+    61.0,
+    90.0
+   ],
+   "courtyard_mm": [
+    76.925,
+    -9.895,
+    88.475,
+    0.895
+   ],
+   "wire_entry": "-y (upper edge, y = -10)",
+   "courtyard_to_upper_edge_mm": 0.105,
+   "courtyard_to_usb_edge_mm": 76.925,
+   "pins": {
+    "1": {
+     "net": "P5_OUT",
+     "label": "+5V",
+     "at_mm": [
+      80.46,
+      -4.0
+     ]
+    },
+    "2": {
+     "net": "P12_OUT",
+     "label": "+12V",
+     "at_mm": [
+      85.54,
+      -4.0
+     ]
+    }
+   }
+  }
+ },
+ "pin_order_from_the_wire_side_left_to_right": [
+  "-12V",
+  "GND",
+  "+12V",
+  "+5V"
+ ],
+ "rail_labels": {
+  "front": {
+   "+12V": {
+    "at_mm": [
+     85.54,
+     1.6
+    ],
+    "angle_deg": 0.0,
+    "mirrored": false,
+    "size_mm": 1.0,
+    "thickness_mm": 0.15,
+    "pin_x_mm": 85.54
+   },
+   "GND": {
+    "at_mm": [
+     93.46,
+     1.6
+    ],
+    "angle_deg": 0.0,
+    "mirrored": false,
+    "size_mm": 1.0,
+    "thickness_mm": 0.15,
+    "pin_x_mm": 93.46
+   },
+   "+5V": {
+    "at_mm": [
+     80.46,
+     1.6
+    ],
+    "angle_deg": 0.0,
+    "mirrored": false,
+    "size_mm": 1.0,
+    "thickness_mm": 0.15,
+    "pin_x_mm": 80.46
+   },
+   "-12V": {
+    "at_mm": [
+     97.7,
+     1.6
+    ],
+    "angle_deg": 0.0,
+    "mirrored": false,
+    "size_mm": 1.0,
+    "thickness_mm": 0.15,
+    "pin_x_mm": 98.54
+   }
+  },
+  "back": {
+   "GND": {
+    "at_mm": [
+     93.46,
+     1.0
+    ],
+    "angle_deg": 90.0,
+    "mirrored": true,
+    "size_mm": 1.5,
+    "thickness_mm": 0.3,
+    "pin_x_mm": 93.46
+   },
+   "+5V": {
+    "at_mm": [
+     80.46,
+     1.0
+    ],
+    "angle_deg": 90.0,
+    "mirrored": true,
+    "size_mm": 1.5,
+    "thickness_mm": 0.24,
+    "pin_x_mm": 80.46
+   },
+   "-12V": {
+    "at_mm": [
+     98.54,
+     1.0
+    ],
+    "angle_deg": 90.0,
+    "mirrored": true,
+    "size_mm": 1.5,
+    "thickness_mm": 0.3,
+    "pin_x_mm": 98.54
+   },
+   "+12V": {
+    "at_mm": [
+     85.54,
+     1.0
+    ],
+    "angle_deg": 90.0,
+    "mirrored": true,
+    "size_mm": 1.5,
+    "thickness_mm": 0.3,
+    "pin_x_mm": 85.54
+   }
+  }
+ },
+ "p1_legend": {
+  "was": "P1 LEFT>RIGHT: NC PDOK GND NC",
+  "was_at_mm": [
+   92.2,
+   -8.8
+  ],
+  "text": "P1 L>R: NC PDOK GND NC",
+  "at_mm": [
+   65.1,
+   -1.5
+  ],
+  "bbox_mm": [
+   54.7369,
+   -2.3483,
+   75.4631,
+   -0.6518
+  ],
+  "angle_deg": 0.0,
+  "size_mm": 1.0
+ },
+ "footprints_changed": [
+  "J6",
+  "J7"
+ ],
+ "copper": {
+  "removed": 0,
+  "changed": 0,
+  "tracks_added": 66,
+  "vias_added": 15,
+  "nets": [
+   "M12_OUT",
+   "P12_OUT",
+   "P5_OUT"
+  ],
+  "gnd_vias_removed": 0
+ },
+ "zones_and_outline_unchanged": true,
+ "new_trunks": {
+  "P12_OUT": {
+   "from": "existing same-net trunk copper",
+   "to": "J7.2",
+   "length_mm": 64.628,
+   "length_by_width_mm": {
+    "0.6": 28.344,
+    "1.0": 36.284
+   },
+   "vias_in_series": 5,
+   "layers_mm": {
+    "F.Cu": 19.207,
+    "B.Cu": 45.422
+   },
+   "added_resistance_mohm_calculated": 46.9,
+   "continuous_A": 1.7,
+   "maximum_A": 2.1,
+   "added_drop_mV_at_continuous": 79.7,
+   "ipc2221_external_rise_C_narrowest_width": {
+    "width_mm": 0.6,
+    "at_continuous": 10.7,
+    "at_maximum": 17.3
+   }
+  },
+  "P5_OUT": {
+   "from": "existing same-net trunk copper",
+   "to": "J7.1",
+   "length_mm": 58.514,
+   "length_by_width_mm": {
+    "0.6": 58.514
+   },
+   "vias_in_series": 4,
+   "layers_mm": {
+    "F.Cu": 33.584,
+    "B.Cu": 24.931
+   },
+   "added_resistance_mohm_calculated": 52.6,
+   "continuous_A": 0.3,
+   "maximum_A": 0.5,
+   "added_drop_mV_at_continuous": 15.8,
+   "ipc2221_external_rise_C_narrowest_width": {
+    "width_mm": 0.6,
+    "at_continuous": 0.2,
+    "at_maximum": 0.7
+   }
+  },
+  "M12_OUT": {
+   "from": "existing same-net trunk copper",
+   "to": "J6.2",
+   "length_mm": 49.794,
+   "length_by_width_mm": {
+    "1.5": 49.794
+   },
+   "vias_in_series": 0,
+   "layers_mm": {
+    "F.Cu": 0,
+    "B.Cu": 49.794
+   },
+   "added_resistance_mohm_calculated": 16.3,
+   "continuous_A": 1.6,
+   "maximum_A": 2.0,
+   "added_drop_mV_at_continuous": 26.1,
+   "ipc2221_external_rise_C_narrowest_width": {
+    "width_mm": 1.5,
+    "at_continuous": 2.1,
+    "at_maximum": 3.4
+   }
+  }
+ },
+ "old_pad_joints": [
+  {
+   "net": "P12_OUT",
+   "at_mm": [
+    7,
+    58.46
+   ],
+   "vias": 2,
+   "purpose": "replaces the plated terminal hole that joined F.Cu and B.Cu copper at the old pad"
+  },
+  {
+   "net": "P5_OUT",
+   "at_mm": [
+    7,
+    63.54
+   ],
+   "vias": 2,
+   "purpose": "replaces the plated terminal hole that joined F.Cu and B.Cu copper at the old pad"
+  },
+  {
+   "net": "M12_OUT",
+   "at_mm": [
+    7,
+    45.46
+   ],
+   "vias": 2,
+   "purpose": "replaces the plated terminal hole that joined F.Cu and B.Cu copper at the old pad"
+  }
+ ],
+ "cooling_plate": {
+  "a1_plate_fits_this_candidate": false,
+  "tails_inside_an_a1_relief": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "relief_needed_bounds_mm": [
+   77.46,
+   -7.0,
+   101.54,
+   -1.0
+  ],
+  "relief_rule": "tail pad (2.0 mm) plus the 2.0 mm connector relief clearance the A1 geometric screen uses",
+  "plate_web_to_upper_edge_mm": 2.75,
+  "plate_web_to_h4_washer_mm": 0.96,
+  "r1_after_the_move": "R1 no longer needs to cover J6 / J7; H1 / H2 access still needs it",
+  "state": "NOT CHANGED. The cooler contract, its CAD, drawings, receipts and package still describe the plate for the terminals on the USB edge."
+ },
+ "calculation_basis": "rho 1.72e-8 ohm m at 20 C, 35 um copper, 1.17 mohm per 0.3 mm via barrel (25 um plating, 1.6 mm); IPC-2221 external-layer rise. CALCULATED, not measured."
+}
