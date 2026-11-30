@@ -143,6 +143,19 @@ The clearing moves are optimistic: they are not checked against the neighbouring
 above the 35 mΩ target and under the 40 mΩ ceiling; its four displaced chains (P12_OUT, P5_OUT, EN_N, ARM_GND) were
 not re-routed. The J6 → PE-J67 wire length is not recorded because J6 has no position.
 
+**The one bounded attempt with J6 at (14.0, −4.0) stopped at the part screen (OSC DS-259,
+`layout-review/j6-x14-part-screen.json`).** Nothing was moved or routed.
+
+| Part | Role (B20 spec) | Result |
+| --- | --- | --- |
+| CSO3 | 47 µF polymer output capacitor of the P5_SUP supervisory buck U14; not a stage input capacitor, not in a hot-loop box | **No clear position within 5.0 mm** (R76, C1 and the new J6 courtyard surround it) |
+| C19 (C4D) | 100 nF supply bypass of U4 | **No clear position within 5.0 mm.** Its rail pad is already 94.9 mm from U4.8, so the 3.0 mm bypass rule cannot hold |
+| C23 (C11D) | 100 nF supply bypass of U11 | Four clear positions, nearest 4.67 mm away. Its rail pad is already 47.8 mm from U11.1, so the 3.0 mm bypass rule cannot hold |
+
+The two distances are a property of the saved board, not of this candidate: C19 and C23 stand in the upper strip, far
+from the ICs their spec names give them. On pad distances alone, the nearest P5_SUP capacitor to U4.8 is 33.9 mm away
+and to U11.1 26.7 mm. This was not reviewed further here.
+
 **+12 V and +5 V whole paths are better than the saved board.** Q2.9 → J7.2: 68.4 mm, 34.0 mΩ, 57.8 mV becomes
 50.4 mm, 25.4 mΩ, 43.1 mV at 1.7 A; narrowest width 1.0 mm on outer layers (4.6 °C at 1.7 A, 7.4 °C at 2.1 A); its
 two-via group rates 2.6 / 4.3 °C against 1.1 / 1.7 °C for the saved three-via group. Q4.9 → J7.1: 80.1 mΩ becomes
