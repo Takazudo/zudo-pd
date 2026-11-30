@@ -97,7 +97,7 @@ python3 -m unittest discover -s scripts/pcb/board-b20 -p 'test_*.py'
 step "PD20-Cooler-A1 contract, native receipts, CAD outputs and published drawings bind the current B20 (stdlib; not native acceptance)"
 python3 -m unittest discover -s scripts/pcb/pd20-cooler -p 'test_*.py'
 
-step "PD20 mount envelope and rear height record is current; drifted inputs refused (stdlib arithmetic; not a fit or CAD check)"
+step "PD20 mount envelope, rear height and case-coupled stack record is current; drifted inputs refused (stdlib arithmetic; not a fit, CAD or thermal check)"
 python3 scripts/pcb/pd20-mount/mount_envelope.py --check
 python3 -m unittest discover -s scripts/pcb/pd20-mount -p 'test_*.py'
 

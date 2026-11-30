@@ -138,6 +138,59 @@
           1.5,
           2.0
         ]
+      },
+      {
+        "support": "screw-down standoff (3dp-files/pd20-standoff-screw-down)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            102.5,
+            -9.5,
+            109.5,
+            -2.5
+          ],
+          "H5": [
+            0.5,
+            77.5,
+            7.5,
+            84.5
+          ],
+          "H6": [
+            102.5,
+            77.5,
+            109.5,
+            84.5
+          ],
+          "H7": [
+            0.5,
+            -9.5,
+            7.5,
+            -2.5
+          ]
+        },
+        "bases_within_outline": true,
+        "envelope_without_receptacle_b20_mm": [
+          0.0,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -0.5,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_size_mm": [
+          110.5,
+          95.0
+        ],
+        "receptacle_beyond_everything_else_mm": 0.5,
+        "receptacle_is_outermost_on_usb_edge": true,
+        "within_envelope_bound": true,
+        "margin_to_envelope_bound_mm": [
+          1.5,
+          2.0
+        ]
       }
     ]
   },
@@ -177,6 +230,56 @@
       "tolerance_note": "Stop, plate and washer tolerances from the cooler contract; the ISO 7380-1 head height has no retained source or tolerance."
     }
   },
+  "case_coupled_mode": {
+    "state": "OPTION, NOT RUN. The plate-to-enclosure thermal path, the pad, its compression and the enclosure are unqualified and no part is chosen.",
+    "orientation": "Cooling plate toward the enclosure wall, a pad between them; B20 component face and Board P r3 toward the host board; four screw-down standoffs at H4-H7 between B20 and the host board.",
+    "case_pad_assumed": {
+      "requirement": "Electrically insulating, compressible thermal pad between the plate and the enclosure wall",
+      "free_thickness_mm": 4.0,
+      "compression": 0.2,
+      "compressed_thickness_mm": 3.2,
+      "basis": "ASSUMED. About 20 % compression is the owner figure; the thickness is the smallest 0.5 mm step whose compressed height clears the corner screw heads. No pad part is selected."
+    },
+    "corner_screw_heads_above_plate_outer_face_mm": 2.15,
+    "compressed_pad_minimum_mm": 2.9,
+    "compressed_pad_minimum_basis": "washer and head 2.15 mm plus the cooler contract clearance 0.75 mm, so that the heads, which touch the plate, do not reach a flat enclosure wall. A thinner pad needs relief pockets in the wall or insulated heads.",
+    "stack_from_host_mounting_face_mm": {
+      "standoff": "L",
+      "b20": 1.6,
+      "stop_and_inner_pad_gap_nominal": 1.2,
+      "plate": 3.0,
+      "case_pad_compressed_assumed": 3.2,
+      "fixed_part_total": 9.0
+    },
+    "standoff_length_rule": "L = D - 9.0, with D the distance from the host mounting face to the enclosure inner face. Nominal 1.20 mm stop; a thinner selected stop shortens the fixed part by the difference.",
+    "standoff_minimum_length_mm": {
+      "two_bores_and_web": 17.0,
+      "tallest_component_face_item_on_record": 14.2,
+      "note": "Host parts facing B20, Board P r3 tails and wiring add to the second figure."
+    },
+    "standoff_reference_length_mm": 18.0,
+    "host_values": {
+      "zudo-osc-hole-field": {
+        "length_mm": null,
+        "state": "PLACEHOLDER. Set from the OSC depth stack with boards/board-b20-draft/mount-envelope.json, case_coupled_mode.standoff_length_rule; not yet known."
+      }
+    },
+    "recess_below_plate_outer_face_mm": {
+      "j6_j7_tails_minimum": 1.1,
+      "j5_tails_nominal": 2.6,
+      "not_on_record": [
+        "J10 / J11 tails",
+        "H1-H3 Board P screw heads",
+        "U2 thermal-hole solder"
+      ],
+      "note": "These stand in the plate's through reliefs. A pad laid over a relief can reach them."
+    },
+    "gap_witness_holes_covered": [
+      "W1",
+      "W3",
+      "W5"
+    ]
+  },
   "not_changed": "No PCB, schematic, BOM, cooler contract or existing printed part is changed by this record.",
   "inputs_sha256": {
     "boards/board-b20-draft/mechanical.json": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
@@ -184,6 +287,7 @@
     "boards/board-b20-draft/cooling/mechanical.json": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
     "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
     "3dp-files/pd20-corner-support-flush/spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be",
+    "3dp-files/pd20-standoff-screw-down/spec.json": "7bb0a03ce642843c204585b51432422482277a83c56553ae78597b13e9750244",
     ".claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json": "48e16e6fe43f39ff39cb6a44304730b03bd2eeee9c0b0dbe1c396072130d0cfc",
     ".claude/skills/component-xfcn-board-headers/facts.json": "db3908ca0199931a2d9b3f1f156fff2b76ec48c360a9ca7e16a8227b1ce48ed1"
   }

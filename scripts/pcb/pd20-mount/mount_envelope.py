@@ -8,7 +8,8 @@ It answers three mounting questions for PD20 = Board P r3 + B20, for any enclosu
 
 - the plan envelope with each corner-support variant, and whether anything stands beyond the USB-C receptacle opening;
 - an envelope bound that the flush-base support must keep (112 x 97 mm);
-- the stated maximum height on B20's rear face, bare and with the optional cooling plate.
+- the stated maximum height on B20's rear face, bare and with the optional cooling plate;
+- the stack of the case-coupled cooling mode and the rule that sets the screw-down standoff length.
 
 Every input is an existing record and is hash-listed in the output, so a change to any of them shows as drift. Nothing
 here reads a PCB, runs KiCad or CAD, or measures a part. Component heights under the support bases are not checked.
@@ -28,6 +29,7 @@ INPUTS = {
     'cooler': 'boards/board-b20-draft/cooling/mechanical.json',
     'support_centred': '3dp-files/pd20-corner-support/spec.json',
     'support_flush': '3dp-files/pd20-corner-support-flush/spec.json',
+    'standoff': '3dp-files/pd20-standoff-screw-down/spec.json',
     'terminal_facts': '.claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json',
     'header_facts': '.claude/skills/component-xfcn-board-headers/facts.json',
 }
@@ -38,6 +40,10 @@ ENVELOPE_BOUND_MM = (112.0, 97.0)
 # Stated maximum above B20's rear surface. It covers the optional cooling-plate stack with its recorded tolerances.
 REAR_STATED_MAX_MM = 6.6
 REAR_MAX_ROUNDING_MM = 0.1
+# Case-coupled cooling mode (plate toward the enclosure wall, a pad between them). ASSUMED working figures until a pad
+# part and an enclosure are chosen by the host: free thickness and compression of the plate-to-enclosure pad.
+CASE_PAD_FREE_THICKNESS_MM = 4.0
+CASE_PAD_COMPRESSION = 0.20
 
 
 class EnvelopeError(Exception):
@@ -96,6 +102,7 @@ def size(rect):
 
 
 def variant(name, holes, spec_base, offset, outline, plate, opening_x):
+    """spec_base gives the footprint of the support on the mounting side: a base, or a bare column as a square box."""
     bases = {ref: base_rect(pt, spec_base, offset, outline) for ref, pt in sorted(holes.items())}
     solid = union([outline, plate] + list(bases.values()))          # everything except the receptacle
     whole = [min(solid[0], opening_x)] + solid[1:]
@@ -133,16 +140,25 @@ def compute(data):
     require(flush['base_offset_mm'] == [base['width_mm'] / 2 - edge, base['depth_mm'] / 2 - edge],
             'Flush offset does not put the base edge on the board edge')
     seat = centred['seat_height_mm']
+    standoff = data['standoff']
+    require(standoff['derived_from']['spec'] == INPUTS['support_centred'], 'Standoff derives from another spec')
+    pole = centred['pole']['diameter_mm']
+    require(standoff['host_end']['seat_diameter_mm'] == pole and pole / 2 < edge, 'Standoff column would cross the board edge')
+    column = {'width_mm': pole, 'depth_mm': pole}
     plate = [float(v) for v in cooler['plate']['bounds']]
     opening_x, opening_y, p_span_y = receptacle_opening_x(b20, board_p)
     require(opening_x < outline[0], 'Receptacle opening is not outside the B20 USB edge')
 
     variants = [variant('centred (3dp-files/pd20-corner-support)', holes, base, [0, 0], outline, plate, opening_x),
                 variant('flush base (3dp-files/pd20-corner-support-flush)', holes, base, flush['base_offset_mm'], outline,
+                        plate, opening_x),
+                variant('screw-down standoff (3dp-files/pd20-standoff-screw-down)', holes, column, [0, 0], outline,
                         plate, opening_x)]
     require(variants[1]['bases_within_outline'], 'Flush bases leave the board outline')
     require(variants[1]['receptacle_is_outermost_on_usb_edge'], 'Flush mount: something stands beyond the receptacle')
     require(variants[1]['within_envelope_bound'], 'Flush mount exceeds the envelope bound')
+    require(variants[2]['bases_within_outline'] and variants[2]['receptacle_is_outermost_on_usb_edge']
+            and variants[2]['within_envelope_bound'], 'Screw-down mount leaves the outline, the receptacle rule or the bound')
 
     # Rear face, above the B20 rear surface.
     tail_max = fact(data['terminal_facts'], 'fact-c8465-lead-length-max')
@@ -165,6 +181,61 @@ def compute(data):
 
     body = fact(data['terminal_facts'], 'fact-c8465-dimensions')
     terminal_max = r3(body['body_height'] + body['body_tolerance'])
+
+    # Case-coupled mode: host board, standoff, B20, stop gap, plate, pad, enclosure wall.
+    head_stack = r3(mount['washer_thickness'] + mount['screw_head_height'])
+    air = plate_c['minimum_measured_unpadded_conductor_clearance']
+    pad_compressed = r3(CASE_PAD_FREE_THICKNESS_MM * (1 - CASE_PAD_COMPRESSION))
+    pad_compressed_min = r3(head_stack + air)
+    require(pad_compressed >= pad_compressed_min, 'Assumed case pad is thinner than the corner screw heads plus clearance')
+    fixed = r3(thickness + mount['custom_stop']['height'] + plate_c['thickness'] + pad_compressed)
+    length = standoff['length']
+    web = length['minimum_solid_web_mm']
+    standoff_min = r3(centred['screw_bore']['total_blind_depth_mm'] + standoff['host_end']['blind_bore_depth_mm'] + web)
+    require(length['reference_length_mm'] >= standoff_min, 'Reference standoff is shorter than its two bores and web')
+    hosts = {}
+    for host, entry in sorted(length['host_values'].items()):
+        value = entry['length_mm']
+        require(value is None or value >= max(standoff_min, terminal_max), f'{host}: standoff length {value} mm is too short')
+        hosts[host] = {'length_mm': value, 'state': entry['state'] if value is None else 'SET in the standoff spec'}
+    case_coupled = {
+        'state': 'OPTION, NOT RUN. The plate-to-enclosure thermal path, the pad, its compression and the enclosure are '
+                 'unqualified and no part is chosen.',
+        'orientation': 'Cooling plate toward the enclosure wall, a pad between them; B20 component face and Board P r3 '
+                       'toward the host board; four screw-down standoffs at H4-H7 between B20 and the host board.',
+        'case_pad_assumed': {
+            'requirement': 'Electrically insulating, compressible thermal pad between the plate and the enclosure wall',
+            'free_thickness_mm': CASE_PAD_FREE_THICKNESS_MM, 'compression': CASE_PAD_COMPRESSION,
+            'compressed_thickness_mm': pad_compressed,
+            'basis': 'ASSUMED. About 20 % compression is the owner figure; the thickness is the smallest 0.5 mm step whose '
+                     'compressed height clears the corner screw heads. No pad part is selected.',
+        },
+        'corner_screw_heads_above_plate_outer_face_mm': head_stack,
+        'compressed_pad_minimum_mm': pad_compressed_min,
+        'compressed_pad_minimum_basis': f'washer and head {head_stack} mm plus the cooler contract clearance {air} mm, so that '
+                                        'the heads, which touch the plate, do not reach a flat enclosure wall. A thinner pad '
+                                        'needs relief pockets in the wall or insulated heads.',
+        'stack_from_host_mounting_face_mm': {
+            'standoff': 'L',
+            'b20': thickness, 'stop_and_inner_pad_gap_nominal': mount['custom_stop']['height'],
+            'plate': plate_c['thickness'], 'case_pad_compressed_assumed': pad_compressed,
+            'fixed_part_total': fixed,
+        },
+        'standoff_length_rule': f'L = D - {fixed}, with D the distance from the host mounting face to the enclosure inner '
+                                'face. Nominal 1.20 mm stop; a thinner selected stop shortens the fixed part by the difference.',
+        'standoff_minimum_length_mm': {'two_bores_and_web': standoff_min,
+                                       'tallest_component_face_item_on_record': terminal_max,
+                                       'note': 'Host parts facing B20, Board P r3 tails and wiring add to the second figure.'},
+        'standoff_reference_length_mm': length['reference_length_mm'],
+        'host_values': hosts,
+        'recess_below_plate_outer_face_mm': {
+            'j6_j7_tails_minimum': r3(plate_top - bare_terminal),
+            'j5_tails_nominal': r3(plate_top - (float(header_tail.group(1)) - thickness)),
+            'not_on_record': ['J10 / J11 tails', 'H1-H3 Board P screw heads', 'U2 thermal-hole solder'],
+            'note': 'These stand in the plate\'s through reliefs. A pad laid over a relief can reach them.',
+        },
+        'gap_witness_holes_covered': sorted(w['id'] for w in plate_c['gap_witness_holes']),
+    }
     return {
         'schema_version': 1,
         'product': 'PD20 (Board P r3 + B20)',
@@ -219,6 +290,7 @@ def compute(data):
                                   'has no retained source or tolerance.',
             },
         },
+        'case_coupled_mode': case_coupled,
         'not_changed': 'No PCB, schematic, BOM, cooler contract or existing printed part is changed by this record.',
         'inputs_sha256': {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in INPUTS.values()},
     }
