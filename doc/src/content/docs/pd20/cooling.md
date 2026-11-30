@@ -398,7 +398,8 @@ resistance, the enclosure and the air inside the host are not included.
   other mode. No calculation exists for the plate-to-enclosure path or for the enclosure as a heatsink.
 - **Pad force reaches the inner gap.** The case pad presses the plate toward B20. The corner stops carry it into the
   standoffs in compression, but plate deflection between the corners reduces the 1.12–1.28 mm inner gap. The A1
-  compression model treats the plate as rigid, with the component face down and no case pad; it has to be re-run.
+  compression model treats the plate as rigid, with the component face down and no case pad. The load case below adds
+  the pad; the window is calculated not to hold.
 - **Corner screw heads face the enclosure.** They touch the plate. If a head reaches a metal wall the plate is no
   longer floating and takes the enclosure's potential; M12_RAW is then insulated from the enclosure by the inner patch
   alone.
@@ -413,6 +414,48 @@ resistance, the enclosure and the air inside the host are not included.
   board. PD20 with plate and standoffs is assembled first, then screwed to the host, then the pad and enclosure close.
 - **Touch temperature moves.** The plate is enclosed; the enclosure's outer surface becomes the accessible hot surface.
 
+### Inner gap under the case-pad load (CALCULATED, not measured)
+
+`manufacturing/pd20-case-coupled/case-pad-load-case.json` adds one load case to the A1 compression screen and changes no
+A1 file. The A1 solver is used unchanged for two plates on the same four corner points, B20 and the aluminium plate,
+joined by the two inner patches. The case pad is a uniform pressure over the plate's 9,103 mm² net area. With no load
+and a rigid plate the program reproduces the A1 screen exactly. The stop is selected first as A1 prescribes, measured
+with the component face down and no case pad; the load is then applied.
+
+ASSUMED: 4.0 mm pad at 20 % compression with the inner pad's typical 27.5 kPa, swept 0.5–2×; 6061-T6 handbook
+stiffness, also at 0.75× for minimum thickness and the reliefs; whole-plate coverage.
+
+| Case-pad modulus | Force on the plate (N) | Gap reduction from the pad alone (mm) | Installed gap, component face down (mm) | Installed gap, plate down (mm) | Combinations still in the window |
+| --- | --- | --- | --- | --- | --- |
+| No pad | 0 | 0 | 1.122–1.280 | 1.122–1.249 | 227 / 227 either way |
+| 0.5× | 25.0 | 0.015–0.031 | 1.091–1.264 | 1.091–1.230 | 206 / 227 and 204 / 227 |
+| Typical | 50.1 | 0.029–0.062 | 1.060–1.249 | 1.060–1.213 | 167 / 227 and 146 / 227 |
+| 2× | 100.1 | 0.058–0.124 | 0.998–1.218 | 0.998–1.180 | 138 / 227 and 52 / 227 |
+
+- **The 1.12–1.28 mm window does not hold.** The pad alone takes up to 0.062 mm of the 0.16 mm window at the typical
+  modulus and 0.124 mm at 2×. The margin to the 1.12 mm minimum is −0.060 mm (typical) and −0.122 mm (2×).
+- **Turning the plate downward adds to it.** The board's weight then acts toward the plate. Against the gap measured at
+  assembly, the reduction is up to 0.159 mm at the typical modulus and 0.217 mm at 2×.
+- **A1's procedure cannot correct it.** The stop set only goes thinner than 1.20 mm, and W1 / W3 are covered once the
+  pad is on. A gap measured at assembly would have to be at least 1.182 mm (component face down in the host) or
+  1.279 mm (plate down) to stay in the window at the typical modulus. No measured value suffices across the sweep.
+- **The plate stays clear of B20.** Smallest calculated plate-to-board separation 0.959 mm, 0.209 mm above the 0.75 mm
+  criterion. The ±0.10 mm board and plate flatness allowances are not included; both at once leave 0.009 mm.
+- **The plate stays floating against a flat wall.** The corner heads stand 2.15 mm above the plate (2.20 mm with washer
+  tolerance) under a 3.2 mm compressed pad: 1.05 mm clear, 0.30 mm above the criterion (0.25 mm with tolerance). The
+  heads sit on the stops, where the plate does not deflect. The criterion is reached at 27.5 % compression (26.3 % with
+  tolerance) and a head touches the wall at 46 %.
+- **Inner pad force stays within the limit.** At most 6.80 N against 8 N.
+- **Corner load.** 12.5 N per corner at the typical modulus, 25 N at 2×; 1.27 MPa on each PEEK stop at 2×.
+
+This is the new open item **PD20-CASE-PAD-GAP**. The 61 of 288 combinations that have no suitable stop before any load
+belong to the open A1 item PD20-COOLER-GAP-SPREAD and are left out of the counts.
+
+Limits: pressure is held constant, although a real pad sheds load where the plate moves away, so the reduction is an
+upper estimate for a given modulus. The plate is a solid rectangle on point supports. The enclosure wall, the host
+depth tolerance, pad creep and standoff creep are not included. Replay with
+`uv run scripts/pcb/pd20-case-coupled/case_pad_load.py --check`.
+
 ### Host decisions
 
 - An opening in the host wall for the USB-C receptacle. Its centre is at B20 (−0.5, 25.5) in plan; Board P r3's
@@ -423,8 +466,8 @@ resistance, the enclosure and the air inside the host are not included.
 
 ### NOT RUN for this mode
 
-Thermal analysis and temperature measurement; pad selection, compression and force; inner-gap check under case-pad
-load; insulation between plate and enclosure; printed standoff strength, creep and screw grip; plug-force test; fit in
+Thermal analysis and temperature measurement; pad selection, compression and force; measurement of the inner gap under
+case-pad load (calculated only, above); insulation between plate and enclosure; printed standoff strength, creep and screw grip; plug-force test; fit in
 any enclosure.
 
 ## Verification status
