@@ -341,6 +341,92 @@ screen still credits only the populated 110 × 85 mm area; this table adds no co
 all board loss reaches the plate. The 20 ms transient and let-through rows are steady-state bounds at those currents, not
 transient models.
 
+## Case-coupled mode (option, NOT RUN)
+
+A1 above is screened with the plate up in free air. A host enclosure can instead take the heat: PD20 is turned over so
+the plate faces an enclosure wall, with a pad between them, and PD20 is screwed to a host board on its component side.
+This mode adds no part to A1 and changes no A1 contract value. It is recorded in
+`boards/board-b20-draft/mount-envelope.json` (`case_coupled_mode`). **Nothing in this section is analysed thermally,
+built or measured.**
+
+```mermaid
+flowchart LR
+  T["U1 / U3 thermal pad"] --> V["Thermal holes"]
+  V --> F["Rear fill under the patch"]
+  F --> P["TGP 3500ULM patch"]
+  P --> A["Floating plate"]
+  A --> C["Case pad (not selected)"]
+  C --> E["Enclosure wall"]
+  E --> R["Ambient outside the host"]
+```
+
+### Stack
+
+From the host board's mounting face to the enclosure's inner face:
+
+| Layer | Thickness (mm) | Source |
+| --- | --- | --- |
+| [Screw-down standoff](https://github.com/Takazudo/zudo-pd/tree/main/3dp-files/pd20-standoff-screw-down), with Board P r3 and every B20 part in this space | L | Parameter |
+| B20 | 1.6 | Contract |
+| Stop and inner pad gap | 1.20 nominal (1.02–1.20 by stop selection) | Contract |
+| Plate | 3.00 | Contract |
+| Case pad, compressed | 3.2 | **ASSUMED**: 4.0 mm free, 20 % compression |
+
+So **L = D − 9.0 mm**, with D the host-face-to-enclosure distance. L must be at least 17.0 mm (the standoff's two bores
+and web) and must clear the component face (14.2 mm terminal maximum on record) and the host's parts. No host value is
+set.
+
+### Case pad requirements
+
+| Requirement | Figure | Basis |
+| --- | --- | --- |
+| Electrically insulating | — | The plate floats; the pad is the only insulation between plate and enclosure |
+| Compressible gap filler | About 20 % compression | ASSUMED (owner figure for the host) |
+| Compressed thickness | At least 2.90 mm against a flat wall | The corner washers and screw heads stand 2.15 mm above the plate's outer face, plus the 0.75 mm clearance criterion. A thinner pad needs relief pockets in the wall or insulated heads |
+| Free thickness | 4.0 mm | ASSUMED: the smallest 0.5 mm step that meets the row above at 20 % |
+| Coverage | Clear of the four corner stacks; over the six plate reliefs only if it cannot reach what stands in them | J6 / J7 tails are at least 1.1 mm below the plate's outer face and J5 tails 2.6 mm; J10 / J11 tails, the H1–H3 screw heads and U2's thermal-hole solder are not on record |
+| Part | Not selected | A later host decision |
+
+For scale only, with TGP 3500ULM's typical values (3.5 W/m·K; 27.5 kPa, which rises with strain) and not as a pad
+choice: each 1,000 mm² of pad at 3.2 mm adds about 0.9 K/W of bulk resistance and needs about 5.5 N to compress by
+20 %. Over the whole 9,103 mm² plate that is about 0.10 K/W and about 50 N. CALCULATED from typical data; contact
+resistance, the enclosure and the air inside the host are not included.
+
+### What turning PD20 over changes
+
+- **The free-air screen does not apply.** Its 20 mm of free air above the plate and its plate temperatures describe the
+  other mode. No calculation exists for the plate-to-enclosure path or for the enclosure as a heatsink.
+- **Pad force reaches the inner gap.** The case pad presses the plate toward B20. The corner stops carry it into the
+  standoffs in compression, but plate deflection between the corners reduces the 1.12–1.28 mm inner gap. The A1
+  compression model treats the plate as rigid, with the component face down and no case pad; it has to be re-run.
+- **Corner screw heads face the enclosure.** They touch the plate. If a head reaches a metal wall the plate is no
+  longer floating and takes the enclosure's potential; M12_RAW is then insulated from the enclosure by the inner patch
+  alone.
+- **USB plug forces go through the screwed standoffs.** Receptacle → Board P r3 → J5 and the H1–H3 hardware (spacers
+  not selected) → B20 → four printed columns in bending → host board. No adhesive is in the path.
+- **The component face is toward the host board.** Terminal screws, the probe row and Board P r3 are reachable only
+  before PD20 is screwed down. The witness holes W1, W3 and W5 are covered once the pad is on, so the inner gaps are
+  measured first. The rail legends on the plate are hidden.
+- **Nothing fitted is on the rear.** All 294 fitted B20 parts are on the component face; only the items in the plate
+  reliefs listed above can meet the pad.
+- **Service order.** The B20-end screws are on the enclosure side and the host-end screws on the far side of the host
+  board. PD20 with plate and standoffs is assembled first, then screwed to the host, then the pad and enclosure close.
+- **Touch temperature moves.** The plate is enclosed; the enclosure's outer surface becomes the accessible hot surface.
+
+### Host decisions
+
+- An opening in the host wall for the USB-C receptacle. Its centre is at B20 (−0.5, 25.5) in plan; Board P r3's
+  component face is 11.1 mm from B20's component face toward the host board. The receptacle's height and shell
+  protrusion are not on record, so the opening needs the receptacle drawing.
+- Whether the enclosure is grounded and whether the plate is deliberately bonded to it. PD20 assumes neither.
+- The pad part, the enclosure material and wall flatness, and the four host fixing holes.
+
+### NOT RUN for this mode
+
+Thermal analysis and temperature measurement; pad selection, compression and force; inner-gap check under case-pad
+load; insulation between plate and enclosure; printed standoff strength, creep and screw grip; plug-force test; fit in
+any enclosure.
+
 ## Verification status
 
 | Check | Result |
