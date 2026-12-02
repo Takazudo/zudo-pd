@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   '@takazudo/zudo-circuit-doc@0.5.0': 13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d
-  '@takazudo/zudo-doc-history-server@15.0.2': 67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1
+  '@takazudo/zudo-doc-history-server@15.0.2': cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b
   '@takazudo/zudo-doc@15.0.2': c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297
 
 importers:
@@ -18,10 +18,10 @@ importers:
         version: 8.1.3
       '@takazudo/zudo-circuit-doc':
         specifier: ^0.5.0
-        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
+        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
       '@takazudo/zudo-doc':
         specifier: 15.0.2
-        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
+        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
       esbuild:
         specifier: ^0.28.0
         version: 0.28.2
@@ -48,13 +48,13 @@ importers:
         version: 8.1.3(@takazudo/zfb@8.1.3)
       '@takazudo/zudo-circuit-doc':
         specifier: ^0.5.0
-        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
+        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
       '@takazudo/zudo-doc':
         specifier: 15.0.2
-        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
+        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
       '@takazudo/zudo-doc-history-server':
         specifier: 15.0.2
-        version: 15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1)
+        version: 15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b)
       diff:
         specifier: ^8.0.3
         version: 8.0.4
@@ -109,7 +109,7 @@ importers:
     devDependencies:
       '@takazudo/zudo-circuit-doc':
         specifier: ^0.5.0
-        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
+        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
 
   products/led-lamp/doc:
     dependencies:
@@ -127,13 +127,13 @@ importers:
         version: 8.1.3(@takazudo/zfb@8.1.3)
       '@takazudo/zudo-circuit-doc':
         specifier: ^0.5.0
-        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
+        version: 0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))
       '@takazudo/zudo-doc':
         specifier: 15.0.2
-        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
+        version: 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
       '@takazudo/zudo-doc-history-server':
         specifier: 15.0.2
-        version: 15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1)
+        version: 15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b)
       diff:
         specifier: ^8.0.3
         version: 8.0.4
@@ -2529,10 +2529,10 @@ snapshots:
       '@takazudo/zfb-linux-x64-gnu': 8.1.3
       '@takazudo/zfb-win32-x64-msvc': 8.1.3
 
-  '@takazudo/zudo-circuit-doc@0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))':
+  '@takazudo/zudo-circuit-doc@0.5.0(patch_hash=13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d)(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7))':
     dependencies:
       '@takazudo/zfb': 8.1.3
-      '@takazudo/zudo-doc': 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
+      '@takazudo/zudo-doc': 15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)
       mdast-util-gfm-table: 2.0.0
       mdast-util-mdx: 3.0.0
       mdast-util-to-markdown: 2.1.2
@@ -2540,9 +2540,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1)': {}
+  '@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b)': {}
 
-  '@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)':
+  '@takazudo/zudo-doc@15.0.2(patch_hash=c528d53bcba5837522d8400285632aa73a46609c442fbbc13026fa1dcc2dc297)(@takazudo/zfb-md-wasm@8.1.3)(@takazudo/zfb-runtime@8.1.3(@takazudo/zfb@8.1.3))(@takazudo/zfb@8.1.3)(@takazudo/zudo-doc-history-server@15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b))(@types/node@24.19.2)(diff@8.0.4)(zod@4.6.7)':
     dependencies:
       '@inquirer/prompts': 8.8.1(@types/node@24.19.2)
       '@takazudo/zfb': 8.1.3
@@ -2559,7 +2559,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@takazudo/zfb-md-wasm': 8.1.3
-      '@takazudo/zudo-doc-history-server': 15.0.2(patch_hash=67b96d0b689a83ce74846c765cfb33c3d933cdba0f46449af3d50deb36d09bd1)
+      '@takazudo/zudo-doc-history-server': 15.0.2(patch_hash=cf911db9f1de6f482bb7570ec7d0368c2cee60f47d8a63d2a2affaa7f3c2954b)
       diff: 8.0.4
     transitivePeerDependencies:
       - '@types/node'

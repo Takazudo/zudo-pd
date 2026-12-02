@@ -2,10 +2,14 @@
 
 ## December 2 candidate
 The three patch files target circuit-doc 0.5.0 and doc/history 15.0.2.
-Each applies to its published tarball without offsets. The unchanged hunks
+Each applies to its published tarball without offsets. The retained hunks
 preserve the exact-component routing guard, own-model checker, active-page
 lifecycle, board-p search ranking and imported Git ancestry. See #350 for
-the paired unpatched and patched regression evidence. Actual Mac verification
+the paired unpatched and patched regression evidence. Migrated LED paths can
+be absent from the import snapshot: the history bridge uses literal ls-tree
+lookups to distinguish an empty result from a real Git error. The LED history
+regression verifies both affected pages through the published history API.
+Actual Mac verification
 remains tracked by #210.
 
 ## Zudo Doc 9.1.4 search ranking (private PD/LED site)
