@@ -146,3 +146,7 @@ Incoming inspection, then the PD20 bench plan T1–T8 (`doc/src/content/docs/ver
 PD20-Cooler-A1 physical plan (`doc/src/content/docs/pd20/cooling.md`). The 20 V NVM image is provisioned only after a
 reviewed, program-ready image and its procedure exist (T4); no such binary exists yet. That gates programming, not this
 package.
+
+## 2026-12-02 procurement update for one and two pairs
+
+The [current all-row observation and exact-part sourcing routes](../../verification/supply-observation-20261202/README.md) cover both quantity scenarios. C705719 adds a purchasing-minimum flag to the D5, R66 and RVU1 review. U11/U12 cover either placement demand. Enter the selected quantity in each board's Standard-PCBA quote and record allocations, accepted rotations, via/stencil treatment and cooler quote as described above. Quantity, supplier previews and quotes remain pending.
