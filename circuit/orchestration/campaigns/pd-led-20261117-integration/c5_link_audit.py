@@ -109,12 +109,34 @@ def root_route_exists(route):
     ))
 
 
+def current_led_source(row):
+    historical = Path(row["source_path"])
+    if row["class"] != "raw-resource":
+        return ROOT / "products/led-lamp" / historical
+    docs = Path("doc/src/content/docs")
+    relative = historical.relative_to(docs)
+    section, *parts = relative.parts
+    if section == "claude-md":
+        name = relative.stem
+        parts = ["claude", "instructions", *([] if name in {"index", "root"} else [name]), "index.mdx"]
+    elif section == "claude-skills":
+        parts = ["claude", "skills", *parts]
+        if parts[-1].startswith("ref-"):
+            parts[-1] = "references-" + parts[-1][4:]
+    else:
+        parts = list(relative.parts)
+    current = docs.joinpath(*parts)
+    published_route = "/docs/" + current.relative_to(docs).with_suffix("").as_posix().removesuffix("/index")
+    assert not root_route_exists(published_route), f"Raw LED source published by PD: {published_route}"
+    return ROOT / "products/led-lamp" / current
+
+
 def audit():
     route_map = C1 / "route-map.tsv"
     asset_map = C1 / "asset-map.tsv"
     routes = rows(route_map)
     docs_root = ROOT / "products/led-lamp/doc/src/content/docs"
-    mapped_pages = {ROOT / "products/led-lamp" / row["source_path"] for row in routes}
+    mapped_pages = {current_led_source(row) for row in routes}
     current_pages = set(docs_root.rglob("*.md")) | set(docs_root.rglob("*.mdx"))
     assert current_pages == mapped_pages, {
         "unmapped_pages": sorted(str(path.relative_to(ROOT)) for path in current_pages - mapped_pages),

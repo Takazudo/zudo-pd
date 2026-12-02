@@ -94,6 +94,26 @@
   "reason": "PD20 sourcing adoption (#326) changed two PD inputs locked by the C3 reconciliation after it was reviewed. The reconciliation itself is a reviewed historical record and is not rewritten. This rebind names the exact current bytes; c3_c5_decisions.py accepts them only while the semantic checks it runs still hold (every LED/PD overlapping line keeps its reconciled identity and placements, LED-only lines stay absent from PD, the 13 shared records stay selected, and no added or removed PD record or source ID is used by LED evidence). The two Board P CAD files changed only by the zener/resistor identity adoption; their collision with the separate LED Board P stays a byte-different PRESERVE_BOTH_NAMESPACE_ROOTS pair. Preview task #334 adds only six source-derived PD15/PD20 HTML and screenshot assets to circuit/publication/assets.json; every prior asset entry is byte-for-byte unchanged as JSON data. The historical C3 reconciliation, held LED assets, record selections, CAD namespaces and route decisions remain unchanged. PD15-Cooler-A1 (#340) adds five generated cooling drawings under assets/pd15-cooler/ to circuit/publication/assets.json; every prior asset entry is byte-for-byte unchanged as JSON data. PD20-Cooler-A1 (#336) adds 6 generated cooling drawings under assets/pd20-cooler/ to circuit/publication/assets.json; every prior asset entry is byte-for-byte unchanged as JSON data.",
   "route_contract_delta": {
     "fields": {
+      "holds": {
+        "accepted": [
+          "Current installed 0.3.0 route/anchor syntax passes; no generated page was built.",
+          "C3c does not translate LED calculation_id or the fact aliases in integration calculation expressions.",
+          "Nine current calculation IDs do not collide with PD today; later canonical work must review their identity and expression/structured fact IDs together.",
+          "All legacy LED record routes would change; C5 must review old paths and fragments before any cutover.",
+          "Textual, exact identity, CAD/SMAJ, DNP, publication, private resource and physical holds remain."
+        ],
+        "current": [
+          "Current installed 0.5.0 route/anchor syntax passes; no generated page was built.",
+          "C3c does not translate LED calculation_id or the fact aliases in integration calculation expressions.",
+          "Nine current calculation IDs do not collide with PD today; later canonical work must review their identity and expression/structured fact IDs together.",
+          "All legacy LED record routes would change; C5 must review old paths and fragments before any cutover.",
+          "Textual, exact identity, CAD/SMAJ, DNP, publication, private resource and physical holds remain."
+        ]
+      },
+      "installed_package_version": {
+        "accepted": "0.3.0",
+        "current": "0.5.0"
+      },
       "locked_pd_manifest_files_verified": {
         "accepted": 41,
         "current": 43
@@ -120,12 +140,21 @@
         "accepted": "5240b1f2a8dea5b8951ffaf0c6c27f24fc99d3dbcbebefc550f97c6aa42ee32e",
         "current": "199e2ef303d65290bf4556778d3f43176230617342c27f7d1165b125db671874"
       },
+      "node_modules/@takazudo/zudo-circuit-doc/lib/core/site.js": {
+        "accepted": "e34e6ac67f10bbc542f7ceebeca6b2a6ad48bd901ed7d1fbc4361870d6d6106e",
+        "current": "004930f8601853e88d232a7e92b41d2f9e41b31243694e63ff5fe5c8aff01db2"
+      },
+      "node_modules/@takazudo/zudo-circuit-doc/lib/provider/v1/index.js": {
+        "accepted": "e32cfb6cfb20404ca287f36fdd0cec310fdc9956afbfcd1801a7de10c3842748",
+        "current": "704514a601dfe3ee653de5ce2b90d6f6e2df97479098fce673598c5df3ace68c"
+      },
       "patches/@takazudo__zudo-circuit-doc@0.3.0.patch": {
         "accepted": "7991370866d4019bc1c7b2411e9421c18ba701a850f580c49c4d098e8b005e6c",
-        "current": "13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d"
+        "current": "13846e3ebc3c04ba01c7ea29be53a709766962631beaa75b9db92c76d5577d5d",
+        "current_path": "patches/@takazudo__zudo-circuit-doc@0.5.0.patch"
       }
     },
-    "note": "The independently accepted C3e result.json stays the baseline. After #326 the current check.mjs output may differ from it only in these fields and inspected inputs (pnpm-lock.yaml is tracked separately by current_pnpm_lock_sha256); every route, anchor and legacy LED route pair must stay equal."
+    "note": "The independently accepted C3e result.json stays the baseline. After #326 the current check.mjs output may differ from it only in these fields and inspected inputs (pnpm-lock.yaml is tracked separately by current_pnpm_lock_sha256); every route, anchor and legacy LED route pair must stay equal. The 0.5.0 package changes provider and site implementation bytes. Replaying the complete installed contract confirms identical legacy/proposed route pairs, anchor and calculation results. The historical result retains its original package and holds wording."
   },
   "schema": "private-c3-input-rebind-v1"
 }

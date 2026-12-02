@@ -24,7 +24,7 @@ INPUT_SHA256 = {
     "circuit/orchestration/campaigns/pd-led-20261116-c3/route-contract/result.json": "2921a0d1bce6ab3df261e16d825ed2d6460f769ac69d64b93080735831d795c7",
     "circuit/orchestration/campaigns/pd-led-20261117-integration/c5-link-audit.json": "992b2ad5acf5e8a14f707a844bd72e5cc96c4dc16f0c31e7a2458fd61ae329e8",
     "doc/public/_redirects": "b15d15c5be4c199b8bf20cca6b2ff6b31aa900727d408f3e1b2a2945a5a76f93",
-    "products/led-lamp/doc/public/_redirects": "f339b3049300d76937832bea6beff12f0458a51387806c4ecfb198999f88c461",
+    "products/led-lamp/doc/public/_redirects": "80a38dffb61aea0f732e6a588de886129c72a8b692123174d1e8e5215141c5e4",
 }
 
 
@@ -73,9 +73,11 @@ def verify_inputs():
         accepted[key] = change["current"]
     assert current == accepted, "C3 route proposal semantics changed"
     for key, change in delta["inspected_file_sha256"].items():
-        assert accepted_inspected[key] == change["accepted"] and current_inspected[key] == change["current"], \
+        current_path = change.get("current_path", key)
+        assert accepted_inspected.pop(key) == change["accepted"] and current_inspected[current_path] == change["current"], \
             f"C3 route or installed provider input changed: {key}"
-        accepted_inspected[key] = change["current"]
+        accepted_inspected[current_path] = change["current"]
+    assert current_inspected.keys() == accepted_inspected.keys(), "Inspected route contract paths changed"
     assert {key for key in current_inspected if current_inspected[key] != accepted_inspected[key]} == {
         "pnpm-lock.yaml"}, "C3 route or installed provider input changed"
     return reconciliation, current_inspected["pnpm-lock.yaml"]
@@ -126,7 +128,10 @@ def check_redirect_source(row, repository):
     path = ROOT / ("doc/public/_redirects" if repository == "pd"
                    else "products/led-lamp/doc/public/_redirects")
     parts = path.read_text().splitlines()[int(row["line"]) - 1].split()
-    assert parts == [row["old_pattern"], row["target"], row["status"]], row
+    target = row["target"]
+    if repository == "led":
+        target = target.replace("/docs/claude-skills/", "/docs/claude/skills/", 1)
+    assert parts == [row["old_pattern"], target, row["status"]], row
 
 
 def create():

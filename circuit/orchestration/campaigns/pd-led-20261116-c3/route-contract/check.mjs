@@ -1,4 +1,4 @@
-// Read-only audit against the installed, pinned 0.3.0 route and anchor functions.
+// Read-only audit against the installed, pinned 0.5.0 route and anchor functions.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -17,7 +17,7 @@ const locked = verifyLockedCorpus(root, proposal.source_locks_sha256, proposal.s
 const { anchor, assertUnique, recordSlug, SLUG_PATTERN } = await import(pathToFileURL(idsPath));
 const { recordRoute, integrationRoute } = await import(pathToFileURL(sitePath));
 const packageJson = readJson(join(installed, 'package.json'));
-if (packageJson.version !== '0.3.0' || proposal.schema !== 'pd-led-c3c-evidence-translation/1') {
+if (packageJson.version !== '0.5.0' || proposal.schema !== 'pd-led-c3c-evidence-translation/1') {
   throw new Error('unexpected package or proposal contract');
 }
 
@@ -65,7 +65,7 @@ const calculationReview = ledRules.flatMap((rule) => (rule.conditioned_calculati
   };
 }));
 const sourceLocks = Object.fromEntries([
-  proposalPath, join(root, 'pnpm-lock.yaml'), join(root, 'patches/@takazudo__zudo-circuit-doc@0.3.0.patch'),
+  proposalPath, join(root, 'pnpm-lock.yaml'), join(root, 'patches/@takazudo__zudo-circuit-doc@0.5.0.patch'),
   idsPath, sitePath, join(installed, 'lib/core/mdx.js'),
   join(installed, 'lib/provider/v1/index.js'), join(installed, 'lib/provider/v1/integration.js'),
   join(installed, 'python/circuit_evidence/integration/rules.py'), pdRulesPath, ledRulesPath,
@@ -91,7 +91,7 @@ const result = {
   duplicate_integration_routes: 0,
   calculation_review: calculationReview,
   holds: [
-    'Current installed 0.3.0 route/anchor syntax passes; no generated page was built.',
+    'Current installed 0.5.0 route/anchor syntax passes; no generated page was built.',
     'C3c does not translate LED calculation_id or the fact aliases in integration calculation expressions.',
     'Nine current calculation IDs do not collide with PD today; later canonical work must review their identity and expression/structured fact IDs together.',
     'All legacy LED record routes would change; C5 must review old paths and fragments before any cutover.',

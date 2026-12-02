@@ -18,3 +18,13 @@ output reports 157 PD record routes and 43 locked PD manifests, no route or anch
 route pairs. `../../pd-led-20261117-integration/c3-input-rebind.json` names that exact count/hash delta and the current
 PD bytes; `c3_c5_decisions.py` accepts only that delta and checks that the reconciled overlaps still hold. The C3
 reconciliation is not rewritten.
+
+## Installed 0.5.0 replay
+
+The dated result above remains the original 0.3.0 receipt. The current check
+imports the pinned 0.5.0 route functions. The integration dossier's
+[`c3-input-rebind.json`](../../pd-led-20261117-integration/c3-input-rebind.json)
+records the reviewed implementation and patch hashes. All 35 historical route
+pairs, the collision checks and the nine calculation review records replay
+unchanged. The LED host's raw document paths moved under `/docs/claude/`.
+These routes remain held on PD.
