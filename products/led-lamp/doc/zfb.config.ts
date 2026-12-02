@@ -51,10 +51,6 @@ export default defineConfig(
     // keeps a future locale from advertising a translation that cannot exist.
     defaultLocaleOnlyPrefixes: [
       "/docs/claude/",
-      "/docs/claude-md/",
-      "/docs/claude-skills/",
-      "/docs/claude-agents/",
-      "/docs/claude-commands/",
       "/docs/components/",
     ],
     footer: {

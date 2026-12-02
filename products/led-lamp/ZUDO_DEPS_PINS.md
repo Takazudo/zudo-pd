@@ -1,5 +1,11 @@
 # ZUDO_DEPS_PINS
 
+## December 2 integrated workspace candidate
+The active workspace uses the four manifest versions and three project patch
+files recorded in [the root pins](../../ZUDO_DEPS_PINS.md). Its host route
+comes from create-zudo-circuit-doc@0.2.4. Historical import evidence below
+continues to identify the original LED scaffold and lockfile.
+
 Provenance for artifacts vendored or generated from first-party upstreams.
 Update pins with the reconciled artifacts only after verification succeeds.
 

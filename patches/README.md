@@ -1,5 +1,13 @@
 # Circuit-doc 0.3.0 project bridges
 
+## December 2 candidate
+The three patch files target circuit-doc 0.5.0 and doc/history 15.0.2.
+Each applies to its published tarball without offsets. The unchanged hunks
+preserve the exact-component routing guard, own-model checker, active-page
+lifecycle, board-p search ranking and imported Git ancestry. See #350 for
+the paired unpatched and patched regression evidence. Actual Mac verification
+remains tracked by #210.
+
 ## Zudo Doc 9.1.4 search ranking (private PD/LED site)
 
 `@takazudo__zudo-doc@9.1.4.patch` teaches the pinned search widget to rank a

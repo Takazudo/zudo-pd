@@ -1,5 +1,18 @@
 # Documentation scaffold maintenance
 
+## December 2 host migration
+The self-contained docs catch-all uses the published
+`create-zudo-circuit-doc@0.2.4` default route and preserves the host history
+binding, custom chrome bindings and static circuit-island seed. It loads
+the route context from the asynchronous ZFB content view for paths, static
+props and rendering. The zudo-doc base scaffold is
+`create-zudo-doc@15.0.2` (9177d6322bc32d17d0084b2e09bd60d2643245e3).
+Project CSS, theme, sidebar, history filters, publication settings and the
+KiCad renderer remain project-owned. The integrated host has no agent
+document source. The LED host publishes its project .claude through the
+claude-code preset under /docs/claude/. Issue #350 tracks the frozen install
+and final build verification.
+
 Baseline: `create-zudo-doc@9.1.4`, released with `@takazudo/zudo-doc@9.1.4`, as
 re-derived by `create-zudo-circuit-doc@0.2.1`. The release source is
 `054c1dabb5810afa24485a5431bce094b14fae21` in `zudolab/zudo-doc`.
