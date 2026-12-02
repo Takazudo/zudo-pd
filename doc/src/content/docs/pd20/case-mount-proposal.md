@@ -331,3 +331,19 @@ Board P r3, PD15 Board B, P15 and the PD15 cooler are not touched by any step.
    adhesive-only mount acceptable inside a case, or is a screw-down foot wanted?
 7. **Order timing.** `pd20-cooler-a1-review-20261130` is prepared and not ordered. Is it ordered first as a bench
    prototype, or held for this revision?
+
+## Prototype order disposition, 2026-12-02
+
+The OSC decision ledger records the script-applied DS-267 board at PD commit
+`4d341f0f` in DS-268. It retains candidate status. Its −12 V path is 37.8 mΩ
+(60.6 mV at 1.6 A), below the 40 mΩ ceiling and above the 35 mΩ target.
+Bench ripple at J6 remains open. The cooler relief and its narrow web, checker
+rule, and the board-bound electrical and mechanical records still require
+review before adopting the relocated terminals. The case-floor fixing and
+kit stop are CAD options. Fit, clamp loading and the thermal path await
+physical work. [OSC decision ledger, DS-268](https://github.com/Takazudo/zudo-osc-hole-field/blob/5efa19c6becb586a7735166f89c631108fd50ac0/circuit/orchestration/campaigns/osc-stack-20261114/decisions.md)
+
+For the current prototype use the Cooler-A1 package
+`manufacturing/releases/pd20-cooler-a1-review-20261130/` with Board P r3
+`3cc1affe…` and B20 `03ca5a24…`. Changing to the case layout requires an
+adoption decision and a newly verified manufacturing package for that revision.

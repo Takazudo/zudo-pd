@@ -104,8 +104,13 @@ def generate(out, height=None):
            COOLER.relative_to(ROOT).as_posix(): sha(COOLER)},
         'limits': 'Geometry only. Print, M3 grip, creep, insulation, strength under plug forces and fit are NOT RUN.',
     }
-    assert all(v for part in ('floor_spacer', 'retaining_cap') for v in report[part].values() if isinstance(v, bool) and v is not report['floor_spacer']['is_reference_height'])
-    assert report['floor_spacer']['bore_open'] and report['floor_spacer']['wall_solid']
+    for part, checks in (
+        ('floor_spacer', ('bore_open', 'wall_solid', 'watertight')),
+        ('retaining_cap', ('open_at_seat', 'open_above_floor', 'solid_below_floor', 'watertight')),
+    ):
+        for check in checks:
+            if not report[part][check]:
+                raise ValueError(f'{part}.{check} failed')
     (out / 'mesh-check.json').write_text(json.dumps(report, indent=2) + '\n')
     files = sorted(p for p in out.iterdir() if p.is_file() and p.name != 'manifest.json')
     (out / 'manifest.json').write_text(json.dumps({'schema_version': 1, 'date_jst': DATE, 'spacer_height_mm': height,
