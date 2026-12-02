@@ -245,7 +245,7 @@ test('document-unavailable record may link only its footprint and declared model
   const page=links=>`<main>${section.replace('</section>',`${links}</section>`)}<h2 id="sources">Sources</h2><table class="zcd-evidence-table"></table></main>`;
   checkRecordPage(record.identity.slug,page(''),new Set(),new Set(),true,record);
   assert.match(section,/data-model-url="\/assets\/component-previews\/models\/[^"]+\.wrl"/);
-  for(const href of ['https://example.com/datasheet.pdf','/assets/component-previews/models/OTHER.wrl','/docs/claude-skills/'])
+  for(const href of ['https://example.com/datasheet.pdf','/assets/component-previews/models/OTHER.wrl','/docs/claude/skills/'])
     assert.throws(()=>checkRecordPage(record.identity.slug,page(`<a href="${href}">x</a>`),new Set(),new Set(),true,record),/must not link a document/,href);
   const linked=model.records.find(r=>r.reference.document!==null&&r.reference.footprint?.modelPath);
   const linkedSection=render(h(ComponentReferences,{descriptor:referenceDescriptorOn(renderRecord(linked,buildRecordIndex(model)).contents)}));

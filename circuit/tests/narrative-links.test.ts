@@ -8,7 +8,7 @@
  *     pages and fact anchors, and nothing in the generation pipeline reads them;
  *   - each owner bundle's `SKILL.md` carries a "Human component reference"
  *     section linking its own record pages. That closes the two-way path with
- *     the record pages' own link back to `/docs/claude-skills/<bundle>/`, and
+ *     the record pages' own link back to `/docs/claude/skills/<bundle>/`, and
  *     it is read from `.claude/` — a tree this feature otherwise only reads
  *     evidence JSON from.
  *

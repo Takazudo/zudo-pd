@@ -108,7 +108,7 @@ describe("the corpus normalizes to the figures the epic states", () => {
 
   it("never publishes an owner skill: claudeResources is false on this site", () => {
     // `record.ownerSkill` is denied (see `matrix.ts`) because zudo-pd runs
-    // with `claudeResources: false`, so `/docs/claude-skills/<name>/` does
+    // with `docSources: []`, so `/docs/claude/skills/<name>/` does
     // not exist as a route — every record's `ownerSkill` is `null`, not the
     // bundle name a reader might expect from `record.lineId`/`recordId`.
     for (const entry of model.records) {

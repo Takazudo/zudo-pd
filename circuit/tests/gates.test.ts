@@ -194,7 +194,7 @@ describe("relationships stay visible on the page, not just in the model", () => 
       assert.ok(page);
       assert.equal(record.identity.ownerSkill, null);
       assert.ok(
-        !page.includes("/docs/claude-skills/"),
+        !page.includes("/docs/claude/skills/"),
         `${record.identity.slug} links to a claude-skills route that does not exist on this site`,
       );
       assert.ok(
@@ -251,7 +251,7 @@ describe("the canary set cannot quietly become empty", () => {
     // No provider key: V1 reads no assets at all, so there is nothing to canary.
     "asset.binary": "",
     // --- zudo-pd's additional denials (see `matrix.ts`) ---
-    // `claudeResources` is false, so no `/docs/claude-skills/` route exists;
+    // `docSources` is empty, so no `/docs/claude/skills/` route exists;
     // both fields read the same provider key, the inventory line's / rule
     // owner's bundle name.
     "record.ownerSkill": "owner_skill",
