@@ -1,0 +1,297 @@
+{
+  "scope": "Current/loop desk-report inputs extracted from actual native B20 copper; not electrical qualification",
+  "pcb_sha256": "2efec5f268d46a2af7aabdd5530c899671dc7a3037e2b5f3dd9c3cdef73cbb8f",
+  "kicad_version": "10.0.6",
+  "routing_metadata": {
+    "trunks": [
+      {
+        "net": "VIN",
+        "from": "J5.1",
+        "to": "C1.1",
+        "width_mm": 1.5
+      },
+      {
+        "net": "VIN",
+        "from": "C1.1",
+        "to": "C3.1",
+        "width_mm": 1.0
+      },
+      {
+        "net": "VIN",
+        "from": "C1.1",
+        "to": "C7.1",
+        "width_mm": 0.6
+      },
+      {
+        "net": "VIN",
+        "from": "C1.1",
+        "to": "CCIN1.1",
+        "width_mm": 1.5
+      },
+      {
+        "net": "P12_RAW",
+        "from": "L1.2",
+        "to": "L2.1",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P5_RAW",
+        "from": "L3.2",
+        "to": "L4.1",
+        "width_mm": 0.6
+      },
+      {
+        "net": "M12_RAW",
+        "from": "D3.2",
+        "to": "L6.1",
+        "width_mm": 1.5
+      },
+      {
+        "net": "P12_PRE",
+        "from": "L2.2",
+        "to": "RSH1.1",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P5_PRE",
+        "from": "L4.2",
+        "to": "RSH2.1",
+        "width_mm": 0.6
+      },
+      {
+        "net": "M12_PRE",
+        "from": "L6.2",
+        "to": "RSH3.2",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P12_SH",
+        "from": "RSH1.2",
+        "to": "Q1.9",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P5_SH",
+        "from": "RSH2.2",
+        "to": "Q3.9",
+        "width_mm": 0.6
+      },
+      {
+        "net": "M12_SH",
+        "from": "RSH3.1",
+        "to": "Q5.9",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P12_CS",
+        "from": "Q1.2",
+        "to": "Q2.2",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P5_CS",
+        "from": "Q3.2",
+        "to": "Q4.2",
+        "width_mm": 0.6
+      },
+      {
+        "net": "M12_CS",
+        "from": "Q5.2",
+        "to": "Q6.2",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P12_OUT",
+        "from": "Q2.9",
+        "to": "J7.2",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P12_OUT",
+        "from": "J7.2",
+        "to": "J10.9",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P12_OUT",
+        "from": "J10.10",
+        "to": "J11.10",
+        "width_mm": 1.0
+      },
+      {
+        "net": "P5_OUT",
+        "from": "Q4.9",
+        "to": "J7.1",
+        "width_mm": 0.6
+      },
+      {
+        "net": "P5_OUT",
+        "from": "J7.1",
+        "to": "J10.11",
+        "width_mm": 0.6
+      },
+      {
+        "net": "P5_OUT",
+        "from": "J10.12",
+        "to": "J11.12",
+        "width_mm": 0.6
+      },
+      {
+        "net": "M12_OUT",
+        "from": "Q6.9",
+        "to": "J6.2",
+        "width_mm": 1.0
+      },
+      {
+        "net": "M12_OUT",
+        "from": "J6.2",
+        "to": "J10.1",
+        "width_mm": 1.0
+      },
+      {
+        "net": "M12_OUT",
+        "from": "J10.2",
+        "to": "J11.2",
+        "width_mm": 1.0
+      }
+    ],
+    "m12_pours": {
+      "M12_RAW_B": {
+        "layer": "B",
+        "pts": [
+          [
+            28.0,
+            39.3
+          ],
+          [
+            46.9,
+            39.3
+          ],
+          [
+            46.9,
+            63.3
+          ],
+          [
+            44.4,
+            63.3
+          ],
+          [
+            44.4,
+            45.3
+          ],
+          [
+            31.6,
+            45.3
+          ],
+          [
+            31.6,
+            51.2
+          ],
+          [
+            28.0,
+            51.2
+          ],
+          [
+            28.0,
+            47.0
+          ],
+          [
+            22.4,
+            47.0
+          ],
+          [
+            22.4,
+            44.85
+          ],
+          [
+            28.0,
+            44.85
+          ]
+        ]
+      },
+      "M12_RAW_CCO": {
+        "layer": "F",
+        "pts": [
+          [
+            44.6,
+            46.6
+          ],
+          [
+            46.9,
+            46.6
+          ],
+          [
+            46.9,
+            63.3
+          ],
+          [
+            44.6,
+            63.3
+          ]
+        ]
+      },
+      "M12_RAW_D3": {
+        "layer": "F",
+        "pts": [
+          [
+            26.3,
+            37.0
+          ],
+          [
+            33.4,
+            37.0
+          ],
+          [
+            33.4,
+            46.7
+          ],
+          [
+            26.3,
+            46.7
+          ]
+        ]
+      },
+      "M12_RAW_BYP": {
+        "layer": "F",
+        "pts": [
+          [
+            22.4,
+            44.85
+          ],
+          [
+            23.75,
+            44.85
+          ],
+          [
+            23.75,
+            47.0
+          ],
+          [
+            22.4,
+            47.0
+          ]
+        ]
+      }
+    },
+    "layers": [
+      "F",
+      "In2",
+      "B"
+    ]
+  },
+  "geom_sha256": "83a4346606f1eacf4a0fa9e5b19a91b4bd734ebd187ed67089b1b7a225ef2fde",
+  "routes_sha256": "972cdc01672a64b1db4c5c93857f911669035462aa6876d5632aabe61ad218dc",
+  "native_track_count": 3654,
+  "native_via_count": 856,
+  "owner_sha256": {
+    "scripts/pcb/board-b20/load_cases.py": "c8496508919dc09b8a05283f17d0589f18eee843bc0a8ae1eab8578ba22d6e52",
+    "scripts/pcb/board-b20/report_provenance.py": "75d12621c282eba42a0a1a6b707c0cdfd969d5b7afec4903d121c3135b4a50e4",
+    "scripts/schgen/board_b20_spec.py": "4c36a095238d285ce5e1789223a9b8dd16cd648a3eecd485b7be8be70ddb4c31",
+    "scripts/schgen/sexp.py": "ba08b45d7c9bab16242687f0826bd252207ce5973a326202cbfd7063e940c920",
+    "scripts/pcb/board-b20/read-routed-copper.py": "36baaf649d0d9cf00dee19ef8cd8f62f10db3978e83d0bce2b4e85e2bf351b60",
+    "scripts/pcb/board-b20/dump-geom.py": "dfa8e4450d9a1959ab0c89ce3c51b910647a5490b04085a8fe32579091346087",
+    "scripts/pcb/board-b20/current-check.py": "71db6143e4c064af6610fe2844d13227a77c11a2de508bcb18f162bdc7b13c1d",
+    "scripts/pcb/board-b20/loop-check.py": "cfda93a9f93929b40286eeeecd0c84db8e81eb0773968a946ccdf78b4fe3b85a",
+    "scripts/pcb/board-b20/thermal-check.py": "2770fb6fd58eb20991140659fdc8379ca22613ff7e10359a414bd933d3fb90f9"
+  }
+}

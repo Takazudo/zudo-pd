@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "PD20 corner support, flush base",
+  "product": "PD20",
+  "units": "mm",
+  "status": "Added printed part for mounting PD20 against a case wall. CAD only; print, adhesion, M3 grip, retention and fit are NOT RUN. The centred PD20 corner support is unchanged and stays valid.",
+  "derived_from": {
+    "spec": "3dp-files/pd20-corner-support/spec.json",
+    "sha256": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "unchanged": "seat height, base size and thickness, pole, root fillet radius, the untapped M3 aperture profile and its 7.0 mm blind depth",
+    "changed": "base position only: the base is offset 3 mm on both axes, so two adjacent base edges are 4 mm from the pole axis and lie flush with the two board edges at a corner hole"
+  },
+  "print_origin": "Pole axis at X0,Y0; flat adhesive face at Z0; PCB seating face at Z18. The two flush base edges are X = -4 and Y = -4; the base spans X -4..10, Y -4..10",
+  "base_offset_mm": [
+    3.0,
+    3.0
+  ],
+  "pole_axis_to_flush_edge_mm": 4.0,
+  "root_fillet": "The R2 root fillet is clipped at the two flush base edges, where the pole stands 0.5 mm inside the base edge. It is complete on the two inboard sides.",
+  "assembly": {
+    "quantity": 4,
+    "board": "boards/board-b20-draft/board-b20-draft.kicad_pcb",
+    "corner_edge_offset_mm": 4.0,
+    "mixed_use": "Centred and flush supports have the same seat height and bore and may be mixed, for example flush only at the wall-side corners H5 and H7.",
+    "screw": "As for the centred PD20 corner support: the screw of the chosen rear stack into the same 7.0 mm blind bore",
+    "corner_holes": "H4, H5, H6, H7 (boards/board-b20-draft/mechanical.json), each 4 mm from its two board edges",
+    "orientation": "Turn the part in 90 degree steps so that its flush corner lies under the board corner. The base then ends at the board outline on both edges and lies wholly under the board. A square base needs no mirrored version. boards/board-b20-draft/mount-envelope.json lists the base rectangle at each hole."
+  },
+  "print": {
+    "orientation": "Flat adhesive base on the bed; screw opening upward",
+    "supports": "No supports required"
+  }
+}

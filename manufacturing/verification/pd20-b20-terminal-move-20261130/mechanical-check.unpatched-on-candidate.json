@@ -1,0 +1,113 @@
+{
+  "board": "board-b20-draft",
+  "contract": "boards/board-b20-draft/mechanical.json",
+  "size_mm": [
+    110,
+    95
+  ],
+  "component_count": 298,
+  "schematic_pad_identity": "PASS",
+  "outline_mm": [
+    0,
+    -10,
+    110,
+    85
+  ],
+  "pd_mating": [
+    {
+      "pin": 1,
+      "board_p_net": "VBUS_OUT",
+      "center_mm": [
+        37.2,
+        18.55
+      ],
+      "board_b20_net": "VIN"
+    },
+    {
+      "pin": 2,
+      "board_p_net": "VBUS_OUT",
+      "center_mm": [
+        37.2,
+        21.09
+      ],
+      "board_b20_net": "VIN"
+    },
+    {
+      "pin": 3,
+      "board_p_net": "ATT",
+      "center_mm": [
+        37.2,
+        23.63
+      ],
+      "board_b20_net": "unconnected-(J5-Pad3)"
+    },
+    {
+      "pin": 4,
+      "board_p_net": "PDOK",
+      "center_mm": [
+        37.2,
+        26.17
+      ],
+      "board_b20_net": "PDOK"
+    },
+    {
+      "pin": 5,
+      "board_p_net": "GND",
+      "center_mm": [
+        37.2,
+        28.71
+      ],
+      "board_b20_net": "GND"
+    },
+    {
+      "pin": 6,
+      "board_p_net": "GND",
+      "center_mm": [
+        37.2,
+        31.25
+      ],
+      "board_b20_net": "GND"
+    }
+  ],
+  "corner_supports": {
+    "H4": [
+      106,
+      -6
+    ],
+    "H5": [
+      4,
+      81
+    ],
+    "H6": [
+      106,
+      81
+    ],
+    "H7": [
+      4,
+      -6
+    ]
+  },
+  "terminal_blocks": null,
+  "eurorack_pin_contract": "PASS",
+  "pogo_row": null,
+  "rail_labels": null,
+  "front_only_population": {
+    "fitted": 298,
+    "front": 298,
+    "rear": 0,
+    "bom_placements": 294,
+    "bom_excluded_bare_pads": [
+      "P1",
+      "TP3",
+      "TP4",
+      "TP5"
+    ]
+  },
+  "physical_stack_and_cable_fit": "NOT MEASURED",
+  "errors": [
+    "terminals: J6: rotation",
+    "pogo_row: P1 must have one explicit left-to-right role legend",
+    "rail_labels: front -12V: position differs from the contract"
+  ],
+  "status": "FAIL"
+}

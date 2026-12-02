@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "product": "PD20 (Board P r3 + B20)",
+  "status": "NOMINAL RECORD. Arithmetic on retained contracts, specs and drawing facts. Nothing is printed, fitted or measured; physical fit and retention are NOT RUN.",
+  "frame": "B20 PCB front view, mm: x 0..110 left to right, y -10..85 top to bottom. The USB edge is x = 0.",
+  "board_outline_b20_mm": [
+    0.0,
+    -10.0,
+    110.0,
+    85.0
+  ],
+  "receptacle": {
+    "opening_x_b20_mm": -0.5,
+    "centre_y_b20_mm": 25.506,
+    "board_p_span_y_b20_mm": [
+      12.0,
+      39.0
+    ],
+    "basis": "Board P r3's y = 0 edge through the mating transform P(x,y) -> B(y-0.5,x+12)",
+    "limit": "The opening is taken at Board P's edge. Whether the receptacle shell stands beyond that edge is not in boards/board-p/mechanical.json, so the true margin may be larger; it is unmeasured."
+  },
+  "plan_envelope": {
+    "envelope_bound_mm": [
+      112.0,
+      97.0
+    ],
+    "envelope_bound_basis": "Upper bound for the flush-base mount including the receptacle. A product limit; the standalone board does not have to shrink to it and the centred mount is not held to it.",
+    "cooling_plate_bounds_b20_mm": [
+      0.25,
+      -9.75,
+      109.75,
+      84.75
+    ],
+    "cooling_plate_note": "Optional part; it lies inside the outline, so it changes no envelope figure.",
+    "variants": [
+      {
+        "support": "centred (3dp-files/pd20-corner-support)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            99.0,
+            -13.0,
+            113.0,
+            1.0
+          ],
+          "H5": [
+            -3.0,
+            74.0,
+            11.0,
+            88.0
+          ],
+          "H6": [
+            99.0,
+            74.0,
+            113.0,
+            88.0
+          ],
+          "H7": [
+            -3.0,
+            -13.0,
+            11.0,
+            1.0
+          ]
+        },
+        "bases_within_outline": false,
+        "envelope_without_receptacle_b20_mm": [
+          -3.0,
+          -13.0,
+          113.0,
+          88.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -3.0,
+          -13.0,
+          113.0,
+          88.0
+        ],
+        "envelope_size_mm": [
+          116.0,
+          101.0
+        ],
+        "receptacle_beyond_everything_else_mm": -2.5,
+        "receptacle_is_outermost_on_usb_edge": false,
+        "within_envelope_bound": false,
+        "margin_to_envelope_bound_mm": [
+          -4.0,
+          -4.0
+        ]
+      },
+      {
+        "support": "flush base (3dp-files/pd20-corner-support-flush)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            96.0,
+            -10.0,
+            110.0,
+            4.0
+          ],
+          "H5": [
+            0.0,
+            71.0,
+            14.0,
+            85.0
+          ],
+          "H6": [
+            96.0,
+            71.0,
+            110.0,
+            85.0
+          ],
+          "H7": [
+            0.0,
+            -10.0,
+            14.0,
+            4.0
+          ]
+        },
+        "bases_within_outline": true,
+        "envelope_without_receptacle_b20_mm": [
+          0.0,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -0.5,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_size_mm": [
+          110.5,
+          95.0
+        ],
+        "receptacle_beyond_everything_else_mm": 0.5,
+        "receptacle_is_outermost_on_usb_edge": true,
+        "within_envelope_bound": true,
+        "margin_to_envelope_bound_mm": [
+          1.5,
+          2.0
+        ]
+      },
+      {
+        "support": "screw-down standoff (3dp-files/pd20-standoff-screw-down)",
+        "base_rectangles_b20_mm": {
+          "H4": [
+            102.5,
+            -9.5,
+            109.5,
+            -2.5
+          ],
+          "H5": [
+            0.5,
+            77.5,
+            7.5,
+            84.5
+          ],
+          "H6": [
+            102.5,
+            77.5,
+            109.5,
+            84.5
+          ],
+          "H7": [
+            0.5,
+            -9.5,
+            7.5,
+            -2.5
+          ]
+        },
+        "bases_within_outline": true,
+        "envelope_without_receptacle_b20_mm": [
+          0.0,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_with_receptacle_b20_mm": [
+          -0.5,
+          -10.0,
+          110.0,
+          85.0
+        ],
+        "envelope_size_mm": [
+          110.5,
+          95.0
+        ],
+        "receptacle_beyond_everything_else_mm": 0.5,
+        "receptacle_is_outermost_on_usb_edge": true,
+        "within_envelope_bound": true,
+        "margin_to_envelope_bound_mm": [
+          1.5,
+          2.0
+        ]
+      }
+    ]
+  },
+  "front_side_heights_below_component_face_mm": {
+    "support_seat": 18.0,
+    "support_base_top": 16.0,
+    "terminal_drawing_maximum": 14.2,
+    "clearance_terminal_to_mounting_surface": 3.8,
+    "clearance_terminal_to_support_base_top": 1.8,
+    "board_p_substrate": [
+      11.1,
+      12.7
+    ],
+    "note": "A flush base lies under the board. No per-part height table exists for the parts under each base; the tallest B20 part on record is the C8465 terminal, which is not under a base at its current position."
+  },
+  "rear_face_heights_above_rear_surface_mm": {
+    "stated_maximum": 6.6,
+    "stated_maximum_above_support_adhesive_face": 26.2,
+    "stated_maximum_scope": "Holds for the bare board and for the optional PD20-Cooler-A1 stack. A build without the plate must use support screws whose heads stay under it.",
+    "bare_board": {
+      "j6_j7_tails_nominal": 2.9,
+      "j6_j7_tails_maximum": 3.1,
+      "j6_j7_basis": "C8465 drawing tail maximum 4.7 mm below the seating plane, nominal 1.6 mm board",
+      "j5_tails_nominal": 1.6,
+      "not_on_record": [
+        "J10 / J11 tail length",
+        "support screw head for a build without the plate",
+        "solder fillet heights"
+      ]
+    },
+    "with_optional_cooling_plate": {
+      "state": "PROPOSED DESIGN for the next B20 revision. Native KiCad and CAD acceptance are recorded separately in the selected receipts; fabrication review, physical fit, insulation, compression, retention and thermal qualification remain open.",
+      "plate_top_nominal": 4.2,
+      "screw_head_top_nominal": 6.35,
+      "screw_head_top_with_recorded_tolerances": 6.52,
+      "where": "Screw heads at H4-H7 only; the plate covers the board inside [0.25, -9.75, 109.75, 84.75]",
+      "tolerance_note": "Stop, plate and washer tolerances from the cooler contract; the ISO 7380-1 head height has no retained source or tolerance."
+    }
+  },
+  "case_coupled_mode": {
+    "state": "OPTION, NOT RUN. The plate-to-enclosure thermal path, the pad, its compression and the enclosure are unqualified and no part is chosen.",
+    "orientation": "Cooling plate toward the enclosure wall, a pad between them; B20 component face and Board P r3 toward the host board; four screw-down standoffs at H4-H7 between B20 and the host board.",
+    "case_pad_assumed": {
+      "requirement": "Electrically insulating, compressible thermal pad between the plate and the enclosure wall",
+      "free_thickness_mm": 4.0,
+      "compression": 0.2,
+      "compressed_thickness_mm": 3.2,
+      "basis": "ASSUMED. About 20 % compression is the owner figure; the thickness is the smallest 0.5 mm step whose compressed height clears the corner screw heads. No pad part is selected."
+    },
+    "corner_screw_heads_above_plate_outer_face_mm": 2.15,
+    "compressed_pad_minimum_mm": 2.9,
+    "working_pad_clears_corner_screw_heads": {
+      "state": "WORKING FIGURE (kept 2026-11-30): 4.0 mm free, 3.2 mm compressed. ASSUMED until a pad part is chosen.",
+      "compressed_thickness_mm": 3.2,
+      "required_minimum_mm": 2.9,
+      "margin_mm": 0.3,
+      "holds": true,
+      "consequence": "No relief pockets in the enclosure wall are assumed."
+    },
+    "compressed_pad_minimum_basis": "washer and head 2.15 mm plus the cooler contract clearance 0.75 mm, so that the heads, which touch the plate, do not reach a flat enclosure wall. A thinner pad needs relief pockets in the wall or insulated heads.",
+    "stack_from_host_mounting_face_mm": {
+      "standoff": "L",
+      "b20": 1.6,
+      "stop_and_inner_pad_gap_nominal": 1.2,
+      "plate": 3.0,
+      "case_pad_compressed_assumed": 3.2,
+      "fixed_part_total": 9.0
+    },
+    "standoff_length_rule": "L = D - 9.0, with D the distance from the host mounting face to the enclosure inner face. Nominal 1.20 mm stop; a thinner selected stop shortens the fixed part by the difference.",
+    "standoff_minimum_length_mm": {
+      "two_bores_and_web": 17.0,
+      "tallest_component_face_item_on_record": 14.2,
+      "note": "Host parts facing B20, Board P r3 tails and wiring add to the second figure."
+    },
+    "standoff_reference_length_mm": 18.0,
+    "host_values": {
+      "zudo-osc-hole-field": {
+        "length_mm": null,
+        "state": "PLACEHOLDER. Set from the OSC depth stack with boards/board-b20-draft/mount-envelope.json, case_coupled_mode.standoff_length_rule; not yet known."
+      }
+    },
+    "recess_below_plate_outer_face_mm": {
+      "j6_j7_tails_minimum": 1.1,
+      "j5_tails_nominal": 2.6,
+      "not_on_record": [
+        "J10 / J11 tails",
+        "H1-H3 Board P screw heads",
+        "U2 thermal-hole solder"
+      ],
+      "note": "These stand in the plate's through reliefs. A pad laid over a relief can reach them."
+    },
+    "gap_witness_holes_covered": [
+      "W1",
+      "W3",
+      "W5"
+    ],
+    "inner_gap_acceptance": {
+      "state": "WORKING RULE (OSC Hole Field decision DS-253, 2026-11-30). Set from a calculated tolerance sweep, not a yield forecast; no gap has been measured.",
+      "applies_to": "Case-coupled mode only. Standalone PD20 keeps the cooler contract window 1.12 to 1.28 mm unchanged.",
+      "measured_gap_floor_mm": 1.17,
+      "measured_gap_maximum_mm": 1.28,
+      "measurement": "Both W1 and W3, plate downward, before the case pad is fitted.",
+      "basis": "1.12 mm window minimum + 0.042 mm calculated reduction at twice the typical pad modulus (case-pad-strips-load-case.json) + 0.008 mm ASSUMED rounding.",
+      "kit_stop_set_mm": [
+        1.02,
+        1.08,
+        1.14,
+        1.17,
+        1.2
+      ],
+      "kit_part": "One added 1.17 mm matched stop set for the case-coupled kit (manufacturing/pd20-case-coupled/kit/). The cooler contract stop set is not changed.",
+      "failure_path": [
+        "Reseat once and measure again.",
+        "Retry the stops of the kit set and measure again.",
+        "If either gap still fails, the board stays a standalone PD20."
+      ],
+      "not_allowed": "No shimming, bending or re-flattening of the board or the plate.",
+      "if_the_osc_prototype_unit_fails": "Back to the design authority. Stated fallback: 10 to 15 % case-pad compression and a recomputed floor."
+    },
+    "fixing_options": {
+      "host_board_standoff": "Screw-down standoff between B20 and a host board (3dp-files/pd20-standoff-screw-down). Kept for hosts that carry PD20 on a board. The stack and length rule above describe it.",
+      "case_floor": {
+        "state": "OPTION, NOT RUN. Added parts in 3dp-files/pd20-case-floor-fixing; nothing is printed, fitted or measured.",
+        "use": "PD20 fixed to the enclosure floor at H4-H7; no host board carries it. The enclosure and the floor spacer set the pad compression and the position of the USB opening.",
+        "floor_spacer_height_mm": 3.2,
+        "floor_spacer_height_basis": "equals the compressed working pad; a different pad needs a different spacer",
+        "stack_above_floor_inner_face_mm": {
+          "floor_spacer_and_pad": 3.2,
+          "plate": 3.0,
+          "stop_and_inner_pad_gap_nominal": 1.2,
+          "b20": 1.6,
+          "b20_component_face": 9.0,
+          "retaining_cap_top": 19.0,
+          "tallest_component_face_item_on_record": 23.2
+        },
+        "screw_length_rule": "Length under head = floor thickness + insulating flange under the head + 9.0 + insertion",
+        "screw_insertion_range_mm": [
+          3.0,
+          6.5
+        ],
+        "corner_head_stack_between_plate_and_floor_mm": 0.0,
+        "retaining_cap_load": "Unlike the standoff mode, the case pad's force is carried by this thread in sustained tension: about 12.5 N per corner at the typical pad modulus and 25 N at twice that (manufacturing/pd20-case-coupled/case-pad-load-case.json, CALCULATED). Pull-out and creep of an untapped printed bore under sustained tension are NOT RUN.",
+        "floating_requirements": [
+          "The floor spacer is an insulator and the case pad is an insulator; the plate touches the floor through nothing else.",
+          "The screw must not join a metal floor to the plate. Either an insulating screw is used, or a metal screw is isolated from the floor by an insulating shoulder bushing through the floor hole and under its head. The plate hole (3.4 mm) and an M3 screw can touch, so isolating the screw from the plate instead is not possible without changing the cooler contract.",
+          "No screw head or washer stands between the plate and the floor in this mode, so the 2.15 mm head stack of the standoff mode is absent.",
+          "Enclosure side walls stay at least 0.75 mm (the cooler contract's clearance criterion) from the plate edge or are insulated. The plate edge is 0.25 mm inside the B20 outline; at the USB edge the receptacle opening is 0.5 mm outside the outline, so a wall face at the opening is 0.75 mm from the plate, with no margin (nominal).",
+          "Whether the enclosure is grounded and whether the plate is deliberately bonded to it remain host decisions. PD20 assumes neither."
+        ],
+        "plate_edge_to_wall_at_usb_opening_mm": 0.75,
+        "plate_edge_to_wall_margin_mm": 0.0,
+        "plate_edge_note": "A wall whose inner face is at the receptacle opening is this far from the plate edge (nominal). The margin over the cooler clearance criterion is the second figure.",
+        "host_decisions": [
+          "floor thickness, hole diameter and counterbore",
+          "insulating screw or shoulder bushing",
+          "spacer material",
+          "USB opening",
+          "whether the enclosure is grounded"
+        ],
+        "hosts": {
+          "zudo-osc-hole-field": "Uses this option by owner decision DS-251 of that project. The screw-down standoff host value stays unset."
+        }
+      }
+    }
+  },
+  "not_changed": "No PCB, schematic, BOM, cooler contract or existing printed part is changed by this record.",
+  "inputs_sha256": {
+    "boards/board-b20-draft/mechanical.json": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
+    "boards/board-p/mechanical.json": "fc629fef7fd540e0d8d2aa53486538d140b95269bf8a801ba9a3f3e31d5926e7",
+    "boards/board-b20-draft/cooling/mechanical.json": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+    "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/pd20-corner-support-flush/spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be",
+    "3dp-files/pd20-standoff-screw-down/spec.json": "7bb0a03ce642843c204585b51432422482277a83c56553ae78597b13e9750244",
+    "3dp-files/pd20-case-floor-fixing/spec.json": "1f5786c913a8e45d3dafe518bef74e0cb109b75e9dec8f8eebb60e5e69e048b9",
+    ".claude/skills/component-kangnex-wj500v-5-08-2p-c8465/facts.json": "48e16e6fe43f39ff39cb6a44304730b03bd2eeee9c0b0dbe1c396072130d0cfc",
+    ".claude/skills/component-xfcn-board-headers/facts.json": "db3908ca0199931a2d9b3f1f156fff2b76ec48c360a9ca7e16a8227b1ce48ed1"
+  }
+}
