@@ -12,7 +12,7 @@ Both cases use two completed P15 r1 modules. Case 1 uses one Board P and one B20
 | YAGEO RT0603BRD0711K5L C705719, B20 R15/R24–26 and P R22 | 5 / 10 | 71 | 264 | 20 | 8 | 60 |
 | TI INA301A3QDGKTQ1 C179864, B20 U11/U12 | 2 / 4 | 10 | 1 | 0 | 0 | 10 |
 
-JLC lookups ran 08:58–08:59 UTC. LCSC retail figures come from the exact-code product pages, independently retrieved at 09:00 UTC. C861233 lacks 1 or 2 placement units (9 or 10 including reported attrition). D5 covers one placement but both cases require a supplier decision on the 5-unit assembly minimum; two pairs are short one placement unit. R66 covers placement plus loss for both cases but falls 9 below the assembly minimum. C705719 covers both lots plus loss and the assembly minimum; confirm public-stock allocation separately from the 264-unit purchasing minimum. The other 95 PD20 codes passed the combined-pair threshold screen, including U11/U12.
+JLC lookups ran 08:58–08:59 UTC. LCSC retail figures come from the exact-code product pages, independently retrieved at 09:01 UTC. C861233 lacks 1 or 2 placement units (9 or 10 including reported attrition). D5 covers one placement but both cases require a supplier decision on the 5-unit assembly minimum; two pairs are short one placement unit. R66 covers placement plus loss for both cases but falls 9 below the assembly minimum. C705719 covers both lots plus loss and the assembly minimum; confirm public-stock allocation separately from the 264-unit purchasing minimum. The other 95 PD20 codes passed the combined-pair threshold screen, including U11/U12.
 
 ## Exact-part fulfillment and quote
 
