@@ -20,21 +20,21 @@
     "dev:circuit": "pnpm --dir .. exec zudo-circuit-doc generate --watch --config circuit.config.ts"
   },
   "dependencies": {
-    "@takazudo/zfb": "5.2.2",
-    "@takazudo/zfb-runtime": "5.2.2",
-    "@takazudo/zfb-adapter-cloudflare": "5.2.2",
-    "@takazudo/zfb-md-wasm": "5.2.2",
-    "@takazudo/zudo-doc": "9.1.4",
+    "@takazudo/zfb": "8.1.3",
+    "@takazudo/zfb-runtime": "8.1.3",
+    "@takazudo/zfb-adapter-cloudflare": "8.1.3",
+    "@takazudo/zfb-md-wasm": "8.1.3",
+    "@takazudo/zudo-doc": "15.0.2",
     "zod": "^4.3.6",
     "gray-matter": "^4.0.0",
     "mermaid": "11.15.0",
     "diff": "^8.0.3",
-    "@takazudo/zudo-doc-history-server": "9.1.4",
+    "@takazudo/zudo-doc-history-server": "15.0.2",
     "mdast-util-to-markdown": "^2.1.2",
     "mdast-util-mdx": "^3.0.0",
     "mdast-util-gfm-table": "^2.0.0",
     "three": "0.185.1",
-    "@takazudo/zudo-circuit-doc": "^0.3.0"
+    "@takazudo/zudo-circuit-doc": "^0.5.0"
   },
   "devDependencies": {
     "@types/mdast": "^4.0.4",

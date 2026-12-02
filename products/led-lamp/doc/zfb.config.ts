@@ -45,10 +45,7 @@ export default defineConfig(
     // Both paths resolve against the doc-site project root (doc/), so ".."
     // reaches the repo root. `scanRoot` widens CLAUDE.md discovery only —
     // generated pages still land in doc/src/content/docs (zudolab/zudo-doc#2558).
-    claudeResources: {
-      claudeDir: "../.claude",
-      scanRoot: "..",
-    },
+    docSources: [{ id: "claude", preset: "claude-code", root: "../.claude", scanRoot: ".." }],
     // Generated trees have no translated counterpart and never will — the
     // generators write only into the default-locale content dir. Listing them
     // keeps a future locale from advertising a translation that cannot exist.
