@@ -212,3 +212,7 @@ On `main` `3a55b4c` (evidence in [`verification/supply-observation-20261127/`](v
   STUSB4500QTR 5,528, BZT52C18-7-F 5,896 and SMAJ16A 13,978. Stock is not reserved.
 
 Upload, placement preview and quotation remain owner steps. Full historical replay stays NOT RUN.
+
+## 2026-12-02 supplier check
+
+All 14 exact JLC codes cover two black top-side P15 assemblies at the observed public thresholds. The [all-row ledger and quote gates](verification/supply-observation-20261202/README.md) record the dated observation. Confirm D5 and D9 at the individual pad references above in the supplier placement preview and retain the dated quote.
