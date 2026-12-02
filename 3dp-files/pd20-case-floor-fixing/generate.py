@@ -78,6 +78,18 @@ def export(shape, out, name):
 
 
 def generate(out, height=None):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage = Path(tmp)
+        report = build(stage, height)
+        out.mkdir(exist_ok=True)
+        # Publish the manifest only after every validated artifact is in place.
+        for path in sorted(stage.iterdir(), key=lambda path: path.name == 'manifest.json'):
+            path.replace(out / path.name)
+    return report
+
+
+def build(out, height):
     spec, parent, profile = load()
     s, c = spec['floor_spacer'], spec['retaining_cap']
     reference = s['height_mm']

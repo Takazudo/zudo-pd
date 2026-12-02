@@ -19,7 +19,10 @@ class CapGeometryTest(unittest.TestCase):
 
         for height in (3.2, 2.4):
             with self.subTest(height=height), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                generate.generate(out, height)
+                original = {p.name: p.read_bytes() for p in out.iterdir()}
                 with patch.object(generate.cq.Shape, 'cut', through_bore):
                     with self.assertRaisesRegex(ValueError, r'retaining_cap\.solid_below_floor'):
                         generate.generate(Path(tmp), height)
-                self.assertFalse((Path(tmp) / 'mesh-check.json').exists())
+                self.assertEqual(original, {p.name: p.read_bytes() for p in out.iterdir()})
