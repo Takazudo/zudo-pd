@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "status": "GEOMETRIC SCREEN, NOTHING MOVED. One bounded attempt under OSC decision DS-259.",
+ "j6": {
+  "center_mm": [
+   14.0,
+   -4.0
+  ],
+  "rotation_deg": 0,
+  "courtyard_mm": [
+   7.925,
+   -9.895,
+   19.475,
+   0.8949999999999996
+  ]
+ },
+ "parts": {
+  "C19": {
+   "builder_name": "C4D",
+   "role": "100 nF supply bypass of U4 (dual op amp of the SV12 / SV5 sense amplifiers) on P5_SUP",
+   "at_mm": [
+    14.0,
+    -1.75,
+    90.0
+   ],
+   "courtyard_mm": [
+    12.995,
+    -3.435,
+    15.005,
+    -0.065
+   ],
+   "switching_stage_input_capacitor": false,
+   "inside_a_hot_loop_box": false,
+   "overlaps_the_new_j6_courtyard": true,
+   "serves_supply_pad": "U4.8 at [102.55, 32.975]",
+   "rail_pad_to_supply_pad_mm_saved": 94.86,
+   "closest_possible_after_a_5_mm_move_mm": 89.86,
+   "bypass_rule_3_mm_can_hold": false,
+   "clear_positions_within_5_mm": 0,
+   "nearest_clear_move_mm": null
+  },
+  "C23": {
+   "builder_name": "C11D",
+   "role": "100 nF supply bypass of U11 (INA301, +12 V current limit) on P5_SUP",
+   "at_mm": [
+    12.0,
+    -1.75,
+    90.0
+   ],
+   "courtyard_mm": [
+    10.995,
+    -3.435,
+    13.005,
+    -0.065
+   ],
+   "switching_stage_input_capacitor": false,
+   "inside_a_hot_loop_box": false,
+   "overlaps_the_new_j6_courtyard": true,
+   "serves_supply_pad": "U11.1 at [46.8, 31.675]",
+   "rail_pad_to_supply_pad_mm_saved": 47.77,
+   "closest_possible_after_a_5_mm_move_mm": 42.77,
+   "bypass_rule_3_mm_can_hold": false,
+   "clear_positions_within_5_mm": 4,
+   "nearest_clear_move_mm": {
+    "distance": 4.67,
+    "dx": -1.25,
+    "dy": 4.5
+   }
+  },
+  "CSO3": {
+   "builder_name": "CSO3",
+   "role": "47 uF 25 V polymer output capacitor of the P5_SUP supervisory buck U14 (AP63201); bulk on P5_SUP, not a stage input capacitor",
+   "at_mm": [
+    18.75,
+    -3.75,
+    90.0
+   ],
+   "courtyard_mm": [
+    15.075,
+    -8.465,
+    22.425,
+    0.965
+   ],
+   "switching_stage_input_capacitor": false,
+   "inside_a_hot_loop_box": false,
+   "overlaps_the_new_j6_courtyard": true,
+   "clear_positions_within_5_mm": 0,
+   "nearest_clear_move_mm": null
+  }
+ },
+ "failed_limits": [
+  "C19 (C4D): its rail pad is 94.86 mm from U4.8 on the saved board; no move of 5 mm brings it within 3.0 mm",
+  "C19: no position within 5.0 mm is clear of the new J6 courtyard and every neighbour",
+  "C23 (C11D): its rail pad is 47.77 mm from U11.1 on the saved board; no move of 5 mm brings it within 3.0 mm",
+  "CSO3: no position within 5.0 mm is clear of the new J6 courtyard and every neighbour"
+ ],
+ "result": "STOP"
+}

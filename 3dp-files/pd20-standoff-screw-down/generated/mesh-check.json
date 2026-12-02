@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "part": "PD20 screw-down standoff",
+  "length_mm": 18.0,
+  "is_reference_length": true,
+  "minimum_length_mm": 17.0,
+  "cad_valid": true,
+  "solids": 1,
+  "cad_volume_mm3": 609.281961,
+  "stl_bounds_mm": [
+    -3.5,
+    -3.499308,
+    0.0,
+    3.5,
+    3.499308,
+    18.0
+  ],
+  "stl": {
+    "watertight": true,
+    "triangles": 844,
+    "volume_mm3": 609.099
+  },
+  "b20_end_bore": {
+    "aperture_vertices": 27,
+    "blind_depth_mm": 7.0,
+    "floor_z_mm": 11.0,
+    "open_at_seat": true,
+    "open_above_floor": true,
+    "solid_below_floor": true
+  },
+  "host_end_bore": {
+    "aperture_vertices": 27,
+    "blind_depth_mm": 7.0,
+    "floor_z_mm": 7.0,
+    "open_at_seat": true,
+    "open_below_floor": true,
+    "solid_above_floor": true
+  },
+  "solid_web_mm": 4.0,
+  "web_solid_at_midpoint": true,
+  "column_radius_mm": 3.5,
+  "column_full_at_both_seats": true,
+  "source_sha256": {
+    "generate.py": "def67582c1cab5a8b7708395a4a1288dc3daa7adfc543fe16692d999bf59a90e",
+    "spec.json": "7bb0a03ce642843c204585b51432422482277a83c56553ae78597b13e9750244",
+    "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/adhesive-leg/reference-bore.json": "b477213a94f4b9d96af8c753022c90d40783c83c020cadf97e275d14c379e4c2"
+  },
+  "limits": "Geometry only. Print, M3 grip at either end (the host-end bore opens on the bed), strength under plug forces and fit are NOT RUN."
+}

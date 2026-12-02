@@ -1,0 +1,1380 @@
+{
+ "schema_version": 4,
+ "status": "CANDIDATE ROUTE (OSC DS-267), APPLIED BY SCRIPT. board-b20-draft.kicad_pcb in this folder carries it; cu-start-unrouted.kicad_pcb is the same board before the route. Unvalidated draft: CALCULATED and DRC-checked, not measured, not adopted. Coordinates are KiCad board coordinates in mm (X right, Y down).",
+ "decision": "OSC DS-263 (limits, all ASSUMED) and DS-267 (plan accepted as the candidate route, with changes)",
+ "candidate_board_sha256": "938f48d6f7b27b18f0bcb02474743495232a497f688c5d751398c232265f1f61",
+ "cu_start_board_sha256": "c1046e0c38dd11f9b4b8a0320b9cebbe15ba4291a4b0a647ac65c16af5b3cebf",
+ "via": "0.8 / 0.3 mm, through",
+ "trunk": {
+  "net": "M12_OUT",
+  "sections": [
+   {
+    "id": "S1",
+    "layer": "In2.Cu",
+    "width_mm": 4.2,
+    "points": [
+     [
+      96.54,
+      -4.0
+     ],
+     [
+      96.5,
+      -4.4
+     ],
+     [
+      93.5,
+      -7.4
+     ],
+     [
+      76.4,
+      -7.4
+     ],
+     [
+      70.8,
+      -1.8
+     ],
+     [
+      51.7,
+      -1.8
+     ]
+    ],
+    "length_mm": 48.76
+   },
+   {
+    "id": "S2",
+    "layer": "B.Cu",
+    "width_mm": 1.5,
+    "points": [
+     [
+      50.8,
+      -1.8
+     ],
+     [
+      44.7,
+      -1.8
+     ],
+     [
+      42.1,
+      0.8
+     ],
+     [
+      42.1,
+      8.0
+     ],
+     [
+      40.7,
+      9.4
+     ],
+     [
+      40.7,
+      14.3
+     ],
+     [
+      40.4,
+      14.6
+     ],
+     [
+      40.4,
+      15.9
+     ],
+     [
+      40.8,
+      16.3
+     ],
+     [
+      40.8,
+      19.3
+     ],
+     [
+      43.2,
+      21.7
+     ],
+     [
+      43.2,
+      26.3
+     ],
+     [
+      42.4,
+      27.1
+     ],
+     [
+      42.4,
+      29.9
+     ],
+     [
+      41.7,
+      30.6
+     ],
+     [
+      41.6,
+      30.6
+     ]
+    ],
+    "length_mm": 42.16
+   },
+   {
+    "id": "S3",
+    "layer": "F.Cu",
+    "width_mm": 1.5,
+    "points": [
+     [
+      41.6,
+      30.6
+     ],
+     [
+      40.5,
+      31.7
+     ],
+     [
+      40.5,
+      35.8
+     ],
+     [
+      42.5,
+      37.8
+     ],
+     [
+      42.5,
+      38.5
+     ]
+    ],
+    "length_mm": 9.18
+   },
+   {
+    "id": "S4",
+    "layer": "B.Cu",
+    "width_mm": 1.5,
+    "points": [
+     [
+      42.5,
+      38.5
+     ],
+     [
+      48.4,
+      44.4
+     ],
+     [
+      49.8,
+      44.4
+     ],
+     [
+      50.8,
+      43.4
+     ],
+     [
+      55.6,
+      43.4
+     ],
+     [
+      59.4,
+      47.2
+     ],
+     [
+      59.4,
+      48.0
+     ]
+    ],
+    "length_mm": 22.13
+   }
+  ],
+  "via_groups": [
+   {
+    "id": "G1",
+    "between": [
+     "S1",
+     "S2"
+    ],
+    "node": [
+     50.8,
+     -1.8
+    ],
+    "vias": [
+     [
+      50.8,
+      -1.8
+     ],
+     [
+      51.7,
+      -1.8
+     ],
+     [
+      50.8,
+      -2.7
+     ],
+     [
+      51.7,
+      -2.7
+     ]
+    ],
+    "stub_layers": [
+     "B.Cu"
+    ],
+    "note": "On In2.Cu the 4.2 mm track itself covers all four vias; no In2.Cu stubs."
+   },
+   {
+    "id": "G2",
+    "between": [
+     "S2",
+     "S3"
+    ],
+    "node": [
+     41.6,
+     30.6
+    ],
+    "vias": [
+     [
+      41.6,
+      30.6
+     ],
+     [
+      40.7,
+      30.6
+     ],
+     [
+      41.6,
+      31.5
+     ],
+     [
+      40.7,
+      31.5
+     ]
+    ],
+    "stub_layers": [
+     "B.Cu",
+     "F.Cu"
+    ]
+   },
+   {
+    "id": "G3",
+    "between": [
+     "S3",
+     "S4"
+    ],
+    "node": [
+     42.5,
+     38.5
+    ],
+    "vias": [
+     [
+      42.5,
+      38.5
+     ],
+     [
+      43.4,
+      38.5
+     ],
+     [
+      42.5,
+      39.4
+     ],
+     [
+      43.4,
+      39.4
+     ]
+    ],
+    "stub_layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "note": "DS-267: one try to move the group 2.0 mm or more from the C_SW pad of L5 found no position (tooling/g3_scan.py, paper-check/g3-scan.json); the group stays. Its openings are 2.13, 2.26, 1.23 and 1.42 mm from the pad."
+   }
+  ],
+  "totals": {
+   "net": "M12_OUT",
+   "track_length_before_mm": 362.49,
+   "sections_mm": 122.23,
+   "stubs_mm": 15.36,
+   "old_branch_removed_mm": 11.08,
+   "track_length_after_mm": 489.0,
+   "new_vias": 12
+  },
+  "old_branch_removed": {
+   "net": "M12_OUT",
+   "width_mm": 1.0,
+   "delete_vias": [],
+   "new_vias": [],
+   "paths": [],
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      58.2,
+      48.0
+     ],
+     "b": [
+      58.1,
+      46.2
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.1,
+      46.2
+     ],
+     "b": [
+      58.0,
+      46.0
+     ],
+     "w": 1.0
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      58.0,
+      46.0
+     ],
+     "b": [
+      51.6,
+      39.6
+     ],
+     "w": 1.0
+    }
+   ],
+   "starts_at": "-",
+   "ends_at": "-",
+   "note": "old parallel branch removed (DS-267); nothing is drawn for it",
+   "track_length_before_mm": 362.49,
+   "track_length_after_mm": 351.41,
+   "added_mm": -11.08,
+   "via_count_change": 0
+  },
+  "in2_width_note": "The stack-up in the board file is 35 um outer and 17.5 um inner copper. At 3.0 mm an In2.Cu track rises 16.5 C at 2.0 A (IPC-2221 inner, the constants of scripts/pcb/board-b20/current-check.py); 4.07 mm is needed for 10 C. 4.2 mm gives 9.5 C."
+ },
+ "nets_changed": [
+  {
+   "net": "EN_N",
+   "width_mm": 0.2,
+   "delete_segments": [
+    {
+     "l": "F.Cu",
+     "a": [
+      36.7,
+      33.6
+     ],
+     "b": [
+      41.0,
+      29.3
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "F.Cu",
+     "a": [
+      41.0,
+      29.3
+     ],
+     "b": [
+      41.0,
+      29.2
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      41.0,
+      29.2
+     ],
+     "b": [
+      45.1,
+      29.1
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      45.1,
+      29.1
+     ],
+     "b": [
+      45.5,
+      28.7
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      45.5,
+      28.7
+     ],
+     "b": [
+      45.5,
+      28.5
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      45.5,
+      28.5
+     ],
+     "b": [
+      45.8,
+      28.2
+     ],
+     "w": 0.2
+    }
+   ],
+   "delete_vias": [
+    [
+     41.0,
+     29.2
+    ]
+   ],
+   "new_vias": [
+    [
+     40.4,
+     26.4
+    ],
+    [
+     41.7,
+     25.3
+    ],
+    [
+     44.6,
+     27.0
+    ]
+   ],
+   "paths": [
+    [
+     [
+      36.7,
+      33.6,
+      "F.Cu"
+     ],
+     [
+      39.6,
+      30.7,
+      "F.Cu"
+     ],
+     [
+      39.6,
+      30.1,
+      "F.Cu"
+     ],
+     [
+      40.4,
+      29.3,
+      "F.Cu"
+     ],
+     [
+      40.4,
+      26.4,
+      "F.Cu"
+     ],
+     [
+      41.5,
+      25.3,
+      "B.Cu"
+     ],
+     [
+      41.7,
+      25.3,
+      "B.Cu"
+     ],
+     [
+      43.4,
+      27.0,
+      "In2.Cu"
+     ],
+     [
+      44.6,
+      27.0,
+      "In2.Cu"
+     ],
+     [
+      45.8,
+      28.2,
+      "B.Cu"
+     ]
+    ]
+   ],
+   "starts_at": "the EN_N via at (36.7, 33.6)",
+   "ends_at": "the end of the B.Cu track (45.8, 28.2) - (49.7, 28.1)",
+   "track_length_before_mm": 310.93,
+   "track_length_after_mm": 315.25,
+   "added_mm": 4.32,
+   "via_count_change": 2
+  },
+  {
+   "net": "FAULT_N",
+   "width_mm": 0.2,
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      44.7,
+      28.2
+     ],
+     "b": [
+      38.2,
+      27.8
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      38.2,
+      27.8
+     ],
+     "b": [
+      38.0,
+      27.6
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      38.0,
+      27.6
+     ],
+     "b": [
+      37.8,
+      27.5
+     ],
+     "w": 0.2
+    },
+    {
+     "l": "B.Cu",
+     "a": [
+      37.8,
+      27.5
+     ],
+     "b": [
+      33.1,
+      27.5
+     ],
+     "w": 0.2
+    }
+   ],
+   "delete_vias": [
+    [
+     44.7,
+     28.2
+    ]
+   ],
+   "new_vias": [
+    [
+     39.0,
+     22.5
+    ]
+   ],
+   "paths": [
+    [
+     [
+      33.1,
+      27.5,
+      "B.Cu"
+     ],
+     [
+      36.1,
+      27.5,
+      "B.Cu"
+     ],
+     [
+      36.1,
+      22.6,
+      "B.Cu"
+     ],
+     [
+      36.2,
+      22.5,
+      "B.Cu"
+     ],
+     [
+      39.0,
+      22.5,
+      "B.Cu"
+     ],
+     [
+      41.1,
+      24.6,
+      "In2.Cu"
+     ],
+     [
+      43.3,
+      24.6,
+      "In2.Cu"
+     ],
+     [
+      45.3,
+      26.6,
+      "In2.Cu"
+     ],
+     [
+      45.3,
+      27.6,
+      "In2.Cu"
+     ],
+     [
+      44.7,
+      28.2,
+      "In2.Cu"
+     ]
+    ]
+   ],
+   "starts_at": "the end of the B.Cu track (33.1, 27.5) - (31.6, 29.0)",
+   "ends_at": "the end of the In2.Cu track (46.8, 28.2) - (44.7, 28.2)",
+   "track_length_before_mm": 308.63,
+   "track_length_after_mm": 317.6,
+   "added_mm": 8.97,
+   "via_count_change": 0
+  },
+  {
+   "net": "PDOK",
+   "width_mm": 0.2,
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      48.6,
+      14.8
+     ],
+     "b": [
+      37.8,
+      25.6
+     ],
+     "w": 0.2
+    }
+   ],
+   "delete_vias": [],
+   "new_vias": [
+    [
+     44.6,
+     24.4
+    ],
+    [
+     41.3,
+     22.1
+    ]
+   ],
+   "paths": [
+    [
+     [
+      48.6,
+      14.8,
+      "B.Cu"
+     ],
+     [
+      44.0,
+      19.4,
+      "B.Cu"
+     ],
+     [
+      45.3,
+      20.7,
+      "B.Cu"
+     ],
+     [
+      45.3,
+      23.7,
+      "B.Cu"
+     ],
+     [
+      44.6,
+      24.4,
+      "B.Cu"
+     ],
+     [
+      43.8,
+      24.4,
+      "In2.Cu"
+     ],
+     [
+      41.5,
+      22.1,
+      "In2.Cu"
+     ],
+     [
+      41.3,
+      22.1,
+      "In2.Cu"
+     ],
+     [
+      37.8,
+      25.6,
+      "B.Cu"
+     ]
+    ]
+   ],
+   "starts_at": "the end of the B.Cu track (50.0, 14.8) - (48.6, 14.8)",
+   "ends_at": "J5 pad 4: the last point (37.8, 25.6) lies on the pad. If the cursor snaps to the pad centre (37.2, 26.17) instead, accept that",
+   "track_length_before_mm": 109.73,
+   "track_length_after_mm": 115.99,
+   "added_mm": 6.26,
+   "via_count_change": 2
+  },
+  {
+   "net": "P5_SUP",
+   "width_mm": 0.2,
+   "delete_segments": [
+    {
+     "l": "B.Cu",
+     "a": [
+      46.3,
+      30.1
+     ],
+     "b": [
+      37.6,
+      30.0
+     ],
+     "w": 0.2
+    }
+   ],
+   "delete_vias": [],
+   "new_vias": [
+    [
+     47.4,
+     25.0
+    ],
+    [
+     42.2,
+     18.7
+    ],
+    [
+     38.5,
+     16.5
+    ],
+    [
+     38.5,
+     19.9
+    ],
+    [
+     38.7,
+     30.0
+    ]
+   ],
+   "paths": [
+    [
+     [
+      46.3,
+      30.1,
+      "F.Cu"
+     ],
+     [
+      47.4,
+      29.0,
+      "F.Cu"
+     ],
+     [
+      47.4,
+      25.0,
+      "F.Cu"
+     ],
+     [
+      43.9,
+      21.5,
+      "In2.Cu"
+     ],
+     [
+      43.9,
+      20.4,
+      "In2.Cu"
+     ],
+     [
+      42.2,
+      18.7,
+      "In2.Cu"
+     ],
+     [
+      41.7,
+      18.7,
+      "F.Cu"
+     ],
+     [
+      39.5,
+      16.5,
+      "F.Cu"
+     ],
+     [
+      38.5,
+      16.5,
+      "F.Cu"
+     ],
+     [
+      38.5,
+      19.9,
+      "B.Cu"
+     ],
+     [
+      38.5,
+      21.9,
+      "F.Cu"
+     ],
+     [
+      38.3,
+      22.1,
+      "F.Cu"
+     ],
+     [
+      38.3,
+      25.3,
+      "F.Cu"
+     ],
+     [
+      39.6,
+      26.6,
+      "F.Cu"
+     ],
+     [
+      39.6,
+      29.1,
+      "F.Cu"
+     ],
+     [
+      38.7,
+      30.0,
+      "F.Cu"
+     ],
+     [
+      37.6,
+      30.0,
+      "B.Cu"
+     ]
+    ]
+   ],
+   "starts_at": "the P5_SUP via at (46.3, 30.1)",
+   "ends_at": "the end of the B.Cu track (37.6, 30.0) - (30.4, 30.0)",
+   "track_length_before_mm": 355.68,
+   "track_length_after_mm": 381.2,
+   "added_mm": 25.51,
+   "via_count_change": 5
+  }
+ ],
+ "nets_not_touched": {
+  "TRK5": 29.02,
+  "TRK12": 75.88,
+  "EN_E": 191.4,
+  "RAMP_P5": 57.28,
+  "SV5": 60.86,
+  "REF25": 209.73,
+  "SV12": 66.74,
+  "VIN": 285.5,
+  "P5_OUT": null,
+  "P12_OUT": null,
+  "ARM_GND": null,
+  "GND": null,
+  "M12_DG": null
+ },
+ "checks_on_the_candidate_board": {
+  "refill_and_drc": {
+   "errors": 0,
+   "warnings": 4,
+   "warning_types": [
+    "lib_footprint_mismatch"
+   ],
+   "unconnected": 0,
+   "schematic_parity": 0,
+   "two_refills_byte_identical": true,
+   "nonfill_geometry_unchanged": true,
+   "how": "scripts/pcb/board-b20/finalize_refill.py with the project files of this folder (pinned KiCad 10.0.6)",
+   "files": [
+    "drc-candidate.json",
+    "checks/finalize-receipt.json"
+   ]
+  },
+  "change_boundary": {
+   "nets_changed": [
+    "EN_N",
+    "FAULT_N",
+    "M12_OUT",
+    "P5_SUP",
+    "PDOK"
+   ],
+   "footprints_moved": 0,
+   "file": "checks/change-boundary.json"
+  },
+  "whole_path_Q6_9_to_J6_2": {
+   "resistance_mohm": 37.8,
+   "drop_mV_at_1p6A": 60.6,
+   "path_length_mm": 124.41,
+   "file": "checks/rail-path-review.json",
+   "limits": {
+    "target_mohm": 35,
+    "ceiling_mohm": 40,
+    "ceiling_mV_at_1p6A": 64
+   },
+   "target_35_mohm": "MISSED (recorded in DS-267)",
+   "ceiling": "met",
+   "note": "The old 1.0 mm B.Cu branch is removed, so there is one path. DS-267 expected 37.3 mohm / 59.8 mV, the earlier figure for the new copper alone. That walk entered S4 through the 1.8 mm stub of the old branch at (58.1, 46.2), which is now removed with it. The walk now enters at the via (59.4, 48.0): 1.8 mm more path."
+  },
+  "whole_path_Q6_9_to_J10_1": {
+   "resistance_mohm": 57.0,
+   "drop_mV_at_1p6A": 91.2,
+   "before_on_the_J6_J7_candidate": {
+    "resistance_mohm": 59.4,
+    "drop_mV": 95.0
+   },
+   "note": "J10 / J11 are now fed through S4 and G3 instead of the old branch."
+  },
+  "worst_segment_rise_C_at_2A": {
+   "value": 9.5,
+   "limit": 10,
+   "by_segment": [
+    {
+     "layer": "B",
+     "width_mm": 1.5,
+     "length_mm": 64.93,
+     "rise_C_at_2A": 3.4
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.0,
+     "length_mm": 2.1,
+     "rise_C_at_2A": 6.7
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.5,
+     "length_mm": 9.02,
+     "rise_C_at_2A": 3.4
+    },
+    {
+     "layer": "In2",
+     "width_mm": 4.2,
+     "length_mm": 48.36,
+     "rise_C_at_2A": 9.5
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      41.6,
+      30.6
+     ],
+     "vias": 4,
+     "rise_C_at_2A": 0.8
+    },
+    {
+     "at": [
+      42.5,
+      38.5
+     ],
+     "vias": 4,
+     "rise_C_at_2A": 0.8
+    },
+    {
+     "at": [
+      51.7,
+      -1.8
+     ],
+     "vias": 4,
+     "rise_C_at_2A": 0.8
+    },
+    {
+     "at": [
+      59.4,
+      48.0
+     ],
+     "vias": 3,
+     "rise_C_at_2A": 1.5
+    }
+   ]
+  },
+  "loop_current_thermal": {
+   "exit_codes": [
+    0,
+    0,
+    0
+   ],
+   "loop_check": "stages and sense pairs equal to the J6 / J7 candidate",
+   "thermal_check": "load and contract cases equal to the J6 / J7 candidate (its model has no track loss)",
+   "current_check": "M12_OUT Q6.9 - J6.2: narrowest 1.0 mm (2.1 mm long), 6.7 C at 2.0 A, via groups 1.5 C; on the J6 / J7 candidate this row was 0.8 mm, 9.6 C and 18.5 C at its vias",
+   "files": [
+    "checks/loop-check.json",
+    "checks/current-check.json",
+    "checks/thermal-check.json",
+    "checks/report-input-receipt.json"
+   ]
+  },
+  "layout_review": {
+   "findings": [],
+   "in1_gnd_pieces": [
+    1,
+    1
+   ],
+   "in1_gnd_area_mm2": [
+    9211.168,
+    9186.094
+   ],
+   "longest_lost_region_mm": 2.415,
+   "new_tracks_on_In1": 0,
+   "in1_cover_of_hot_loops_before_after": {
+    "A (+12 V buck)": [
+     0.949,
+     0.949
+    ],
+    "B (+5 V buck)": [
+     0.964,
+     0.964
+    ],
+    "C (-12 V inverter)": [
+     0.814,
+     0.814
+    ]
+   },
+   "new_copper_inside_a_hot_loop": "none",
+   "new_copper_inside_a_stage_cell": {
+    "M12_OUT": {
+     "C (-12 V inverter)": {
+      "F.Cu": 0.0,
+      "B.Cu": 5.696
+     }
+    }
+   },
+   "file": "checks/layout-review.json"
+  },
+  "in1_openings": {
+   "in1_gnd_pieces": {
+    "before": 1,
+    "after": 1
+   },
+   "in1_gnd_area_mm2": {
+    "before": 9211.2,
+    "after": 9186.1
+   },
+   "new_vias": 23,
+   "openings_with_new_vias": [
+    {
+     "new_vias": 1,
+     "at": [
+      37.3,
+      19.7
+     ],
+     "opening_mm": [
+      3.0,
+      4.64
+     ]
+    },
+    {
+     "new_vias": 4,
+     "at": [
+      41.2,
+      31.1
+     ],
+     "opening_mm": [
+      2.1,
+      2.1
+     ]
+    },
+    {
+     "new_vias": 4,
+     "at": [
+      51.2,
+      -2.2
+     ],
+     "opening_mm": [
+      2.1,
+      2.1
+     ]
+    },
+    {
+     "new_vias": 4,
+     "at": [
+      43.0,
+      39.0
+     ],
+     "opening_mm": [
+      2.1,
+      2.1
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      38.5,
+      16.5
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      41.3,
+      22.1
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      39.0,
+      22.5
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      41.7,
+      25.3
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      40.4,
+      26.4
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      38.7,
+      30.0
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      42.2,
+      18.7
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      44.6,
+      24.4
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      47.4,
+      25.0
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    },
+    {
+     "new_vias": 1,
+     "at": [
+      44.6,
+      27.0
+     ],
+     "opening_mm": [
+      1.2,
+      1.2
+     ]
+    }
+   ],
+   "longest_opening_mm": 4.64,
+   "file": "checks/in1-plane-check.json"
+  },
+  "in1_openings_under_the_trunk_vs_switch_pads": {
+   "openings": 6,
+   "within_2mm_of_a_switch_pad": [
+    {
+     "at": [
+      43.0,
+      39.0
+     ],
+     "size_mm": [
+      2.2,
+      2.2
+     ],
+     "area_mm2": 4.29,
+     "nearest_switch_pad": "L5.1 C_SW",
+     "distance_mm": 1.18,
+     "within_2mm": true
+    }
+   ],
+   "file": "checks/trunk-plane-cover.json",
+   "note": "Only the G3 opening is within 2.0 mm of a switch pad (1.18 mm from L5 pad 1, C_SW, by the saved fill). The one try to move G3 found no position (checks/g3-scan.json); G3 stays (DS-267 item 1)."
+  },
+  "g3_move_try": {
+   "node_opening_to_L5_C_SW_pad_mm": 2.13,
+   "sets_of_three_at_0p9_pitch": 0,
+   "whole_group_moved_back_along_S3": {
+    "nodes_tested": 67,
+    "groups_found": 0,
+    "first": null
+   },
+   "present_openings_to_pad_mm": [
+    2.13,
+    2.26,
+    1.23,
+    1.42
+   ],
+   "result": "no position; G3 kept",
+   "file": "checks/g3-scan.json"
+  },
+  "p5sup": {
+   "stated_load_mA": 5.2,
+   "added_resistance_mohm": 89.3,
+   "added_drop_mV": 0.46,
+   "limit_mV": 5.0,
+   "load_at_the_limit_mA": 56.0,
+   "L2_pad_1_is_switch_node": false,
+   "via_beside_J5": {
+    "spots_separate_from_J5": 94,
+    "reachable": 0,
+    "result": "no free position; via kept, its opening joins the J5 pad 1 / pad 2 opening (3.0 x 4.6 mm)"
+   },
+   "files": [
+    "checks/p5sup-branch.json",
+    "checks/p5sup-via-scan.json"
+   ]
+  },
+  "distance_to_switch_nodes_and_inductors": {
+   "M12_OUT": {
+    "same_layer_mm": 1.08,
+    "same_layer_nearest": "L5.1 C_SW",
+    "layer": "F.Cu",
+    "in_plan_any_layer_mm": 0.0,
+    "in_plan_nearest": "L5.2 GND"
+   },
+   "EN_N": {
+    "same_layer_mm": 4.15,
+    "same_layer_nearest": "L2.1 P12_RAW",
+    "layer": "F.Cu",
+    "in_plan_any_layer_mm": 4.11,
+    "in_plan_nearest": "L2.1 P12_RAW"
+   },
+   "FAULT_N": {
+    "same_layer_mm": 9.4,
+    "same_layer_nearest": "L2.1 P12_RAW",
+    "layer": "F.Cu",
+    "in_plan_any_layer_mm": 3.65,
+    "in_plan_nearest": "L2.1 P12_RAW"
+   },
+   "PDOK": {
+    "same_layer_mm": 3.8,
+    "same_layer_nearest": "L2.1 P12_RAW",
+    "layer": "F.Cu",
+    "in_plan_any_layer_mm": 3.4,
+    "in_plan_nearest": "L2.1 P12_RAW"
+   },
+   "P5_SUP": {
+    "same_layer_mm": 1.0,
+    "same_layer_nearest": "L2.1 P12_RAW",
+    "layer": "F.Cu",
+    "in_plan_any_layer_mm": 1.0,
+    "in_plan_nearest": "L2.1 P12_RAW"
+   },
+   "trunk_sections_to_inductor_pads_in_plan_under_3mm": [
+    {
+     "trunk_layer": "B.Cu",
+     "pad": "L5.2 GND",
+     "pad_layer": "F.Cu",
+     "mm": 0.0
+    },
+    {
+     "trunk_layer": "B.Cu",
+     "pad": "L7.1 SUP_SW",
+     "pad_layer": "F.Cu",
+     "mm": 0.2
+    },
+    {
+     "trunk_layer": "B.Cu",
+     "pad": "L5.1 C_SW",
+     "pad_layer": "F.Cu",
+     "mm": 1.15
+    },
+    {
+     "trunk_layer": "B.Cu",
+     "pad": "L7.2 P5_SUP",
+     "pad_layer": "F.Cu",
+     "mm": 1.6
+    },
+    {
+     "trunk_layer": "F.Cu",
+     "pad": "L5.1 C_SW",
+     "pad_layer": "F.Cu",
+     "mm": 1.98
+    }
+   ],
+   "file": "checks/switch-node-distance.json",
+   "note": "Recorded compromise (DS-267 item 1): S4 on B.Cu passes under L5, S2 on B.Cu passes 0.2 mm in plan from the SUP_SW pad of L7, G3 is 1.08 mm from the C_SW pad of L5 on F.Cu."
+  },
+  "not_run": [
+   "any measurement; bench ripple at J6 stays open (DS-267)",
+   "the GUI reproduction (CU-PROMPT.md)",
+   "coupling of inductor field or switch-node noise into the -12 V output"
+  ]
+ },
+ "search_record": {
+  "method": "tooling/search/trunk2.py (trunk), hops2.py (hops with all other copper fixed), tidy.py (edit list); then tooling/build_plan.py, apply_plan.py and finalize_refill.py",
+  "variants": [
+   {
+    "case": "In2.Cu 3.0 mm, centre of the board",
+    "result": "86.0 mm, crosses no relaxed net; rise 16.5 C at 2.0 A: fails the 10 C limit"
+   },
+   {
+    "case": "In2.Cu 4.2 mm through the centre in two sections",
+    "result": "passes DRC, but the In2.Cu section runs over the discharge-cell feed (1.0 mm In2.Cu behind the single via at (58.7, 33.65)) and puts load current through it: rejected"
+   },
+   {
+    "case": "same, with the discharge-cell feed kept apart",
+    "result": "no route through the centre"
+   },
+   {
+    "case": "B.Cu / F.Cu only, 1.5 mm",
+    "result": "crosses TRK12, TRK5, EN_E and RAMP_P5 as in the DS-261 search"
+   },
+   {
+    "case": "west of the +12 V buck, one In2.Cu section along the upper edge (this route)",
+    "result": "passes; kept only 1.0 mm (not 1.5 mm) from switch-node copper on its own layer"
+   }
+  ]
+ },
+ "keep_clear_boxes": {
+  "A +12V buck hot loop": [
+   44.062,
+   4.52,
+   56.3,
+   13.45
+  ],
+  "B +5V buck hot loop": [
+   72.062,
+   4.52,
+   84.3,
+   13.45
+  ],
+  "C -12V inverter hot loop": [
+   24.062,
+   39.6,
+   39.3,
+   50.45
+  ]
+ }
+}

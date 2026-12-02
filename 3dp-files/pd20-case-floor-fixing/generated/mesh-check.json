@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "part": "PD20 case-floor fixing",
+  "floor_spacer": {
+    "height_mm": 3.2,
+    "is_reference_height": true,
+    "outer_diameter_mm": 7.0,
+    "bore_diameter_mm": 3.4,
+    "bore_open": true,
+    "wall_solid": true,
+    "file": "pd20-floor-spacer-3.2mm-m3.stl",
+    "cad_volume_mm3": 94.096983,
+    "stl_bounds_mm": [
+      -3.5,
+      -3.499308,
+      0.0,
+      3.5,
+      3.499308,
+      3.2
+    ],
+    "watertight": true,
+    "triangles": 1264
+  },
+  "retaining_cap": {
+    "length_mm": 10.0,
+    "blind_depth_mm": 7.0,
+    "closed_end_mm": 3.0,
+    "aperture_vertices": 27,
+    "open_at_seat": true,
+    "open_above_floor": true,
+    "solid_below_floor": true,
+    "file": "pd20-retaining-cap-10mm-m3.stl",
+    "cad_volume_mm3": 343.125491,
+    "stl_bounds_mm": [
+      -3.5,
+      -3.499308,
+      0.0,
+      3.5,
+      3.499308,
+      10.0
+    ],
+    "watertight": true,
+    "triangles": 736
+  },
+  "source_sha256": {
+    "generate.py": "b4843c3130277f676b15c467c550688f12ac5978defb37cfe0f2e695eea92a9e",
+    "spec.json": "1f5786c913a8e45d3dafe518bef74e0cb109b75e9dec8f8eebb60e5e69e048b9",
+    "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/adhesive-leg/reference-bore.json": "b477213a94f4b9d96af8c753022c90d40783c83c020cadf97e275d14c379e4c2",
+    "boards/board-b20-draft/cooling/mechanical.json": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481"
+  },
+  "limits": "Geometry only. Print, M3 grip, creep, insulation, strength under plug forces and fit are NOT RUN."
+}

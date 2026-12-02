@@ -1,0 +1,3682 @@
+{
+ "schema_version": 1,
+ "status": "SEARCH RESULT, NOT A ROUTE. No candidate PCB was changed. CALCULATED from nominal copper; a grid search is not a proof that no route exists.",
+ "request": "New -12 V route from the trunk at the three-via group (58.2, 48.0) to J6.2: outer copper at least 1.5 mm where it fits, at least two vias per layer change, Q6.9 to J6.2 no worse than 30.9 mohm / 49.4 mV at 1.6 A, worst segment rise at most 10 C at 2.0 A, clear of the three hot loops.",
+ "result": "TARGETS NOT MET. Stopped as instructed.",
+ "tool": "tooling/route2.py (0.1 mm grid, 0.20 mm clearance + 0.05 mm margin, whole-chain rip-up of nets no wider than 0.25 mm, REF25 and SV12 kept), job option probe; base c.base.json from the saved B20 03ca5a24...",
+ "tool_sha256": "802fb8b0f68df7a978a2cd31e3db5bd7b56e00f7f7bfb0b188fb40f71b4cf1b8",
+ "existing_copper_to_the_source_points": {
+  "B": {
+   "at": [
+    59.4,
+    48.0
+   ],
+   "what": "Q6.9, 0.9 mm F.Cu, three-via group at (58.2, 48.0), 1.2 mm B.Cu",
+   "mohm": 1.42
+  },
+  "F": {
+   "at": [
+    49.5,
+    39.5
+   ],
+   "what": "Q6.9, three-via group at (58.2, 48.0), 11.1 mm B.Cu trunk, three-via group at (51.6, 39.6), 2.1 mm F.Cu",
+   "mohm": 7.71
+  }
+ },
+ "basis": "rho 1.72e-8 ohm m, 35 um outer copper, 1.17 mohm per via barrel shared by the vias of a group",
+ "straight_octile_distance_from_the_via_group_to_J6_2_mm": 67.4,
+ "best": {
+  "probe": "b",
+  "setting": "1.5 mm to J6.2, F.Cu + B.Cu, rip cost 6",
+  "width_mm": 1.5,
+  "new_length_mm": 99.6,
+  "layer_changes": 0,
+  "displaced_low_current_chains": 18,
+  "whole_path_mohm_estimated": 34.1,
+  "drop_mV_at_1p6A": 54.5
+ },
+ "best_ipc2221_rise_at_2p0A_C": 3.4,
+ "probes": [
+  {
+   "probe": "b",
+   "setting": "1.5 mm to J6.2, F.Cu + B.Cu, rip cost 6",
+   "width_mm": 1.5,
+   "new_length_mm": 99.6,
+   "ends_at": "J6.2",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 34.1,
+   "drop_mV_at_1p6A": 54.5,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     96.54,
+     -4.0
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 6,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.9,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.2,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      41.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      32.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      26.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      20.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      18.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.7,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      15.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      10.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      8.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      3.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.0,
+      2.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.8,
+      2.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.5,
+      -3.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.5,
+      -4.0
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "v15g",
+   "setting": "1.5 mm to J6.2, rip cost 20",
+   "width_mm": 1.5,
+   "new_length_mm": 99.9,
+   "ends_at": "J6.2",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 34.1,
+   "drop_mV_at_1p6A": 54.6,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     96.54,
+     -4.0
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 20,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.4,
+      52.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      70.2,
+      52.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      70.7,
+      51.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.7,
+      51.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.2,
+      49.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      80.5,
+      49.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      41.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      40.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      40.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.5,
+      33.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.5,
+      26.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.0,
+      22.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.0,
+      21.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.3,
+      21.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.6,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      15.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      10.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      8.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      3.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.0,
+      2.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.8,
+      2.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.5,
+      -3.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.5,
+      -4.0
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "v12w",
+   "setting": "1.2 mm to the strip waypoint, rip cost 20",
+   "width_mm": 1.2,
+   "new_length_mm": 72.7,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    49.5,
+    39.5
+   ],
+   "layer_changes": 1,
+   "displaced_low_current_chains": 3,
+   "displaced": [
+    "P5_OUT F.Cu chain of 15",
+    "EN_N F.Cu chain of 2",
+    "ARM_GND In2.Cu chain of 4"
+   ],
+   "whole_path_mohm_estimated": 44.1,
+   "drop_mV_at_1p6A": 70.5,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.2,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 20,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      49.5,
+      39.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      49.4,
+      39.4
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      44.3,
+      39.4
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.6,
+      35.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.6,
+      31.1
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.2,
+      29.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.2,
+      28.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.2,
+      27.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.2,
+      26.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.9,
+      26.2
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.9,
+      25.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      38.9,
+      24.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      38.9,
+      20.8
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.5,
+      19.2
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.5,
+      19.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.5,
+      18.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.7,
+      18.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.7,
+      15.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.5,
+      15.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.5,
+      9.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.2,
+      7.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.2,
+      0.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      45.2,
+      -2.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      55.5,
+      -2.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "f",
+   "setting": "1.0 mm to the strip waypoint, rip cost 2",
+   "width_mm": 1.0,
+   "new_length_mm": 71.5,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    49.5,
+    39.5
+   ],
+   "layer_changes": 1,
+   "displaced_low_current_chains": 4,
+   "displaced": [
+    "PDOK B.Cu chain of 8",
+    "EN_N B.Cu chain of 5",
+    "P5_SUP B.Cu chain of 2",
+    "FAULT_N B.Cu chain of 5"
+   ],
+   "whole_path_mohm_estimated": 49.4,
+   "drop_mV_at_1p6A": 79.1,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.0,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 2,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      49.5,
+      39.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      49.3,
+      39.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      44.3,
+      39.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      35.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      31.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      31.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      29.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      18.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.6,
+      16.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.6,
+      9.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      7.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      0.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      45.4,
+      -2.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      55.6,
+      -2.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "v10w",
+   "setting": "1.0 mm to the strip waypoint, rip cost 20",
+   "width_mm": 1.0,
+   "new_length_mm": 72.2,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    49.5,
+    39.5
+   ],
+   "layer_changes": 1,
+   "displaced_low_current_chains": 3,
+   "displaced": [
+    "P5_OUT F.Cu chain of 15",
+    "EN_N F.Cu chain of 2",
+    "ARM_GND In2.Cu chain of 4"
+   ],
+   "whole_path_mohm_estimated": 49.8,
+   "drop_mV_at_1p6A": 79.6,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.0,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 20,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      49.5,
+      39.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      49.3,
+      39.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      44.3,
+      39.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      35.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      30.9
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.4,
+      29.6
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      39.4,
+      28.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.1,
+      27.6
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.1,
+      25.8
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      38.8,
+      24.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      38.8,
+      21.0
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.6,
+      19.2
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.6,
+      19.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      40.6,
+      9.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      7.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.3,
+      0.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      45.4,
+      -2.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      55.6,
+      -2.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "c",
+   "setting": "as a, routed before the +12 V branch",
+   "width_mm": 1.5,
+   "new_length_mm": 126.9,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 2,
+   "displaced_low_current_chains": 19,
+   "displaced": [
+    "M12_PRE B.Cu chain of 15",
+    "VIN B.Cu chain of 7",
+    "PDOK B.Cu chain of 8",
+    "TRK5 B.Cu chain of 1",
+    "M12_DG B.Cu chain of 9",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 1",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 2",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "RAMP_M12 B.Cu chain of 3",
+    "RAMP_P12 B.Cu chain of 5",
+    "MABS B.Cu chain of 5",
+    "MABS B.Cu chain of 2",
+    "RAMP_P5 B.Cu chain of 2",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 50.2,
+   "drop_mV_at_1p6A": 80.3,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 6,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.9,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      80.4,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.1,
+      48.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.1,
+      46.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.1,
+      44.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.1,
+      44.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      77.6,
+      42.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      77.6,
+      38.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      75.4,
+      35.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.4,
+      35.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.4,
+      35.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.2,
+      35.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      71.0,
+      32.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      71.0,
+      30.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      71.0,
+      30.2
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      68.3,
+      27.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      61.3,
+      27.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      61.3,
+      27.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      51.0,
+      17.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      47.8,
+      17.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      44.9,
+      14.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      43.7,
+      14.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      43.7,
+      14.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      43.5,
+      14.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.0,
+      12.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.0,
+      1.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.1,
+      1.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      42.1,
+      0.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      44.9,
+      -2.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      55.4,
+      -2.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "e",
+   "setting": "as a, rip cost 2",
+   "width_mm": 1.5,
+   "new_length_mm": 133.7,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 51.2,
+   "drop_mV_at_1p6A": 81.9,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 2,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.2,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.4,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.2,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      41.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.7,
+      31.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.7,
+      25.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      19.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      18.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.7,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      106.6,
+      15.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      106.6,
+      12.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      100.9,
+      7.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      98.5,
+      7.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      98.2,
+      7.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.2,
+      7.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      2.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      -1.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.5,
+      -7.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "a",
+   "setting": "1.5 mm to the strip waypoint (61.0, -7.6), rip cost 6",
+   "width_mm": 1.5,
+   "new_length_mm": 135.9,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 51.9,
+   "drop_mV_at_1p6A": 83.1,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 6,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.9,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.2,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      41.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      32.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      26.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      20.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      18.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.7,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      15.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      10.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      8.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      6.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.0,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.8,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      4.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      1.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      91.7,
+      -7.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "d",
+   "setting": "as a, without the hot-loop keep-clear boxes",
+   "width_mm": 1.5,
+   "new_length_mm": 135.9,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 51.9,
+   "drop_mV_at_1p6A": 83.1,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 6,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.3,
+      52.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.9,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      81.2,
+      48.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      41.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      32.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.8,
+      26.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      20.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.0,
+      18.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.7,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      15.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      10.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      8.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      6.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.0,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.8,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      4.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      1.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      91.7,
+      -7.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "v15w",
+   "setting": "1.5 mm to the strip waypoint, rip cost 20",
+   "width_mm": 1.5,
+   "new_length_mm": 136.2,
+   "ends_at": "strip waypoint; plus 36.6 mm of 3.0 mm strip copper (assumed, not routed)",
+   "starts_at": [
+    59.4,
+    48.0
+   ],
+   "layer_changes": 0,
+   "displaced_low_current_chains": 18,
+   "displaced": [
+    "VIN B.Cu chain of 7",
+    "TRK5 B.Cu chain of 1",
+    "EN_N B.Cu chain of 12",
+    "RAMP_RST B.Cu chain of 3",
+    "TRK12 B.Cu chain of 37",
+    "TRK12 B.Cu chain of 1",
+    "P5_SUP B.Cu chain of 6",
+    "M12_G B.Cu chain of 5",
+    "FAULT_N B.Cu chain of 4",
+    "SV5 B.Cu chain of 27",
+    "EN_E B.Cu chain of 1",
+    "EN_E B.Cu chain of 13",
+    "P5_SH B.Cu chain of 1",
+    "MABS B.Cu chain of 5",
+    "RAMP_P5 B.Cu chain of 7",
+    "RAMP_P5 B.Cu chain of 2",
+    "LVL12 B.Cu chain of 1",
+    "P5_DRV B.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 52.0,
+   "drop_mV_at_1p6A": 83.3,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.5,
+    "sources": [],
+    "goal": [
+     61.0,
+     -7.6
+    ],
+    "goal_layers": [
+     "B.Cu"
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 20,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      59.4,
+      48.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.4,
+      47.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.3,
+      46.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.2,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.4,
+      45.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      48.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      64.6,
+      50.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      66.4,
+      52.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      70.2,
+      52.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      70.7,
+      51.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      73.7,
+      51.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      74.0,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      76.7,
+      51.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.2,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      78.9,
+      49.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      79.2,
+      49.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      80.5,
+      49.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      83.1,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      84.8,
+      47.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      41.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      89.9,
+      40.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      40.7
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      90.0,
+      39.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      37.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      92.2,
+      36.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.5,
+      33.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      95.5,
+      26.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.0,
+      22.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.0,
+      21.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      99.3,
+      21.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.6,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      105.9,
+      16.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      15.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      107.1,
+      10.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      8.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.9,
+      6.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      104.0,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      102.8,
+      5.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      4.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      101.2,
+      1.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      91.7,
+      -7.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      61.0,
+      -7.6
+     ],
+     "B.Cu"
+    ]
+   ]
+  },
+  {
+   "probe": "v10g",
+   "setting": "1.0 mm to J6.2, rip cost 20",
+   "width_mm": 1.0,
+   "new_length_mm": 98.1,
+   "ends_at": "J6.2",
+   "starts_at": [
+    49.5,
+    39.5
+   ],
+   "layer_changes": 3,
+   "displaced_low_current_chains": 4,
+   "displaced": [
+    "EN_N B.Cu chain of 5",
+    "P5_SUP B.Cu chain of 2",
+    "FAULT_N B.Cu chain of 5",
+    "P12_PRE In2.Cu chain of 1"
+   ],
+   "whole_path_mohm_estimated": 57.7,
+   "drop_mV_at_1p6A": 92.3,
+   "meets_30p9_mohm": false,
+   "job": {
+    "net": "M12_OUT",
+    "w": 1.0,
+    "sources": [],
+    "goal": [
+     96.54,
+     -4.0
+    ],
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "source_tracks": [
+     {
+      "l": "B.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     },
+     {
+      "l": "F.Cu",
+      "min_w": 1.0,
+      "box": [
+       48,
+       32,
+       62,
+       50
+      ]
+     }
+    ],
+    "via_cost": 300,
+    "via_group": true,
+    "max_changes": 3,
+    "rip_max_w": 0.25,
+    "rip_cost": 20,
+    "rip_keep": [
+     "REF25",
+     "SV12"
+    ],
+    "avoid_boxes": [
+     [
+      44.062,
+      4.52,
+      56.3,
+      13.45
+     ],
+     [
+      72.062,
+      4.52,
+      84.3,
+      13.45
+     ],
+     [
+      24.062,
+      39.6,
+      39.3,
+      50.45
+     ]
+    ]
+   },
+   "jobs_before_it": [
+    "P12_OUT"
+   ],
+   "corners": [
+    [
+     [
+      49.5,
+      39.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      44.5,
+      39.5
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      35.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      40.7,
+      32.3
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      41.6,
+      31.4
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      41.6,
+      31.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      41.9,
+      31.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      41.9,
+      30.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      43.5,
+      28.5
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      43.5,
+      27.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      54.5,
+      16.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      54.5,
+      14.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      55.4,
+      14.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      56.7,
+      14.0
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      57.3,
+      13.4
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      57.3,
+      9.9
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      57.9,
+      9.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      59.7,
+      9.3
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.0,
+      9.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.1,
+      9.6
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      60.1,
+      9.6
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      62.0,
+      7.7
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      62.0,
+      5.8
+     ],
+     "F.Cu"
+    ],
+    [
+     [
+      62.0,
+      5.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      63.7,
+      4.1
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      63.7,
+      3.2
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      72.7,
+      -5.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      94.7,
+      -5.8
+     ],
+     "B.Cu"
+    ],
+    [
+     [
+      96.5,
+      -4.0
+     ],
+     "B.Cu"
+    ]
+   ]
+  }
+ ]
+}

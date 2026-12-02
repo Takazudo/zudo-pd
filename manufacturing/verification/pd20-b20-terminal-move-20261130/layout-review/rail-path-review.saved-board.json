@@ -1,0 +1,401 @@
+{
+ "schema_version": 1,
+ "status": "CALCULATED, NOT MEASURED. Whole-path view; the load is taken through the single widest path, parallel copper is not credited.",
+ "inputs_sha256": {
+  "tmp/b20t/reports-saved/geom.json": "a1284fd240e49590c79c1acb3f51735d391513827a0c0f0ed9da889919173c8a",
+  "tmp/b20t/reports-saved/routes.json": "eb7ff4919dcd26d2c1d0fc7df585a5ed154c1b5fc338135d309bc67f2a6a0a93"
+ },
+ "basis": "rho 1.72e-8 ohm m, copper thickness and IPC-2221 constants of current-check.py, 1.17 mohm per 0.3 mm via barrel",
+ "paths": [
+  {
+   "rail": "+12",
+   "net": "P12_OUT",
+   "from": "Q2.9",
+   "to": "J7.2",
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1
+   },
+   "path_length_mm": 68.38,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 1.0,
+     "length_mm": 66.18,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.6,
+      "transient_20ms": 6.7,
+      "let_through_max": 7.4
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.0,
+     "length_mm": 2.2,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.6,
+      "transient_20ms": 6.7,
+      "let_through_max": 7.4
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      64.3,
+      31.0
+     ],
+     "vias": 3,
+     "ipc2221_rise_k": {
+      "continuous": 1.1,
+      "transient_20ms": 1.5,
+      "let_through_max": 1.7
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 34.0,
+   "drop_mV_at_continuous": 57.8,
+   "worst_segment_rise_k_continuous": 4.6,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 0
+  },
+  {
+   "rail": "+12",
+   "net": "P12_OUT",
+   "from": "Q2.9",
+   "to": "J10.9",
+   "current_a": {
+    "continuous": 1.7,
+    "transient_20ms": 2.0,
+    "let_through_max": 2.1
+   },
+   "path_length_mm": 106.41,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 1.0,
+     "length_mm": 66.18,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.6,
+      "transient_20ms": 6.7,
+      "let_through_max": 7.4
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.0,
+     "length_mm": 40.23,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.6,
+      "transient_20ms": 6.7,
+      "let_through_max": 7.4
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      64.3,
+      31.0
+     ],
+     "vias": 3,
+     "ipc2221_rise_k": {
+      "continuous": 1.1,
+      "transient_20ms": 1.5,
+      "let_through_max": 1.7
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 52.7,
+   "drop_mV_at_continuous": 89.6,
+   "worst_segment_rise_k_continuous": 4.6,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 0
+  },
+  {
+   "rail": "+5",
+   "net": "P5_OUT",
+   "from": "Q4.9",
+   "to": "J7.1",
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5
+   },
+   "path_length_mm": 96.32,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 0.6,
+     "length_mm": 32.92,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.4,
+      "let_through_max": 0.7
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 0.6,
+     "length_mm": 63.4,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.4,
+      "let_through_max": 0.7
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      37.5,
+      52.1
+     ],
+     "vias": 1,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.5,
+      "let_through_max": 0.8
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 80.1,
+   "drop_mV_at_continuous": 24.0,
+   "worst_segment_rise_k_continuous": 0.2,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 1
+  },
+  {
+   "rail": "+5",
+   "net": "P5_OUT",
+   "from": "Q4.9",
+   "to": "J10.11",
+   "current_a": {
+    "continuous": 0.3,
+    "transient_20ms": 0.4,
+    "let_through_max": 0.5
+   },
+   "path_length_mm": 127.62,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 0.6,
+     "length_mm": 32.92,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.4,
+      "let_through_max": 0.7
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 0.6,
+     "length_mm": 94.7,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.4,
+      "let_through_max": 0.7
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      37.5,
+      52.1
+     ],
+     "vias": 1,
+     "ipc2221_rise_k": {
+      "continuous": 0.2,
+      "transient_20ms": 0.5,
+      "let_through_max": 0.8
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 105.7,
+   "drop_mV_at_continuous": 31.7,
+   "worst_segment_rise_k_continuous": 0.2,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 1
+  },
+  {
+   "rail": "-12",
+   "net": "M12_OUT",
+   "from": "Q6.9",
+   "to": "J6.2",
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0
+   },
+   "path_length_mm": 59.61,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 1.0,
+     "length_mm": 36.47,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.0,
+      "transient_20ms": 5.9,
+      "let_through_max": 6.7
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.0,
+     "length_mm": 23.14,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.0,
+      "transient_20ms": 5.9,
+      "let_through_max": 6.7
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      30.1,
+      35.1
+     ],
+     "vias": 2,
+     "ipc2221_rise_k": {
+      "continuous": 2.3,
+      "transient_20ms": 3.4,
+      "let_through_max": 3.8
+     }
+    },
+    {
+     "at": [
+      51.6,
+      39.6
+     ],
+     "vias": 2,
+     "ipc2221_rise_k": {
+      "continuous": 2.3,
+      "transient_20ms": 3.4,
+      "let_through_max": 3.8
+     }
+    },
+    {
+     "at": [
+      58.2,
+      48.0
+     ],
+     "vias": 3,
+     "ipc2221_rise_k": {
+      "continuous": 0.9,
+      "transient_20ms": 1.4,
+      "let_through_max": 1.5
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 30.9,
+   "drop_mV_at_continuous": 49.4,
+   "worst_segment_rise_k_continuous": 4.0,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 0
+  },
+  {
+   "rail": "-12",
+   "net": "M12_OUT",
+   "from": "Q6.9",
+   "to": "J10.1",
+   "current_a": {
+    "continuous": 1.6,
+    "transient_20ms": 1.9,
+    "let_through_max": 2.0
+   },
+   "path_length_mm": 114.55,
+   "segments": [
+    {
+     "layer": "B",
+     "width_mm": 1.0,
+     "length_mm": 48.92,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.0,
+      "transient_20ms": 5.9,
+      "let_through_max": 6.7
+     }
+    },
+    {
+     "layer": "F",
+     "width_mm": 1.0,
+     "length_mm": 65.62,
+     "copper_mm": 0.035,
+     "ipc2221_rise_k": {
+      "continuous": 4.0,
+      "transient_20ms": 5.9,
+      "let_through_max": 6.7
+     }
+    }
+   ],
+   "via_groups": [
+    {
+     "at": [
+      30.1,
+      35.1
+     ],
+     "vias": 2,
+     "ipc2221_rise_k": {
+      "continuous": 2.3,
+      "transient_20ms": 3.4,
+      "let_through_max": 3.8
+     }
+    },
+    {
+     "at": [
+      38.7,
+      65.5
+     ],
+     "vias": 3,
+     "ipc2221_rise_k": {
+      "continuous": 0.9,
+      "transient_20ms": 1.4,
+      "let_through_max": 1.5
+     }
+    },
+    {
+     "at": [
+      51.6,
+      39.6
+     ],
+     "vias": 2,
+     "ipc2221_rise_k": {
+      "continuous": 2.3,
+      "transient_20ms": 3.4,
+      "let_through_max": 3.8
+     }
+    },
+    {
+     "at": [
+      58.2,
+      48.0
+     ],
+     "vias": 3,
+     "ipc2221_rise_k": {
+      "continuous": 0.9,
+      "transient_20ms": 1.4,
+      "let_through_max": 1.5
+     }
+    }
+   ],
+   "resistance_mohm_calculated": 58.2,
+   "drop_mV_at_continuous": 93.2,
+   "worst_segment_rise_k_continuous": 4.0,
+   "inner_layer_length_mm": 0,
+   "single_via_layer_changes": 0
+  }
+ ]
+}

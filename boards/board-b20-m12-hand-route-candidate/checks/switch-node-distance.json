@@ -1,0 +1,69 @@
+{
+ "M12_OUT": {
+  "same_layer_mm": 1.08,
+  "same_layer_nearest": "L5.1 C_SW",
+  "layer": "F.Cu",
+  "in_plan_any_layer_mm": 0.0,
+  "in_plan_nearest": "L5.2 GND"
+ },
+ "EN_N": {
+  "same_layer_mm": 4.15,
+  "same_layer_nearest": "L2.1 P12_RAW",
+  "layer": "F.Cu",
+  "in_plan_any_layer_mm": 4.11,
+  "in_plan_nearest": "L2.1 P12_RAW"
+ },
+ "FAULT_N": {
+  "same_layer_mm": 9.4,
+  "same_layer_nearest": "L2.1 P12_RAW",
+  "layer": "F.Cu",
+  "in_plan_any_layer_mm": 3.65,
+  "in_plan_nearest": "L2.1 P12_RAW"
+ },
+ "PDOK": {
+  "same_layer_mm": 3.8,
+  "same_layer_nearest": "L2.1 P12_RAW",
+  "layer": "F.Cu",
+  "in_plan_any_layer_mm": 3.4,
+  "in_plan_nearest": "L2.1 P12_RAW"
+ },
+ "P5_SUP": {
+  "same_layer_mm": 1.0,
+  "same_layer_nearest": "L2.1 P12_RAW",
+  "layer": "F.Cu",
+  "in_plan_any_layer_mm": 1.0,
+  "in_plan_nearest": "L2.1 P12_RAW"
+ },
+ "trunk_sections_to_inductor_pads_in_plan_under_3mm": [
+  {
+   "trunk_layer": "B.Cu",
+   "pad": "L5.2 GND",
+   "pad_layer": "F.Cu",
+   "mm": 0.0
+  },
+  {
+   "trunk_layer": "B.Cu",
+   "pad": "L7.1 SUP_SW",
+   "pad_layer": "F.Cu",
+   "mm": 0.2
+  },
+  {
+   "trunk_layer": "B.Cu",
+   "pad": "L5.1 C_SW",
+   "pad_layer": "F.Cu",
+   "mm": 1.15
+  },
+  {
+   "trunk_layer": "B.Cu",
+   "pad": "L7.2 P5_SUP",
+   "pad_layer": "F.Cu",
+   "mm": 1.6
+  },
+  {
+   "trunk_layer": "F.Cu",
+   "pad": "L5.1 C_SW",
+   "pad_layer": "F.Cu",
+   "mm": 1.98
+  }
+ ]
+}

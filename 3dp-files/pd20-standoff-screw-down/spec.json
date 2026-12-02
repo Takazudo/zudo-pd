@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "PD20 screw-down standoff",
+  "product": "PD20",
+  "units": "mm",
+  "status": "Added printed part for screwing PD20 to a host board, used with the case-coupled cooling mode. CAD only; print, M3 grip at either end, strength under USB plug forces and fit are NOT RUN. The centred and flush-base PD20 corner supports are unchanged and stay the standalone mounts.",
+  "derived_from": {
+    "spec": "3dp-files/pd20-corner-support/spec.json",
+    "sha256": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "unchanged": "pole diameter, the untapped 27-vertex M3 aperture profile and the 7.0 mm blind bore at the B20 end",
+    "changed": "no adhesive base; a second blind bore of the same aperture at the host end; the length is a parameter"
+  },
+  "print_origin": "Axis at X0,Y0; host-board seating face at Z0; B20 component-face seating face at Z = length",
+  "length": {
+    "definition": "Distance from the host board's mounting face to B20's component face",
+    "reference_length_mm": 18.0,
+    "reference_note": "The committed outputs use 18.0 mm, the seat height of the standard PD20 corner supports. It is a reference instance, not a host value.",
+    "minimum_solid_web_mm": 3.0,
+    "minimum_web_basis": "Project choice. The solid web between the two bores keeps the B20-end screw, which touches the cooling plate, from the host-end screw.",
+    "minimum_clearance_note": "The length must also clear everything on B20's component face plus the host's own parts. The tallest B20 item on record is the C8465 terminal, 14.2 mm (drawing maximum); Board P r3's far substrate face is at 12.7 mm and its tails are not on record.",
+    "host_values": {
+      "zudo-osc-hole-field": {
+        "length_mm": null,
+        "state": "PLACEHOLDER. Set from the OSC depth stack with boards/board-b20-draft/mount-envelope.json, case_coupled_mode.standoff_length_rule; not yet known."
+      }
+    }
+  },
+  "host_end": {
+    "blind_bore_depth_mm": 7.0,
+    "depth_tolerance_mm": 0.2,
+    "aperture": "the same exact 27-vertex untapped profile, straight extrusion, no threads, no chamfer",
+    "seat_diameter_mm": 7.0,
+    "screw": "ISO 7380-1 M3 button head with an ISO 7089 M3 washer, through the host board into the standoff. Length under head = host board thickness + 0.5 mm washer + 3.0 to 4.4 mm insertion. For a 1.6 mm host board (ASSUMED thickness) that is M3 x 6: 3.9 mm nominal insertion, 3.1 mm to the bore floor.",
+    "host_hole": "Proposed for the host: 3.2 mm non-plated hole with no copper within the 7 mm seat on the seating face. The host owns its hole, copper and keep-out."
+  },
+  "b20_end": {
+    "blind_bore_depth_mm": "from the centred support spec (7.0 mm)",
+    "screw": "As the PD20-Cooler-A1 corner stack: ISO 7380-1 M3 x 10 through washer, plate, PEEK stop and B20 (boards/board-b20-draft/cooling/mechanical.json); 3.7 mm nominal insertion"
+  },
+  "insulation": "The part is an insulator. A metal standoff is not an equivalent: it would join the cooling plate, through its corner screws, to the host-end screws and the host board.",
+  "assembly": {
+    "quantity": 4,
+    "corner_holes": "H4, H5, H6, H7 (boards/board-b20-draft/mechanical.json)",
+    "envelope": "The 7 mm column stays 0.5 mm inside the board outline at every corner hole, so it adds nothing to the mounted envelope."
+  },
+  "print": {
+    "orientation": "Upright, host end on the bed",
+    "supports": "No supports required; the host-end bore closes with a 2.9 mm bridge at its floor",
+    "note": "The aperture was tested by the user opening upward. The bed-side opening of the host-end bore is a new condition; a brim helps a 7 mm column stand."
+  }
+}

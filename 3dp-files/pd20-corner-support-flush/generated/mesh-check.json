@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "part": "PD20 corner support, flush base",
+  "cad_valid": true,
+  "solids": 1,
+  "cad_volume_mm3": 978.333499,
+  "stl_bounds_mm": [
+    -4.0,
+    -4.0,
+    0.0,
+    10.0,
+    10.0,
+    18.0
+  ],
+  "flush": {
+    "base_footprint_mm": [
+      -4.0,
+      -4.0,
+      10.0,
+      10.0
+    ],
+    "bounds_match_footprint": true,
+    "pole_axis_to_flush_edge_mm": 4.0,
+    "pole_to_flush_edge_wall_mm": 0.5,
+    "base_solid_between_pole_and_flush_edge": true,
+    "nothing_beyond_flush_edges_above_base": true,
+    "pole_full_at_seat": true
+  },
+  "stl": {
+    "watertight": true,
+    "triangles": 14718,
+    "volume_mm3": 978.183
+  },
+  "bore": {
+    "aperture_vertices": 27,
+    "blind_depth_mm": 7.0,
+    "floor_z_mm": 11.0,
+    "open_above_floor": true,
+    "solid_below_floor": true,
+    "open_at_seat": true
+  },
+  "source_sha256": {
+    "generate.py": "53577c331a99d143d8ca6c88de35922d7af5d47e41abd6d3ad44eec8102386c5",
+    "spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be",
+    "3dp-files/pd20-corner-support/spec.json": "afb19978a22142b745eaae1a16cbfeffc878205c925c9efe311aba2f49991345",
+    "3dp-files/adhesive-leg/reference-bore.json": "b477213a94f4b9d96af8c753022c90d40783c83c020cadf97e275d14c379e4c2"
+  },
+  "limits": "Geometry only. The root fillet is clipped at the two flush edges. Print, adhesion, strength under plug forces, M3 grip and retention are NOT RUN."
+}

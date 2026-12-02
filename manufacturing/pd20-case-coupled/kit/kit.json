@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "status": "CAD ONLY. Case-coupled kit part; nothing is machined, ordered, fitted or measured.",
+ "source": "OSC Hole Field decision DS-253 (b), 2026-11-30. Acceptance rule and failure path: boards/board-b20-draft/mount-envelope.json, case_coupled_mode.inner_gap_acceptance.",
+ "applies_to": "Case-coupled mode only. The PD20-Cooler-A1 contract stop set [1.02, 1.08, 1.14, 1.2] mm is unchanged.",
+ "part": "PD20-CS-A1-117",
+ "quantity_per_kit": 4,
+ "matched_set": true,
+ "material": "Natural/unfilled PEEK",
+ "od_mm": 6.0,
+ "bore_mm": 3.3,
+ "height_mm": 1.17,
+ "height_tolerance_mm": 0.02,
+ "matched_set_height_spread_max_mm": 0.02,
+ "general_diameter_tolerance_mm": 0.05,
+ "face_parallelism_mm": 0.02,
+ "tolerances_basis": "Copied from the contract stop PD20-CS-A1; only the height differs.",
+ "kit_stop_set_mm": [
+  1.02,
+  1.08,
+  1.14,
+  1.17,
+  1.2
+ ],
+ "acceptance_floor_mm": 1.17,
+ "note": "The height tolerance (0.02 mm) is larger than the 0.012 mm calculated margin of the acceptance sweep. Acceptance is by the measured W1 / W3 gaps, not by the stop height.",
+ "cad_check": {
+  "solids": 1,
+  "valid": true,
+  "bounding_box_mm": [
+   6.0,
+   6.0,
+   1.17
+  ],
+  "volume_mm3": 23.073977
+ },
+ "inputs_sha256": {
+  "cooler_contract": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+  "stop_generator": "c4d96b2deb56540957ad9801dbf037a60de75e813fab260b08c74cbdedca1308",
+  "acceptance_owner": "58b78c049dd562c1d83a5f9a2e4e23d4e576a7c016b82f3fd938bacb65929b09",
+  "this_program": "4359644ac58dc93568be2689fa772afa6f0073ddd9c8aab581fc0dee0c6f9ec3"
+ },
+ "input_paths": {
+  "cooler_contract": "boards/board-b20-draft/cooling/mechanical.json",
+  "stop_generator": "scripts/pcb/pd20-cooler/cad/parts.py",
+  "acceptance_owner": "scripts/pcb/pd20-mount/mount_envelope.py",
+  "this_program": "scripts/pcb/pd20-case-coupled/kit_stop.py"
+ },
+ "outputs_sha256": {
+  "PD20-CS-A1-117.step": "2d0e8232894be6cf0f3f05566e6528db11c695f7eed2222f47921e9a540619a3"
+ },
+ "not_run": [
+  "machining",
+  "height and parallelism inspection",
+  "fit on the M3 screw",
+  "gap measurement",
+  "supplier quote or order"
+ ]
+}

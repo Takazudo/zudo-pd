@@ -1,0 +1,2431 @@
+{
+ "schema_version": 1,
+ "status": "GEOMETRIC SCREEN of the saved B20 placement. Optimistic: a clearing move is not checked against the other parts.",
+ "window": "J6 centre x 14 to 72 mm on y = -4, rotation 0 (wire entry toward y = -10), C8465 courtyard 11.55 x 10.79 mm",
+ "part_move_rule": "at most four discharge-cell passives or SOT-23 parts, each by at most 3 mm (DS-258); 2512 resistors, electrolytics, FETs in power packages, pogo pads and H7 count as not movable",
+ "positions_scanned": 117,
+ "positions_clear_of_the_pogo_pads_and_h7": [
+  14.0,
+  49.5
+ ],
+ "positions_that_fit": [],
+ "result": "NO SITE IN THE WINDOW",
+ "best_three": [
+  {
+   "j6_center_x_mm": 23.0,
+   "courtyard_mm": [
+    16.925,
+    -9.895,
+    28.475,
+    0.895
+   ],
+   "blockers": [
+    {
+     "ref": "CSO3",
+     "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+     "nets": [
+      "GND",
+      "P5_SUP"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 5.5,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "R76",
+     "footprint": "R2512_Vishay-WSL",
+     "nets": [
+      "GND",
+      "M12_DXA"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 5.95,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "R82",
+     "footprint": "R0603",
+     "nets": [
+      "GND",
+      "SEQ_RG"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 1.93,
+     "allowed": true,
+     "pogo_or_mount": false
+    }
+   ],
+   "blocker_count": 3,
+   "not_allowed_count": 2,
+   "largest_move_needed_mm": 5.95,
+   "fits_ds258_part_moves": false
+  },
+  {
+   "j6_center_x_mm": 14.0,
+   "courtyard_mm": [
+    7.925,
+    -9.895,
+    19.475,
+    0.895
+   ],
+   "blockers": [
+    {
+     "ref": "C19",
+     "footprint": "C0603",
+     "nets": [
+      "GND",
+      "P5_SUP"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 4.33,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "C23",
+     "footprint": "C0603",
+     "nets": [
+      "GND",
+      "P5_SUP"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 4.33,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "CSO3",
+     "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+     "nets": [
+      "GND",
+      "P5_SUP"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 4.4,
+     "allowed": false,
+     "pogo_or_mount": false
+    }
+   ],
+   "blocker_count": 3,
+   "not_allowed_count": 3,
+   "largest_move_needed_mm": 4.4,
+   "fits_ds258_part_moves": false
+  },
+  {
+   "j6_center_x_mm": 45.5,
+   "courtyard_mm": [
+    39.425,
+    -9.895,
+    50.975,
+    0.895
+   ],
+   "blockers": [
+    {
+     "ref": "C44",
+     "footprint": "C1206_C5451690_HCN",
+     "nets": [
+      "M12_DG",
+      "M12_OUT"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 2.83,
+     "allowed": true,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "C45",
+     "footprint": "C0805",
+     "nets": [
+      "M12_DG",
+      "M12_OUT"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 2.23,
+     "allowed": true,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "Q13",
+     "footprint": "SOT-23_DIODES-DS30144-SUGGESTED",
+     "nets": [
+      "M12_OUT",
+      "SEQ_G",
+      "SEQ_Z"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 4.69,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "Q55",
+     "footprint": "VSON-8_L3.3-W3.3-P0.65_CSD18543Q3A",
+     "nets": [
+      "M12_DG",
+      "M12_DX",
+      "M12_OUT"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 4.55,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "Q9",
+     "footprint": "SOT-23_DIODES-DS30144-SUGGESTED",
+     "nets": [
+      "M12_DG",
+      "M12_OUT",
+      "SEQ_G"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 4.64,
+     "allowed": false,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "RSQ2",
+     "footprint": "R0603",
+     "nets": [
+      "SEQ_G",
+      "SEQ_PD"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 1.1,
+     "allowed": true,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "RSQ3",
+     "footprint": "R0603",
+     "nets": [
+      "M12_OUT",
+      "SEQ_G"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 1.1,
+     "allowed": true,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "RSQ4",
+     "footprint": "R0603",
+     "nets": [
+      "M12_OUT",
+      "SEQ_Z"
+     ],
+     "discharge_cell_passive_or_sot23": true,
+     "smallest_clearing_move_mm": 1.53,
+     "allowed": true,
+     "pogo_or_mount": false
+    },
+    {
+     "ref": "RXN3",
+     "footprint": "R2512_Vishay-WSL",
+     "nets": [
+      "M12_DX",
+      "M12_DXB"
+     ],
+     "discharge_cell_passive_or_sot23": false,
+     "smallest_clearing_move_mm": 7.05,
+     "allowed": false,
+     "pogo_or_mount": false
+    }
+   ],
+   "blocker_count": 9,
+   "not_allowed_count": 4,
+   "largest_move_needed_mm": 7.05,
+   "fits_ds258_part_moves": false
+  }
+ ],
+ "positions": [
+  {
+   "j6_center_x_mm": 14.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 4.4
+  },
+  {
+   "j6_center_x_mm": 14.5,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 4.9
+  },
+  {
+   "j6_center_x_mm": 15.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 5.4
+  },
+  {
+   "j6_center_x_mm": 15.5,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 5.9
+  },
+  {
+   "j6_center_x_mm": 16.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 6.4
+  },
+  {
+   "j6_center_x_mm": 16.5,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 6.9
+  },
+  {
+   "j6_center_x_mm": 17.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3"
+   ],
+   "largest_move_needed_mm": 7.4
+  },
+  {
+   "j6_center_x_mm": 17.5,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 7.9
+  },
+  {
+   "j6_center_x_mm": 18.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 8.4
+  },
+  {
+   "j6_center_x_mm": 18.5,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 8.9
+  },
+  {
+   "j6_center_x_mm": 19.0,
+   "blockers": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "C23",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 9.36
+  },
+  {
+   "j6_center_x_mm": 19.5,
+   "blockers": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 9.0
+  },
+  {
+   "j6_center_x_mm": 20.0,
+   "blockers": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 8.5
+  },
+  {
+   "j6_center_x_mm": 20.5,
+   "blockers": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 8.0
+  },
+  {
+   "j6_center_x_mm": 21.0,
+   "blockers": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "not_allowed": [
+    "C19",
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 7.5
+  },
+  {
+   "j6_center_x_mm": 21.5,
+   "blockers": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 7.0
+  },
+  {
+   "j6_center_x_mm": 22.0,
+   "blockers": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 6.5
+  },
+  {
+   "j6_center_x_mm": 22.5,
+   "blockers": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 6.0
+  },
+  {
+   "j6_center_x_mm": 23.0,
+   "blockers": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 5.95
+  },
+  {
+   "j6_center_x_mm": 23.5,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 6.45
+  },
+  {
+   "j6_center_x_mm": 24.0,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76"
+   ],
+   "largest_move_needed_mm": 6.95
+  },
+  {
+   "j6_center_x_mm": 24.5,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "largest_move_needed_mm": 7.45
+  },
+  {
+   "j6_center_x_mm": 25.0,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R82"
+   ],
+   "largest_move_needed_mm": 7.95
+  },
+  {
+   "j6_center_x_mm": 25.5,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 8.45
+  },
+  {
+   "j6_center_x_mm": 26.0,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 8.95
+  },
+  {
+   "j6_center_x_mm": 26.5,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 9.45
+  },
+  {
+   "j6_center_x_mm": 27.0,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 9.55
+  },
+  {
+   "j6_center_x_mm": 27.5,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 9.05
+  },
+  {
+   "j6_center_x_mm": 28.0,
+   "blockers": [
+    "CSO3",
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "CSO3",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 8.55
+  },
+  {
+   "j6_center_x_mm": 28.5,
+   "blockers": [
+    "Q7",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 8.05
+  },
+  {
+   "j6_center_x_mm": 29.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 7.55
+  },
+  {
+   "j6_center_x_mm": 29.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 7.05
+  },
+  {
+   "j6_center_x_mm": 30.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 6.55
+  },
+  {
+   "j6_center_x_mm": 30.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 6.05
+  },
+  {
+   "j6_center_x_mm": 31.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 5.95
+  },
+  {
+   "j6_center_x_mm": 31.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 6.45
+  },
+  {
+   "j6_center_x_mm": 32.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 6.95
+  },
+  {
+   "j6_center_x_mm": 32.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 7.45
+  },
+  {
+   "j6_center_x_mm": 33.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2"
+   ],
+   "largest_move_needed_mm": 7.95
+  },
+  {
+   "j6_center_x_mm": 33.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.45
+  },
+  {
+   "j6_center_x_mm": 34.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.95
+  },
+  {
+   "j6_center_x_mm": 34.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "R82",
+    "RSQ1",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.45
+  },
+  {
+   "j6_center_x_mm": 35.0,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "R81",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.55
+  },
+  {
+   "j6_center_x_mm": 35.5,
+   "blockers": [
+    "D5",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.05
+  },
+  {
+   "j6_center_x_mm": 36.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.55
+  },
+  {
+   "j6_center_x_mm": 36.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q7",
+    "Q8",
+    "R76",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "R76",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.05
+  },
+  {
+   "j6_center_x_mm": 37.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q7",
+    "Q8",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.55
+  },
+  {
+   "j6_center_x_mm": 37.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q7",
+    "Q8",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.05
+  },
+  {
+   "j6_center_x_mm": 38.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q7",
+    "Q8",
+    "R81",
+    "RSQ1",
+    "RSQ2",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.55
+  },
+  {
+   "j6_center_x_mm": 38.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q8",
+    "RSQ1",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.05
+  },
+  {
+   "j6_center_x_mm": 39.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q8",
+    "Q9",
+    "RSQ1",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 5.95
+  },
+  {
+   "j6_center_x_mm": 39.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q8",
+    "Q9",
+    "RSQ1",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.45
+  },
+  {
+   "j6_center_x_mm": 40.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q8",
+    "Q9",
+    "RSQ1",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.95
+  },
+  {
+   "j6_center_x_mm": 40.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.45
+  },
+  {
+   "j6_center_x_mm": 41.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.95
+  },
+  {
+   "j6_center_x_mm": 41.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.45
+  },
+  {
+   "j6_center_x_mm": 42.0,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.95
+  },
+  {
+   "j6_center_x_mm": 42.5,
+   "blockers": [
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.45
+  },
+  {
+   "j6_center_x_mm": 43.0,
+   "blockers": [
+    "C44",
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.55
+  },
+  {
+   "j6_center_x_mm": 43.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 9.05
+  },
+  {
+   "j6_center_x_mm": 44.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.55
+  },
+  {
+   "j6_center_x_mm": 44.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D5",
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN2",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q8",
+    "Q9",
+    "RXN2",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.05
+  },
+  {
+   "j6_center_x_mm": 45.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D5",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.55
+  },
+  {
+   "j6_center_x_mm": 45.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.05
+  },
+  {
+   "j6_center_x_mm": 46.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.55
+  },
+  {
+   "j6_center_x_mm": 46.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.05
+  },
+  {
+   "j6_center_x_mm": 47.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RSQ4",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.05
+  },
+  {
+   "j6_center_x_mm": 47.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.55
+  },
+  {
+   "j6_center_x_mm": 48.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.05
+  },
+  {
+   "j6_center_x_mm": 48.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.55
+  },
+  {
+   "j6_center_x_mm": 49.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 8.05
+  },
+  {
+   "j6_center_x_mm": 49.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ2",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.57
+  },
+  {
+   "j6_center_x_mm": 50.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 7.07
+  },
+  {
+   "j6_center_x_mm": 50.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q13",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.57
+  },
+  {
+   "j6_center_x_mm": 51.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.07
+  },
+  {
+   "j6_center_x_mm": 51.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 5.95
+  },
+  {
+   "j6_center_x_mm": 52.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.45
+  },
+  {
+   "j6_center_x_mm": 52.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RSQ3",
+    "RXN3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55",
+    "RXN3"
+   ],
+   "largest_move_needed_mm": 6.95
+  },
+  {
+   "j6_center_x_mm": 53.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9",
+    "RSQ3"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 6.49
+  },
+  {
+   "j6_center_x_mm": 53.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 5.99
+  },
+  {
+   "j6_center_x_mm": 54.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55",
+    "Q9"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 5.53
+  },
+  {
+   "j6_center_x_mm": 54.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 5.43
+  },
+  {
+   "j6_center_x_mm": 55.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 5.33
+  },
+  {
+   "j6_center_x_mm": 55.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 5.83
+  },
+  {
+   "j6_center_x_mm": 56.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "C44",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 6.33
+  },
+  {
+   "j6_center_x_mm": 56.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "C44",
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 6.83
+  },
+  {
+   "j6_center_x_mm": 57.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1",
+    "Q55"
+   ],
+   "not_allowed": [
+    "P1",
+    "Q55"
+   ],
+   "largest_move_needed_mm": 7.33
+  },
+  {
+   "j6_center_x_mm": 57.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1"
+   ],
+   "not_allowed": [
+    "P1"
+   ],
+   "largest_move_needed_mm": 7.83
+  },
+  {
+   "j6_center_x_mm": 58.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1"
+   ],
+   "not_allowed": [
+    "P1"
+   ],
+   "largest_move_needed_mm": 8.33
+  },
+  {
+   "j6_center_x_mm": 58.5,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1"
+   ],
+   "not_allowed": [
+    "P1"
+   ],
+   "largest_move_needed_mm": 8.83
+  },
+  {
+   "j6_center_x_mm": 59.0,
+   "blockers": [
+    "C44",
+    "C45",
+    "D4",
+    "P1"
+   ],
+   "not_allowed": [
+    "P1"
+   ],
+   "largest_move_needed_mm": 9.33
+  },
+  {
+   "j6_center_x_mm": 59.5,
+   "blockers": [
+    "C44",
+    "P1"
+   ],
+   "not_allowed": [
+    "P1"
+   ],
+   "largest_move_needed_mm": 9.83
+  },
+  {
+   "j6_center_x_mm": 60.0,
+   "blockers": [
+    "P1",
+    "TP3"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3"
+   ],
+   "largest_move_needed_mm": 10.33
+  },
+  {
+   "j6_center_x_mm": 60.5,
+   "blockers": [
+    "P1",
+    "TP3"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3"
+   ],
+   "largest_move_needed_mm": 10.43
+  },
+  {
+   "j6_center_x_mm": 61.0,
+   "blockers": [
+    "P1",
+    "TP3"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3"
+   ],
+   "largest_move_needed_mm": 9.93
+  },
+  {
+   "j6_center_x_mm": 61.5,
+   "blockers": [
+    "P1",
+    "TP3"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3"
+   ],
+   "largest_move_needed_mm": 9.43
+  },
+  {
+   "j6_center_x_mm": 62.0,
+   "blockers": [
+    "P1",
+    "TP3"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3"
+   ],
+   "largest_move_needed_mm": 8.93
+  },
+  {
+   "j6_center_x_mm": 62.5,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "largest_move_needed_mm": 8.43
+  },
+  {
+   "j6_center_x_mm": 63.0,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "largest_move_needed_mm": 7.93
+  },
+  {
+   "j6_center_x_mm": 63.5,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "largest_move_needed_mm": 7.43
+  },
+  {
+   "j6_center_x_mm": 64.0,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "largest_move_needed_mm": 6.93
+  },
+  {
+   "j6_center_x_mm": 64.5,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4"
+   ],
+   "largest_move_needed_mm": 6.43
+  },
+  {
+   "j6_center_x_mm": 65.0,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 5.93
+  },
+  {
+   "j6_center_x_mm": 65.5,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 5.67
+  },
+  {
+   "j6_center_x_mm": 66.0,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.17
+  },
+  {
+   "j6_center_x_mm": 66.5,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.67
+  },
+  {
+   "j6_center_x_mm": 67.0,
+   "blockers": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.47
+  },
+  {
+   "j6_center_x_mm": 67.5,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 5.97
+  },
+  {
+   "j6_center_x_mm": 68.0,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 5.63
+  },
+  {
+   "j6_center_x_mm": 68.5,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.13
+  },
+  {
+   "j6_center_x_mm": 69.0,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.63
+  },
+  {
+   "j6_center_x_mm": 69.5,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.51
+  },
+  {
+   "j6_center_x_mm": 70.0,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.01
+  },
+  {
+   "j6_center_x_mm": 70.5,
+   "blockers": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "P1",
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 5.59
+  },
+  {
+   "j6_center_x_mm": 71.0,
+   "blockers": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.09
+  },
+  {
+   "j6_center_x_mm": 71.5,
+   "blockers": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.59
+  },
+  {
+   "j6_center_x_mm": 72.0,
+   "blockers": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "not_allowed": [
+    "R65",
+    "TP3",
+    "TP4",
+    "TP5"
+   ],
+   "largest_move_needed_mm": 6.55
+  }
+ ],
+ "input": "saved B20 03ca5a249de03a7e... (dump_t.py of the Git base)",
+ "route_estimates_for_the_best_three": {
+  "note": "What a site would be worth, IF the parts in the way could be cleared. 1.2 mm, one layer change by two vias, hot-loop boxes kept clear, SV5 / TRK5 / TRK12 / EN_E / REF25 / SV12 kept in place. Search lengths only: nothing was built and the displaced chains were not re-routed. CALCULATED.",
+  "existing_copper_to_the_source_point_mohm": 7.71,
+  "x_14.0": {
+   "new_copper_mm": 69.7,
+   "layer_changes": 1,
+   "whole_path_mohm_estimated": 36.8,
+   "drop_mV_at_1p6A": 58.9,
+   "against_limits": "above the 35 mohm target, under the 40 mohm ceiling",
+   "rise_at_2p0A_C": 4.9,
+   "displaced_chains": [
+    "P12_OUT B.Cu chain of 1",
+    "P5_OUT F.Cu chain of 15",
+    "EN_N F.Cu chain of 2",
+    "ARM_GND In2.Cu chain of 4"
+   ]
+  },
+  "x_23.0": "NO ROUTE: the J6.2 pad position (25.54, -4.0) is blocked on B.Cu by copper the search may not move",
+  "x_45.5": "NO ROUTE: the J6.2 pad position (48.04, -4.0) is blocked on B.Cu by copper the search may not move"
+ }
+}
