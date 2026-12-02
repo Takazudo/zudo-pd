@@ -149,6 +149,9 @@ if (!sourcePlugin?.options) throw new Error("Missing docSources plugin options")
 const previousExcludes = sourcePlugin.options.excludeDirs;
 sourcePlugin.options.excludeDirs = [
   ...(Array.isArray(previousExcludes) ? previousExcludes : []),
+  // Local Python tests create bytecode that must never enter generated skill trees.
+  "../.claude/skills/circuit-spec-integration/scripts/__pycache__",
+  "../.claude/skills/component-spec-audit/scripts/__pycache__",
   "../.claude/skills/component-spec-audit/assets",
   "../.claude/skills/component-spec-audit/review-artifacts",
 ];
