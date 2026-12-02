@@ -1,10 +1,9 @@
-import { defineConfig } from "zfb/config";
+import { defineConfig } from "@takazudo/zfb/config";
 import { zudoDoc } from "@takazudo/zudo-doc/config";
 
 // zfb.config.ts is evaluated with esbuild --platform=neutral: keep it free of
 // node:* imports and never import the root circuit.config.ts.
-export default defineConfig(
-  zudoDoc({
+const config = zudoDoc({
     siteName: "zudo-led-lamp",
     // The component-preview asset URLs are root-absolute; keep the default explicit.
     base: "/",
@@ -139,5 +138,19 @@ export default defineConfig(
     ],
     // Cloudflare Workers adapter — required for the deploy (dist/_worker.js).
     adapter: "@takazudo/zfb-adapter-cloudflare",
-  }),
+});
+
+// The old host published SKILL.md and its references. The new preset also
+// discovers template sources and internal review notes in these directories.
+const sourcePlugin = config.plugins?.find(
+  (plugin) => plugin.name === "@takazudo/zudo-doc/plugins/doc-sources",
 );
+if (!sourcePlugin?.options) throw new Error("Missing docSources plugin options");
+const previousExcludes = sourcePlugin.options.excludeDirs;
+sourcePlugin.options.excludeDirs = [
+  ...(Array.isArray(previousExcludes) ? previousExcludes : []),
+  "../.claude/skills/component-spec-audit/assets",
+  "../.claude/skills/component-spec-audit/review-artifacts",
+];
+
+export default defineConfig(config);

@@ -54,11 +54,11 @@ test('root and doc resolve the same 0.5.0 release with the reviewed project brid
  assert.match(searchPatch,/titleSlugLc/u);assert.match(searchPatch,/urlLc/u);
  const workspace=await readFile(join(root,'pnpm-workspace.yaml'),'utf8');
  assert.equal([...workspace.matchAll(/^  '@takazudo\/[^']+':/gmu)].length,3);
- assert.match(workspace,new RegExp(`patchedDependencies:\\n  '@takazudo/zudo-circuit-doc@0\\.3\\.0': ${patchFile.replaceAll('.','\\.')}`,'u'));
- assert.match(workspace,new RegExp(`  '@takazudo/zudo-doc-history-server@9\\.1\\.4': ${historyPatchFile.replaceAll('.','\\.')}`,'u'));
+ assert.match(workspace,new RegExp(`patchedDependencies:\\n  '@takazudo/zudo-circuit-doc@0\\.5\\.0': ${patchFile.replaceAll('.','\\.')}`,'u'));
+ assert.match(workspace,new RegExp(`  '@takazudo/zudo-doc-history-server@15\\.0\\.2': ${historyPatchFile.replaceAll('.','\\.')}`,'u'));
  assert.ok(workspace.includes(`  '@takazudo/zudo-doc@15.0.2': ${searchPatchFile}`));
  const lock=await readFile(join(root,'pnpm-lock.yaml'),'utf8');
- assert.match(lock,/\n  '@takazudo\/zudo-circuit-doc@0\.3\.0':\n    resolution: \{integrity: sha512-HTiQMLba\+Ozt1gDUhf3aNH49ua9E4oxEjxqTvJLCRqBChmVNBQ7\+Io8XkAZqfSnskBOilnfr7SpSzrWLhhyi1A==\}/u);
+ assert.ok(lock.includes(`\n  '@takazudo/zudo-circuit-doc@0.5.0':\n    resolution: {integrity: sha512-gYKVDzJ2dgVmtuGK6RtTmnPkm4c4gsZ8xq/koGb4PkwHod8I4NWbe3uiecZa64apfG3Ao6huflzGNjKEZgVn+w==}`));
  assert.ok(lock.includes(`patchedDependencies:\n  '@takazudo/zudo-circuit-doc@0.5.0': ${patchHash}\n  '@takazudo/zudo-doc-history-server@15.0.2': ${historyPatchHash}\n  '@takazudo/zudo-doc@15.0.2': ${searchPatchHash}\n\n`),'lock records exactly the three reviewed patches');
  assert.ok(lock.includes(`@takazudo/zudo-doc@15.0.2(patch_hash=${searchPatchHash})`));
  const checker=await readFile(join(packageRoot,'lib/scan/built-references.js'),'utf8');assert.match(checker,/Temporary bridge: https:\/\/github\.com\/Takazudo\/zudo-pd\/issues\/210/u);
