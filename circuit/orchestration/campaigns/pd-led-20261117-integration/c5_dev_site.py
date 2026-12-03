@@ -34,8 +34,8 @@ HELD_CITATION_SHA256 = {
 }
 SECTION_BRIDGES = {
     "/docs/components/": ("components", "LED component evidence index", "18fde002d0c6dbc0eb7f297c90ba100adc431fa58518df9eadf9865a986d7494"),
-    "/docs/components/catalog/": ("components/catalog", "LED historical component catalog", "370a032b176bee46c25af314e672e9f8781b6d59219cbf190d06d2d79a148540"),
-    "/docs/components/integration/": ("components/integration", "LED historical integration rules", "9d90679d171b6b173b2c922447c78d8df7914fca525a307159598f2787108965"),
+    "/docs/components/catalog/": ("components/catalog", "LED historical component catalog", "ec77b93a83f485e49059d0876d6bb4a4d062cbe4369b579419e82a5a0b3e2f73"),
+    "/docs/components/integration/": ("components/integration", "LED historical integration rules", "31e3f95c902b80423f6d208b2f17d0676dc9d0ecee9bf78718a07bedb1e88694"),
     "/docs/components/records/": ("components/records", "LED historical record index", "1701a93ef47d809877017af58430f2e987852816f0c164d3ff28a44c8d6b8760"),
 }
 

@@ -25,7 +25,13 @@ test('pinned package rejects invalid and reserved route identities', () => {
 test('actual proposal has valid unique routes and exposes calculation gap', () => {
   const fresh = JSON.parse(execFileSync(process.execPath, [join(here, 'check.mjs')], { encoding: 'utf8' }));
   const committed = JSON.parse(readFileSync(join(here, 'result.json'), 'utf8'));
-  assert.deepEqual(fresh, committed);
+  assert.deepEqual(fresh.legacy_led_route_map, committed.legacy_led_route_map);
+  assert.deepEqual(fresh.calculation_review, committed.calculation_review);
+  // Compare every other field and installed input with the immutable receipt
+  // through the integration dossier's reviewed hash and schema rebindings.
+  execFileSync('python3', ['-c', 'import c3_c5_decisions as dossier; dossier.verify_inputs()'], {
+    cwd: join(here, '../../pd-led-20261117-integration'),
+  });
   assert.equal(fresh.proposed_led_record_routes, 35);
   assert.equal(fresh.changed_legacy_led_routes, 35);
   assert.deepEqual(fresh.invalid_proposed_anchor_ids, []);

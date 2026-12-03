@@ -34,7 +34,7 @@ export default defineConfig(
     sitemap: false,
     dynamicPageTransition: true,
     // The publication matrix exposes reviewed component evidence, not raw skills.
-    claudeResources: false,
+    docSources: [],
     headerNav: [
       {
         label: "Project",

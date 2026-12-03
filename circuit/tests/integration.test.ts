@@ -84,7 +84,7 @@ describe("rule projection", () => {
     // `integration.ownerSkill` is denied on zudo-pd's real matrix (`FIXTURE_MATRIX`
     // is `CIRCUIT_PUBLICATION_MATRIX` itself — see `matrix.ts`), so this always
     // resolves to `null` rather than the provider's `ownerSkill` context value —
-    // `claudeResources` is `false`, so no `/docs/claude-skills/` route exists.
+    // `docSources` is empty, so no `/docs/claude/skills/` route exists.
     assert.equal(powerStage.ownerSkill, null);
     assert.equal(powerStage.verdict, "NEEDS BENCH");
     assert.equal(
@@ -414,17 +414,17 @@ describe("integration page", () => {
     // that branch. zudo-pd's real projection never actually reaches it
     // (`integration.ownerSkill` is denied — see the next test), but the
     // renderer is provider-neutral core code and both branches are load-bearing.
-    assert.ok(page.includes("(/docs/claude-skills/circuit-fixture-integration/)"));
+    assert.ok(page.includes("(/docs/claude/skills/circuit-fixture-integration/)"));
   });
 
   it("states an absence rather than a wrong link when the owner skill is unknown", () => {
     // The branch zudo-pd's real projection always takes: `integration.ownerSkill`
-    // is denied (see `matrix.ts`), so `/docs/claude-skills/circuit-spec-integration/`
+    // is denied (see `matrix.ts`), so `/docs/claude/skills/circuit-spec-integration/`
     // does not exist as a route on this site.
     const noOwner: PublicIntegrationRule = { ...(model.integration[0] as PublicIntegrationRule), ownerSkill: null };
     const withoutOwner = { ...model, integration: [noOwner] };
     const rendered = renderIntegration(withoutOwner, buildRecordIndex(withoutOwner), {agentResources: false, integrationDomainGloss: {}, generatedNotice: true}).contents;
-    assert.ok(!rendered.includes("/docs/claude-skills/"));
+    assert.ok(!rendered.includes("/docs/claude/skills/"));
     assert.ok(rendered.includes("No owning bundle is identified in the published model, so no reciprocal link can be given."));
   });
 

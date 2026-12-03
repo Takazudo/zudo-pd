@@ -78,9 +78,9 @@ test('all archived circuit and entity-bearing heading IDs match actual productio
  }
  const fromRoot=await realpath(createRequire(join(root,'package.json')).resolve('@takazudo/zudo-doc/extract-headings'));
  assert.equal(await realpath(requireDoc.resolve('@takazudo/zudo-doc/extract-headings')),fromRoot);
- const searchPatch=await readFile(join(root,'patches/@takazudo__zudo-doc@9.1.4.patch'));
+ const searchPatch=await readFile(join(root,'patches/@takazudo__zudo-doc@15.0.2.patch'));
  assert.ok(fromRoot.includes(`patch_hash=${createHash('sha256').update(searchPatch).digest('hex').slice(0,20)}`));
- assert.equal(JSON.parse(await readFile(join(root,'doc/node_modules/@takazudo/zudo-doc/package.json'),'utf8')).version,'9.1.4');
+ assert.equal(JSON.parse(await readFile(join(root,'doc/node_modules/@takazudo/zudo-doc/package.json'),'utf8')).version,'15.0.2');
 });
 
 test('strict scaffold caller accepts native deep/entity/inline-span anchors and still rejects code/missing targets',async()=>{

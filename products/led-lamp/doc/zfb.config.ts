@@ -1,10 +1,9 @@
-import { defineConfig } from "zfb/config";
+import { defineConfig } from "@takazudo/zfb/config";
 import { zudoDoc } from "@takazudo/zudo-doc/config";
 
 // zfb.config.ts is evaluated with esbuild --platform=neutral: keep it free of
 // node:* imports and never import the root circuit.config.ts.
-export default defineConfig(
-  zudoDoc({
+const config = zudoDoc({
     siteName: "zudo-led-lamp",
     // The component-preview asset URLs are root-absolute; keep the default explicit.
     base: "/",
@@ -45,19 +44,12 @@ export default defineConfig(
     // Both paths resolve against the doc-site project root (doc/), so ".."
     // reaches the repo root. `scanRoot` widens CLAUDE.md discovery only —
     // generated pages still land in doc/src/content/docs (zudolab/zudo-doc#2558).
-    claudeResources: {
-      claudeDir: "../.claude",
-      scanRoot: "..",
-    },
+    docSources: [{ id: "claude", preset: "claude-code", root: "../.claude", scanRoot: ".." }],
     // Generated trees have no translated counterpart and never will — the
     // generators write only into the default-locale content dir. Listing them
     // keeps a future locale from advertising a translation that cannot exist.
     defaultLocaleOnlyPrefixes: [
       "/docs/claude/",
-      "/docs/claude-md/",
-      "/docs/claude-skills/",
-      "/docs/claude-agents/",
-      "/docs/claude-commands/",
       "/docs/components/",
     ],
     footer: {
@@ -146,5 +138,22 @@ export default defineConfig(
     ],
     // Cloudflare Workers adapter — required for the deploy (dist/_worker.js).
     adapter: "@takazudo/zfb-adapter-cloudflare",
-  }),
+});
+
+// The old host published SKILL.md and its references. The new preset also
+// discovers template sources and internal review notes in these directories.
+const sourcePlugin = config.plugins?.find(
+  (plugin) => plugin.name === "@takazudo/zudo-doc/plugins/doc-sources",
 );
+if (!sourcePlugin?.options) throw new Error("Missing docSources plugin options");
+const previousExcludes = sourcePlugin.options.excludeDirs;
+sourcePlugin.options.excludeDirs = [
+  ...(Array.isArray(previousExcludes) ? previousExcludes : []),
+  // Local Python tests create bytecode that must never enter generated skill trees.
+  "../.claude/skills/circuit-spec-integration/scripts/__pycache__",
+  "../.claude/skills/component-spec-audit/scripts/__pycache__",
+  "../.claude/skills/component-spec-audit/assets",
+  "../.claude/skills/component-spec-audit/review-artifacts",
+];
+
+export default defineConfig(config);

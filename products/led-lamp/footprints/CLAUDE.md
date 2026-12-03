@@ -1,6 +1,6 @@
 # CLAUDE.md - KiCad Library Management
 
-This project uses [easyeda2kicad.py](https://github.com/uPesy/easyeda2kicad.py) to download KiCad footprints and symbols from LCSC/EasyEDA for the parts in the [Final BOM](../doc/src/content/docs/architecture/bom.mdx).
+This project uses [easyeda2kicad.py](https://github.com/uPesy/easyeda2kicad.py) to download KiCad footprints and symbols from LCSC/EasyEDA for the parts in the [Final BOM](https://github.com/Takazudo/zudo-pd/blob/main/products/led-lamp/doc/src/content/docs/architecture/bom.mdx).
 
 ## File Organization
 

@@ -52,7 +52,7 @@ async function distWithManifest(text) {
 }
 
 test('installed runtime preserves closed evidence identities, counts and canonical bytes', async () => {
-  assert.equal((await json(join(packageRoot, 'package.json'))).version, '0.3.0');
+  assert.equal((await json(join(packageRoot, 'package.json'))).version, '0.5.0');
   assert.deepEqual(model.corpus, baseline.corpus);
   for (const [label, entries, key] of [['records',index.records,'record'],['sources',index.records.flatMap(r=>r.sources),'source_id'],['facts',index.records.flatMap(r=>r.facts),'fact_id'],['coverage',index.records.flatMap(r=>r.coverage),'coverage_id'],['pins',index.records.flatMap(r=>r.pinMaps),'pin_map_id'],['integration',index.integrationRules,'rule_id']]) assert.deepEqual(entries.map(e=>label==='records'?e.record.record_id:e[key]).sort(), baseline.ids[label]);
   for (const [path, hash] of Object.entries(baseline.files)) assert.equal(createHash('sha256').update(await readFile(join(root,path))).digest('hex'),hash,path);
@@ -114,7 +114,7 @@ def fails(fn):
 # The removed C591344 exception is inert for every current generator input, and the runtime refuses it.
 rejects(lambda:LedGeneratorProvider({**opts,"mpnFromValueLcsc":["C144397","C591344"]}).validate_inventory(data,cfg))
 rejects(lambda:LedGeneratorProvider({**opts,"mpnFromValueLcsc":[]}).validate_inventory(data,cfg))
-# Line-level fit cannot read this per-placement inventory; 0.3.0 fails closed (an uncaught KeyError, not a ContractError).
+# Line-level fit cannot read this per-placement inventory; 0.5.0 fails closed (an uncaught KeyError, not a ContractError).
 fails(lambda:LedGeneratorProvider({**opts,"fit":"line"}).validate_inventory(data,cfg))
 legacy=copy.deepcopy(data); legacy["generator_specs"]=[x["spec"] for x in data["generator_specs"]]; p.validate_inventory(legacy,cfg)
 bad=copy.deepcopy(data);bad["generator_specs"][0]["board"]="false-board";rejects(lambda:p.validate_inventory(bad,cfg))
@@ -245,7 +245,7 @@ test('document-unavailable record may link only its footprint and declared model
   const page=links=>`<main>${section.replace('</section>',`${links}</section>`)}<h2 id="sources">Sources</h2><table class="zcd-evidence-table"></table></main>`;
   checkRecordPage(record.identity.slug,page(''),new Set(),new Set(),true,record);
   assert.match(section,/data-model-url="\/assets\/component-previews\/models\/[^"]+\.wrl"/);
-  for(const href of ['https://example.com/datasheet.pdf','/assets/component-previews/models/OTHER.wrl','/docs/claude-skills/'])
+  for(const href of ['https://example.com/datasheet.pdf','/assets/component-previews/models/OTHER.wrl','/docs/claude/skills/'])
     assert.throws(()=>checkRecordPage(record.identity.slug,page(`<a href="${href}">x</a>`),new Set(),new Set(),true,record),/must not link a document/,href);
   const linked=model.records.find(r=>r.reference.document!==null&&r.reference.footprint?.modelPath);
   const linkedSection=render(h(ComponentReferences,{descriptor:referenceDescriptorOn(renderRecord(linked,buildRecordIndex(model)).contents)}));

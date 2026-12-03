@@ -1,5 +1,22 @@
 # Zudo dependency pins
 
+## December 2 candidate under #350
+All four manifests select the stable ZFB 8.1.3 family, zudo-doc/history
+15.0.2 and circuit-doc ^0.5.0. The new circuit runtime requires ZFB ^8.1.2
+and zudo-doc ^15.0.1. Both doc hosts use the 0.2.4 circuit scaffold's
+asynchronous route. The previous pins below document the merged baseline
+until the pnpm 11.5.2 release-age gate permits a patched frozen install.
+
+The three project patches remain necessary. The history bridge additionally
+queries the imported tree with literal pathspecs so missing paths introduced
+by the source-route migration yield an empty result. Git failures still propagate. Tests on the unpatched
+releases reproduced the incorrect PESD suffix, rejection of the declared model
+link, missing active-page handling, board-p search ranking and lost LED ancestry.
+See [the update tracker](https://github.com/Takazudo/zudo-pd/issues/350) and
+[the original Mac and checker criteria](https://github.com/Takazudo/zudo-pd/issues/210).
+
+## November baseline
+
 | Path | Source | Full commit / version | Date | Track | Sync | Reason |
 |---|---|---|---|---|---|---|
 | Scaffold-derived paths | Takazudo/zudo-circuit-doc create-zudo-circuit-doc@0.2.1 | 388fca9da838ffb6c10a83ef3fac4a0c006542b0 | 2026-11-08 | releases | run the initializer into a separate scratch directory, diff and merge per doc/SCAFFOLD.md | Reviewed host integration |
