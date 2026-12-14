@@ -1,9 +1,9 @@
 {
-  "pcb_sha256": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f",
+  "pcb_sha256": "a4b13a899cce6123bbca3a9ab1b83baabe7f8333d267149b19746eea8fa5f7ab",
   "schematic_sha256": "a69c9d0741cb0313932ca5c1f5daf7c0a20a1e380dcdb054b7ad4597dcbed4e5",
   "project_sha256": "c1790f00a7aabeffe42cabb9635541bc94f45c471d124506e9eb77bdaded0415",
   "report_file": "native-drc.json",
-  "report_sha256": "eec8fe8ac6d0c506891ed66f153d6e18d5842ee0b02fdd0835a2ccd55c1cee94",
+  "report_sha256": "1aa078bc958fed998cb6540e2d7b0c23f0c0a044f595c9594cfa7eeb82291b73",
   "command": [
     "kicad-cli",
     "pcb",
@@ -16,21 +16,19 @@
     "boards/board-p/r3-draft/native-drc.json",
     "boards/board-p/board-p.kicad_pcb"
   ],
-  "execution_revision": "2711a1366b98db2f71390dba7082cafa2250127f",
+  "execution_revision": "2e905f5c8e59e12e64875c18247c011bf1b76e76",
   "adoption_revision": null,
   "toolchain": {
     "image": "kicad/kicad@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec",
-    "platform": "linux/amd64 Claude cloud container (docker)"
+    "platform": "linux/amd64 Docker on macOS"
   },
   "summary": {
     "violations_by_severity": {
-      "warning": 95
+      "warning": 9
     },
     "violations_by_type": {
       "warning:lib_footprint_issues": 3,
-      "warning:lib_footprint_mismatch": 3,
-      "warning:silk_over_copper": 30,
-      "warning:silk_overlap": 57,
+      "warning:lib_footprint_mismatch": 4,
       "warning:via_dangling": 2
     },
     "schematic_parity_items": 3,

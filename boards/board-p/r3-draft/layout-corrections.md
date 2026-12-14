@@ -89,6 +89,13 @@ The 0.06 mm J1 dot on a shield pad moves to comments. Its shape and the shared
 USB footprint are unchanged. The [artwork proof](probe-silk-check.json)
 records positions, clearances and the scope of allowed edits.
 
+KiCad 10.0.6 reports no silk findings, errors or opens. The nine warnings
+consist of the two existing SCL/ATT via annotations, three missing global
+mounting-hole libraries and four board-local footprint differences (D5, J1,
+J2 and J3). J1 adds one artwork mismatch. Only MH1–MH3 appear in the parity
+list. The [Board P supplement](../../../manufacturing/verification/pd20-board-p-silk-20261215/README.md)
+compares all 12 files in the ZIP with the November package.
+
 ## Historical warning disposition at the checked 56cbe candidate
 
 The native report has zero electrical/clearance/courtyard errors and zero
