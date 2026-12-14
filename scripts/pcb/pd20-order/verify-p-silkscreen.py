@@ -82,7 +82,10 @@ def check(native=None):
         checks[name] = digest
     require(
         set(checks)
-        == {"board-p-gerbers.zip", "bom.csv", "cpl.csv", "reference-policy.json", "top.png", "bottom.png"},
+        == {
+            "board-p-gerbers.zip", "bom.csv", "cpl.csv", "reference-policy.json",
+            "top.png", "bottom.png", "silk-comparison.png",
+        },
         "Incomplete supplement",
     )
     for name, digest in checks.items():

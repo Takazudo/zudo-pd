@@ -5,6 +5,10 @@ as the comparison baseline. The original package and B20 stay unchanged. This
 directory is for review. No supplier upload, order or physical qualification
 has been performed.
 
+[Compare both sides before and after the cleanup](silk-comparison.png). The
+KiCad plots show the original and revised silk in white over the mask
+openings in gold, clipped to the board edges. The back is viewed from outside.
+
 | Front | Back |
 | --- | --- |
 | [![Front rendering](top.png)](top.png) | [![Back rendering](bottom.png)](bottom.png) |
