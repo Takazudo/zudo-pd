@@ -11,6 +11,7 @@ or physical acceptance.
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import sys
 import unittest
 
@@ -22,6 +23,7 @@ CONTRACT = ROOT / 'boards/board-b20-draft/cooling/mechanical.json'
 B20 = ROOT / 'boards/board-b20-draft/board-b20-draft.kicad_pcb'
 BOARD_P = ROOT / 'boards/board-p/board-p.kicad_pcb'
 NATIVE = ROOT / 'manufacturing/verification/pd20-cooler-a1-native-20261129'
+CURRENT = ROOT / 'manufacturing/verification/pd20-board-p-silk-20261215'
 CAD = ROOT / 'manufacturing/pd20-cooler'
 PUBLISHED = ROOT / 'doc/public/assets/pd20-cooler'
 
@@ -71,18 +73,28 @@ class ContractAndBoard(unittest.TestCase):
 
 
 class Receipts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # November drawings and B20 native reports identify the exact PCB they
+        # used. Require the locked original AND the verified artwork-only delta
+        # to the current PCB. The current complete-assembly report binds both
+        # current PCB hashes directly.
+        verifier = runpy.run_path(str(ROOT / 'scripts/pcb/pd20-order/verify-p-silkscreen.py'))
+        cls.drawing_p_sha = verifier['check']()
+
     def test_native_summary_binds_current_bytes(self):
         summary = json.loads((NATIVE / 'summary.json').read_text())
         self.assertEqual(summary['status'], 'PASS')
         self.assertTrue(all(summary['checks'].values()), summary['checks'])
         self.assertEqual(summary['b20_sha256'], sha(B20))
-        self.assertEqual(summary['board_p_sha256'], sha(BOARD_P))
+        self.assertEqual(summary['board_p_sha256'], self.drawing_p_sha)
         self.assertEqual(summary['baseline_b20_sha256'], json.loads(CONTRACT.read_text())['provenance']['baseline_b20_sha256'])
         for path, digest in summary['source_sha256'].items():
             self.assertEqual(sha(ROOT / path), digest, path)
 
     def test_receipts_record_no_absolute_paths(self):
-        for path in list(NATIVE.iterdir()) + [ROOT / 'boards/board-b20-draft/refill-finalization.json']:
+        for path in list(NATIVE.iterdir()) + [CURRENT / 'cooler-assembly-check.json',
+                                              ROOT / 'boards/board-b20-draft/refill-finalization.json']:
             text = path.read_text(errors='ignore')
             self.assertNotIn(str(ROOT), text, path.name)
             self.assertNotIn('/home/', text, path.name)
@@ -94,17 +106,23 @@ class Receipts(unittest.TestCase):
     def test_cad_receipt_binds_inputs_and_outputs(self):
         receipt = json.loads((CAD / 'generation-receipt.json').read_text())
         self.assertEqual(receipt['contract_sha256'], sha(CONTRACT))
+        self.assertEqual(ROOT / receipt['inputs']['board_p_pcb']['path'], BOARD_P)
         for name, row in receipt['inputs'].items():
-            self.assertEqual(sha(ROOT / row['path']), row['sha256'], name)
+            expected = self.drawing_p_sha if name == 'board_p_pcb' else sha(ROOT / row['path'])
+            self.assertEqual(expected, row['sha256'], name)
         for path, digest in receipt['generator']['files'].items():
             self.assertEqual(sha(ROOT / path), digest, path)
         for row in receipt['outputs']:
             self.assertEqual(sha(ROOT / row['path']), row['sha256'], row['path'])
 
     def test_assembly_check_binds_current_bytes(self):
-        report = json.loads((NATIVE / 'cooler-assembly-check.json').read_text())
+        self.check_assembly(NATIVE, self.drawing_p_sha)
+        self.check_assembly(CURRENT, sha(BOARD_P))
+
+    def check_assembly(self, directory, board_p_sha):
+        report = json.loads((directory / 'cooler-assembly-check.json').read_text())
         self.assertEqual(report['status'], 'PASS')
-        self.assertEqual(report['pcb_sha256'], {'board-b20-draft': sha(B20), 'board-p': sha(BOARD_P)})
+        self.assertEqual(report['pcb_sha256'], {'board-b20-draft': sha(B20), 'board-p': board_p_sha})
         self.assertEqual(report['contract_sha256'], sha(CONTRACT))
         self.assertEqual(report['plate_step_sha256'], sha(CAD / 'cad/PD20-plate-A1.step'))
         self.assertTrue(report['negative_controls'] and all(c['rejected'] and c['reason_matches'] for c in report['negative_controls']))

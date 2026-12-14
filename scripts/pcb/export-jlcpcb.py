@@ -57,7 +57,7 @@ PD20_SELECTED_SUPPORT = (
     'manufacturing/verification/pd20-cooler-a1-native-20261129/README.md',
     'manufacturing/verification/pd20-cooler-a1-native-20261129/summary.json',
     # complete cooler assembly screen re-run on the regenerated pair preview this package locks
-    'manufacturing/verification/pd20-cooler-a1-review-20261130/cooler-assembly-check.json',
+    'manufacturing/verification/pd20-board-p-silk-20261215/cooler-assembly-check.json',
     '3dp-files/pd20-corner-support/README.md', '3dp-files/pd20-corner-support/spec.json',
     '3dp-files/pd20-corner-support/generated/manifest.json', '3dp-files/pd20-corner-support/generated/mesh-check.json',
     '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.step',
@@ -70,6 +70,10 @@ patches, the matched PD20-CS-A1 PEEK stop set (1.02 / 1.08 / 1.14 / 1.20 mm, cho
 printed PD20 corner support (18 mm seat, exact 27-vertex untapped M3 aperture, 7.0 mm blind bore) at H4-H7.
 `selected-support/` holds copies of the repository files under their repository paths; the package source locks bind
 each one. The canonical contract is `selected-support/boards/board-b20-draft/cooling/mechanical.json`.
+
+The November drawings and B20 native summary identify the original Board P artwork.
+The December silkscreen supplement verifies identical geometry against that source.
+The installed cooler check in the supplement uses the revised Board P and the current B20.
 
 `historical-hc11-supports/` is the HC-11 evidence that the B20 assembly preview's diameter-6 mm support-collar screen
 still reads. It is NOT the selected PD20 support.

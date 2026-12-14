@@ -53,13 +53,18 @@ and a native-geometry comparison against the completed default routing input.
 It does not claim that a new heuristic search was performed. The replay check
 rejects duplicate UUIDs as well as any serialized difference beyond UUID values.
 
-## Final probe artwork stage
+## Final artwork stage
 
-`finish_details.py INPUT OUTPUT` applies only the reviewed J2/J3 contact
+`finish_details.py INPUT OUTPUT` applies the reviewed J2/J3 contact
 ordinals, reverse-side role maps and two inset edge guides. It checks actual
 pad nets (including J3.4 VBUS_IN and J3.5 GND), conservative mask-opening
 clearance, the retained supplier text constraints, and exact serialization
-identity outside 34 approved artwork objects. It never refills copper.
+identity outside the approved probe, polarity, reference and USB artwork.
+`reference_layout.py` owns 38 printed positions and 13 additional same-side Fab
+references. It checks the front and back again after native serialization. The
+only other new change moves the clipped 0.06 mm J1 shield dot to comments.
+The proof permits only placement and layer changes on these references and
+only the layer on that dot. It never refills copper.
 `run.sh` runs the native `test-finish-details.py INPUT` regression before this
 stage: twin byte equality, idempotence, byte-preserved source/destination
 project sidecars and deliberately wrong J3.4/D5.1 nets. The same stage keeps Q3/D13 reference
