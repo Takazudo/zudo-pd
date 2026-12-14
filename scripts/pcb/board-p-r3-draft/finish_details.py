@@ -1,7 +1,7 @@
 """Apply reviewed P-r3 contact ordinals and reverse-side role tables after fill.
 
 Usage: pinned pcbnew Python finish_details.py INPUT.kicad_pcb OUTPUT.kicad_pcb
-Preserves every serialized object except the exact 34 artwork UUIDs recorded
+Preserves every serialized object except the exact 86 artwork UUIDs recorded
 in OUTPUT.proposal.json. Never fills zones, changes pads or edits the library.
 The final-stage transform is idempotent. Native DRC/parity is a separate gate.
 """
@@ -10,6 +10,7 @@ import sys,json,hashlib,math,uuid
 import wx
 APP=wx.GetApp() or wx.App(False)
 import pcbnew as p
+import reference_layout
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'scripts/schgen'))
 from sexp import atom,find_all,load
@@ -113,7 +114,11 @@ nearest=min(pads.values(),key=lambda pad:math.dist([10.05,12.1],point(pad)))
 if nearest.GetNumber()!='1':raise ValueError('Cue is not closest to D5 pin1')
 polarity_checks={'cue_bbox_mm':box,'minimum_pad_opening_gap':min(polarity_gaps),'maximum_body_gaps_mm':body_gaps,'cue_nearest_pin':'D5.1','scope':'Two silk reference fields moved to same-side Fab; duplicate tiny D5 dot retained on comments layer; one printed pin1 cue. No body, pad, model or copper changes.'}
 
-if len(ids)!=34:raise ValueError('Expected exactly34 reviewed artwork objects')
+reference_changes = reference_layout.apply_layout(fps)
+reference_ids = {row['uuid'] for row in reference_changes}
+changes.extend(reference_changes)
+if len(ids)!=34 or len(reference_ids)!=52 or ids & reference_ids:
+    raise ValueError('Expected 34 probe/polarity objects and 52 reference/USB objects')
 # Artwork-only save must not rewrite either source or destination project settings.
 if not p.SaveBoard(str(destination),board,True):raise RuntimeError('Native artwork save failed')
 def serialize(node):
@@ -123,15 +128,20 @@ def immutable(node):
  if not isinstance(node,list):return node
  direct=find_all(node,'uuid')
  if direct and atom(direct[0][1]) in ids:return None
+ if direct and atom(direct[0][1]) in reference_ids:
+    # Retain text, UUID, font, visibility, mirroring and the entire J1 shape.
+    allowed={'layer'} if atom(direct[0][1])==reference_layout.J1_DOT else {'at','layer'}
+    return [child for child in node if not (isinstance(child,list) and atom(child[0]) in allowed)]
  return [value for child in node if (value:=immutable(child)) is not None]
 a=hashlib.sha256(serialize(immutable(load(str(source)))).encode()).hexdigest();b=hashlib.sha256(serialize(immutable(load(str(destination)))).encode()).hexdigest()
-report={'executed_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'source_pcb_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'candidate_pcb_sha256':hashlib.sha256(destination.read_bytes()).hexdigest(),'changed_items':changes,'unchanged_except_approved_artwork':a==b,'immutable_before_sha256':a,'immutable_after_sha256':b,'fabrication_checks':fab,'scope':'Only J2/J3 functional silk text, their two edge guides, the explicit B-side role tables, Q3/D13 reference layers and two D5 pin1 cue objects may change. Pads, copper/fills, nets, placement, outlines, models and all other artwork remain byte-semantic identical.'}
+report={'executed_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'source_pcb_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'candidate_pcb_sha256':hashlib.sha256(destination.read_bytes()).hexdigest(),'changed_items':changes,'unchanged_except_approved_artwork':a==b,'immutable_before_sha256':a,'immutable_after_sha256':b,'fabrication_checks':fab,'scope':'Only J2/J3 functional silk text, their two edge guides, the explicit B-side role tables, Q3/D13 reference layers two D5 pin1 cue objects, reference position/orientation/layer, and the J1 shield dot layer may change. Pads, copper/fills, nets, placement, outlines, models and all other artwork remain byte-semantic identical.'}
 report['polarity_checks']=polarity_checks
-report['source_hashes']={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in [Path(__file__),ROOT/'boards/board-p/r3-draft/fabrication-legend-constraints.json',ROOT/'.claude/skills/component-tvs2200drvr/facts.json',ROOT/'.claude/skills/component-tvs2200drvr/pin-map.json',ROOT/'.claude/skills/component-csd18543q3a/facts.json']}
+report['reference_checks']=reference_layout.check_layout(p.LoadBoard(str(destination)))
+report['source_hashes']={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in [Path(__file__),Path(reference_layout.__file__),ROOT/'boards/board-p/r3-draft/fabrication-legend-constraints.json',ROOT/'.claude/skills/component-tvs2200drvr/facts.json',ROOT/'.claude/skills/component-tvs2200drvr/pin-map.json',ROOT/'.claude/skills/component-csd18543q3a/facts.json']}
 report['pcb_sha256']=report['candidate_pcb_sha256']
 destination.with_suffix('.proposal.json').write_text(json.dumps(report,indent=2)+'\n')
 if a!=b:raise ValueError('Final artwork stage changed more than approved artwork nodes')
-print('PASS: exact non-artwork fingerprint; changed',len(ids),'functional/guide objects')
+print('PASS: exact non-artwork fingerprint; changed',len(ids)+len(reference_ids),'approved artwork objects')
 
 failures=[row for row in fab if row['minimum_pad_opening_gap_mm']<.15-1e-6 or row['edge_gap_mm']<.2-1e-6]
 if failures:raise ValueError('Published fabrication clearance guard: '+json.dumps(failures))
