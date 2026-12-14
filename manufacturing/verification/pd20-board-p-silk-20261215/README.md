@@ -39,6 +39,15 @@ letter strokes. Printed coverage over tented vias depends on the supplier.
 | Schematic and layout | ERC has no errors. Two artwork passes are byte-identical. Reloaded text clears pad openings, fixed art, reserved bodies, board edges and other printed references. |
 | Plot comparison | Only the front and back silk differ. Both copper, mask and paste layers, the outline, both drill files and the job description match after ignoring timestamps. |
 | Assembly files | The raw placement export, BOM and CPL are byte-identical to the locked baseline, with 44 populated components. |
+| Board stack | [The current assembly](../../../boards/board-b20-draft/assembly-preview/verification.json) has no unintended cross-board intersections at 11.1 mm. The separate 11.0 mm header case still fails. |
+| Installed cooler | [The new check](cooler-assembly-check.json) uses the revised Board P and unchanged B20, with the plate, pads, stops, fasteners and corner supports installed. |
+
+The November cooler drawings and B20 native summary retain the Board P hash
+used when they were produced. The verifier reconstructs that precise PCB from
+the locked release, checks its hash and compares it with the current source.
+Only reference placement, reference layers and the J1 dot layer may differ.
+The new installed assembly check binds the two current PCB hashes and the
+current stack preview. Future PD20 exports include that check.
 
 The final artwork stage runs in the Board P generator. To verify the checked-in
 files from the repository root, run

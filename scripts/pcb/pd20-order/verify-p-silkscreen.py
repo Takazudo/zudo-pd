@@ -31,7 +31,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def tree(text, layer):
+def tree(text, layer, fab=()):
     """Ignore only Reference placement/layer and the one shield dot layer."""
     root = parse(tokenize(text))
     seen = set()
@@ -42,6 +42,9 @@ def tree(text, layer):
         require(ref not in seen, "Duplicate reference")
         seen.add(ref)
         if ref not in {"Q3", "D13"}:
+            side = atom(find_all(fp, "layer")[0][1]).split(".")[0]
+            expected = side + (".Fab" if ref in fab else ".SilkS")
+            require(atom(find_all(field, "layer")[0][1]) == expected, "Unexpected reference layer: " + ref)
             for key in ("at", "layer"):
                 (item,) = find_all(field, key)
                 field.remove(item)
@@ -84,7 +87,7 @@ def check(native=None):
         set(checks)
         == {
             "board-p-gerbers.zip", "bom.csv", "cpl.csv", "reference-policy.json",
-            "top.png", "bottom.png", "silk-comparison.png",
+            "top.png", "bottom.png", "silk-comparison.png", "cooler-assembly-check.json",
         },
         "Incomplete supplement",
     )
@@ -104,7 +107,13 @@ def check(native=None):
         .read_text()
         .replace("${KIPRJMOD}/../../../../../footprints/", "${KIPRJMOD}/../../footprints/")
     )
-    require(tree(original, "F.SilkS") == tree(PCB.read_text(), "Cmts.User"), "Outside artwork scope")
+    # The November drawings identify their original PCB. Reconstruct those exact
+    # bytes from the pinned release and account for every edit up to today's PCB.
+    baseline = next(b for b in manifest["boards"] if b["board"] == "board-p")
+    baseline_hash = baseline["source_hashes"][str(PCB.relative_to(ROOT))]
+    require(hashlib.sha256(original.encode()).hexdigest() == baseline_hash, "Wrong drawing source")
+    policy = json.loads((NEW / "reference-policy.json").read_text())
+    require(tree(original, "F.SilkS") == tree(PCB.read_text(), "Cmts.User", policy["fab"]), "Outside artwork scope")
     for name in ("bom.csv", "cpl.csv"):
         require(sha(NEW / name) == sha(old / name), "Changed assembly input: " + name)
     with zipfile.ZipFile(old / "board-p-gerbers.zip") as a, zipfile.ZipFile(NEW / "board-p-gerbers.zip") as b:
@@ -147,7 +156,19 @@ def check(native=None):
     )
     proof = json.loads((PROOFS / "probe-silk-check.json").read_text())
     require(proof["pcb_sha256"] == sha(PCB) and proof["unchanged_except_approved_artwork"], "Stale layout")
-    policy = json.loads((NEW / "reference-policy.json").read_text())
+    for path, digest in proof["source_hashes"].items():
+        require(sha(ROOT / path) == digest, "Stale layout input: " + path)
+    preview = ROOT / "boards/board-b20-draft/assembly-preview/verification.json"
+    cooler = json.loads((NEW / "cooler-assembly-check.json").read_text())
+    require(
+        cooler["status"] == "PASS" and all(cooler["checks"].values())
+        and cooler["native_receipt_sha256"] == sha(preview)
+        and cooler["pcb_sha256"] == {
+            "board-p": sha(PCB),
+            "board-b20-draft": sha(ROOT / "boards/board-b20-draft/board-b20-draft.kicad_pcb"),
+        },
+        "Stale or failed complete cooler assembly check",
+    )
     fields = [v for v in proof["changed_items"] if "position_mm" in v]
     expected = {
         v["reference"]: v["position_mm"] + [v["angle_degrees"]] for v in fields if "Fab" not in v["layer"]
@@ -164,6 +185,7 @@ def check(native=None):
     print("PASS: BOM/CPL identical. Native DRC has 0 silk findings, 0 errors and 0 opens.")
     if native:
         print("PASS: all 12 fresh plots/job files and original placement CSV verified.")
+    return baseline_hash
 
 
 if __name__ == "__main__":

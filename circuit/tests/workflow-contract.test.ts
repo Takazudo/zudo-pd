@@ -31,6 +31,7 @@ const REQUIRED_PATHS = [
 const REQUIRED_PYTHON = "3.12";
 const PD20_CURRENT_PACKAGE_DIR = "manufacturing/releases/pd20-cooler-a1-review-20261130";
 const PD20_CURRENT_PACKAGE = `${PD20_CURRENT_PACKAGE_DIR}/**`;
+const PD20_SILK_DIR = "manufacturing/verification/pd20-board-p-silk-20261215";
 const PD20_UPLOAD_FILES = ["board-p", "board-b20-draft"].flatMap((board) =>
   [`${board}-gerbers.zip`, "bom.csv", "cpl.csv"].map((name) => `${PD20_CURRENT_PACKAGE_DIR}/${board}/${name}`),
 );
@@ -89,6 +90,10 @@ const COMPONENT_GATE_INPUTS: ReadonlyArray<{ readonly pattern: string; readonly 
       `${PD20_CURRENT_PACKAGE_DIR}/board-b20-draft/source/board-b20-draft.kicad_pcb`,
     ],
   },
+  {
+    pattern: `${PD20_SILK_DIR}/**`,
+    samples: [`${PD20_SILK_DIR}/board-p-gerbers.zip`, `${PD20_SILK_DIR}/cooler-assembly-check.json`, `${PD20_SILK_DIR}/reference-policy.json`],
+  },
   // 2026-11-22 package: the historical upload-file check reads its manifest, checksums and upload files.
   {
     pattern: PD20_HISTORICAL_PACKAGE,
@@ -116,6 +121,7 @@ const COMPONENT_GATE_FIXTURES: ReadonlyArray<readonly [string, readonly string[]
   ["C12 template-only", ["manufacturing/sim/board-b20-phase7/ac/m12_full_19_47n.cir"]],
   ...PD20_UPLOAD_FILES.map((file): readonly [string, readonly string[]] => [`PD20 upload-file-only ${file}`, [file]]),
   ["PD20 manifest-only", [`${PD20_CURRENT_PACKAGE_DIR}/manifest.json`]],
+  ["Board P silkscreen supplement only", [`${PD20_SILK_DIR}/SHA256SUMS`]],
   ["PD20 SHA256SUMS-only", [`${PD20_CURRENT_PACKAGE_DIR}/SHA256SUMS`]],
   ["PD20 historical manifest-only", [`${PD20_HISTORICAL_PACKAGE_DIR}/manifest.json`]],
   ...PD20_RETAINED_BOARDS.flatMap((board): Array<readonly [string, readonly string[]]> => [
