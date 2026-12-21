@@ -17,7 +17,7 @@ export default defineConfig(
     metaTags: {
       description: true,
       keywords: false,
-      ogImage: "/img/ogp.png",
+      ogImage: "/img/social-card.png",
       ogSiteName: true,
       twitterCard: "summary_large_image",
     },
