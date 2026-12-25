@@ -38,7 +38,7 @@ class MechanicalPacketTests(unittest.TestCase):
                          'manufacturing/pd20-cooler/PD20-Cooler-A1-Drawings.pdf',
                          'manufacturing/pd20-cooler/cad/PD20-CS-A1.step',
                          'manufacturing/verification/pd20-cooler-a1-native-20261129/summary.json',
-                         'manufacturing/verification/pd20-cooler-a1-review-20261130/cooler-assembly-check.json',
+                         'manufacturing/verification/pd20-board-p-silk-20261215/cooler-assembly-check.json',
                          '3dp-files/pd20-corner-support/generated/pd20-corner-support-18mm-m3-7mm-bore.step'):
             self.assertIn(required, selected)
         for target, source in packet.items():
@@ -56,7 +56,9 @@ class MechanicalPacketTests(unittest.TestCase):
     def test_packaged_cooler_assembly_check_binds_the_current_pair_preview(self):
         import hashlib, json
         root = exporter.ROOT
-        report = json.loads((root/'manufacturing/verification/pd20-cooler-a1-review-20261130/cooler-assembly-check.json').read_text())
+        packet = exporter.mechanical_packet(('board-p','board-b20-draft'))
+        check, = (source for source in packet.values() if source.endswith('/cooler-assembly-check.json'))
+        report = json.loads((root/check).read_text())
         preview = root/'boards/board-b20-draft/assembly-preview/verification.json'
         self.assertEqual(report['status'], 'PASS')
         self.assertEqual(report['native_receipt'], str(preview.relative_to(root)))

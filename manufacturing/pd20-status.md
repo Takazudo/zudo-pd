@@ -23,6 +23,11 @@ history. Since 2026-11-28 B20 is front-only, and the current package is
 needs an assembled board or a supplier preview. The dated sections below, including the 270 / 274 counts, are
 historical. Every bench row stays NOT RUN.
 
+The [Board P silkscreen supplement](verification/pd20-board-p-silk-20261215/README.md)
+contains a separately checked front/back legend change against that package.
+The locked November package retains the original silk. Its six-file integrity
+check does not cover the supplement.
+
 Earlier native passes stay bound to their heads: D11 `1a4a954`, D10 `0dbf462`, D12 `9435b2f`
 ([#289](https://github.com/Takazudo/zudo-pd/issues/289)).
 

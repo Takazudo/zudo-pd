@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix='r3-artwork-test-') as temporary:
         if result.returncode:raise ValueError(result.stdout+result.stderr)
     if a.read_bytes()!=b.read_bytes() or a.read_bytes()!=again.read_bytes():raise ValueError('Artwork replay is not byte-identical/idempotent')
     proof=json.loads(a.with_suffix('.proposal.json').read_text())
-    if not proof['unchanged_except_approved_artwork'] or len(proof['changed_items'])!=34:raise ValueError('Non-artwork proof failed')
+    if not proof['unchanged_except_approved_artwork'] or len(proof['changed_items'])!=86:raise ValueError('Non-artwork proof failed')
     board=pcbnew.LoadBoard(str(source));j3=next(fp for fp in board.GetFootprints() if fp.GetReference()=='J3')
     pads={pad.GetNumber():pad for pad in j3.Pads()};pads['4'].SetNet(pads['5'].GetNet())
     bad=stage/'bad.kicad_pcb'

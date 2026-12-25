@@ -94,7 +94,7 @@ else:
     correction_text = '**Current R1–R4 geometry proof: NOT RUN or stale.** Rebuild and run the pinned native correction verifier before claiming acceptance.'
 label_path = Path(O)/'probe-silk-check.json'
 labels = json.loads(label_path.read_text()) if label_path.exists() else {}
-label_text = ('Functional probe silk uses front contact ordinals and indexed reverse-side role maps, including J3.4 VBUS and J3.5 GND. Q3/D13 reference fields are retained on Fab to expose D5/D8 polarity cues; D5 has one checked printable pin1 marker. The matching artwork-only proof is [probe-silk-check.json](probe-silk-check.json); native DRC status is reported above. Text is 1.0 mm with 0.15 mm strokes and conservative mask-opening clearance ≥0.15 mm. This is a CAD/mask screen; supplier tenting and printed legibility remain unobserved.'
+label_text = ('Functional probe silk uses front contact ordinals and indexed reverse-side role maps, including J3.4 VBUS and J3.5 GND. Q3/D13 reference fields are retained on Fab to expose D5/D8 polarity cues; D5 has one checked printable pin1 marker. The reviewed reference layout prints 19 references on each side and moves another 13 to Fab. The J1 shield dot is on comments. The matching artwork-only proof is [probe-silk-check.json](probe-silk-check.json); native DRC status is reported above. Text is 1.0 mm with 0.15 mm strokes and conservative mask-opening clearance ≥0.15 mm. This is a CAD/mask screen; supplier tenting and printed legibility remain unobserved.'
               if labels.get('pcb_sha256') == pcb_hash else
               'Functional probe-silk correction remains pending: the generic J3 footprint labels VDD/RST do not describe the current J3.4 VBUS_IN/J3.5 GND contract. The electrical pad roles are unchanged; an owner-local artwork correction is under review.')
 minimum = min(row['largest_run_mm'] for row in rr['cross_sections'])
@@ -150,9 +150,9 @@ has {len(r['bottom'])} bottom-side parts; final pair mechanical evidence is sepa
 The default seeds are 12, 14, 16 and 20. Actual completion, selected seed and
 fresh-builder/saved-route replay identity are retained in
 [native-full-builder-replay-20261110.json](native-full-builder-replay-20261110.json).
-The final artwork-only stage replay is recorded separately in
-[native-replay.json](native-replay.json); it preserves that checked filled copper
-and does not rerun heuristic routing. Stable generated UUIDs and explicit
+[The prior polarity replay](native-replay.json) is historical.
+[The reference artwork replay](reference-replay.json) compares the saved output
+with a second pass. It preserves filled copper without rerunning the router. Stable generated UUIDs and explicit
 canonical project copies prevent native object ordering/default-project drift
 from silently changing filled copper. A successful replay does not establish
 supplier process approval or electrical order readiness.

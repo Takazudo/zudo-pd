@@ -79,12 +79,28 @@ a measured 5 A rating. R5 turn-off/undershoot testing, R7 conditional SOA and
 all unperformed physical acceptance sheets remain open/NOT RUN. No lower current
 ceiling, component substitution or electrical-contract change is adopted here.
 
-## Native warning disposition at the checked 56cbe candidate
+## Reference artwork revision
+
+The 2026-11-30 review package remains frozen. The reference revision keeps its
+electrical design, C3, parts and connector maps. The 38 printed labels use the
+same 1.00 mm height and 0.15 mm stroke. MH1–MH3, D6, D7, R17, R18, C2, C30,
+D10, R11, R26 and R31 move to same-side Fab. Q3 and D13 were already there.
+The 0.06 mm J1 dot on a shield pad moves to comments. Its shape and the shared
+USB footprint are unchanged. The [artwork proof](probe-silk-check.json)
+records positions, clearances and the scope of allowed edits.
+
+KiCad 10.0.6 reports no silk findings, errors or opens. The nine warnings
+consist of the two existing SCL/ATT via annotations, three missing global
+mounting-hole libraries and four board-local footprint differences (D5, J1,
+J2 and J3). J1 adds one artwork mismatch. Only MH1–MH3 appear in the parity
+list. The [Board P supplement](../../../manufacturing/verification/pd20-board-p-silk-20261215/README.md)
+compares all 12 files in the ZIP with the November package.
+
+## Historical warning disposition at the checked 56cbe candidate
 
 The native report has zero electrical/clearance/courtyard errors and zero
 unconnected items. Its three parity findings are **only MH1–MH3**, mechanical
-footprints excluded from BOM/CPL. The complete 95 warning objects remain in
-`native-drc.json`; the categories below account for every warning.
+footprints excluded from BOM/CPL. The original 95 warning objects are in the November review package; the categories below account for every warning.
 
 | Category | Count | Disposition |
 | --- | ---: | --- |
