@@ -1,5 +1,7 @@
 # PD20 prototype order sheet: Board P r3 + B20 with PD20-Cooler-A1 (2026-11-30 package)
 
+> **2026-12-26: do not upload this package as is.** Five of its exact parts are out of stock at JLC and LCSC, and the Board P bottom D8/D12/D13 rows need a 180° CPL correction. Replacements and the correction are recorded in [the 2026-12-26 stock substitution](../../verification/pd20-stock-substitution-20261226/README.md); a new package export follows. The locked files below are unchanged.
+
 **This sheet prepares an order; it is not one.** Nothing has been uploaded, previewed at the supplier, quoted, paid for
 or ordered. The owner decides the quantity and places the order. Electrical acceptance of PD20 is NOT ESTABLISHED, and
 every bench test (T1–T8) and every PD20-Cooler-A1 physical check is NOT RUN. This file and `POLARITY-REFERENCE.md` sit
