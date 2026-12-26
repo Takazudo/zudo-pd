@@ -34,8 +34,8 @@ function record(slug: string): PublicRecord {
 }
 
 describe("the corpus normalizes to the figures the epic states", () => {
-  it("counts 37 bundles and 133 records, all standalone", () => {
-    assert.equal(model.corpus.ownerBundles, 37);
+  it("counts 39 bundles and 133 records, all standalone", () => {
+    assert.equal(model.corpus.ownerBundles, 39);
     assert.equal(model.corpus.records, 133);
     assert.equal(model.corpus.standaloneRecords, 133);
     assert.equal(model.corpus.subordinateRecords, 0);
@@ -44,9 +44,9 @@ describe("the corpus normalizes to the figures the epic states", () => {
     assert.equal(model.corpus.dnpOrHandFitLines, 2);
   });
 
-  it("counts 314 sources, 1328 facts, 341 coverage domains, 41 interactions", () => {
+  it("counts 314 sources, 1332 facts, 341 coverage domains, 41 interactions", () => {
     assert.equal(model.corpus.sources, 314);
-    assert.equal(model.corpus.facts, 1328);
+    assert.equal(model.corpus.facts, 1332);
     assert.equal(model.corpus.coverageDomains, 341);
     assert.equal(model.corpus.interactions, 41);
   });
@@ -60,7 +60,7 @@ describe("the corpus normalizes to the figures the epic states", () => {
   it("publishes every instance without duplicating or dropping one", () => {
     assert.equal(model.records.length, 133);
     assert.equal(sum(model.records, (entry) => entry.sources.length), 314);
-    assert.equal(sum(model.records, (entry) => entry.facts.length), 1328);
+    assert.equal(sum(model.records, (entry) => entry.facts.length), 1332);
     assert.equal(sum(model.records, (entry) => entry.coverage.length), 341);
     assert.equal(sum(model.records, (entry) => entry.pinMaps.length), 133);
     assert.equal(
@@ -93,7 +93,7 @@ describe("the corpus normalizes to the figures the epic states", () => {
       assert.equal(new Set(anchors).size, anchors.length, entry.identity.slug);
       total += anchors.length;
     }
-    assert.equal(total, 133 + 314 + 1328 + 341 + 47 + 133);
+    assert.equal(total, 133 + 314 + 1332 + 341 + 47 + 133);
 
     // Record-scoped anchors stay globally unique — each belongs to one page.
     const scoped = model.records.flatMap((entry) => [
@@ -218,7 +218,7 @@ describe("the real records the epic calls out", () => {
 
   it("keeps numeric, string and structured fact values in their own shapes", () => {
     const values = model.records.flatMap((entry) => entry.facts).map((fact) => fact.value);
-    assert.equal(values.filter((value) => typeof value === "number").length, 723);
+    assert.equal(values.filter((value) => typeof value === "number").length, 727);
     assert.equal(values.filter((value) => typeof value === "string").length, 477);
     assert.equal(values.filter((value) => Array.isArray(value)).length, 128);
 

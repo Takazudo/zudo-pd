@@ -194,18 +194,6 @@
       "rationale": "Phase 32 (2026-11-02): larger-package alternative to the B20 inverter catch diode SDT5A60SA-13 (SMA). Diodes datasheet retrieved and hashed; land does not fit the current B20 placement."
     },
     {
-      "candidate_id": "cand-superseded-c705781",
-      "mpn": "RT0603BRD074K02L",
-      "manufacturer": "YAGEO",
-      "lcsc": "C705781",
-      "package": "R0603",
-      "function": "4.02k 0.1% former PD20 line (board-p R23, R26; board-b20-draft R6, R16, R17, R21, R23, RDG5, RDG12), superseded",
-      "owner_skill": "component-renewal-feedback-resistors",
-      "status": "SHORTLISTED",
-      "replaces_line_id": "line-c46616054",
-      "rationale": "Superseded 2026-11-22 JST by the reviewed sourcing substitution (#326, ledger manufacturing/readiness/parts-sourcing-audit-20261122.json): TC0325B4021T5F C46616054 took board-p R23, R26; board-b20-draft R6, R16, R17, R21, R23, RDG5, RDG12 for stock and cost with the same role-specific specification. This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
-    },
-    {
       "candidate_id": "cand-superseded-c37298",
       "mpn": "CL10C151JB8NNNC",
       "manufacturer": "Samsung Electro-Mechanics",
@@ -288,6 +276,54 @@
       "status": "SHORTLISTED",
       "replaces_line_id": "line-c28994963",
       "rationale": "Superseded 2026-11-22 JST by the reviewed sourcing substitution (#326, ledger manufacturing/readiness/parts-sourcing-audit-20261122.json): TC0325B9761T5F C28994963 took board-b20-draft RLV1 for stock and cost with the same role-specific specification. This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
+    },
+    {
+      "candidate_id": "cand-superseded-c46616054",
+      "mpn": "TC0325B4021T5F",
+      "manufacturer": "UNI-ROYAL",
+      "lcsc": "C46616054",
+      "package": "R0603",
+      "function": "4.02k 0.1% 0603 thin-film precision resistor; former PD20 line (board-p R23, R26; board-b20-draft R6, R16, R17, R21, R23, RDG5, RDG12), superseded",
+      "owner_skill": "component-uniroyal-tc03-precision-resistors",
+      "status": "SHORTLISTED",
+      "replaces_line_id": "line-c705781",
+      "rationale": "Superseded 2026-12-26 by the stock substitution after the 2026-12-26 JLC reference quote: JLC public stock and LCSC retail stock were both below the PD20 need (JLC 15, LCSC 0). RT0603BRD074K02L C705781 took board-p R23, R26; board-b20-draft R6, R16, R17, R21, R23, RDG5, RDG12 with the same role-specific specification (value, +/-0.1 %, +/-25 ppm/C, 0.1 W at 70 C, 75 V, -55..155 C, 0603). This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
+    },
+    {
+      "candidate_id": "cand-superseded-c705719",
+      "mpn": "RT0603BRD0711K5L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C705719",
+      "package": "R0603",
+      "function": "11.5 kOhm precision eFuse UVLO divider resistor; former PD20 line (board-p R22; board-b20-draft R15, R24, R25, R26), superseded",
+      "owner_skill": "component-renewal-feedback-resistors",
+      "status": "SHORTLISTED",
+      "replaces_line_id": "line-c2984319",
+      "rationale": "Superseded 2026-12-26 by the stock substitution after the 2026-12-26 JLC reference quote: JLC public stock and LCSC retail stock were both below the PD20 need (JLC 11, LCSC 0). AR03BTCX1152 C2984319 took board-p R22; board-b20-draft R15, R24, R25, R26 with the same role-specific specification (value, +/-0.1 %, +/-25 ppm/C, 0.1 W at 70 C, 75 V, -55..155 C, 0603). This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
+    },
+    {
+      "candidate_id": "cand-superseded-c861304",
+      "mpn": "RT0603BRD072K74L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861304",
+      "package": "R0603",
+      "function": "Board B 20 V draft 2.74 kOhm 0.1 % 0603 resistor; former PD20 line (board-b20-draft R30), superseded",
+      "owner_skill": "component-board-b20-draft-candidates",
+      "status": "SHORTLISTED",
+      "replaces_line_id": "line-c2984343",
+      "rationale": "Superseded 2026-12-26 by the stock substitution after the 2026-12-26 JLC reference quote: JLC public stock and LCSC retail stock were both below the PD20 need (JLC 3, LCSC 0). AR03BTCX2741 C2984343 took board-b20-draft R30 with the same role-specific specification (value, +/-0.1 %, +/-25 ppm/C, 0.1 W at 70 C, 75 V, -55..155 C, 0603). This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
+    },
+    {
+      "candidate_id": "cand-superseded-c861233",
+      "mpn": "RT0603BRD07226KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861233",
+      "package": "R0603",
+      "function": "Board B 20 V draft 226 kOhm 0.1 % 0603 resistor; former PD20 line (board-b20-draft RVU1), superseded",
+      "owner_skill": "component-board-b20-draft-candidates",
+      "status": "SHORTLISTED",
+      "replaces_line_id": "line-c2692844",
+      "rationale": "Superseded 2026-12-26 by Takazudo's decision after the 2026-12-26 JLC reference quote: JLC public stock and LCSC retail stock were both 0. RESI PTFR0603B226KN9 C2692844 took board-b20-draft RVU1 with the same value, +/-0.1 % and 0603 land, a tighter +/-10 ppm/C, 0.1 W at 70 C, 100 V and -55..155 C per its datasheet. This record stays a technically reviewed fallback, not a current BOM line; it is not placed by any generator spec."
     }
   ],
   "promoted_candidates": [

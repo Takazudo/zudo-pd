@@ -22,6 +22,9 @@ dec-p-20v-front-end-r3):
   BZT52C18 C43490 (was Diodes BZT52C18-7-F C192739) on the neutral SOD-123_Pad0.90x0.95mm_P3.15mm
   land, and R23/R26 are UNI-ROYAL TC0325B4021T5F C46616054 (was YAGEO RT0603BRD074K02L C705781)
   with the same 0.1 % / 25 ppm/C values. Nets and the calculations below are unchanged.
+- Stock substitution 2026-12-26 (JLC and LCSC stock 0 for C46616054 and C705719): R23/R26 return to
+  YAGEO RT0603BRD074K02L C705781 and R22 is Viking AR03BTCX1152 C2984319 (AR REV.F5 high-power code X:
+  0.1 W, 75 V, -55..155 C, +/-0.1 %, +/-25 ppm/C). Nets and calculations are unchanged.
   C5 100 nF dVdT. MODE open = latch; SHDN, IMON, FLT and PGOOD open. Both dividers
   sense VBUS_IN, ahead of the ideal diode.
 - Common controller block (manager common-controller-block.md, LED requirements
@@ -93,11 +96,11 @@ COMPONENTS = {
     'C3': ('RVT1H101M0810', '100uF 50V', 'C970687', 'zudo-pd:CAP-SMD_BD8.0-L8.3-W8.3-LS9.0-FD', False, (266.7, 241.3)),
     'Q3': ('CSD18543Q3A', 'CSD18543Q3A', 'C840100', 'zudo-pd:VSON-8_L3.3-W3.3-P0.65_CSD18543Q3A', False, (63.5, 38.1)),
     'C5': ('CC0603KRX7R9BB104', '100nF/50V', 'C14663', 'zudo-pd:C0603', False, (228.6, 241.3)),
-    'R22': ('RT0603BRD0711K5L', '11.5k 0.1%', 'C705719', 'zudo-pd:R0603', False, (38.1, 241.3)),
-    'R23': ('TC0325B4021T5F', '4.02k 0.1%', 'C46616054', 'zudo-pd:R0603', False, (76.2, 241.3)),
+    'R22': ('AR03BTCX1152', '11.5k 0.1%', 'C2984319', 'zudo-pd:R0603', False, (38.1, 241.3)),
+    'R23': ('RT0603BRD074K02L', '4.02k 0.1%', 'C705781', 'zudo-pd:R0603', False, (76.2, 241.3)),
     'R24': ('RT0603BRD07174KL', '174k 0.1%', 'C861163', 'zudo-pd:R0603', False, (114.3, 241.3)),
     'R25': ('RT0603BRD0710KL', '10k 0.1%', 'C95204', 'zudo-pd:R0603', False, (152.4, 241.3)),
-    'R26': ('TC0325B4021T5F', '4.02k 0.1%', 'C46616054', 'zudo-pd:R0603', False, (190.5, 241.3)),
+    'R26': ('RT0603BRD074K02L', '4.02k 0.1%', 'C705781', 'zudo-pd:R0603', False, (190.5, 241.3)),
     'D6': ('PESD24VS1UB_C85382', 'PESD24VS1UB', 'C85382', 'zudo-pd:SOD-523_L1.2-W0.8-LS1.6-RD', True, (228.6, 165.1)),
     'D7': ('PESD24VS1UB_C85382', 'PESD24VS1UB', 'C85382', 'zudo-pd:SOD-523_L1.2-W0.8-LS1.6-RD', True, (190.5, 215.9)),
     'C1': ('CL31A106KBHNNNE', '10uF/50V', 'C13585', 'zudo-pd:C1206', False, (38.1, 165.1)),

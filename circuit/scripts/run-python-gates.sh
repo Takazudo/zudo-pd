@@ -72,6 +72,9 @@ step "PD20 upload-file integrity (six upload files vs SHA256SUMS + manifest; not
 python3 scripts/pcb/pd20-order/verify-upload-files.py
 python3 -m unittest discover -s scripts/pcb/pd20-order -p 'test_*.py'
 
+step "JLC CPL rotation corrections still match their placements (side, footprint, LCSC)"
+python3 -m unittest discover -s scripts/pcb -p 'test_jlc_rotation_corrections.py'
+
 step "Board B saved netclass policy matches its generator (#341; host-only, no pcbnew)"
 python3 scripts/pcb/configure-board-b.py --check
 python3 -m unittest discover -s scripts/pcb -p 'test_board_b_netclasses.py'

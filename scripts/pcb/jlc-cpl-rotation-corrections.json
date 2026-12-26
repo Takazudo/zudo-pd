@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "_comment": "Reviewed per-placement CPL rotation offsets for JLCPCB assembly. The exporter adds offset_deg to the native KiCad rotation for exactly these placements; every other placement keeps its native rotation. Add a row only with placement-preview evidence for that exact board, reference, side, footprint and LCSC code.",
+  "corrections": [
+    {
+      "board": "board-p",
+      "ref": "D8",
+      "side": "bottom",
+      "footprint": "SOD-123_Pad0.90x0.95mm_P3.15mm",
+      "lcsc": "C14941",
+      "offset_deg": 180,
+      "evidence": "2026-12-26 JLC placement preview of the pd20-cooler-a1-review-20261130 Board P upload (native Rot 0, bottom): in the mirrored bottom view the JLC SOD-123 model band and '-' marker sit on the opposite end from the KiCad silkscreen cathode bar and pad 1 (VBUS_P cathode). Top D9-D11 band and silk bar agree, so the reversal is specific to these bottom placements."
+    },
+    {
+      "board": "board-p",
+      "ref": "D12",
+      "side": "bottom",
+      "footprint": "SOD-123_Pad0.90x0.95mm_P3.15mm",
+      "lcsc": "C43490",
+      "offset_deg": 180,
+      "evidence": "Same 2026-12-26 JLC bottom preview as D8: model band opposite the KiCad cathode bar and pad 1 (DISCH cathode) at native Rot 0."
+    },
+    {
+      "board": "board-p",
+      "ref": "D13",
+      "side": "bottom",
+      "footprint": "SOD-123_Pad0.90x0.95mm_P3.15mm",
+      "lcsc": "C14941",
+      "offset_deg": 180,
+      "evidence": "Same 2026-12-26 JLC bottom preview as D8: model band opposite the KiCad cathode bar and pad 1 (VBUS_P cathode) at native Rot 0."
+    }
+  ]
+}

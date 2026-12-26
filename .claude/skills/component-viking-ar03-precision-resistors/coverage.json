@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-c2984319-primary-specification",
+      "record_id": "rec-c2984319",
+      "domain": "primary-specification",
+      "status": "COVERED",
+      "reason": "Viking Tech AR Series data sheet REV.F5 retrieved and hashed 2026-12-26 UTC; identical to the 2026-11-22 survey bytes.",
+      "fact_ids": [
+        "fact-c2984319-manufacturer",
+        "fact-c2984319-identity",
+        "fact-c2984319-resistance",
+        "fact-c2984319-tolerance",
+        "fact-c2984319-tcr",
+        "fact-c2984319-power",
+        "fact-c2984319-voltage",
+        "fact-c2984319-temperature-range",
+        "fact-c2984319-load-life"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-c2984319-placement",
+      "record_id": "rec-c2984319",
+      "domain": "placement",
+      "status": "OPEN",
+      "reason": "Placed on the unvalidated PD20 boards; no assembly, bench or as-built record.",
+      "fact_ids": [
+        "fact-c2984319-board-role"
+      ],
+      "blocking_fact_ids": [
+        "fact-c2984319-board-role"
+      ]
+    },
+    {
+      "coverage_id": "cov-c2984343-primary-specification",
+      "record_id": "rec-c2984343",
+      "domain": "primary-specification",
+      "status": "COVERED",
+      "reason": "Viking Tech AR Series data sheet REV.F5 retrieved and hashed 2026-12-26 UTC; identical to the 2026-11-22 survey bytes.",
+      "fact_ids": [
+        "fact-c2984343-manufacturer",
+        "fact-c2984343-identity",
+        "fact-c2984343-resistance",
+        "fact-c2984343-tolerance",
+        "fact-c2984343-tcr",
+        "fact-c2984343-power",
+        "fact-c2984343-voltage",
+        "fact-c2984343-temperature-range",
+        "fact-c2984343-load-life"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-c2984343-placement",
+      "record_id": "rec-c2984343",
+      "domain": "placement",
+      "status": "OPEN",
+      "reason": "Placed on the unvalidated PD20 boards; no assembly, bench or as-built record.",
+      "fact_ids": [
+        "fact-c2984343-board-role"
+      ],
+      "blocking_fact_ids": [
+        "fact-c2984343-board-role"
+      ]
+    }
+  ]
+}
