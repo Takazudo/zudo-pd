@@ -62,6 +62,8 @@
       "c2863562",
       "c28994963",
       "c2941042",
+      "c2984319",
+      "c2984343",
       "c2989252",
       "c2989442",
       "c3024223",
@@ -78,7 +80,6 @@
       "c4353204",
       "c459702",
       "c461081",
-      "c46616054",
       "c492405",
       "c50670209",
       "c50670301",
@@ -90,8 +91,8 @@
       "c5455478",
       "c666306",
       "c696190",
-      "c705719",
       "c705741",
+      "c705781",
       "c705791",
       "c705799",
       "c723637",
@@ -111,7 +112,6 @@
       "c861163",
       "c861233",
       "c861266",
-      "c861304",
       "c861309",
       "c861332",
       "c861371",
@@ -276,6 +276,10 @@
       "src-c28994963-primary",
       "src-c2941042-identity",
       "src-c2941042-primary",
+      "src-c2984319-identity",
+      "src-c2984319-primary",
+      "src-c2984343-identity",
+      "src-c2984343-primary",
       "src-c2989252-identity",
       "src-c2989252-primary",
       "src-c2989442-identity",
@@ -308,8 +312,6 @@
       "src-c459702-primary-attempt",
       "src-c461081-identity",
       "src-c461081-primary",
-      "src-c46616054-identity",
-      "src-c46616054-primary",
       "src-c492405-drawing",
       "src-c492405-lcsc",
       "src-c492405-page",
@@ -337,10 +339,10 @@
       "src-c696190-identity",
       "src-c696190-primary",
       "src-c70119-model-review",
-      "src-c705719-identity",
-      "src-c705719-primary",
       "src-c705741-identity",
       "src-c705741-primary",
+      "src-c705781-identity",
+      "src-c705781-primary",
       "src-c705791-identity",
       "src-c705791-primary",
       "src-c705799-identity",
@@ -382,8 +384,6 @@
       "src-c861233-primary",
       "src-c861266-identity",
       "src-c861266-primary",
-      "src-c861304-identity",
-      "src-c861304-primary",
       "src-c861309-identity",
       "src-c861309-primary",
       "src-c861332-identity",
@@ -684,61 +684,61 @@
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 1328,
+      "emitted": 1330,
       "withheld": 0
     },
     {
@@ -1830,6 +1830,30 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-c2984319-identity",
+      "url": "https://jlcpcb.com/partdetail/C2984319",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c2984319-primary",
+      "url": "https://www.viking.com.tw/Templates/att/AR_Series%20Data%20Sheet%20%28Edition%20REV.F5%29.pdf?lng=en",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c2984343-identity",
+      "url": "https://jlcpcb.com/partdetail/C2984343",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c2984343-primary",
+      "url": "https://www.viking.com.tw/Templates/att/AR_Series%20Data%20Sheet%20%28Edition%20REV.F5%29.pdf?lng=en",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-c2989252-identity",
       "url": "https://jlcpcb.com/partdetail/C2989252",
       "decision": "ALLOW",
@@ -2022,18 +2046,6 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-c46616054-identity",
-      "url": "https://jlcpcb.com/partdetail/C46616054",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c46616054-primary",
-      "url": "https://www.uni-royal.cn/en/./images/userfile/file/1793259523fc3ff2ddba72913b.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
       "sourceId": "src-c492405-drawing",
       "url": "https://www.xfconn.com/uploads/soft/20240711/4-240G11122102R.pdf",
       "decision": "ALLOW",
@@ -2196,18 +2208,6 @@
       "reason": "SOURCE_NOT_LINKABLE"
     },
     {
-      "sourceId": "src-c705719-identity",
-      "url": "https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0711K5L/C705719",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c705719-primary",
-      "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K5L",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
       "sourceId": "src-c705741-identity",
       "url": "https://www.lcsc.com/product-detail/C705741.html",
       "decision": "ALLOW",
@@ -2216,6 +2216,18 @@
     {
       "sourceId": "src-c705741-primary",
       "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD071K5L",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c705781-identity",
+      "url": "https://jlcpcb.com/partdetail/YAGEO-RT0603BRD074K02L/C705781",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c705781-primary",
+      "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD074K02L",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -2462,18 +2474,6 @@
     {
       "sourceId": "src-c861266-primary",
       "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0726K4L",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c861304-identity",
-      "url": "https://www.lcsc.com/product-detail/C861304.html",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c861304-primary",
-      "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD072K74L",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -2949,7 +2949,7 @@
   "counts": {
     "generatedPages": 137,
     "publishedCoverageDomains": 341,
-    "publishedFacts": 1328,
+    "publishedFacts": 1330,
     "publishedIntegrationRules": 11,
     "publishedInteractions": 41,
     "publishedPinMaps": 133,
