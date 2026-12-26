@@ -53,6 +53,9 @@ order-ready for those three parts.
 - B20: `b20-field-sync.yml` run 51914103576 (pinned KiCad 10.0.6) PASS; only Value/LCSC on R6, R15–R17, R21, R23–R26,
   R30, RDG5, RDG12 changed; filled copper unchanged; reports re-derived. B20 PCB `03ca5a24…` → `b37dd44a…`.
   Receipts in `b20-field-sync/`.
+- B20 RVU1 (after the owner's RESI decision): `b20-field-sync.yml` run 51920191972 PASS; only RVU1 LCSC changed
+  (C861233 → C2692844, Value unchanged); filled copper and non-field content identical. B20 PCB `b37dd44a…` →
+  `c07c4110…`. Receipts in `b20-field-sync-rvu1/`.
 - Board P r3: `board-p-r3-rebuild.yml` run 51914105365 PASS; twin rebuild identical, `verify-corrections.py` PASS; the
   saved PCB diff is the LCSC field of R22, R23 and R26 only. Receipts in `board-p-rebuild/`.
 
