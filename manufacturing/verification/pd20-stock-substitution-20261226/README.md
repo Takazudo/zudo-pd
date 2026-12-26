@@ -51,7 +51,16 @@ silkscreen cathode bar and pad 1 at native rotation 0; top D9–D11 agree. `scri
 now adds 180° to exactly those three placements at export. The committed 2026-11-30 package is unchanged; its CPL is not
 order-ready for those three parts.
 
+## Native PCB sync
+
+- B20: `b20-field-sync.yml` run 51914103576 (pinned KiCad 10.0.6) PASS; only Value/LCSC on R6, R15–R17, R21, R23–R26,
+  R30, RDG5, RDG12 changed; filled copper unchanged; reports re-derived. B20 PCB `03ca5a24…` → `b37dd44a…`.
+  Receipts in `b20-field-sync/`.
+- Board P r3: `board-p-r3-rebuild.yml` run 51914105365 PASS; twin rebuild identical, `verify-corrections.py` PASS; the
+  saved PCB diff is the LCSC field of R22, R23 and R26 only. Receipts in `board-p-rebuild/`.
+
 ## Remaining
 
-The PCB Value/LCSC fields need the native field sync (B20) and Board P rebuild, then a new package export with the
-correction table, followed by a JLC placement preview of the new upload. None of this is an order.
+The assembly preview (`boards/board-b20-draft/assembly-preview/verification.json`, which binds both PCB hashes) and a new
+package export with the rotation-correction table need the local-only assembled STEP files, then a JLC placement preview
+of the new upload. Until then `pnpm previews:3d:check` reports the stale receipt. None of this is an order.
