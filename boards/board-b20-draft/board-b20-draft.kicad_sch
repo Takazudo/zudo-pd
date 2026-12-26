@@ -1654,7 +1654,7 @@
 		    (property "Manufacturer" "YAGEO" (id 9) (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide))
 		    (property "MPN" "RT0603BRD078K2L" (id 10) (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide))
 		  )
-		(symbol "zudo-pd:RT0603BRD07226KL"
+		(symbol "zudo-pd:PTFR0603B226KN9"
 		    (in_bom yes)
 		    (on_board yes)
 		    (property
@@ -1666,7 +1666,7 @@
 		    )
 		    (property
 		      "Value"
-		      "RT0603BRD07226KL"
+		      "PTFR0603B226KN9"
 		      (id 1)
 		      (at 0 -5.08 0)
 		      (effects (font (size 1.27 1.27) ) )
@@ -1680,23 +1680,44 @@
 		    )
 		    (property
 		      "Datasheet"
-		      "https://jlcpcb.com/partdetail/C861233"
+		      "https://jlcpcb.com/partdetail/C2692844"
 		      (id 3)
 		      (at 0 -10.16 0)
 		      (effects (font (size 1.27 1.27) ) hide)
 		    )
 		    (property
-		      "LCSC Part"
-		      "C861233"
-		      (id 5)
+		      "Manufacturer"
+		      "RESI"
+		      (id 4)
 		      (at 0 -12.70 0)
 		      (effects (font (size 1.27 1.27) ) hide)
 		    )
-		    (symbol "RT0603BRD07226KL_0_1"
+		    (property
+		      "MPN"
+		      "PTFR0603B226KN9"
+		      (id 5)
+		      (at 0 -15.24 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "LCSC Part"
+		      "C2692844"
+		      (id 6)
+		      (at 0 -17.78 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "ki_keywords"
+		      "Resistors"
+		      (id 8)
+		      (at 0 -20.32 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (symbol "PTFR0603B226KN9_0_1"
 		      (rectangle
-		        (start -2.54 1.27)
-		        (end 2.54 -1.27)
-		        (stroke (width 0) (type default) (color 0 0 0 0))
+		        (start -2.54 1.02)
+		        (end 2.54 -1.02)
+		        (stroke (width 0) (type default))
 		        (fill (type background))
 		      )
 		      (pin passive line
@@ -10386,7 +10407,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-pd:RT0603BRD07226KL")
+		(lib_id "zudo-pd:PTFR0603B226KN9")
 		(at 889 147.32 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10420,7 +10441,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C861233"
+		(property "LCSC" "C2692844"
 			(at 889 154.94 0)
 			(effects
 				(font (size 1.27 1.27))

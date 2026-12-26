@@ -58,6 +58,7 @@
       "c25803",
       "c25804",
       "c260890",
+      "c2692844",
       "c2832269",
       "c2863562",
       "c28994963",
@@ -110,7 +111,6 @@
       "c861086",
       "c861162",
       "c861163",
-      "c861233",
       "c861266",
       "c861309",
       "c861332",
@@ -267,6 +267,8 @@
       "src-c25804-uniroyal",
       "src-c260890-identity",
       "src-c260890-primary",
+      "src-c2692844-identity",
+      "src-c2692844-primary",
       "src-c2832269-drawing",
       "src-c2832269-lcsc",
       "src-c2832269-page",
@@ -380,8 +382,6 @@
       "src-c861162-primary",
       "src-c861163-identity",
       "src-c861163-primary",
-      "src-c861233-identity",
-      "src-c861233-primary",
       "src-c861266-identity",
       "src-c861266-primary",
       "src-c861309-identity",
@@ -684,61 +684,61 @@
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 1330,
+      "emitted": 1332,
       "withheld": 0
     },
     {
@@ -1776,6 +1776,18 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-c2692844-identity",
+      "url": "https://jlcpcb.com/partdetail/C2692844",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-c2692844-primary",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/19fb9d121ec124c867093c26b2505da9.pdf?productCode=C2692844",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-c2832269-drawing",
       "url": "https://www.xfconn.com/uploads/soft/20240726/4-240H6142542948.pdf",
       "decision": "ALLOW",
@@ -2454,18 +2466,6 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-c861233-identity",
-      "url": "https://www.lcsc.com/product-detail/C861233.html",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c861233-primary",
-      "url": "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07226KL",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
       "sourceId": "src-c861266-identity",
       "url": "https://www.lcsc.com/product-detail/C861266.html",
       "decision": "ALLOW",
@@ -2949,7 +2949,7 @@
   "counts": {
     "generatedPages": 137,
     "publishedCoverageDomains": 341,
-    "publishedFacts": 1330,
+    "publishedFacts": 1332,
     "publishedIntegrationRules": 11,
     "publishedInteractions": 41,
     "publishedPinMaps": 133,

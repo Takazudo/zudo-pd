@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-c2692844-primary-specification",
+      "record_id": "rec-c2692844",
+      "domain": "primary-specification",
+      "status": "COVERED",
+      "reason": "RESI PTFR series datasheet (RESI-authored, LCSC-hosted, no printed revision) retrieved and hashed 2026-12-26 UTC.",
+      "fact_ids": [
+        "fact-c2692844-manufacturer",
+        "fact-c2692844-identity",
+        "fact-c2692844-resistance",
+        "fact-c2692844-tolerance",
+        "fact-c2692844-tcr",
+        "fact-c2692844-power",
+        "fact-c2692844-voltage",
+        "fact-c2692844-temperature-range",
+        "fact-c2692844-load-life"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-c2692844-placement",
+      "record_id": "rec-c2692844",
+      "domain": "placement",
+      "status": "OPEN",
+      "reason": "Placed on the unvalidated PD20 B20 board; no assembly, bench or as-built record.",
+      "fact_ids": [
+        "fact-c2692844-board-role"
+      ],
+      "blocking_fact_ids": [
+        "fact-c2692844-board-role"
+      ]
+    }
+  ]
+}

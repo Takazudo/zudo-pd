@@ -28,8 +28,9 @@ Every replacement keeps the role-specific specification of the 2026-11-22 audit:
 | C46616054 | YAGEO RT0603BRD074K02L **C705781** | 645 | 250 / 20 / 8 | The 4.02k part in use before the 11-22 cost substitution; reviewed fallback in `component-renewal-feedback-resistors` |
 | C705719 | Viking Tech AR03BTCX1152 **C2984319** | 815 | 1 / 5 / 8 | AR REV.F5 (sha256 `75535b2c…`, same bytes as the 11-22 survey): code X selects the AR03 high-power row, 0.1 W / 75 V; bare AR03 is 1/16 W / 50 V and is not equivalent. Endurance ±0.1 % / 1000 h |
 | C861304 | Viking Tech AR03BTCX2741 **C2984343** | 4,220 | 1 / 20 / 8 | Same AR REV.F5 row; the 11-22 audit already named this exact code the qualified backup for R30 |
+| C861233 | RESI PTFR0603B226KN9 **C2692844** | 289 | 1 / 5 / 2 | Owner decision 2026-12-26. RESI PTFR datasheet (RESI-authored, LCSC-hosted only, no printed revision, sha256 `ce6a100a…`): PTFR0603 0.1 W at 70 °C, 100 V, −55…+155 °C; code N = ±10 ppm/°C. The JLC listing's −55…+125 °C text conflicts with the datasheet |
 
-Placements per pair after the change: C705781 9, C2984319 5, C2984343 1. Each board is its own JLC order line, so each
+Placements per pair after the change: C705781 9, C2984319 5, C2984343 1, C2692844 1. Each board is its own JLC order line, so each
 line pays its own `leastPatchNumber` and loss from the same public pool. At five pairs the largest combined need
 (C705781: 2 × 20 minimum lines or 45 placements plus loss, under the 250 purchase minimum) is within stock. Stock is an
 observation, not a reservation; the order quote must confirm allocation.
@@ -39,10 +40,6 @@ observation, not a reservation; the order quote must confirm allocation.
 - **B20 U14 AP63201WU-7 C2071044.** The owner chose to buy the exact part elsewhere (JLC Global Sourcing or
   consignment from an authorized distributor). AP63200 (PFM at light load) and AP63205 (fixed 5 V, 1.1 MHz, PFM) change
   the forced-PWM 500 kHz behaviour the audit requires and are not field-only substitutes.
-- **B20 RVU1 226k C861233.** The only in-stock 0.1 % / ≤25 ppm 226k is RESI PTFR0603B226KN9 C2692844 (289; ±10 ppm/°C,
-  100 V, 0.1 W). JLC's listing says −55…+125 °C; the RESI PTFR datasheet table (LCSC-hosted copy only,
-  `resi/ptfr/ptfr-series-datasheet-undated-lcsc-mirror-c2692844.pdf`, sha256 `ce6a100a…`) rates PTFR0603 at −55…+155 °C.
-  Pending the owner's decision; no manufacturer-hosted copy has been retained.
 
 ## Board P bottom zener rotation
 

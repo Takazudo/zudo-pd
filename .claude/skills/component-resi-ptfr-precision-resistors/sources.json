@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-c2692844-primary",
+      "record_id": "rec-c2692844",
+      "document_title": "RESI PTFR high-stability precision thin-film chip resistor series datasheet",
+      "document_number": "PTFR series datasheet",
+      "revision": "not printed",
+      "document_date": "not printed",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/19fb9d121ec124c867093c26b2505da9.pdf?productCode=C2692844",
+      "alternate_authoritative_url": "https://www.resistor.today/",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "ce6a100ade2073ba8416627461be900b0efb807a330bea476227f7f9128a7ec8",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 1,
+      "printed_page_label": "1/13",
+      "locator": "Electrical parameters table, PTFR0603 row (printed page 1/13); dimensions and part-numbering table (2/13); performance table (3/13)",
+      "evidence_extract": "RESI (Shenzhen Kaibu Electronics, www.resistor.today) manufacturer-authored 13-page PTFR series datasheet, served by LCSC as the C2692844 datasheet; no document number, revision or date is printed and no copy was found on the manufacturer site. It is classed as manufacturer primary because RESI authored it (RESI logo, Kaibu company footer and contact on every page), as for other LCSC-served manufacturer PDFs in this corpus; the missing revision is a known limit. Retained in Takazudo/circuit-dev-resources resi/ptfr/ptfr-series-datasheet-undated-lcsc-mirror-c2692844.pdf. Part numbering (2/13): PTFR + 0603 + B (+/-0.1 %) + 226K (226 kOhm) + N (+/-10 ppm/C) + 9 (standard product). Electrical table (1/13), PTFR0603: power at +70 C 0.06 W (L) / 0.1 W (R, standard) / 0.17 W (H), max working voltage 100 V, operating temperature -55..+155 C, E24/E96; the 5.1k <= R <= 270k band offers +/-10 or +/-25 ppm/C with +/-0.05, 0.1 or 0.5 %. Performance (3/13): load life 2000 h at +70 C rated voltage 90 min on / 30 min off (AEC-Q200 test 8), typical dR +/-0.01 % at L power, maximum for R >= 47 Ohm +/-(0.1 % + 0.01 Ohm) at L, +/-(0.25 % + 0.05 Ohm) at R and +/-(0.5 % + 0.01 Ohm) at H; high-temperature storage 1000 h at +155 C max +/-(0.1 % + 0.01 Ohm); damp heat 85 C/85 %RH 1000 h at >= 10 % power max +/-(0.25 % + 0.05 Ohm) at R. The JLC listing's '-55..+125 C' text contradicts this datasheet's -55..+155 C rating; the datasheet governs. Initial 0.1 % is not an end-of-life 0.1 % guarantee."
+    },
+    {
+      "source_id": "src-c2692844-identity",
+      "record_id": "rec-c2692844",
+      "document_title": "PTFR0603B226KN9 distributor identity",
+      "document_number": "C2692844",
+      "revision": "2026-12-26",
+      "document_date": "2026-12-26",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C2692844",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "287b7b6dfb322d3212557d71161739bd0667707f8055ae8ca04210ce5ac4386d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web",
+      "locator": "Product identity table manufacturer/MPN/LCSC/package rows",
+      "evidence_extract": "{\"lcsc\": \"C2692844\", \"manufacturer\": \"RESI\", \"mpn\": \"PTFR0603B226KN9\", \"variant\": \"226k Ohm 0.1% 10 ppm/C 0.1 W 100 V 0603 thin-film resistor\"}",
+      "identity_extract_sha256": "287b7b6dfb322d3212557d71161739bd0667707f8055ae8ca04210ce5ac4386d",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "JLCPCB parts API selectSmtComponentList read 2026-12-26T07:10:36Z (read only, no cart, quote or reservation); componentCode C2692844, brand RESI, model PTFR0603B226KN9, package 0603, describe '-55..+125 C 100V 100mW 226kOhm Thin Film Resistor +/-0.1% +/-10ppm/C 0603' (the 125 C text conflicts with the manufacturer datasheet's 155 C), stock 289, minPurchaseNum 1, leastPatchNumber 5, lossNumber 2. Raw response sha256 cca678341c7f8d263fa9cd0bd226e89bcf8b8930a0ea4ab95ae66a69ec6c4221 retained in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/zudo-pd-pd20-stock-20261226/C2692844.json; the raw API response is not deterministic because prices and stock change. The exact identity extract is locked separately."
+    }
+  ]
+}
