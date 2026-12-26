@@ -4,6 +4,8 @@
   "type": "module",
   "packageManager": "pnpm@11.5.2",
   "scripts": {
+    "cache:preview": "python3 scripts/clean-cache.py",
+    "cache:clean": "python3 scripts/clean-cache.py --apply",
     "circuit:project-check": "python3 .claude/skills/component-spec-audit/scripts/validate.py --strict && python3 .claude/skills/circuit-spec-integration/scripts/check_forward_tests.py --strict",
     "circuit:prepare": "pnpm circuit:project-check && zudo-circuit-doc models && zudo-circuit-doc generate",
     "circuit:check": "pnpm circuit:project-check && zudo-circuit-doc validate",

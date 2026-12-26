@@ -30,6 +30,9 @@ doc/.husky/
 
 # Python
 __pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.py[cod]
 *$py.class
 *.so
@@ -45,7 +48,7 @@ env/
 # Temporary working directory (gitignored, use for working files)
 __inbox/
 
-# Source downloads for component-spec-audit --online refresh
+# Mixed scratch work and source downloads. Review individually before removal.
 /tmp/
 
 # Git worktrees
@@ -108,4 +111,3 @@ electron-app/package-lock.json
 
 # Circuit-doc scaffold caches and host build intermediates
 /.zudo-doc/
-/doc/.zfb-build/
