@@ -122,6 +122,13 @@ def plot_layers(pcb):
     return ','.join(copper_layers(pcb)) + ',' + NON_COPPER_LAYERS
 
 
+ROTATION_CORRECTIONS = ROOT / 'scripts/pcb/jlc-cpl-rotation-corrections.json'
+
+
+def rotation_corrections(board):
+    return [c for c in json.loads(ROTATION_CORRECTIONS.read_text())['corrections'] if c['board'] == board]
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -431,7 +438,7 @@ def export_board(name, output, cli, inventory, kicad_python, board_p='board-p', 
         content = path.read_text().replace('${KIPRJMOD}/../../', '${KIPRJMOD}/' + os.path.relpath(ROOT, source) + '/')
         (source / staged).write_text(content)
     for path in [ROOT / 'scripts/schgen' / (spec_module(name) + '.py'),
-                 ROOT / '.claude/skills/component-spec-audit/references/inventory.json']:
+                 ROOT / '.claude/skills/component-spec-audit/references/inventory.json', ROTATION_CORRECTIONS]:
         hashes[str(path.relative_to(ROOT))] = digest(path)
     board_path, sch_path = source / (name + '.kicad_pcb'), source / (name + '.kicad_sch')
     run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '--schematic-parity',
@@ -479,6 +486,8 @@ def export_board(name, output, cli, inventory, kicad_python, board_p='board-p', 
     origin = find_all(setup, 'aux_axis_origin')
     ox, oy = [float(atom(v)) for v in origin[0][1:]] if origin else (0, 0)
     cpl = []
+    rotation_fixes = {c['ref']: c for c in rotation_corrections(name)}
+    applied = []
     with (raw / 'positions.csv').open() as stream:
         for row in csv.DictReader(stream):
             ref = row['Ref']
@@ -489,8 +498,16 @@ def export_board(name, output, cli, inventory, kicad_python, board_p='board-p', 
             require(math.isclose(x, float(atom(at[1])) - ox, abs_tol=.0001) and
                     math.isclose(y, oy - float(atom(at[2])), abs_tol=.0001), f'{name}/{ref}: origin mismatch')
             # JLCPCB's KiCad guide preserves exported PosY (already Cartesian Y-up).
+            offset = 0
+            fix = rotation_fixes.pop(ref, None)
+            if fix:
+                require(row['Side'] == fix['side'] and included[ref][2] == fix['footprint'] and included[ref][1] == fix['lcsc'],
+                        f'{name}/{ref}: rotation correction no longer matches side/footprint/LCSC')
+                offset = fix['offset_deg']
+                applied.append({'ref': ref, 'native': float(row['Rot']) % 360, 'offset_deg': offset})
             cpl.append({'Designator': ref, 'Mid X': f'{x:.4f}mm', 'Mid Y': f'{y:.4f}mm',
-                        'Layer': row['Side'].capitalize(), 'Rotation': f'{float(row["Rot"]) % 360:g}'})
+                        'Layer': row['Side'].capitalize(), 'Rotation': f'{(float(row["Rot"]) + offset) % 360:g}'})
+    require(not rotation_fixes, f'{name}: rotation corrections for absent placements {sorted(rotation_fixes)}')
     require(len(cpl) == len(included) and {r['Designator'] for r in cpl} == set(included), f'{name}: BOM/CPL mismatch')
     write_csv(dest / 'cpl.csv', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'], sorted(cpl, key=lambda r: natural(r['Designator'])))
     write_csv(dest / 'excluded.csv', ['Designator', 'Reason', 'LCSC'], excluded)
@@ -511,7 +528,9 @@ def export_board(name, output, cli, inventory, kicad_python, board_p='board-p', 
               'drc_errors': 0, 'unconnected': 0, 'erc_errors': 0,
               'erc_warnings': len(erc_items), 'drc_warnings': len(drc['violations']),
               'parity_warnings': len(drc['schematic_parity']), 'origin_mm': [ox, oy],
-              'rotation_policy': 'Native KiCad rotations; verify exact-part orientation in assembly preview'}
+              'rotation_policy': 'Native KiCad rotations plus the reviewed per-placement offsets in '
+                                 'scripts/pcb/jlc-cpl-rotation-corrections.json; verify exact-part orientation in assembly preview',
+              'rotation_corrections': applied}
     (checks / 'export-validation.json').write_text(json.dumps(result, indent=2) + '\n')
     return result
 

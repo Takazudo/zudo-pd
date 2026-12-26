@@ -27,6 +27,7 @@ VARIANTS={
     'board-b20-draft':{'spec':'board_b20_spec','copper':('F.Cu','In1.Cu','In2.Cu','B.Cu'),'size':(BOARD_B_WIDTH,BOARD_B_HEIGHT)},
 }
 P_VARIANTS,B_VARIANTS={'board-p','board-p15'},{'board-b','board-b20-draft'}
+CORRECTIONS=json.loads((ROOT/'scripts/pcb/jlc-cpl-rotation-corrections.json').read_text())['corrections']
 
 
 def require(ok,message):
@@ -106,7 +107,10 @@ def main():
             layer=atom(find_all(fp,'layer')[0][1])
             require(row['Layer']==('Top' if layer=='F.Cu' else 'Bottom'),f'{ref}: wrong side')
             rotation=float(row['Rotation'])
-            require(math.isfinite(rotation) and 0<=rotation<360 and math.isclose(rotation,float(raw[ref]['Rot'])%360,abs_tol=.0001),f'{ref}: incorrect rotation')
+            offset=next((c['offset_deg'] for c in record.get('rotation_corrections',[]) if c['ref']==ref),0)
+            # Packages exported before the correction table carry no rotation_corrections and keep native rotations.
+            require(not offset or offset==next((c['offset_deg'] for c in CORRECTIONS if c['board']==name and c['ref']==ref),None),f'{ref}: rotation correction differs from the reviewed table')
+            require(math.isfinite(rotation) and 0<=rotation<360 and math.isclose(rotation,(float(raw[ref]['Rot'])+offset)%360,abs_tol=.0001),f'{ref}: incorrect rotation')
             require(props(fp)['LCSC']==expected[ref],f'{ref}: footprint identity mismatch')
         require(bool(record.get('source_hashes')), f'{name}: missing source locks')
         for path,sha in record['source_hashes'].items():
